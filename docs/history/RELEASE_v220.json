@@ -1,0 +1,28 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v220",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v220.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v219",
+ "scope": "사용자 지시 9건(2026-10-12): 보상 연출 롤백(v218 수준) · 마스터 시즌 보상 메뉴 · 키비주얼 얼굴 목표점 배치(기존·블루 PC 유지/모바일 가운데, 오렌지 B 줌 1.8, 블루 B 삭제, 투수 와인드업 PC 약간 왼쪽, 투수 투구 PC 살짝 왼쪽/모바일 가운데) · 폴더명 CALLUP9 는 세션 잠금으로 다음 세션",
+ "measured": {
+  "키비주얼": "(QA_REPORT_v220)",
+  "보상 연출": "v218 수준(발광·터짐·플래시·모달), v219 요소 0",
+  "마스터": "시즌 보상 섹션 — 전부 달성 → 수령 가능 전부 수령(포인트 증가) → 수령 기록 초기화(프로브)"
+ },
+ "deliverables": {
+  "standalone": "C:\\c9\\release\\callup-nine-v220.html (폴더명 변경 뒤 C:\\CALLUP9\\release)",
+  "embed_preview": "C:\\c9\\release\\mlbpark-preview.html (710×800 기본, iframe → callup-nine-v220.html)"
+ },
+ "gate": "npm test — 54개 스크립트 · 실패 0 · GATE_EXIT=0 (최종 v220 2026-10-12 3차; 1·2차는 알려진 간헐 F18 → A/B 4회 뒤 제품 무수정 재실행)",
+ "user_instructions_2026_10_12": [
+  "c9 폴더를 CALLUP9 로 변경",
+  "보상 이펙트 너무 촌스러움. 롤백할 것.",
+  "마스터에 시즌 보상 수령 관련 메뉴",
+  "키비주얼 캐릭터 왼쪽(상단) 배치·세트별 조정·블루 B 삭제·오렌지 B 줌"
+ ],
+ "standalone_bytes": 49890363,
+ "standalone_sha256": "247ac5eb72dba79c669a062ffab97e04f5251144fea8379a168ded1877df54e1"
+}

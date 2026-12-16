@@ -1,0 +1,243 @@
+{
+ "seed": 99,
+ "geo": {
+  "PLATE": {
+   "x": 274,
+   "y": 332
+  },
+  "MOUND": {
+   "x": 274,
+   "y": 294
+  },
+  "B": {
+   "1": {
+    "x": 322,
+    "y": 288
+   },
+   "2": {
+    "x": 274,
+    "y": 249
+   },
+   "3": {
+    "x": 226,
+    "y": 288
+   },
+   "home": {
+    "x": 274,
+    "y": 332
+   }
+  },
+  "FENCE_RC": 189.74,
+  "SHIFT": 0
+ },
+ "targeted": [
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "만년 유망주"
+     },
+     null,
+     {
+      "name": "정량의 사나이"
+     }
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "만년 유망주"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "만년 유망주"
+     },
+     null
+    ],
+    "advances": [
+     {
+      "name": "만년 유망주",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "runsScored": [
+     {
+      "name": "정량의 사나이"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": true,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "가을의 사나이",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2857,
+   "errs": [],
+   "case": "땅볼_13루_1아웃",
+   "appliedBases": [
+    "만년 유망주",
+    0,
+    "정량의 사나이"
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "볼넷",
+    "outType": null,
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "정량의 사나이",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1204,
+   "errs": [],
+   "case": "볼넷_1루",
+   "appliedBases": [
+    "리어카 4번타자",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "실책",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "단골 몰이꾼"
+     },
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "basesAfterHit": [
+     {
+      "name": "단골 몰이꾼"
+     },
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "단골 몰이꾼",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 2540,
+   "errs": [],
+   "case": "실책_12루",
+   "appliedBases": [
+    "정량의 사나이",
+    "리어카 4번타자",
+    0
+   ],
+   "appliedOuts": 1
+  }
+ ],
+ "passive_flagged": [],
+ "passive_total": 3,
+ "unreached": [],
+ "pageErrors": [],
+ "elapsed": 22.5
+}

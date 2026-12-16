@@ -1,0 +1,34 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v218",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v218.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v217",
+ "scope": "사용자 지시 7건(2026-10-07): 공지 배너 좌우 버튼 · 덱 카드 오프셋 그림자 제거 · 도감 상세 팝업에 스킨 카드 UI · BETA 아이콘 제거 · 보상 수령 연출 재점검(보이지 않는 대상 → 보이는 대상 + 터짐) · 키비주얼 2종(기존/신규, 설정 선택) · (_v197_source 삭제, v198=작업 트리 보류)",
+ "measured": {
+  "배너 버튼": "36px 원형 좌우, 430: (17,698)/(377,698) 도달 · next 0→1 · prev 1→0",
+  "덱 카드": "box-shadow none(스킨 카드 전부)",
+  "카드 상세": "430 타자 390×716 · 투수 390×811 · 유저캐 390×531 · 가로 넘침 0 · 카드 150×220~242",
+  "보상 연출": "430 대상 #lb-ms(보임) · 터짐 28 · 플래시 · 모달(글로우 3·파티클 30) / 1248 대상 #lb-stage",
+  "키비주얼 blue": "430×932 872² @(−100,0) 헬멧 270 턱 458 · 710×800 793² @(0,−53) 192/364 · 1248×841 1250² @(0,−259) 129/398 · 1874×845 1876² @(0,−508) 74/479 · 퀵아이콘 관통 0 · 넘침 0",
+  "키비주얼 classic": "v217h 와 동일(9 뷰)"
+ },
+ "deliverables": {
+  "standalone": "C:\\c9\\deliverables\\callup-nine-v218.html",
+  "embed_preview": "C:\\c9\\deliverables\\mlbpark-preview.html (710×800 기본, iframe → callup-nine-v218.html)"
+ },
+ "gate": "npm test — 53개 스크립트 · 실패 0 · GATE_EXIT=0 (최종 v218 2026-10-07 2차; 1차는 알려진 간헐 F15 → A/B 4회 뒤 제품 무수정 재실행)",
+ "user_instructions_2026_10_07": [
+  "v198 v197 폴더는 더 필요가 없다. 삭제.",
+  "공지배너 좌우 버튼 클릭으로 이동하는 것이 필요",
+  "덱구성에서 카드 바깥쪽에 영역처리로 그림자가 있다. 제거.",
+  "도감 상세팝업의 디자인을 이번에 적용한 선수카드UI를 넣어 고도화",
+  "베타 아이콘 제거",
+  "보상 수령 시 이펙트가 지나치게 소박 — 재점검",
+  "메인비주얼을 첨부한 파일로 추가 적용, 기존/추가 중 설정에서 선택"
+ ],
+ "standalone_bytes": 47334545,
+ "standalone_sha256": "361a99fcf6f01974cdcd79d137b4eab82c56892dce6f393a519a647622c47263"
+}

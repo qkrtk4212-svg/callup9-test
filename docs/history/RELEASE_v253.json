@@ -1,0 +1,21 @@
+{
+ "version": "v253",
+ "base": "v252",
+ "summary": "머리카락 팩(HAIR_80) · 공터맵 R7 자연형 강변 · 검사 최소",
+ "docs": [
+  "CHANGELOG_v253.md",
+  "QA_REPORT_v253.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 127490564,
+ "standalone_sha256": "8d52499c604ade86e327d88d60906442a953ace9ac3a98d896139a03cae7caf0",
+ "maps": {
+  "folder": "maps/",
+  "files": 290,
+  "bytes": 211417116,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

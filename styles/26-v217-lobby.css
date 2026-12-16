@@ -1,0 +1,257 @@
+/* ══ 26-v217-lobby.css — 로비 v217 ═══════════════════════════════════════════════════
+   [사용자 지시 2026-10-06]
+   ① 첨부 파일을 메인 키비주얼로. 배경+캐릭터 **합본**, 캐릭터에 라이브 애니메이션.
+   ② 배경의 반투명 레이어(미션·보상 버튼이 잘리던 햇살 사각형) 제거. 콘페티는 배경에 맞게 크기·방향·속도·모양.
+   ③ 화면 움직임에 따른 히어로/게임시작 버튼 이동 제거. 버튼은 마우스 오버 시 살짝 확대+모션, 클릭/터치 효과.
+   ④ 게임시작 버튼 가로 세로 2배.  ⑤ 카드뽑기~리더보드 버튼 제거.
+   ⑥ 상단 구석 미션·보상 → 카드뽑기·우편함·리더보드, 박스 없이 아이콘(60px)+텍스트.
+   ⑦ 공지 배너 세로 100px.  ⑧ 미션 현황: 모바일 현재 미션만 / PC 좌 현재미션·우 출루상황, 정렬 교정.
+   규약(25-v216 과 같다): 부정 토큰은 `:where(:not([data-bp~="820"])) > #s-lobby …`(직계), 장식 레이어는 absolute + pointer-events:none.
+   이 파일은 25-v216 뒤에 링크된다 — 같은 특이도(1,1,0)는 순서로 이긴다. !important 는 모션 최소화 블록 밖에서는 쓰지 않는다.
+   모션 토큰(--mo-*, --ease-*)은 27-v217-motion.css 가 :root 에 선언한다(여기서는 fallback 을 함께 적는다). */
+
+/* ── 토큰 ─────────────────────────────────────────────────────────────────────── */
+#s-lobby .lb-main{
+  /* v217f: 비주얼 영역 하한(v216 200px 고정)을 화면 높이에 비례 — 320×568 에서 2배 버튼 + 100px 배너와 합쳐
+     .lb-main 이 60px 넘쳐 미션 카드가 네비 뒤로 잘렸다(실측). 568 → 136px, 780↑ → 187~200px. */
+  --lb-hero-min:clamp(110px, 24vh, 200px);
+  --lb-cta-overlap:14px;
+  --lb-ev-h:100px;                  /* ⑦ 공지 배너 100px */
+  --lb-qk-ic:72px;                  /* ⑥ 퀵아이콘 상자 72px(잉크 ≈55~68px — v217d) */
+}
+
+/* ── ① 합본 키비주얼 레이어 ─────────────────────────────────────────────────────
+   [사용자 지시 2026-10-06 ③] "그라데이션/블러 백드롭 등이 일체 없는 메인을 원한다."
+   #lb-kv 는 #s-lobby 를 꽉 채우는 장식 레이어(z 0). 그 안의 .lb-kv-frame(1672:941)이 **로비를 통째로 덮는다**:
+   LB.placeKeyVisual() 이 cover 크기와 위치(--kv-w/--kv-h/--kv-l/--kv-t, px)를 #lb-kv 에 쓴다. 남는 쪽은 잘린다.
+   ⚠ 이 레이어에는 그러데이션·블러·셰이드·반투명 채움을 **두지 않는다**(menu_layout K3 가 센다). 아래 단색은
+     그림이 뜨기 전 한 프레임의 바탕일 뿐, 프레임이 덮고 나면 보이지 않는다. */
+#s-lobby.scr.on{ position:relative; background:#061734; }
+#s-lobby .lb{ position:relative; z-index:1; }
+#s-lobby .lb-kv{
+  position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  background:#061734;
+}
+#s-lobby .lb-kv-frame{
+  position:absolute; left:var(--kv-l, 0px); top:var(--kv-t, 0px);
+  width:var(--kv-w, 100%); height:var(--kv-h, auto); aspect-ratio:var(--kv-ar, 1672 / 941);   /* v218: 세트별 비율(blue 는 1) */
+}
+#s-lobby .lb-kv-bg{ position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:fill; }
+/* 타자 — 합본 템플릿 매칭 실측 위치(02-main.css 의 옛 .lb-hero-pl 절대 좌표를 전부 덮는다).
+   라이브 모션 = 02-main 의 lbIdlePlayer(숨쉬기 + 미세 회전). 발을 축으로 흔들리게 transform-origin 을 발에 둔다. */
+#s-lobby .lb-hero-pl{
+  position:absolute; left:var(--pl-l, 3.04%); top:var(--pl-t, 10.42%); right:auto; bottom:auto;   /* v218: 세트별 좌표(KV_SETS) */
+  width:var(--pl-w, 39.59%); height:auto; max-height:none; max-width:none;
+  object-fit:contain; object-position:center bottom; z-index:2; pointer-events:none;
+  transform-origin:50% 92%;
+  filter:none;                      /* v217e: 합본 그대로 — 타자 둘레의 흐린 그림자(drop-shadow)도 두지 않는다 */
+  animation:lbIdlePlayer 3.6s ease-in-out infinite; will-change:transform;
+}
+/* v217e: HUD·미션 카드도 **단색 반투명** — 뒤 그림을 흐리는 backdrop-filter 와 판 안의 세로 그러데이션을 걷었다.
+   (버튼·알약·진행 바의 스킨, 배너 글자 뒤 어둠(::before, 사용자 지시)은 '백드롭'이 아니므로 그대로.) */
+/* v217h [검토] 그림 위로 **번지는 것**도 그러데이션 띠로 읽힌다 — HUD 아래 44px·네비 위 38px 의 어두운 램프(부드러운 box-shadow),
+   그림이 비쳐 보이는 반투명 판(HUD 80%·미션 카드 90%·네비 97%+blur). 로비에서는 판은 **불투명 단색**, 그림자는 **번짐 0 의 하드 섀도**만 쓴다. */
+#s-lobby .lb-top{ background:#0a2150; backdrop-filter:none; -webkit-backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 rgba(2,10,30,.55); }
+#s-lobby .lb-ev{ box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 rgba(2,10,30,.55); }
+#s-lobby .lb-ms{ background:#fafcfe; box-shadow:0 2px 0 rgba(2,10,30,.35); }
+:where([data-bp~="820"]) #s-lobby .lb-wk-host{ background:#ffffff; box-shadow:0 2px 0 rgba(2,10,30,.35); }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms{ background:#0b2152; box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(2,10,30,.55); }
+/* 하단 네비는 body 직속이라 로비가 켜져 있을 때만 :has 로 잡는다. ⚠ 03-v76-overrides 가 .app-bottom-nav 의 background·box-shadow 를
+   !important 로 박아 두어, 그 둘만은 여기서도 !important 가 아니면 이길 수 없다(그 밖에는 쓰지 않는다). */
+body:has(#s-lobby.on) #global-nav{ background:rgb(4,17,37) !important; box-shadow:none !important; backdrop-filter:none; -webkit-backdrop-filter:none; }
+body:has(#s-lobby.on) #global-nav::before{ background:rgb(4,17,37); box-shadow:none; }
+/* 홈인 보상 오버레이(4/4 미수령, v167) — 방사형 그러데이션 + blur(3px) 였다. 같은 지시에 따라 단색 반투명으로. */
+#s-lobby .lb-home-ov{ background:rgba(4,12,30,.80); backdrop-filter:none; -webkit-backdrop-filter:none; }
+
+/* ── ② 콘페티 — 프레임 안, 프레임 크기에 비례 ────────────────────────────────────
+   조각 변수(03-ui.js startHeroAmbient): --x(시작 x %) --s(폭, 프레임 폭의 %) --ar(비율) --c(색) --r0(초기 회전)
+   --drift(오른쪽으로 흘러가는 양, 프레임 폭의 %) --sway(좌우 흔들림, 프레임 폭의 %) --dur --delay --op.
+   far 층(.lb-cf-far)은 타자(z 2) 뒤, near 층은 앞. 25-v216 의 옛 조각 규칙(--w/--h/top:-6%/lbCfFall)은 여기서 전부 덮는다. */
+/* v217h [검토] 프레임이 로비를 덮게 커지자(폰 1549px) 프레임 폭 기준으로 뿌린 조각의 56% 가 화면 밖에서만 돌았다.
+   호스트를 **보이는 영역**(--cf-l/t/w/h = 프레임 안에서 로비가 차지하는 상자, placeKeyVisual 이 쓴다)에 맞추고
+   위치·이동은 그 상자 기준, 크기는 px(--w, 생성 시 결정). */
+#s-lobby .lb-hero-cf{ position:absolute; left:var(--cf-l, 0px); top:var(--cf-t, 0px); width:var(--cf-w, 100%); height:var(--cf-h, 100%);
+  z-index:3; overflow:hidden; pointer-events:none; }
+#s-lobby .lb-hero-cf.lb-cf-far{ z-index:1; }
+#s-lobby .lb-hero-cf i{
+  position:absolute; top:0; left:var(--x, 50%);
+  width:var(--w, 7px); height:auto; aspect-ratio:var(--ar, 1 / 2.4);
+  background:var(--c, #ff8a3d); border-radius:18%; opacity:0;
+  will-change:transform, opacity;
+  transform:translate3d(0, calc(var(--cf-h, 800px) * -.06), 0) rotateZ(var(--r0, 0deg));
+  animation:lbCfDrift var(--dur, 12s) cubic-bezier(.42,.08,.58,.92) var(--delay, 0s) infinite;
+}
+@keyframes lbCfDrift{
+  0%  { transform:translate3d(0, calc(var(--cf-h, 800px) * -.06), 0) rotateZ(var(--r0, 0deg)) rotateX(0deg); opacity:0; }
+  7%  { opacity:var(--op, .9); }
+  25% { transform:translate3d(calc(var(--cf-w, 430px) * (var(--drift, 24) * .25 + var(--sway, 5)) / 100), calc(var(--cf-h, 800px) * .22), 0) rotateZ(calc(var(--r0, 0deg) + 110deg)) rotateX(170deg); }
+  50% { transform:translate3d(calc(var(--cf-w, 430px) * (var(--drift, 24) * .5 - var(--sway, 5)) / 100), calc(var(--cf-h, 800px) * .50), 0) rotateZ(calc(var(--r0, 0deg) + 230deg)) rotateX(350deg); }
+  75% { transform:translate3d(calc(var(--cf-w, 430px) * (var(--drift, 24) * .75 + var(--sway, 5)) / 100), calc(var(--cf-h, 800px) * .78), 0) rotateZ(calc(var(--r0, 0deg) + 350deg)) rotateX(530deg); }
+  93% { opacity:var(--op, .9); }
+  100%{ transform:translate3d(calc(var(--cf-w, 430px) * var(--drift, 24) / 100), calc(var(--cf-h, 800px) * 1.08), 0) rotateZ(calc(var(--r0, 0deg) + 470deg)) rotateX(720deg); opacity:0; }
+}
+
+/* ── 비주얼 영역 — 프레임이 자리를 잡는 빈 영역(flex:1). 안에는 우상단 퀵아이콘뿐 ─────── */
+#s-lobby .lb-hero{
+  position:relative; width:100%; flex:1 1 auto; min-height:var(--lb-hero-min); height:auto;
+  margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; clip-path:none;
+  overflow:visible; z-index:1; pointer-events:none;
+}
+#s-lobby .lb-hero-sun, #s-lobby .lb-flash, #s-lobby .lb-hero::after, #s-lobby .lb-hero-bg{ display:none; }   /* ② 레이어 제거 */
+#s-lobby .lb-grid{ display:none; }                                                                           /* ⑤ 메뉴 4버튼 제거 */
+
+/* ── ⑥ 퀵아이콘 — 박스 없이 아이콘(60px)+글자, 세로 한 줄 ───────────────────────── */
+#s-lobby .lb-quick{
+  /* --qk = 아이콘 상자 한 변. 기본 72px(토큰 --lb-qk-ic). 비주얼 영역이 세 칸을 못 담을 만큼 낮으면
+     LB.render() 의 fitQuick() 이 44px 까지 줄여 인라인으로 덮어쓴다(v217g, 320×568 실측). */
+  --qk:var(--lb-qk-ic, 72px);
+  position:absolute; right:0; top:0; z-index:6; pointer-events:auto;
+  display:flex; flex-direction:column; gap:2px; margin:0; padding:0; list-style:none;
+}
+/* v217b [사용자 지시] "우상단 메뉴들의 아이콘 및 텍스트가 시인성이 좋지 않음. 개선할 것. 아이콘은 60px로 확대."
+   첨부 아이콘 PNG/webp 는 상자 안에 투명 여백이 있어(잉크 72~95%) 60px 상자면 잉크가 43~57px 로 보였다.
+   상자를 78px 로 키워 **잉크가 ≈60px** 가 되게 하고(자산은 그대로), 글자는 어두운 반투명 칩 위에 올려 어느 배경에서도 읽히게. */
+#s-lobby .lb-quick.lb-quick-row{ flex-direction:row; }   /* v217g: 영역이 너무 낮을 때(fitQuick) 가로 한 줄 */
+#s-lobby .lb-qk{
+  position:relative; width:calc(var(--qk) + 12px); height:auto; min-height:0; padding:1px 0 2px;
+  border:0; border-radius:14px; background:transparent; box-shadow:none;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:1px;
+  color:#fff; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform var(--mo-press, .12s) var(--ease-out, ease), filter var(--mo-press, .12s) ease;
+}
+#s-lobby .lb-qk img{
+  width:var(--qk); height:var(--qk); object-fit:contain; display:block; margin:0;   /* 72px 일 때 잉크 ≈55~68px(자산별 투명 여백 차이) — 세 개 열이 800px 창의 비주얼 영역(298px) 안에 든다 */
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.75));   /* v217h: 번짐 없는 하드 섀도(픽셀 아트 문법) */
+  transition:transform .18s var(--ease-out, ease);
+}
+#s-lobby .lb-qk span{
+  font-size:clamp(10.5px, calc(var(--qk) * .174), 12.5px); font-weight:900; line-height:1.15; letter-spacing:-.01em; color:#fff; white-space:nowrap;
+  padding:3px clamp(5px, calc(var(--qk) * .125), 9px); border-radius:999px; background:#0a1c42;   /* v217h: 불투명 칩 */
+  border:1px solid rgba(255,255,255,.24); text-shadow:none;
+  margin-top:-5px;
+}
+#s-lobby .lb-qk .lb-qk-dot{
+  position:absolute; right:6px; top:0; width:auto; min-width:18px; height:18px; padding:0 5px; border-radius:9px;
+  background:#ff3b3b; color:#fff; font-size:11px; font-weight:900; line-height:18px; text-align:center;
+  box-shadow:0 0 0 2px rgba(6,18,44,.6); display:block;
+}
+#s-lobby .lb-qk .lb-qk-dot[hidden]{ display:none; }
+@media (hover:hover){
+  #s-lobby .lb-qk:hover{ filter:brightness(1.1); }
+  #s-lobby .lb-qk:hover img{ transform:translateY(-3px) scale(1.08); }
+}
+#s-lobby .lb-qk:active{ transform:scale(.94); filter:brightness(1.08); }
+#s-lobby .lb-qk.pressed img{ animation:lbQkPop .38s var(--ease-pop, cubic-bezier(.34,1.56,.64,1)); }
+@keyframes lbQkPop{ 0%{ transform:scale(1) } 30%{ transform:scale(.86) rotate(-5deg) } 65%{ transform:scale(1.14) rotate(3deg) } 100%{ transform:scale(1) rotate(0) } }
+
+/* ── ④ 게임 시작 — 기존 에셋 그대로, 폭 상한 320→640px(폰은 전폭). ③ 숨쉬기는 안쪽 img 로 옮겨
+   버튼의 hover/press transform 과 **합성**되게 한다(v216 은 버튼 자신의 무한 애니메이션이 :active 를 가렸다). */
+#s-lobby .lb-cta{
+  /* v217d [verify_layout] 안쪽 img 의 숨쉬기(scale 1.025)가 버튼 상자를 3px 넘어 '부모 이탈' 규칙에 걸렸다(360·390).
+     버튼 높이는 그림의 보이는 비율(700 : 331−2×76.3 = 178.4)로 고정하고 img 를 absolute 로 둔다 — 장식 레이어 규약과 같다.
+     img top = −76.3/178.4 = −42.8%(버튼 높이 기준). 레이아웃 높이는 전과 같다(폭×0.255). */
+  position:relative; z-index:7; flex:0 0 auto; align-self:center; width:min(100%, 640px); height:auto; aspect-ratio:700 / 178.4;
+  margin:calc(-1 * var(--lb-cta-overlap)) auto 0; padding:0; border:0; background:transparent; cursor:pointer; overflow:visible;
+  -webkit-tap-highlight-color:transparent; animation:none;
+  filter:drop-shadow(0 5px 0 rgba(2,12,40,.6));   /* v217h: 하드 섀도 */
+  transition:transform .18s var(--ease-out, ease), filter .18s ease;
+}
+#s-lobby .lb-cta img{ display:block; position:absolute; left:0; top:-42.8%; width:100%; height:auto; margin:0; transform-origin:50% 50%; animation:lbCtaBreath 3.6s ease-in-out infinite;
+  pointer-events:none;   /* v217d: 음수 마진으로 버튼 위로 70px 삐져나온 그림이 3번째 퀵아이콘의 클릭을 가로챘다(710×800 실측) — 클릭은 버튼 상자가 받는다 */ }
+@media (hover:hover){
+  #s-lobby .lb-cta:hover{ transform:translateY(-2px) scale(1.035); filter:drop-shadow(0 7px 0 rgba(2,12,40,.6)) brightness(1.06); }
+}
+#s-lobby .lb-cta:active{ transform:translateY(1px) scale(.97); filter:drop-shadow(0 2px 0 rgba(2,12,40,.6)) brightness(1.08); }
+#s-lobby .lb-cta.pressed{ animation:lbHeroPress .34s var(--ease-pop, cubic-bezier(.34,1.56,.64,1)); }
+#s-lobby .lb-cta:focus-visible{ outline:3px solid #ffd572; outline-offset:4px; border-radius:18px; }
+:where([data-bp~="820"]) #s-lobby .lb-cta{ width:min(100%, 640px, 78vh); }
+/* v217h [검토] 짧은 와이드 창(1366×660·1280×540): 비주얼 영역 하한 280px + 2배 버튼 163px + 배너가 왼쪽 열(500/380px)에 안 들어가
+   배너가 네비 뒤로 밀렸다. 하한을 높이에 비례시키고 버튼 폭을 78vh 로도 묶는다(841px 이상 창은 그대로 640px). */
+:where([data-bp~="820"]) #s-lobby .lb-left-col > .lb-hero{ min-height:clamp(150px, 26vh, 280px); }
+
+/* v217g: 높이 600px 미만(320×568 등)은 세로 예산이 없다 — 배너만 80px 로 줄여 비주얼 영역을 20px 돌려준다(그 밖의 화면은 지시대로 100px). */
+@media (max-height:599px){ #s-lobby .lb-main{ --lb-ev-h:80px; } }
+
+/* ── ⑦ 공지 배너 100px — 글자 묶음(.lb-ev-tx). (v218: BETA 배지·장식 화살표 제거, 좌우 이동 버튼은 30-v218.css) ─── */
+#s-lobby .lb-ev{ height:var(--lb-ev-h); }
+#s-lobby .lb-ev-t{ flex-direction:row; align-items:center; justify-content:flex-end; gap:12px; padding:0 52px; }   /* v218: 좌우 버튼 자리 */
+#s-lobby .lb-ev-tx{ display:flex; flex-direction:column; align-items:flex-end; gap:4px; min-width:0; }
+#s-lobby .lb-ev-title{ font-size:clamp(20px, 2.9vh, 27px); }
+#s-lobby .lb-ev-tag{ font-size:11px; padding:3px 9px; }
+@media (hover:hover){
+  #s-lobby .lb-ev:hover .lb-ev-slide{ filter:brightness(1.06); }
+}
+#s-lobby .lb-ev-slide{ transition:transform .42s cubic-bezier(.22,.9,.3,1), filter .18s ease; }
+
+/* ── ⑧ 미션 현황 카드 — 단일 열: 현재 미션만, 한 줄로 **세로 중앙 정렬** ─────────────
+   v216 은 .lb-pill{align-self:flex-start} + .lb-pgw{margin-top:6px} 가 행 레이아웃에 남아
+   배지는 위, 진행 바는 아래로 벌어졌다(사용자 보고). 행 안의 모든 자식을 가운데 맞춘다. */
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms{ height:clamp(66px, 9.4vh, 82px); padding:8px 14px; gap:12px; align-items:center; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms.no-dm{ height:clamp(66px, 9.4vh, 82px); }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-ms-h{ align-self:center; justify-content:center; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-side{ align-self:stretch; display:grid; grid-template-rows:minmax(0,1fr); align-items:center; min-height:0; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-now{ height:100%; min-height:0; flex-direction:row; align-items:center; gap:10px; padding:0 12px; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-now .lb-pill{ align-self:center; margin:0; flex:0 0 auto; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-now > div{ display:flex; align-items:center; gap:10px; min-width:0; flex:1 1 auto; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-now strong{ flex:0 1 auto; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-now small{ display:none; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-pgw{ margin:0; display:flex; align-items:center; gap:8px; flex:1 1 70px; min-width:64px; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-pgw span{ white-space:nowrap; font-size:11px; }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-pg{ flex:1 1 40px; height:7px; margin:0; }
+/* v217g: 320px 폭에서는 한 줄에 다 안 들어가 미션 이름이 '대…' 로 잘렸다(실측) — 카드 제목('미션 현황')이 이미 있으니 '현재 미션' 배지를 접는다. */
+@media (max-width:339px){ :where(:not([data-bp~="820"])) > #s-lobby .lb-ms .lb-now .lb-pill{ display:none; } }
+
+/* ── ⑧ 와이드(≥820): 왼쪽 현재 미션 · 오른쪽 출루상황(데일리 미션 마름모) · 아래 칩 4개(2열) ─
+   v215 ⑬ 이 2열을 접었던 이유는 옛 템플릿("h h" "route side" "route chips")이 칩을 반 폭에 가둬 62px 로 잘렸기 때문.
+   여기서는 칩을 **전폭**에 두고 윗줄만 둘로 나눈다 — 칩은 2열 그대로, 마름모는 열 하나(≈135px, .sm)를 쓴다. */
+:where([data-bp~="820"]) #s-lobby .lb-ms{
+  /* v217b [사용자 지시] "데일리미션과 현재미션 위치 바꾸고, 현재 미션이 부자연스럽게 세로가 길다랗게 … 미션현황 칸의 세로 높이를 줄여도 무방"
+     → 왼쪽 출루상황(데일리 미션 마름모) · 오른쪽 현재 미션(내용 높이, 세로 가운데). 패널 상한 520→360px.
+     ⚠ 대조 3 의 옛 템플릿 "h h" "route side" "route chips"(마름모가 두 줄 차지) 와는 다르다 — 칩은 전폭. */
+  /* v219 [사용자 지시] "하단의 2x2 미션 목록은 우측으로 옮기고 1열 종대로. 필요하면 출루상황표를 키워 세로를 늘려도 됨. 단, 전체 미션현황 칸 크기는 유지"
+     → "h h" / "route side" / "route chips": 마름모가 왼쪽 두 줄(=현재 미션 + 칩 4줄 높이, 실측 1248: 216→301px 로 자라고 폭이 한계라
+       마름모 146→169px), 오른쪽은 현재 미션(내용 높이) 위 + 칩 1열 종대 아래. 패널 자체 높이는 열(.lb-side-col) 과 max-height 가 정하므로
+       전과 같다(실측 1248: 357px 그대로). 왼쪽 열을 1.28fr 로 조금 넓혀 마름모를 키웠다. */
+  grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
+  grid-template-areas:"h h" "route side" "route chips";
+  grid-template-rows:auto auto minmax(0,1fr); column-gap:12px;
+  max-height:clamp(240px, calc(50vh - 60px), 360px);
+}
+:where([data-bp~="820"]) #s-lobby .lb-ms .lb-route{ grid-area:route; min-height:140px; align-self:stretch; }
+/* v219: 현재 미션은 자기 내용 높이(auto 행) — 세로 가운데 정렬은 의미가 없어졌다(칩이 바로 아래 붙는다). */
+:where([data-bp~="820"]) #s-lobby .lb-ms .lb-side{ grid-area:side; display:flex; flex-direction:column; justify-content:flex-start; align-self:start; min-height:0; }
+:where([data-bp~="820"]) #s-lobby .lb-ms .lb-now{ height:auto; flex:0 0 auto; justify-content:center; gap:8px; }
+:where([data-bp~="820"]) #s-lobby .lb-ms .lb-now .lb-pill{ align-self:flex-start; }
+/* v217d [verify_v167 배지 규격] 2열에서 마름모 열이 ~166px 라 .lb-route.sm(배지 9px·3px 8px)이 된다 — '현재 미션' 배지도 같은 규격으로 맞춘다(둘은 한 세트). */
+:where([data-bp~="820"]) #s-lobby .lb-ms:has(.lb-route.sm) .lb-now .lb-pill{ font-size:9px; padding:3px 8px; }
+:where([data-bp~="820"]) #s-lobby .lb-ms .lb-pgw{ margin-top:4px; }
+:where([data-bp~="820"]) #s-lobby .lb-ms .lb-chips{
+  grid-area:chips; grid-template-columns:minmax(0,1fr); grid-auto-rows:34px; align-content:start; gap:6px;   /* v219: 1열 종대 */
+}
+:where([data-bp~="820"]) #s-lobby .lb-ms .lb-chips li{ justify-content:flex-start; padding:0 10px; }
+/* v219 [게이트 L1n 이 잡음] 짧은 와이드 창(패널 안쪽 110~159 = no-dm, 1280×540·1366×520): 현재 미션 카드(111px)가 남는 행(99/88px)보다 커서
+   패널 밖으로 12~20px 나가 진행 바가 잘렸다(v218 부터 잠복, 칩이 켜져 있던 때는 카드가 아예 밀려 있었다). 행에 맞춰 줄어들게 하고
+   설명 한 줄(small)은 접는다 — 단일 열 카드와 같은 규칙. */
+:where([data-bp~="820"]) #s-lobby .lb-ms.no-dm .lb-side{ align-self:stretch; min-height:0; }
+:where([data-bp~="820"]) #s-lobby .lb-ms.no-dm .lb-now{ flex:1 1 auto; min-height:0; }
+:where([data-bp~="820"]) #s-lobby .lb-ms.no-dm .lb-now small{ display:none; }
+
+/* ── ④ 와이드 배너: [사용자 지시] "PC에서 공지/메뉴 배너는 화면 가운데로" ─────────────────
+   .lb-main 을 2열 + 아랫줄 그리드로: "left side" / "ev ev". 배너(#lb-ev.lb-ev-row)는 아랫줄 가운데(최대 760px).
+   짧은 창(로비 높이 < 700)은 세로 예산이 없어 배너를 왼쪽 열 안에 둔다(placeWeekly 가 DOM 으로 결정). */
+:where([data-bp~="820"]) #s-lobby .lb-main{
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(300px, 34%, 420px);
+  grid-template-rows:minmax(0,1fr) auto; grid-template-areas:"left side" "ev ev";
+  column-gap:10px; row-gap:0; align-items:stretch;
+}
+:where([data-bp~="820"]) #s-lobby .lb-left-col{ grid-area:left; min-width:0; min-height:0; }
+:where([data-bp~="820"]) #s-lobby .lb-side-col{ grid-area:side; }
+:where([data-bp~="820"]) #s-lobby .lb-main > .lb-ev.lb-ev-row{ grid-area:ev; width:min(100%, 760px); justify-self:center; margin-top:10px; }
+
+/* ── 모션 최소화 ───────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce){
+  #s-lobby .lb-hero-cf{ display:none; }
+  #s-lobby .lb-hero-pl, #s-lobby .lb-cta img, #s-lobby .lb-cta, #s-lobby .lb-cta.pressed, #s-lobby .lb-qk.pressed img{ animation:none !important; }
+  #s-lobby .lb-cta, #s-lobby .lb-qk, #s-lobby .lb-qk img, #s-lobby .lb-ev-nav, #s-lobby .lb-ev-slide{ transition:none; }
+}

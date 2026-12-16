@@ -1,0 +1,149 @@
+{
+ "games": 12,
+ "completed": 12,
+ "timeouts": [],
+ "totalAtBats": 1022,
+ "invariantViolations": 0,
+ "violSamples": [],
+ "lineSumMismatch": [],
+ "walkoffPAviol": [],
+ "bottom9LeadViol": [],
+ "bot9Skipped": 6,
+ "walkoffMarginViol": [],
+ "walkoffFinishes": 1,
+ "results": [
+  {
+   "seed": 3000,
+   "score": "2:5",
+   "ab": 77,
+   "innPushed": 9,
+   "bot9X": true,
+   "dur": 22.8,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 4
+  },
+  {
+   "seed": 3001,
+   "score": "12:3",
+   "ab": 90,
+   "innPushed": 9,
+   "bot9X": false,
+   "dur": 47.3,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 5
+  },
+  {
+   "seed": 3002,
+   "score": "12:10",
+   "ab": 92,
+   "innPushed": 9,
+   "bot9X": false,
+   "dur": 47.3,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 5
+  },
+  {
+   "seed": 3003,
+   "score": "5:7",
+   "ab": 91,
+   "innPushed": 9,
+   "bot9X": false,
+   "dur": 47.2,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 4
+  },
+  {
+   "seed": 3004,
+   "score": "3:6",
+   "ab": 80,
+   "innPushed": 9,
+   "bot9X": true,
+   "dur": 47.1,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 5
+  },
+  {
+   "seed": 3005,
+   "score": "11:5",
+   "ab": 86,
+   "innPushed": 9,
+   "bot9X": false,
+   "dur": 47.2,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 5
+  },
+  {
+   "seed": 3006,
+   "score": "14:3",
+   "ab": 93,
+   "innPushed": 9,
+   "bot9X": false,
+   "dur": 47.2,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 4
+  },
+  {
+   "seed": 3007,
+   "score": "3:5",
+   "ab": 73,
+   "innPushed": 9,
+   "bot9X": true,
+   "dur": 22.8,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 5
+  },
+  {
+   "seed": 3008,
+   "score": "15:4",
+   "ab": 96,
+   "innPushed": 9,
+   "bot9X": false,
+   "dur": 22.8,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 5
+  },
+  {
+   "seed": 3009,
+   "score": "2:8",
+   "ab": 85,
+   "innPushed": 9,
+   "bot9X": true,
+   "dur": 47.1,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 5
+  },
+  {
+   "seed": 3010,
+   "score": "5:8",
+   "ab": 81,
+   "innPushed": 9,
+   "bot9X": true,
+   "dur": 22.9,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 5
+  },
+  {
+   "seed": 3011,
+   "score": "3:7",
+   "ab": 78,
+   "innPushed": 9,
+   "bot9X": true,
+   "dur": 22.5,
+   "activeI": 1,
+   "netL": 1,
+   "memMB": 4
+  }
+ ],
+ "pageErrors": []
+}

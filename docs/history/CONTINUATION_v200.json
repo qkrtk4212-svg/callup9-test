@@ -1,0 +1,79 @@
+{
+  "schema": "callup9.handoff/1",
+  "version": "v200",
+  "package_version": "2.0.0",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "base": "v199 (play clock, fielder dive, release-timed throws, labels)",
+  "entry_points": {
+    "handoff": "AGENT_HANDOFF.md",
+    "changelog": "CHANGELOG_v200.md",
+    "development": "game.html",
+    "standalone": "callup-nine-merged.html",
+    "review": "docs/REVIEW_v199_playvideo.md",
+    "qa_report": "verify/character-camera-results/QA_REPORT_v200.md"
+  },
+  "headline": "QA 원칙을 '수치 범위'에서 '플레이어가 보는 것'으로 바꾸고, 그 원칙으로 찾은 결함을 고쳤다",
+  "completed_scope": [
+    "play_feel.py: 플레이어가 부자연스럽다고 느끼는 상태를 불변식 8개로 직접 검출",
+    "타자가 주자로 바뀔 때의 표시 배율 급변(-29%) 제거, 배율 계열 전환을 140ms 블렌딩",
+    "타자 표시 배율 1.40 -> 1.27 (야수와 같은 몸높이)",
+    "이동 판정을 a.run 플래그가 아니라 실제 좌표 변화로 전환 - 서 있는 자세로 미끄러지지 않는다",
+    "제자리 동작(포구 등)이 이동을 가리지 못하게 함",
+    "결과가 난 플레이의 주자 트윈을 다음 타석 시작 시 정리",
+    "플라이 포구 순간 타자주자 즉시 정지",
+    "animateFlyOut 의 카메라 복귀 누락 수정 (줌아웃한 연출은 반드시 복귀)",
+    "이름표 팀 색 구분 + 같은 팀 동명 중복 시 순번 표식",
+    "외야수 액터 클램프 마진 분리 (스프라이트가 화면 밖으로 나가지 않게)"
+  ],
+  "qa_principle": {
+    "statement": "검증은 수치 범위가 아니라 '경기 상태와 화면의 불일치'를 직접 찾는다",
+    "invariants": {
+      "F1": "같은 선수의 표시 배율이 한 프레임에 급변하지 않는다",
+      "F2": "움직이면 이동 모션이 재생된다",
+      "F3": "이동 모션이 재생되면 실제로 움직인다",
+      "F4": "다음 투구가 시작될 때 이전 플레이의 주자가 이동 중이지 않다",
+      "F5": "선수가 순간이동하지 않는다",
+      "F6": "한 선수가 같은 팀 안에서 동시에 두 곳에 있지 않는다",
+      "F7": "스프라이트가 화면 밖으로 잘리지 않는다",
+      "F8": "투구는 기본 시점에서 시작한다"
+    },
+    "rule": "새 연출을 추가하면 그 연출이 깨뜨릴 수 있는 불변식을 play_feel.py 에 함께 추가한다"
+  },
+  "open_decisions": [
+    {
+      "id": "lineup-size",
+      "issue": "덱이 타자 4장이라 4타석마다 같은 카드가 다시 타석에 선다. 앞 타석의 주자가 아직 루상이면 한 선수가 출루 중인데 동시에 타석에 서 있는 상태가 된다(야구에서 불가능)",
+      "current": "이름표에 순번 표식(②)을 붙여 표시상으로만 구분. play_feel.py 가 F6 으로 계속 검출하며 KNOWN 으로 보고한다",
+      "options": ["라인업을 9명으로 확장", "출루 중인 카드가 타석에 설 때 대타 인스턴스로 취급", "현행 추상화 유지"],
+      "needs": "게임 디자인 결정"
+    }
+  ],
+  "preserved_contracts": {
+    "save_key": "callupNine.save.v86",
+    "direction_order": ["UP", "UP-RIGHT", "RIGHT", "DOWN-RIGHT", "DOWN", "DOWN-LEFT", "LEFT", "UP-LEFT"],
+    "general_pivot_top_left_px": [64, 112],
+    "batter_pivot_top_left_px": [74, 110],
+    "default_camera_percent": 150,
+    "art_recolored": false,
+    "art_mirrored": false,
+    "art_resized": false,
+    "per_frame_batter_scaling": false,
+    "min_cel_ms": 48,
+    "play_time_scale": 0.38
+  },
+  "verification": {
+    "static_contract": "verify/verify_v200.py",
+    "cel_coverage": "verify/cell_coverage.py",
+    "measured_motion": "verify/motion_contract.py",
+    "play_feel": "verify/play_feel.py",
+    "rules_oracle": "verify/rules_oracle.py (CHROME_BIN 지정 시 이 환경에서도 동작, 72/72 통과)",
+    "physical_device_tested": false,
+    "full_legacy_npm_test_completed": false
+  },
+  "known_asset_gaps": [
+    "주자 전용 슬라이드 원화 없음",
+    "포수 달리기 원화 없음 - 포수는 이동해도 서 있는 자세로 그려진다",
+    "일반 야수 제자리 포구 원화 없음 - 다이빙 시트의 서 있는 3셀로 근사"
+  ],
+  "network_policy": "offline-first; do not download or generate images unless the user explicitly authorizes it"
+}

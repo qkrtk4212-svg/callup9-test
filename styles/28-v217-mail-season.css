@@ -1,0 +1,139 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   28-v217-mail-season.css — 우편함 + 시즌 미션 (v217)
+   ──────────────────────────────────────────────────────────────────────────
+   [사용자 지시] "우편함은 운영진이 유저에게 메시지나 알림, 아이템 선물을 보낼 때 사용."
+                "미션에 시즌 보상 추가. 3개월 기준으로 둔 시즌에 이룰 만한 다양한 업적들을 미션으로 마련할 것."
+   · 로비의 다크 글래스 토큰(--lb-glass / --lb-glass-line / --lb-radius, 25-v216-keyvisual.css)과
+     미션 화면의 목록 룩(11-v167.css §5 .ms-row/.ms-btn)을 그대로 잇는다.
+   · 글자 하한 11px, 터치 타깃 44px 이상. !important 는 쓰지 않는다.
+   · 자산은 JS 가 "assets/…" 로 넣는다(merge.py 가 인라인). 이 파일은 이미지를 참조하지 않는다.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0. 미션 세그먼트 — [일일][주간][시즌] 3칸 (11-v167 의 2열을 3열로) ─────────── */
+#s-mission .ms-seg{ grid-template-columns:repeat(3,1fr); }
+#s-mission .ms-seg button{ min-height:44px; }   /* 터치 타깃 44px — 11-v167 의 9px 패딩만으로는 37px 였다 */
+
+/* ── 1. 우편함 화면 ──────────────────────────────────────────────────────── */
+#s-mail .hd{ width:100%; max-width:760px; margin-left:auto; margin-right:auto; }
+#s-mail .ml-wrap{
+  display:flex; flex-direction:column; gap:10px;
+  padding:12px clamp(10px,3.2vw,22px) calc(24px + env(safe-area-inset-bottom));
+  max-width:760px; margin:0 auto; width:100%;
+}
+#s-mail .ml-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px; }
+#s-mail .ml-head h4{ margin:0; font-size:clamp(13px,3.6vw,16px); font-weight:900; color:#e8f1ff; }
+#s-mail .ml-head span{
+  font-size:clamp(11px,3vw,13px); font-weight:800; color:var(--v167-dim,#8fa6c8);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+#s-mail .ml-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+
+/* 한 통 = 글래스 카드. 안 읽음은 파란 테두리, 안 받은 선물은 금빛. */
+#s-mail .ml-row{
+  border-radius:var(--lb-radius,16px); overflow:hidden;
+  background:var(--lb-glass, rgba(6,18,44,.62));
+  border:1px solid var(--lb-glass-line, rgba(255,255,255,.14));
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  transition:border-color .18s, background .18s;
+}
+#s-mail .ml-row.unread{ border-color:rgba(126,180,255,.45); }
+#s-mail .ml-row.giftwait{
+  border-color:rgba(255,215,0,.45);
+  background:linear-gradient(180deg, rgba(255,215,0,.08), rgba(6,18,44,.62));
+}
+#s-mail .ml-row.open{ border-color:rgba(255,255,255,.28); }
+
+/* 머리줄(누르면 펼침) — 아이콘 · 제목/메타 · 안읽음점 · 화살표 */
+#s-mail .ml-main{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:10px;
+  width:100%; min-height:64px; padding:10px 12px; border:0; background:transparent; color:inherit;
+  text-align:left; cursor:pointer; font:inherit;
+}
+#s-mail .ml-main:focus-visible{ outline:2px solid var(--v167-gold,#ffd700); outline-offset:-2px; }
+#s-mail .ml-ico{ width:40px; height:40px; object-fit:contain; display:block; image-rendering:pixelated; }
+#s-mail .ml-pill{
+  display:grid; place-items:center; width:40px; height:40px; border-radius:10px;
+  background:rgba(23,135,255,.18); border:1px solid rgba(126,180,255,.5);
+  color:#bfe0ff; font-size:11px; font-weight:900; letter-spacing:.02em;
+}
+#s-mail .ml-tx{ min-width:0; display:flex; flex-direction:column; gap:3px; }
+#s-mail .ml-title{
+  font-size:clamp(12px,3.3vw,14px); font-weight:900; color:#e8f1ff; line-height:1.3;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#s-mail .ml-row.open .ml-title{ white-space:normal; }
+#s-mail .ml-pin{ font-style:normal; font-size:11px; margin-right:4px; }
+#s-mail .ml-meta{ font-size:11px; color:var(--v167-dim,#8fa6c8); }
+#s-mail .ml-att{ font-size:11px; color:var(--v167-gold,#ffd700); font-weight:800; }
+#s-mail .ml-att b{ color:var(--v167-green,#22c55e); margin-left:4px; }
+#s-mail .ml-dot{
+  width:8px; height:8px; border-radius:50%; background:#ff4d4f;
+  box-shadow:0 0 0 2px rgba(255,77,79,.3);
+}
+#s-mail .ml-dot[hidden]{ display:none; }
+#s-mail .ml-chev{ font-size:11px; color:var(--v167-dim,#8fa6c8); }
+
+/* 본문(아코디언) + 버튼줄 */
+#s-mail .ml-body{ padding:0 12px 12px; border-top:1px solid rgba(255,255,255,.08); }
+#s-mail .ml-body[hidden]{ display:none; }
+#s-mail .ml-text{
+  margin:10px 0 0; font-size:clamp(12px,3.2vw,13px); line-height:1.65; color:#cfe3ff;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+#s-mail .ml-acts{ display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap; }
+#s-mail .ml-btn{
+  min-height:44px; min-width:96px; padding:0 16px; border-radius:10px; cursor:pointer;
+  font-size:clamp(12px,3.2vw,13px); font-weight:900;
+  background:rgba(255,255,255,.08); color:#c9d6ea; border:1px solid rgba(255,255,255,.14);
+}
+#s-mail .ml-btn:disabled{ cursor:default; opacity:.55; }
+#s-mail .ml-claim:not(:disabled){
+  background:linear-gradient(135deg,var(--v167-gold,#ffd700),var(--v167-gold2,#ff9f1a)); color:#20160a;
+  border-color:transparent; box-shadow:0 3px 0 #a86c00;
+}
+#s-mail .ml-claim:not(:disabled):active{ transform:translateY(2px); box-shadow:none; }
+#s-mail .ml-empty{
+  padding:36px 12px; border-radius:var(--lb-radius,16px);
+  background:var(--lb-glass,rgba(6,18,44,.62)); border:1px solid var(--lb-glass-line,rgba(255,255,255,.14));
+}
+#s-mail .ml-note{ margin:4px 2px 0; font-size:11px; line-height:1.6; color:var(--v167-dim,#8fa6c8); }
+@media (min-width:600px){
+  #s-mail .ml-main{ padding:12px 16px; }
+  #s-mail .ml-body{ padding:0 16px 14px; }
+}
+
+/* ── 2. 미션 화면 '시즌' 탭 (#s-mission .ms-season) ──────────────────────── */
+#s-mission .ms-season .ms-ssub{
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  margin-top:4px; font-size:11px; color:var(--v167-dim,#8fa6c8); font-variant-numeric:tabular-nums;
+}
+#s-mission .ms-season .ms-sdday{ color:var(--v167-gold,#ffd700); font-weight:900; white-space:nowrap; }
+#s-mission .ms-season .ms-sdday.off{ color:var(--v167-dim,#8fa6c8); }
+#s-mission .ms-season .ms-cat{
+  margin:14px 0 0; padding:0 2px; font-size:11px; font-weight:900; letter-spacing:.06em; color:#9fc2ff;
+}
+#s-mission .ms-season .ms-list{ margin-top:6px; }
+#s-mission .ms-srow{ grid-template-columns:auto minmax(0,1fr) auto; align-items:center; }
+#s-mission .ms-srow .ms-bs{ width:34px; height:34px; font-size:11px; }
+#s-mission .ms-srow.claimed{ opacity:.74; }
+#s-mission .ms-srow.claimed .ms-bs{ background:#243049; border-color:#2f3f5c; color:#9fb0cc; }
+#s-mission .ms-srow .ms-tx small{ font-size:11px; }
+#s-mission .ms-sprog{ display:block; height:4px; border-radius:2px; background:#16233c; overflow:hidden; margin-top:4px; }
+#s-mission .ms-sprog i{ display:block; height:100%; background:linear-gradient(90deg,#2fe07a,#7be0ff); transition:width .35s; }
+#s-mission .ms-srow.claimed .ms-sprog i{ background:linear-gradient(90deg,var(--v167-gold,#ffd700),var(--v167-gold2,#ff9f1a)); }
+#s-mission .ms-srw{ color:var(--v167-gold,#ffd700); font-weight:800; }
+#s-mission .ms-sright{ display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+#s-mission .ms-scnt{
+  font-size:11px; font-weight:900; color:#cfe3ff; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+#s-mission .ms-srow.on .ms-scnt{ color:var(--v167-green,#22c55e); }
+#s-mission .ms-srow .ms-btn{ min-height:44px; min-width:84px; padding:0 12px; font-size:11px; }
+#s-mission .ms-season .ms-note{ font-size:11px; }   /* 글자 하한 11px — 11-v167 의 clamp 는 360px 폭에서 10px 로 내려간다 */
+
+/* ── 3. 동작 축소 — 이 파일의 전환(테두리·배경·진행 바)을 끈다. 입장/탭/수령 연출은 02-main·11-v167 의 블록이 이미 끈다. ── */
+@media (prefers-reduced-motion: reduce){
+  #s-mail .ml-row,
+  #s-mission .ms-sprog i{ transition:none; }
+  #s-mail .ml-claim:not(:disabled):active{ transform:none; }
+}

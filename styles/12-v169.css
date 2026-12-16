@@ -1,0 +1,271 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   12-v169.css — 파크 팩터 표기 · 대전권 구매 · 리더보드
+   ★ 이 파일이 캐스케이드 마지막이다(11-v167.css 다음).
+   ★ 반응형: 폭은 clamp()/auto-fit, 세로는 화면별 스크롤 허용(로비만 스크롤 0 유지).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --v169-line:#1c3a63;
+  --v169-dim:#8fa6c8;
+  --v169-panel:#0d1b33;
+  --v169-panel2:#0a1526;
+}
+
+/* ════════════ 1. 파크 팩터 배지 · 요약 (상점 · 도감) ════════════ */
+.park-line{
+  display:flex; align-items:center; gap:6px; margin-top:4px; flex-wrap:wrap; min-width:0;
+}
+.park-tag{
+  flex:0 0 auto; padding:2px 7px; border-radius:999px;
+  font-size:9.5px; font-weight:900; white-space:nowrap;
+  background:rgba(255,255,255,.08); border:1px solid var(--v169-line); color:var(--v169-dim);
+}
+.park-tag.hitter { color:#ff9f43; border-color:rgba(255,159,67,.5);  background:rgba(255,159,67,.13); }
+.park-tag.pitcher{ color:#7be0ff; border-color:rgba(123,224,255,.5); background:rgba(123,224,255,.13); }
+.park-sum{
+  font-size:10px; color:var(--v169-dim); line-height:1.35;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;
+}
+
+/* ════════════ 2. 파크 팩터 상세 패널 (구장 전경 모달) ════════════
+   막대는 중앙(0)을 기준으로 좌우로 뻗는다. 왼쪽=투수 친화, 오른쪽=타자 친화. */
+.pk-panel{
+  margin:10px 0 4px; padding:11px 13px; border-radius:11px;
+  background:var(--v169-panel2); border:1px solid var(--v169-line); text-align:left;
+}
+.pk-h{
+  display:flex; align-items:center; gap:7px; margin-bottom:9px;
+  font-size:clamp(11px,3vw,13px); font-weight:900; color:#e8f1ff;
+}
+.pk-bars{ display:flex; flex-direction:column; gap:6px; }
+.pk-row{ display:grid; grid-template-columns:34px 1fr 40px; align-items:center; gap:8px; }
+.pk-l{ font-size:10px; font-weight:900; color:var(--v169-dim); }
+.pk-bar{
+  position:relative; height:7px; border-radius:999px; background:#16233c;
+  box-shadow:inset 0 0 0 1px #223a5f;
+}
+.pk-bar::before{                       /* 중앙 0 눈금 */
+  content:""; position:absolute; left:50%; top:-2px; bottom:-2px; width:1px;
+  background:rgba(255,255,255,.28);
+}
+.pk-bar i{
+  position:absolute; top:0; height:100%; border-radius:999px;
+}
+.pk-bar i.pos{ left:50%; background:linear-gradient(90deg,#ffb347,#ff7a1f); }
+.pk-bar i.neg{ right:50%; background:linear-gradient(270deg,#7be0ff,#2aa8e0); }
+.pk-v{
+  font-size:11px; font-weight:900; text-align:right;
+  font-variant-numeric:tabular-nums; color:var(--v169-dim);
+}
+.pk-v.up{ color:#ff9f43; } .pk-v.dn{ color:#7be0ff; }
+.pk-d{ margin:9px 0 0; font-size:10.5px; color:#cfe3ff; line-height:1.55; }
+.pk-n{ margin:6px 0 0; font-size:9.5px; color:var(--v169-dim); line-height:1.5; }
+
+/* ════════════ 3. 덱 — 효과란 확장 ════════════ */
+#s-deck .tset-sec{
+  margin:2px 0 6px; font-size:10.5px; font-weight:900; color:#ffd700; letter-spacing:.03em;
+}
+#s-deck .tset-sec:not(:first-child){ margin-top:12px; }
+#s-deck .tset-none{
+  padding:9px 11px; border-radius:9px; font-size:10.5px; line-height:1.5;
+  background:rgba(255,255,255,.04); border:1px dashed var(--v169-line); color:var(--v169-dim);
+}
+#s-deck .tset-i{
+  display:grid; grid-template-columns:auto 1fr; align-items:start; gap:9px;
+  padding:9px 11px; margin-bottom:6px; border-radius:10px;
+  background:rgba(255,255,255,.04); border:1px solid var(--v169-line);
+}
+#s-deck .tset-i.hitter { border-color:rgba(255,159,67,.35); }
+#s-deck .tset-i.pitcher{ border-color:rgba(123,224,255,.35); }
+#s-deck .tset-ic{ font-size:16px; line-height:1.2; }
+#s-deck .tset-i .tset-h{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+#s-deck .tset-i .tset-n{ font-size:12px; font-weight:900; color:#e8f1ff; }
+#s-deck .tset-i .tset-e{ margin-top:3px; font-size:10.5px; color:#cfe3ff; line-height:1.5; }
+#s-deck .tset-i .tset-e.off{ color:var(--v169-dim); }
+
+/* ════════════ 4. 대전권 충전 선택 모달 ════════════ */
+#ticket-buy{
+  position:fixed; inset:0; z-index:9300; padding:18px;
+  background:rgba(3,8,20,.88); display:flex; align-items:center; justify-content:center;
+  animation:v167FadeIn .18s ease both;
+}
+#ticket-buy .tb-box{
+  width:min(360px,94vw); padding:16px; border-radius:14px;
+  background:var(--v169-panel); border:2px solid #ffd700;
+  box-shadow:0 18px 44px rgba(0,0,0,.6);
+  animation:v167PopIn .24s cubic-bezier(.22,.9,.3,1) both;
+}
+#ticket-buy .tb-h{
+  display:flex; align-items:center; gap:8px; margin-bottom:12px;
+  padding-bottom:10px; border-bottom:1px solid var(--v169-line);
+}
+#ticket-buy .tb-h img{ width:22px; height:22px; object-fit:contain; image-rendering:pixelated; }
+#ticket-buy .tb-h b{ flex:1; font-size:clamp(13px,3.6vw,15px); color:#ffd700; font-weight:900; }
+#ticket-buy .tb-cur{
+  font-size:11px; font-weight:900; color:#cfe3ff; font-variant-numeric:tabular-nums;
+  padding:3px 9px; border-radius:999px; background:var(--v169-panel2); border:1px solid var(--v169-line);
+}
+#ticket-buy .tb-opt{
+  width:100%; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:11px;
+  padding:12px; margin-bottom:8px; border-radius:11px; cursor:pointer; text-align:left;
+  min-height:56px;                       /* 터치 타깃 */
+  background:var(--v169-panel2); border:1px solid var(--v169-line); color:#fff;
+}
+#ticket-buy .tb-opt.ad{ border-color:rgba(56,167,255,.5); background:rgba(23,135,255,.12); }
+#ticket-buy .tb-opt.pt{ border-color:rgba(255,215,0,.45); background:rgba(255,215,0,.10); }
+#ticket-buy .tb-opt.off{ opacity:.5; cursor:default; }
+#ticket-buy .tb-opt:not(.off):active{ transform:translateY(1px); }
+#ticket-buy .tb-i{
+  display:grid; place-items:center; width:34px; height:34px; border-radius:9px;
+  background:rgba(0,0,0,.3); font-size:14px; font-weight:900; color:#7be0ff;
+}
+#ticket-buy .tb-i img{ width:19px; height:19px; object-fit:contain; image-rendering:pixelated; }
+#ticket-buy .tb-opt strong{ display:block; font-size:12.5px; font-weight:900; }
+#ticket-buy .tb-opt small{ display:block; margin-top:2px; font-size:10.5px; color:var(--v169-dim); }
+#ticket-buy .tb-go{ font-size:17px; color:var(--v169-dim); }
+#ticket-buy .tb-x{
+  width:100%; padding:11px; margin-top:4px; border:0; border-radius:9px; cursor:pointer;
+  background:#243149; color:#cfe3ff; font-size:12px; font-weight:900;
+}
+
+/* ════════════ 5. 리더보드 ════════════ */
+#s-leaderboard .lbd-wrap{
+  display:flex; flex-direction:column; gap:10px; width:100%;
+  max-width:760px; margin:0 auto;
+  padding:12px clamp(10px,3.2vw,22px) calc(96px + env(safe-area-inset-bottom));
+}
+/* 축 세그먼트 — 6개라 모바일은 가로 스크롤, 태블릿 이상은 한 줄에 전부 */
+#s-leaderboard .lbd-seg{
+  display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none; padding:4px; border-radius:11px;
+  background:var(--v169-panel2); border:1px solid var(--v169-line);
+}
+#s-leaderboard .lbd-seg::-webkit-scrollbar{ display:none; }
+#s-leaderboard .lbd-seg button{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:5px;
+  padding:9px 12px; border:0; border-radius:8px; cursor:pointer; white-space:nowrap;
+  background:transparent; color:var(--v169-dim); font-size:12px; font-weight:900;
+  transition:background .18s,color .18s;
+}
+#s-leaderboard .lbd-seg button i{ font-style:normal; font-size:13px; }
+#s-leaderboard .lbd-seg button.on{
+  background:linear-gradient(180deg,#1c4fa0,#123a78); color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(126,180,255,.35);
+}
+@media (min-width:700px){
+  #s-leaderboard .lbd-seg{ overflow-x:visible; }
+  #s-leaderboard .lbd-seg button{ flex:1 1 0; justify-content:center; }
+}
+#s-leaderboard .lbd-body{
+  background:var(--v169-panel); border:1px solid var(--v169-line);
+  border-radius:12px; padding:clamp(12px,3.4vw,18px);
+}
+#s-leaderboard .lbd-load,
+#s-leaderboard .lbd-err{ padding:26px 0; text-align:center; font-size:12px; color:var(--v169-dim); }
+
+/* 내 순위 요약 */
+#s-leaderboard .lbd-me{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 14px; border-radius:11px;
+  background:linear-gradient(135deg, rgba(255,215,0,.13), rgba(10,21,38,.9));
+  border:1px solid rgba(255,215,0,.4);
+}
+#s-leaderboard .lbd-me-l small{ display:block; font-size:10px; color:var(--v169-dim); line-height:1.4; }
+#s-leaderboard .lbd-me-r{ margin-top:3px; font-size:clamp(16px,4.6vw,20px); font-weight:900; color:#ffd700; }
+#s-leaderboard .lbd-me-r span{ font-size:11px; font-weight:700; color:var(--v169-dim); margin-left:4px; }
+#s-leaderboard .lbd-me-v{ text-align:right; flex:0 0 auto; }
+#s-leaderboard .lbd-me-v b{ display:block; font-size:clamp(15px,4.2vw,19px); font-weight:900; color:#fff;
+  font-variant-numeric:tabular-nums; }
+#s-leaderboard .lbd-me-v small{ font-size:9.5px; color:var(--v169-dim); }
+#s-leaderboard .lbd-note{ margin:8px 0 0; font-size:10.5px; color:var(--v169-dim); line-height:1.5; }
+
+/* 상위 N / 내 주변 토글 */
+#s-leaderboard .lbd-tools{ display:flex; gap:6px; margin:11px 0 8px; }
+#s-leaderboard .lbd-tools button{
+  flex:1 1 0; padding:8px; border:1px solid var(--v169-line); border-radius:8px; cursor:pointer;
+  background:var(--v169-panel2); color:var(--v169-dim); font-size:11px; font-weight:900;
+}
+#s-leaderboard .lbd-tools button.on{ background:#1c4fa0; color:#fff; border-color:#2c6ad0; }
+
+/* 순위 목록 */
+#s-leaderboard .lbd-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+/* ★ v172: 컬럼 4개. v170 에서 화살표(.lbd-go)를 자식으로 추가했는데 컬럼 정의는
+   3개 그대로여서, 넷째 항목이 암묵적 두 번째 행으로 밀려 모든 순위 칸이 2줄이 됐다
+   (실측 grid-template-rows: 24px 21px · 행 높이 74px).
+   자식을 추가할 때는 grid-template-columns 도 함께 늘려야 한다. */
+#s-leaderboard .lbd-row{
+  display:grid; grid-template-columns:32px 1fr auto auto; align-items:center; gap:9px;
+  padding:9px 11px; border-radius:9px;
+  background:var(--v169-panel2); border:1px solid transparent;
+}
+#s-leaderboard .lbd-row.club{ grid-template-columns:26px auto 1fr auto; }
+#s-leaderboard .lbd-row.me{
+  border-color:#ffd700; background:linear-gradient(135deg, rgba(255,215,0,.14), rgba(10,21,38,.95));
+  box-shadow:0 0 12px rgba(255,190,60,.24);
+}
+#s-leaderboard .lbd-r{
+  font-size:12px; font-weight:900; color:var(--v169-dim); text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+#s-leaderboard .lbd-m{ font-size:16px; text-align:center; }
+#s-leaderboard .lbd-n{
+  display:flex; align-items:center; gap:5px; min-width:0;
+  font-size:12px; font-weight:800; color:#e8f1ff;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#s-leaderboard .lbd-n small{ display:block; font-size:9.5px; font-weight:700; color:var(--v169-dim); }
+#s-leaderboard .lbd-row.club .lbd-n{ flex-direction:column; align-items:flex-start; gap:1px; }
+#s-leaderboard .lbd-v{
+  font-size:13px; font-weight:900; color:#ffd700; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+#s-leaderboard .lbd-t{
+  flex:0 0 auto; padding:1px 6px; border-radius:999px; font-size:9px; font-weight:900;
+  color:var(--tc); border:1px solid var(--tc); background:rgba(255,255,255,.06);
+}
+#s-leaderboard .lbd-cl{
+  flex:0 0 auto; display:inline-grid; place-items:center; min-width:24px; height:15px; padding:0 5px;
+  border-radius:999px; background:var(--club); color:var(--clubT,#fff);
+  font-size:8.5px; font-weight:900; line-height:1;
+}
+#s-leaderboard .lbd-cl.big{ min-width:32px; height:22px; font-size:11px; }
+#s-leaderboard .lbd-empty{
+  padding:22px 0; text-align:center; font-size:11.5px; color:var(--v169-dim); list-style:none;
+}
+#s-leaderboard .lbd-foot{
+  margin:11px 0 0; padding-top:9px; border-top:1px solid var(--v169-line);
+  font-size:10px; color:var(--v169-dim); line-height:1.55;
+}
+#s-leaderboard .lbd-foot b{ color:#ffbf3d; }
+
+/* 구단 탭 */
+#s-leaderboard .lbd-club-h{ margin-bottom:10px; }
+#s-leaderboard .lbd-club-h strong{ display:block; font-size:clamp(13px,3.6vw,15px); font-weight:900; color:#fff; }
+#s-leaderboard .lbd-club-h small{ display:block; margin-top:3px; font-size:10.5px; color:var(--v169-dim); line-height:1.5; }
+#s-leaderboard .lbd-picks{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:6px; margin-bottom:12px;
+}
+#s-leaderboard .lbd-pick{
+  display:flex; align-items:center; gap:6px; min-height:38px; padding:6px 8px;
+  border-radius:9px; cursor:pointer; text-align:left;
+  background:var(--v169-panel2); border:1px solid var(--v169-line);
+  color:var(--v169-dim); font-size:10px; font-weight:800;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#s-leaderboard .lbd-pick span{
+  flex:0 0 auto; display:grid; place-items:center; min-width:26px; height:18px; padding:0 5px;
+  border-radius:999px; background:var(--club); color:var(--clubT,#fff); font-size:9px; font-weight:900;
+}
+#s-leaderboard .lbd-pick.on{ border-color:#ffd700; color:#fff; background:rgba(255,215,0,.10); }
+
+@media (prefers-reduced-motion: reduce){
+  #ticket-buy .tb-box, #ticket-buy{ animation:none !important; }
+}
+
+/* 기록실 헤더 — 리더보드 진입 버튼 */
+#s-records .rank-b{
+  margin-left:auto; min-height:36px; padding:0 12px; border-radius:9px; cursor:pointer;
+  background:linear-gradient(135deg,#ffd75e,#ffab21); color:#4a3200;
+  font-size:12px; font-weight:900; border:0; white-space:nowrap;
+  box-shadow:0 3px 0 #a86c00;
+}
+#s-records .rank-b:active{ transform:translateY(2px); box-shadow:none; }

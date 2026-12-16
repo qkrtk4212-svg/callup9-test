@@ -1,0 +1,29 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v219",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v219.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v218",
+ "scope": "사용자 지시 4건(2026-10-07 2차): 폴더명 workspace/release · 미션 현황 와이드 재배치(칩 1열 종대 우측·마름모 확대·패널 크기 유지) · 홈인 보상 수령 연출 한 벌 · 키비주얼 6종(설정 썸네일 그리드, kv_sets 검증기)",
+ "measured": {
+  "미션 패널(와이드)": "1248×841 패널 369×357(전과 동일) · 마름모 146→167 · 현재 미션 146×107 · 칩 146×34 ×4 · 1024: 마름모 133→152, 패널 360 동일",
+  "수령 연출": "도장 1.05s · 색종이 56 · 코인 12+대전권 1(WAAPI 820ms, 45ms 간격) · 마름모 한 바퀴 4×110ms · 모달 1.4s",
+  "키비주얼 세트": "kv_sets 161 항목(6세트×5뷰: KV0·K0·C1~C4·S1) 통과 · 1874×845 투수 투구만 C3 생략(wideFit:false, d30) · 배치 실측: 1248 투수 와인드업 1448(1.16배)·투수 투구 2128(1.7배), 320×568 투수 와인드업 919(얼굴 띠 상한)",
+  "검토": "4관점×반증 16 에이전트 — 확인 11 / 기각 1, 전부 반영(CHANGELOG ⑤)"
+ },
+ "deliverables": {
+  "standalone": "C:\\c9\\release\\callup-nine-v219.html",
+  "embed_preview": "C:\\c9\\release\\mlbpark-preview.html (710×800 기본, iframe → callup-nine-v219.html)"
+ },
+ "gate": "npm test — 54개 스크립트 · 실패 0 · GATE_EXIT=0 (최종 v219 2026-10-07 3차; 1차 배선 검사·2차 L1n 이 잡은 것을 고친 뒤)",
+ "user_instructions_2026_10_07_round2": [
+  "v198은 작업이 이뤄지는 폴더임을 나타내는 이름으로 바꿀 것. deliverables도 완성품 제출용 명칭으로 변경",
+  "미션 현황 하단 2x2 목록을 우측 1열 종대로. 필요 시 출루상황표 확대. 전체 칸 크기 유지",
+  "홈인보상 수령 이펙트 개선 — 너무 밋밋함",
+  "메인 비주얼 추가 옵션 첨부"
+ ],
+ "standalone_bytes": 50754150,
+ "standalone_sha256": "62464b6adfeeb51a2c3459e9ee9a98caa247e0b9836b7ae0e2cf3688b0e81f63"
+}

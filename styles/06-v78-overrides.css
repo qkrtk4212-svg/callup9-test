@@ -1,0 +1,123 @@
+/* ══════════════════════════════════════════════════════════════
+   06-v78-overrides.css
+   game.html 의 6번째 <style id="v78-overrides"> 블록을 그대로 옮긴 것.
+   ★ 파일 순서가 캐스케이드다. 이름 앞 번호를 바꾸지 말 것.
+   ★ 선택자 위치는 docs/CSS_INDEX.md 참조.
+   ══════════════════════════════════════════════════════════════ */
+/* ═══════════ v78 ICON / RECORDS / MULTI-DECK ═══════════ */
+.app-bottom-nav .lb-i,#s-lobby .lb-nav.app-bottom-nav .lb-i{width:22px!important;height:22px!important;display:block!important;position:relative!important}
+.app-bottom-nav .lb-i-deck,#s-lobby .lb-nav.app-bottom-nav .lb-i-deck,.app-bottom-nav .lb-i-records,#s-lobby .lb-nav.app-bottom-nav .lb-i-records,.app-bottom-nav .lb-i-shop,#s-lobby .lb-nav.app-bottom-nav .lb-i-shop{background:currentColor!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-size:contain!important;mask-size:contain!important}
+.app-bottom-nav .lb-i-deck::before,.app-bottom-nav .lb-i-deck::after,#s-lobby .lb-nav.app-bottom-nav .lb-i-deck::before,#s-lobby .lb-nav.app-bottom-nav .lb-i-deck::after,.app-bottom-nav .lb-i-records::before,.app-bottom-nav .lb-i-records::after,#s-lobby .lb-nav.app-bottom-nav .lb-i-records::before,#s-lobby .lb-nav.app-bottom-nav .lb-i-records::after,.app-bottom-nav .lb-i-shop::before,.app-bottom-nav .lb-i-shop::after,#s-lobby .lb-nav.app-bottom-nav .lb-i-shop::before,#s-lobby .lb-nav.app-bottom-nav .lb-i-shop::after{content:none!important;display:none!important}
+
+/* ══════════════════════════════════════════════════════════
+   05.css — 원본 game.html <style> 의 5/8 구간
+   ★ 순서가 캐스케이드다. 파일 순서·파일 내 순서를 바꾸지 말 것.
+   ★ 어떤 선택자가 어느 파일에 있는지는 styles/INDEX.md 참조.
+   ══════════════════════════════════════════════════════════ */
+.app-bottom-nav .lb-i-records,#s-lobby .lb-nav.app-bottom-nav .lb-i-records{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 2h10v3h4v2c0 3.4-2.1 5.6-5.3 6.4A5.7 5.7 0 0 1 13 15v3h4v3H7v-3h4v-3a5.7 5.7 0 0 1-2.7-1.6C5.1 12.6 3 10.4 3 7V5h4V2Zm0 5H5c0 1.7.8 2.9 2.2 3.6A8 8 0 0 1 7 9V7Zm10 0v2c0 .6-.1 1.1-.2 1.6C18.2 9.9 19 8.7 19 7h-2Z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 2h10v3h4v2c0 3.4-2.1 5.6-5.3 6.4A5.7 5.7 0 0 1 13 15v3h4v3H7v-3h4v-3a5.7 5.7 0 0 1-2.7-1.6C5.1 12.6 3 10.4 3 7V5h4V2Zm0 5H5c0 1.7.8 2.9 2.2 3.6A8 8 0 0 1 7 9V7Zm10 0v2c0 .6-.1 1.1-.2 1.6C18.2 9.9 19 8.7 19 7h-2Z'/%3E%3C/svg%3E")!important}
+.app-bottom-nav .lb-i-shop,#s-lobby .lb-nav.app-bottom-nav .lb-i-shop{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M2 3h4l.8 3H22l-2.3 9H8.2l.5 2H20v2H7.2L3.9 5H2V3Zm7 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M2 3h4l.8 3H22l-2.3 9H8.2l.5 2H20v2H7.2L3.9 5H2V3Zm7 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z'/%3E%3C/svg%3E")!important}
+#s-records .records-detail-view{font-size:12px}
+#s-records .box-topline{font-size:12px!important}
+#s-records .box-back{font-size:12px!important;padding:8px 11px!important}
+#s-records .box-team strong{font-size:13px!important;line-height:1.25!important}
+#s-records .box-final small,#s-records .box-final span{font-size:10px!important}
+#s-records .box-final b{font-size:24px!important}
+#s-records .box-title h3{font-size:17px!important}
+#s-records .box-title span{font-size:10px!important}
+#s-records .line-score{font-size:11px!important}
+#s-records .line-score th,#s-records .line-score td{padding:8px 7px!important}
+#s-records .box-note{font-size:11px!important;line-height:1.45!important;padding:9px!important}
+#s-records .box-tabs button{font-size:11px!important;padding:10px 7px!important}
+#s-records .box-summary-card h4,#s-records .stat-block h4{font-size:13px!important}
+#s-records .box-summary-card li{font-size:11px!important;line-height:1.55!important}
+#s-records .stat-table{width:max(100%,640px)!important;font-size:11px!important}
+#s-records .stat-table th,#s-records .stat-table td{padding:9px 7px!important}
+#s-deck .deck-m{padding-top:10px!important}
+#s-deck .deck-selector-bar{display:grid;align-items:stretch;}
+#s-deck .deck-selector-scroll{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+#s-deck .deck-selector-scroll::-webkit-scrollbar{display:none}
+#s-deck .deck-tab{position:relative;border:1px solid rgba(255,255,255,.11);background:linear-gradient(180deg,#102f66,#0b2450);color:#a9c0df;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#s-deck .deck-tab strong{display:block;color:#fff;white-space:nowrap}
+#s-deck .deck-tab span{margin-top:4px;font-size:8px;color:#7897bd;font-weight:900;white-space:nowrap}
+#s-deck .deck-tab.editing{border-color:#39c9ff;background:linear-gradient(180deg,#15417b,#0b2b5c);box-shadow:0 0 0 2px rgba(57,201,255,.13),inset 0 1px 0 rgba(255,255,255,.07)}
+#s-deck .deck-tab.first::after{content:'1군';position:absolute;border-radius:999px;background:linear-gradient(135deg,#20c96b,#0f9e51);color:#fff;font-weight:1000}
+#s-deck .deck-tab.locked{opacity:.48;border-style:dashed;cursor:not-allowed}
+#s-deck .first-team-btn{border:0;background:linear-gradient(135deg,#178cff,#0a63e8);color:#fff;font-weight:1000;white-space:nowrap;box-shadow:0 8px 16px rgba(17,116,237,.22)}
+#s-deck .first-team-btn:disabled{background:#52647c;color:#afbdd0;box-shadow:none;opacity:.72}
+#s-deck .deck-slots{margin-top:0!important}
+/*  v215d: @media (min-width:720px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+:where([data-bp~="720"]) #s-deck .deck-tab{flex-basis:130px}
+:where([data-bp~="720"]) #s-deck .deck-selector-bar{margin-left:auto;margin-right:auto}
+/* ═══════════ v79 DECK ICON / SHOP MISC / DECK LAYOUT ═══════════ */
+/* 덱: 카드 3장 부채꼴 + 야구공 */
+.app-bottom-nav .lb-i-deck,#s-lobby .lb-nav.app-bottom-nav .lb-i-deck{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='black'%3E%3Crect x='2.5' y='5.2' width='11' height='16' rx='2' transform='rotate(-15 8 13)'/%3E%3Crect x='10.5' y='5.2' width='11' height='16' rx='2' transform='rotate(15 16 13)'/%3E%3Crect x='6.5' y='3' width='11' height='18' rx='2'/%3E%3C/g%3E%3C/svg%3E")!important;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='black'%3E%3Crect x='2.5' y='5.2' width='11' height='16' rx='2' transform='rotate(-15 8 13)'/%3E%3Crect x='10.5' y='5.2' width='11' height='16' rx='2' transform='rotate(15 16 13)'/%3E%3Crect x='6.5' y='3' width='11' height='18' rx='2'/%3E%3C/g%3E%3C/svg%3E")!important;
+}
+.app-bottom-nav .lb-i-deck::after,#s-lobby .lb-nav.app-bottom-nav .lb-i-deck::after{
+  content:""!important;display:block!important;position:absolute!important;left:8px!important;top:8px!important;width:6px!important;height:6px!important;border:1.6px solid currentColor!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;transform:none!important;
+}
+.app-bottom-nav .lb-i-deck::before,#s-lobby .lb-nav.app-bottom-nav .lb-i-deck::before{content:none!important;display:none!important}
+/* 덱 리스트: 보조문구 제거 + 3개 균등 배치 */
+#s-deck .deck-selector-bar{grid-template-columns:minmax(0,1fr) 76px!important;gap:7px!important;margin-bottom:8px!important}
+#s-deck .deck-selector-scroll{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;overflow:visible!important;padding:0!important}
+#s-deck .deck-tab{min-width:0!important;flex:none!important;min-height:42px!important;padding:8px 7px!important;text-align:center!important;border-radius:12px!important}
+#s-deck .deck-tab strong{font-size:11px!important;line-height:1.1!important}
+#s-deck .deck-tab span{display:none!important}
+#s-deck .deck-tab.first::after{right:4px!important;top:4px!important;padding:2px 4px!important;font-size:6px!important}
+#s-deck .deck-tab.locked::before{content:'🔒';position:absolute;left:5px;top:4px;font-size:8px;opacity:.85}
+#s-deck .first-team-btn{min-width:76px!important;padding:7px 6px!important;border-radius:12px!important;font-size:9px!important}
+/* 보유 카드 목록: 화면 높이에 따라 하단 내비게이션 직전까지 확장 */
+#s-deck .deck-m{height:auto!important;overflow:hidden!important;padding:10px 10px calc(var(--common-nav-h) + 10px)!important;gap:8px!important;align-items:stretch!important}
+#s-deck .deck-slots{flex:0 0 auto!important;gap:6px!important}
+#s-deck .deck-pool{flex:1 1 auto!important;min-height:120px!important;display:flex!important;flex-direction:column!important;padding:10px!important;margin:0!important;overflow:hidden!important}
+#s-deck .pool-toolbar{flex:0 0 auto!important;margin-bottom:7px!important}
+#s-deck .pool-grid{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;padding-bottom:4px!important}
+/* v91: 보유 카드 그리드 레이아웃 수정
+   ① 늘어짐 — 그리드 자동 행은 align-content 기본값에서 컨테이너 높이를 채우려 늘어난다.
+      카드가 적으면 한 행이 바닥까지 늘어졌다. → align-content:start
+   ② 겹침 — .card 가 width:130px 고정이라 열 폭(minmax 110px~1fr)이 그보다 좁아지면
+      옆 열을 침범했다. → 열 폭에 맞춰 100% 유동 */
+#s-deck .pool-grid{align-content:start!important;align-items:start!important;
+  grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:8px!important;
+  /* ③ 세로 겹침 — align-items:start 로 stretch 를 끄면 그리드가 행 높이를 카드의
+     min-height(185px) 기준으로 잡는데, 폭이 좁아져 줄바꿈이 생기면 실제 카드는
+     217px 까지 커진다. 행 피치(193px)보다 카드가 커서 아랫줄을 파고들었다.
+     → 행 높이를 실제 콘텐츠 높이(max-content)로 잡는다. */
+  grid-auto-rows:max-content!important}
+#s-deck .pool-grid>.card{width:100%!important;min-width:0!important;max-width:none!important;
+  align-self:start!important;box-sizing:border-box}
+/* 브라우저 select 대신 게임 내 정렬 버튼 */
+#s-deck .pool-sort-trigger{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.12);background:#0a2149;color:#8fa9ca;padding:6px 9px;font-family:inherit;font-size:9px;font-weight:900;white-space:nowrap}
+#s-deck .pool-sort-trigger strong{color:#fff;font-size:10px}
+#s-deck .pool-sort-trigger i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #79bfff;margin-left:1px}
+.deck-sort-overlay{position:fixed;inset:0;z-index:9500;background:rgba(1,8,22,.78);display:flex;align-items:flex-end;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}
+.deck-sort-sheet{width:min(420px,100%);border:1px solid rgba(255,255,255,.14);border-radius:20px;background:linear-gradient(180deg,#123568,#0a224b);box-shadow:0 24px 54px rgba(0,0,0,.4);padding:14px}
+.deck-sort-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.deck-sort-head strong{font-size:15px;color:#fff}
+.deck-sort-close{width:32px;height:32px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:#dceaff;font-size:18px}
+.deck-sort-list{display:grid;gap:7px}
+.deck-sort-option{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:#0c2857;color:#c7d9f0;padding:12px 13px;font-family:inherit;font-size:12px;font-weight:900;text-align:left}
+.deck-sort-option.on{border-color:#32bfff;background:linear-gradient(135deg,#187fe8,#0c5dc8);color:#fff}
+.deck-sort-option.on::after{content:'✓';font-size:14px}
+/* 굿즈샵 기타 / 덱 슬롯 */
+#s-shop .col-tabs{display:grid!important;gap:6px!important}
+#s-shop .pt-btn{min-width:0!important;padding:8px 5px!important;white-space:nowrap!important}
+.deck-slot-thumb{width:84px;height:64px;flex:0 0 84px;border-radius:11px;display:grid;place-items:center;position:relative;}
+.deck-slot-thumb::before,.deck-slot-thumb::after{content:'';position:absolute;width:28px;height:40px;border:2px solid #76c8ff;border-radius:5px;background:#0f3269;box-shadow:0 6px 10px rgba(0,0,0,.18)}
+.deck-slot-thumb::before{transform:rotate(-10deg);left:18px}
+.deck-slot-thumb::after{transform:rotate(10deg);right:18px}
+.deck-slot-thumb span{position:relative;z-index:2;width:24px;height:24px;border-radius:50%;background:#ffca35;color:#0b2450;display:grid;place-items:center;font-size:20px;font-weight:1000;box-shadow:0 6px 12px rgba(0,0,0,.22)}
+.shop-buy.done{background:#40536f!important;color:#bfccdd!important;box-shadow:none!important;cursor:default!important}
+@media(max-height:760px){
+#s-deck .deck-m{gap:6px!important;padding-top:7px!important}
+#s-deck .deck-selector-bar{margin-bottom:4px!important}
+#s-deck .deck-tab{min-height:37px!important;padding:6px!important}
+#s-deck .dslot{min-height:72px!important}
+#s-deck .deck-pool{min-height:100px!important;padding:8px!important}
+}
+/*  v215d: @media (min-width:720px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+:where([data-bp~="720"]) #s-deck .deck-selector-bar{max-width:760px!important;width:100%!important}
+:where([data-bp~="720"]) #s-deck .deck-tab{min-height:46px!important}

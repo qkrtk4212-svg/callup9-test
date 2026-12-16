@@ -1,0 +1,208 @@
+{
+  "schema": "callup9.release/1",
+  "version": "v211",
+  "package_version": "2.1.0",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "archive": "callup-nine-full-v211.zip",
+  "standalone": "callup-nine-merged.html",
+  "base": "v210",
+  "scope": "2026-09-23 영상검토 11건 — 실책을 실제 야구의 3종으로 나누고, 베이스 송구에 받는 사람을 세우고, 포수를 정상 속도로 되돌리고, 겹쳐 뜨던 판정 텍스트를 하나로 했다",
+  "video_review": {
+    "file": "KakaoTalk_20260923_091640790.mp4",
+    "length_s": 602.43,
+    "resolution": "1080x2520 (phone screen recording)",
+    "how_reviewed": "Range 지원 로컬 서버로 서빙 → 내장 브라우저에서 <video> 로 시크·캔버스 캡처. 중계 로그 스트립을 4초 간격으로 훑어 사건을 찾고, 해당 구간을 0.05초 간격으로 확대해 확인했다."
+  },
+  "user_report_2026_09_23": [
+    "포수가 앉은 채로 미묘하게 움직임",
+    "삼진아웃 시 타자가 제자리에서 정지한채로 살짝 밀리는 모션이 있음",
+    "모션은 플라이아웃인데 잡은 채로 가만히 있다가 안타 처리되는 경우가 있음 — 공을 못 잡아 굴러가고 수비가 잡으러 가는 등으로 시간을 끌되 부자연스럽게 느리면 안 됨",
+    "송구하여 루수가 공을 잡고 베이스에 있는데도 주자가 루 끝까지 달려 안타처리되는 경우가 있음",
+    "실책을 좀 더 많이 쓸 것. 실책시 공을 코 앞에 패대기치듯 던지는데 실제 야구의 실책(과송구·약송구·포구미스 후 땅볼)을 참고할 것",
+    "플라이아웃이 2개 중복표시되는 문제 있음",
+    "수비수가 아무도 없는 2루에 공을 송구함. 적어도 유격수가 공을 받으러 가는 모션 정도는 넣을 것",
+    "아웃된 이후의 송구는 더 빠르게 처리할 것",
+    "포수가 움직여 공을 주우러 가는데 말이 안 되게 느리게 부자연스러운 모션으로 감",
+    "심지어 포수가 없는데도 다음 투구가 진행됨"
+  ],
+  "measured": {
+    "catcher_sheet_registration_px": {
+      "note": "catcher_anchor.UP.00 기준 알파 가중 몸 중심 편차. pivot 은 10개 클립 전부 [64,112] 로 동일하다",
+      "catch_back_body_centre": [
+        -2.44,
+        -3.38,
+        -4.03,
+        -2.65,
+        -2.19,
+        -1.81
+      ],
+      "catch_back_head_band": [
+        -3.23,
+        -3.96,
+        -2.71,
+        -2.8,
+        -3.41,
+        -3.26
+      ],
+      "throw_back_head_band": [
+        -3.67,
+        -3.6,
+        -3.08,
+        -6.54,
+        7.97,
+        -17.89
+      ],
+      "correction_applied": -2.5,
+      "transition_shift_after_fix": {
+        "enter_cel00": 0.06,
+        "exit_cel05": 0.69,
+        "tolerance": 1.2
+      }
+    },
+    "catcher_world_position": {
+      "frames_at_FHOME": "5887 / 6002 (100초)",
+      "sub_metre_tweens": 0,
+      "conclusion": "월드 좌표는 움직이지 않는다 — 보이는 움직임은 전부 시트 등록 오차였다"
+    },
+    "catcher_move_ms": {
+      "v210_bunt_one_way": [
+        3646,
+        6293
+      ],
+      "v211_bunt_legs": [
+        512,
+        620,
+        850,
+        1100,
+        1113,
+        1114,
+        1117,
+        1119
+      ],
+      "v211_screen_mps": [
+        4.8,
+        10.6
+      ],
+      "runner_screen_mps": 22.5,
+      "cap": {
+        "speed": 3.0,
+        "time_ms": 1100
+      }
+    },
+    "throw_windup_ms": {
+      "clip_full": 870,
+      "release_wait_full": 646,
+      "clip_at_actK_0_45": 392,
+      "release_wait_at_actK_0_45": 291,
+      "ball_flight_range_ms": [
+        40,
+        400
+      ]
+    },
+    "float_overlap": {
+      "pair": [
+        "삼진 아웃!",
+        "스트라이크"
+      ],
+      "frames_overlapping_v210": 115,
+      "seconds": 1.9,
+      "frames_overlapping_v211": 0,
+      "evictions_per_220s": 10,
+      "frames_with_two_floats_v211": 16
+    },
+    "throw_beats_runner_s": {
+      "double": [
+        0.55,
+        1.14
+      ],
+      "triple": [
+        1.28,
+        2.09
+      ],
+      "why_structural": "송구 31 m/s vs 주자 6.8 m/s — PLAY_TIME_SCALE 이 둘을 똑같이 압축하므로 비가 뒤집히지 않는다"
+    },
+    "base_to_fielder_m": {
+      "1b": 3.4,
+      "3b": 3.4,
+      "2b": 7.8,
+      "ss": 7.8,
+      "catcher_to_home": 5.3
+    },
+    "error_rate": {
+      "before": 0.03,
+      "after": 0.06,
+      "wild_throw_before_live": 0.0,
+      "wild_throw_after": 0.04,
+      "errors_per_game_both_teams": 2.9,
+      "wild_throws_per_game": 0.7
+    },
+    "single_hit": {
+      "arc_height_before": 60,
+      "arc_height_after": 26,
+      "roll_distance_m": [
+        7,
+        13
+      ],
+      "fielder_idle_after_catch_before_s": 0.95
+    },
+    "bunt_fielder_share": {
+      "pitcher": 0.92,
+      "catcher": 0.08,
+      "note": "낙구 분포가 홈플레이트 ±15 유닛이라 코너 내야수까지 닿지 않는다 — open_decisions 참조"
+    }
+  },
+  "checks": {
+    "verify_v211": "233 / 233",
+    "play_feel": "21 PASS / 0 FAIL / 1 SKIP (F1~F21, 220초)",
+    "play_feel_samples": {
+      "F13": 12,
+      "F14": 3,
+      "F15": 4,
+      "F16": 2,
+      "F17": 16,
+      "F18": 0,
+      "F19": 106,
+      "F20": 88,
+      "F21": 18
+    },
+    "motion_contract": "12 PASS / 0 FAIL",
+    "cell_coverage": "277 / 277 PASS",
+    "sprite_registration": "2 PASS / 0 FAIL (±1.2 px)",
+    "scenario_probe": "PASS — 실책 3종 전부 재생(muff 8 / weak 6 / overthrow 3), 빈 베이스 0건, JS 예외 0",
+    "catcher_probe": "PASS — 번트 16회, 이동 869 ms / 8.8 m = 화면 10.1 m/s"
+  },
+  "new_invariants": {
+    "F17_floats_overlap": "판정 텍스트 두 개가 같은 자리에 겹쳐 표시",
+    "F18_catcher_long_glide": "포수가 정지 자세로 오래 미끄러짐(속도가 아니라 지속시간)",
+    "F19_pitch_without_catcher": "포수가 홈에 없는데 투구가 시작됨",
+    "F20_throw_to_empty_base": "공이 베이스에 떨어졌는데 받을 야수가 없음",
+    "F21_throw_beats_safe_runner": "세이프로 판정된 주자보다 송구가 먼저 베이스에 닿음"
+  },
+  "new_verifiers": [
+    "verify/sprite_registration.py — 승인 원화의 시트 등록 오차를 PIL 로 직접 잰다(런타임 값으로는 자세 변화와 구분 불가)",
+    "verify/scenario_probe.py — MASTER 무장으로 실책·악송구·번트를 강제 발생",
+    "verify/catcher_probe.py — 번트 연출을 직접 반복 호출해 포수 이동만 측정"
+  ],
+  "detector_defects_found": [
+    "F21: 이미 그 루에 서 있던 주자를 '도착' 으로 셌다 — 4건 전부 오탐(모두 ball_first_by_ms=417)",
+    "F15: 주자 슬롯 재사용을 몰랐다 — 득점 후 같은 슬롯에 들어온 다른 주자를 '걸어 나갔다' 로 읽었다",
+    "F22(폐기): 클립군 전환을 전부 위반으로 찍었다(667 표본 중 338건) — 자세 변화는 애니메이션이지 결함이 아니다",
+    "sprite_registration 1차: 렌더러가 보정을 빼는데 검증기는 더했다 — 올바른 값(-2.5)을 FAIL 로 찍었다",
+    "조사 프로브: window.floats 는 언제나 빈 배열(top-level let 은 window 프로퍼티가 아니다). 포수 떨림을 화면 좌표로 재려다 카메라 팬을, 상대 좌표로 바꿨더니 카메라 줌을 쟀다",
+    "F20 이 홈플레이트를 베이스로 세어, **투구가 홈에 도착해 멈춰 있는 것**을 매번 '빈 베이스에 떨어진 공' 으로 잡았다(PLATE 와 BASEPT.home 이 같은 점이고 포수 정위치는 5.3 m 뒤다).",
+    "catcher_probe 가 번트 대시와 복귀를 한 덩어리로 세어 1.1초 + 1.1초를 2.2초짜리 위반으로 찍었다 — 방향이 뒤집히면 다른 이동이다."
+  ],
+  "corrections_to_v210": [
+    "v210 이 '인플레이 종료 후 송구를 빠르게 처리했다' 고 적은 것은 사실이 아니었다. {actMs:180} 은 actWallMs 에서 하한이라 pitcher.pitch 870 ms 에 그대로 먹혔고, 릴리스 대기 646 ms 도 그대로였다. v211 의 actK 가 처음으로 실제 효과를 낸다.",
+    "v210 의 정적 검사는 그 문자열의 존재만 확인하고 통과했다 — 정적 검사는 '그렇게 썼는가' 만 증명하며 '효과가 있는가' 는 런타임 측정과 쌍으로 두어야 한다.",
+    "v210 이 3루 주자가 있을 때 포수를 홈플레이트로 걸어가게 한 것은, 달리기 원화가 없는 포수를 앉은 자세로 3.5 m 미끄러지게 만들었다(영상검토 ①의 부차 원인).",
+    "holdBall 을 처음엔 한 번 대입으로 넣었는데, 커버가 정위치로 걸어 돌아가면 공이 또 베이스에 남았다. F20 이 세 번 다시 잡았고, 결국 **소유권 + 매 프레임 추종**(followHeldBall)으로 바꿔야 했다."
+  ],
+  "runtime_textures": 12,
+  "frame_ids": 277,
+  "network_requests_during_qa": 0,
+  "image_generation_requests": 0,
+  "handoff": "CONTINUATION_v211.json",
+  "changelog": "CHANGELOG_v211.md",
+  "qa_report": "QA_REPORT_v211.md"
+}

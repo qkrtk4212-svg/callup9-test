@@ -1,0 +1,195 @@
+/* v246 [사용자 지시 38차 · 12/11] — 53(v245 HUD) 위에 얹는 층. 패키지(50 · 19)와 51 · 52 원문은 그대로 두고 덮는다.
+   구종 알약(53 ④)과 얼굴 크롭(53 ②)은 53 을 제자리에서 고쳤다. 지시 원문 · 해석은 CHANGELOG_v246.md.
+   §0 자리 변수 · §1 작전창 · 이력 · 중계 자리 · §2 문자중계 3줄 · 최신이 맨 위 · §3 이력 머리 오른끝 · 펼침/접힘 · §4 메뉴 판 · §5 카운트 · 베이스 효과
+   §6 작전창 글자 가운데 · 누름 · 확정 · §7 거르기 · 교체 · §8 작전 선택창 · §9 타격 ⓘ · 구종 ON/OFF · §10 유저캐 얼굴 · §11 사기 판 · §12 모션 최소화
+   효과 시간은 UI 장식용 고정 ms(PLAY_TIME_SCALE · 배속과 묶지 않는다). 상태(클래스 · 글자 · aria)는 즉시 바뀌고 모양만 뒤따른다. */
+
+/* ══ §0 자리 변수 — 오른쪽 열(메뉴 단추 · 작전창)을 한 줄에: 오른끝 = 메뉴 단추 오른끝(세로 · 가로 12, PC 24) ══
+   낮은 가로(높이 ≤395 · 가로세로비 ≥6/5): 작전창을 아래로 — 보통 배치(아래 96)에서 작전 선택창 5칸(230)이 메뉴 단추(아래끝 64)와 4px 이상 떨어지려면 높이 ≥394 —
+   393 이하만 내려도 되지만 경계 여유 2px 를 두어 395 이하를 내린다(667×390 은 보통 배치면 틈 0)
+   --c9-tp-r 작전창 오른쪽 · --c9-tp-b 작전창 아래 · --c9-tp-k 작전창 배율(레이아웃 폭 210 그대로, transform 으로만) · --c9-stack-b 이력(과 세로의 작전창) 아래 = 문자중계 위 + 8(PC 는 v245 이력 자리 88 그대로 — 문자중계 위 + 12) */
+html body #s-game.c9-ui{--c9-tp-r:12px;--c9-tp-b:96px;--c9-tp-k:1;--c9-stack-b:96px}
+@media (min-width:700px) and (min-aspect-ratio:6/5),(min-aspect-ratio:6/5) and (max-height:395px){
+ html body #s-game.c9-ui{--c9-tp-b:14px}
+}
+@media (min-width:1100px) and (min-height:650px){
+ html body #s-game.c9-ui{--c9-tp-r:24px;--c9-tp-b:32px;--c9-tp-k:1.24;--c9-stack-b:88px}
+}
+/* 낮은 PC(높이 650~759): 1.24 → 1.12 — 649/650 경계에서 작전창 왼끝이 68px 튀던 것을 약 37px 로(오른쪽 여백 12 → 24 가 함께 바뀐다) */
+@media (min-width:1100px) and (min-height:650px) and (max-height:759px){
+ html body #s-game.c9-ui{--c9-tp-k:1.12}
+}
+
+/* ══ §1 자리 ══ */
+html body #s-game.c9-ui.c9-ui:is([data-c9-mode="fan"],[data-c9-mode="pitch"],[data-c9-mode="tactic"]) #tactic-panel{right:var(--c9-tp-r)!important;bottom:var(--c9-tp-b)!important}
+@media (min-width:1100px) and (min-height:650px){
+ html body #s-game.c9-ui.c9-ui:is([data-c9-mode="fan"],[data-c9-mode="pitch"],[data-c9-mode="tactic"]) #tactic-panel{transform:scale(var(--c9-tp-k))!important;transform-origin:bottom right!important}
+}
+html body #s-game.c9-ui.c9-ui[data-c9-mode] #c9-history{bottom:var(--c9-stack-b)!important}
+/* 작전창 높이 상한: 엔진의 60vh(02 — 판 · 상자)는 낮은 가로에서 작전 선택창 5칸(230) · 투구 반원(210)을 잘랐다(568×320 → 192: 홈스틸이 안 보이고 안 눌림).
+   메뉴 단추 아래 + 4(위 12 + 단추 52 + 4 = 68)까지 늘린다. 그래도 넘치면 작전 선택창만 본문을 스크롤한다(부채꼴 · 반원은 조각 배치라 스크롤 없음) */
+html body #s-game.c9-ui.c9-ui:is([data-c9-mode="fan"],[data-c9-mode="pitch"],[data-c9-mode="tactic"]) :is(#tactic-panel,#tactic-panel .tactic-box){max-height:max(60vh, calc(100vh - var(--c9-tp-b) - 68px))!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-body{overflow:hidden auto!important;overscroll-behavior:contain}
+/* 펼친 이력의 윗끝은 점수판(과 그 아래 사기 판) 아래까지만 — 낮은 가로에서 55vh 가 점수판을 덮던 것. --c9-hud-bottom 은 20 이 <html> 에 준다 */
+html body #s-game.c9-ui.c9-ui.c9-history-open[data-c9-mode] #c9-history{max-height:min(55vh, calc(100vh - var(--c9-stack-b) - 6px - var(--c9-hud-bottom, 64px)))!important;max-height:min(55dvh, calc(100dvh - var(--c9-stack-b) - 6px - var(--c9-hud-bottom, 64px)))!important}
+/* 넓은 화면 · PC: 문자중계 오른끝 = 작전창 왼끝 − 26(같은 변수에서) */
+@media (min-width:700px) and (min-aspect-ratio:6/5),(min-aspect-ratio:6/5) and (max-height:395px),(min-width:1100px) and (min-height:650px){
+ html body #s-game.c9-ui.c9-ui[data-c9-mode] #cw-wrap{right:calc(var(--c9-tp-r) + 210px * var(--c9-tp-k) + 26px)!important}
+}
+
+/* ══ §2 문자중계 — 기본 3줄 · 최신이 맨 위(22 가 새 줄을 맨 앞으로 옮긴다) ══ */
+#s-game.c9-ui:not(.c9-commentary-open) #cw-wrap{height:78px!important}
+#s-game.c9-ui:not(.c9-commentary-open) #commentary{height:60px!important;max-height:60px!important}
+/* PC: 줄은 PC 도 20px(50 의 PC 18px 규칙은 뒤의 20px 규칙에 진다) — 20 × 3 = 60 + 위아래 3 + 테두리 2 = 68 · 아래 여백 22 → 8 — 위끝 = 화면 − 76.
+   납품 감사: 76 · 아래 22 면 위끝이 포수 이름표를 자른다(1280×800 위끝 702 · 이름표 아래 708). 이름표 아래는 화면 − 78 ~ − 99(v245 실측)라
+   위끝을 v245(화면 − 78)보다 올리면 어느 PC 크기에선 겹친다 — 2px 더 내려 1280×700 의 맞닿음(v245 부터)도 뗀다. 최종 검토: 66 · 위아래 5 면 셋째 줄 아래 6px 가 잘렸다 */
+@media (min-width:1100px) and (min-height:650px){
+ html body #s-game.c9-ui.c9-ui #cw-wrap{bottom:8px!important}
+ #s-game.c9-ui:not(.c9-commentary-open) #cw-wrap{height:68px!important;padding-top:3px!important;padding-bottom:3px!important}
+}
+/* PC 카메라 · 이름표는 켜지는데(21: 폭 ≥600 · 높이 > 540) PC 자리 규칙(폭 ≥1100 · 높이 ≥650) 밖인 화면: 3줄 중계 위끝(화면 − 88)이 화면 가운데 포수 이름표를 덮는다.
+   ① 넓고 짧은 화면(폭 ≥900 · 높이 541~649 — 720p 노트북 브라우저 등) — 최종 검토 실측: 1280×649 위끝 561 · 이름표 아래 576(v245 는 2줄이라 1280×600 · 560 에서만)
+   ② 폭 900~1099 · 높이 650~759 — 1099×650 위끝 562 · 이름표 아래 564 · 1080×660 맞닿음(폭이 1100 에 가까울수록 이름표가 낮다 · 1024×768 은 여유 16)
+   중계를 왼쪽 반으로(오른끝 ≤ 50vw − 60) */
+@media (min-width:900px) and (min-aspect-ratio:6/5) and (min-height:541px) and (max-height:649px),(min-width:900px) and (max-width:1099px) and (min-aspect-ratio:6/5) and (min-height:650px) and (max-height:759px){
+ html body #s-game.c9-ui.c9-ui #cw-wrap{max-width:min(630px, calc(50vw - 72px))!important}
+}
+#s-game.c9-ui #commentary{overflow-anchor:none!important}
+/* 최신 강조 = 맨 위 줄(옛 :last-child 강조는 되돌림). 명시도는 50 과 같게 — 펼친 중계의 중요도 색(51 ⑥)이 그대로 이긴다 */
+#s-game.c9-ui #commentary .cl:last-child{color:#d3d9db!important}
+#s-game.c9-ui #commentary .cl:first-child{color:#fff9ed!important}
+/* 새 줄 등장은 22 §2 의 fx(스킵 · 화면 복귀 · 모션 최소화 때 안 돈다). 엔진 기본 등장 애니메이션(02 .cl fu)은 끈다 — CSS 애니메이션은 스킵 중에도 돌고 화면 복귀 때 모든 줄이 다시 돈다 */
+#s-game.c9-ui #commentary .cl{animation:none!important}
+
+/* ══ §3 이력 머리 — '전체 이력 ›' 을 칸의 오른끝에(개수는 왼쪽 그대로). 단추가 칸 폭 전체 · 제목 margin-left:auto ══
+   space-between 은 쓰지 않는다(대기 상태에서 개수가 비면 제목이 왼쪽으로 간다). display · order · .c9-ht-w 는 53 그대로 */
+html body #s-game.c9-ui.c9-ui #c9-history .c9-history-head.c9-history-head{width:100%!important;box-sizing:border-box!important}
+html body #s-game.c9-ui.c9-ui #c9-history #c9-history-title{margin-left:auto!important}
+/* 펼침 · 접힘: 22 가 #c9-history 에 clip-path 를 WAAPI 로(≤220ms). 접힘은 장식 판 #c9-hg(글자 없음 · 누를 수 없음)가 줄어들며 사라진다.
+   그동안만 대결 카드가 새 자리로 미끄러진다(평소엔 전이 없음) */
+#s-game #c9-hg{position:fixed;display:none;left:0;top:0;z-index:37;pointer-events:none;box-sizing:border-box;background:#18232bf5;border:1px solid var(--c9-line,#3d4d57);border-radius:8px;box-shadow:0 10px 30px #0005}
+html body #s-game.c9-ui.c9-ui.c9-hist-anim[data-c9-mode]:not(.c9-ctx-dock) #c9-context{transition:bottom .2s cubic-bezier(.2,.8,.2,1)!important}
+/* 접힘 잔상(z 37)은 작전창(36) · 문자중계(35) 위 — 접는 동안(320ms)만 대결 카드 · 접힌 이력을 그 위(38)에 둔다(검토 css-4) */
+html body #s-game.c9-ui.c9-ui.c9-hist-anim:not(.c9-history-open)[data-c9-mode] :is(#c9-context,#c9-history){z-index:38!important}
+/* 펼친 이력 위 대결 카드가 점수판까지 밀려 올라가면(낮은 가로) 펼친 동안 숨긴다 — 판단은 20 overCheck(c9-ctx-over) */
+html body #s-game.c9-ui.c9-ui.c9-ctx-over[data-c9-mode]:not(.c9-ctx-dock) #c9-context{visibility:hidden!important}
+
+/* ══ §4 메뉴 판(배속 · 자동/수동 · 넘기기 · 배율) — 열고 닫을 때 위 오른쪽 모서리에서 펼침 · 줄마다 30ms 늦게 ══
+   위끝은 고정(translateY 없음 — 메뉴 단추와의 간격은 누른 직후부터 6). 닫힌 판은 visibility hidden + 누를 수 없음 */
+html body #s-game.c9-ui.c9-ui #c9-tools{display:block!important;visibility:hidden;opacity:0;transform:scale(.94);transform-origin:top right;pointer-events:none!important;transition:opacity .14s ease-in,transform .16s ease-in,visibility 0s linear .16s}
+html body #s-game.c9-ui.c9-ui.c9-menu-open #c9-tools{visibility:visible;opacity:1;transform:none;pointer-events:auto!important;transition:opacity .16s ease-out,transform .22s cubic-bezier(.2,.9,.3,1.25),visibility 0s}
+html body #s-game.c9-ui.c9-ui.c9-menu-open #c9-tools>*{animation:c9MenuRow .24s cubic-bezier(.2,.8,.2,1) backwards}
+html body #s-game.c9-ui.c9-ui.c9-menu-open #c9-tools>:nth-child(2){animation-delay:.03s}
+html body #s-game.c9-ui.c9-ui.c9-menu-open #c9-tools>:nth-child(3){animation-delay:.06s}
+html body #s-game.c9-ui.c9-ui.c9-menu-open #c9-tools>:nth-child(4){animation-delay:.09s}
+@keyframes c9MenuRow{from{opacity:0;transform:translateY(-6px)}}
+html body #s-game.c9-ui.c9-ui #c9-tools button{transition:transform .12s cubic-bezier(.2,.8,.2,1),filter .12s!important}
+html body #s-game.c9-ui.c9-ui #c9-tools button:not(:disabled):active{transform:translateY(1px) scale(.94)!important}
+/* 메뉴 단추 글자 굴림(22)용 — 자리는 그대로, 변형만 먹게 */
+html body #s-game.c9-ui.c9-ui #c9-menu-toggle .c9-menu-speed,html body #s-game.c9-ui.c9-ui #c9-menu-toggle .c9-menu-mode{display:inline-block}
+
+/* ══ §5 점수판 카운트 · 베이스(도루 상황판) 효과 — 22 가 바뀐 칸에만 WAAPI. rect 의 fill · transform 은 손대지 않고 덧붙인 도형에만 ══ */
+html body #s-game.c9-ui.c9-ui #game-hud svg.hud-bases{overflow:visible!important}
+html body #s-game.c9-ui.c9-ui #game-hud .hud-bases .c9-bfx{fill:none;stroke:#ffe27a;stroke-width:1.6px;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:50% 50%}
+
+/* ══ §6 작전창 — 몸쪽 · 한가운데 · 바깥쪽 글자를 조각 가운데(무게중심)에 · 누름 · 확정 ══
+   조각 무게중심(반지름 47~105 고리, 중심 (105,128)): 몸쪽 (38.8, 90.6) · 한가운데 (105, 51.8) · 바깥쪽 (171.2, 90.6) */
+html body #s-game.c9-ui.c9-ui #tactic-btns .pg:is([data-i="0"],[data-i="1"],[data-i="2"]) .c9-action-label{position:absolute!important;right:auto!important;bottom:auto!important;width:auto!important;margin:0!important;padding:0!important;transform:translate(-50%,-50%)!important;white-space:nowrap!important;line-height:1.1!important;text-align:center!important}
+html body #s-game.c9-ui.c9-ui #tactic-btns .pg[data-i="0"] .c9-action-label{left:38.8px!important;top:90.6px!important}
+html body #s-game.c9-ui.c9-ui #tactic-btns .pg[data-i="1"] .c9-action-label{left:105px!important;top:51.8px!important}
+html body #s-game.c9-ui.c9-ui #tactic-btns .pg[data-i="2"] .c9-action-label{left:171.2px!important;top:90.6px!important}
+/* 투구 반원 .ptc(글자는 엔진 텍스트 노드) — 안쪽 여백으로 내용 상자 가운데를 무게중심에 */
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc{align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.1!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc[data-c="몸쪽"]{padding:49.2px 132.4px 0 0!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc[data-c="한가운데"]{padding:0 0 28.4px 0!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc[data-c="바깥쪽"]{padding:49.2px 0 0 132.4px!important}
+/* 누름: 제자리(조각 무게중심)에서 .94 로 눌리고 밝아진다 — 50 의 전이 덮어쓰기(background · border 만)를 다시 이긴다 */
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns button{transition:background .12s,border-color .12s,transform .14s cubic-bezier(.2,.8,.2,1),filter .14s,opacity .2s!important}
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns button:not(:disabled):active{transform:scale(.94)!important;filter:brightness(1.2)!important}
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns :is(.pg[data-i="0"],.ptc[data-c="몸쪽"]){transform-origin:38.8px 90.6px!important}
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns :is(.pg[data-i="1"],.ptc[data-c="한가운데"]){transform-origin:105px 51.8px!important}
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns :is(.pg[data-i="2"],.ptc[data-c="바깥쪽"]){transform-origin:171.2px 90.6px!important}
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-sub-btn{transition:background .12s,border-color .12s,transform .14s cubic-bezier(.2,.8,.2,1),filter .14s!important}
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-sub-btn:not(:disabled):active{transform:scale(.94)!important;filter:brightness(1.2)!important}
+/* 확정: 고른 조각(c9-picked — 22 가 누르는 순간 붙인다)만 밝게 남고 한 번 튄다, 나머지 · ⓘ 는 흐려진다(≤200ms) */
+html body #s-game.c9-ui.c9-ui #tactic-panel.locked #tactic-btns{opacity:1!important}
+html body #s-game.c9-ui.c9-ui #tactic-panel.locked #tactic-btns :is(button,.mlog-info):not(.c9-picked){opacity:.48!important}
+html body #s-game.c9-ui.c9-ui #tactic-panel.locked #tactic-btns .c9-picked{animation:c9Picked .34s ease-out}
+@keyframes c9Picked{0%{scale:.94;filter:brightness(1.7)}55%{scale:1.05;filter:brightness(1.3)}100%{scale:1;filter:brightness(1)}}
+
+/* ══ §7 거르기 · 투수 교체 — 이모지 숨김(엔진 글자는 그대로) · 글자 가운데 ══ */
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel :is(.ptibb,#tactic-sub-btn) .c9-ic{display:none!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel :is(.ptibb,#tactic-sub-btn) .c9-t{display:block!important;width:100%!important;text-align:center!important;font:800 12.5px/1.15 'Noto Sans KR',Arial,sans-serif!important;letter-spacing:-.3px!important;white-space:normal!important;word-break:keep-all!important}
+
+/* ══ §8 작전 선택창(강공 · 번트 · 히트앤런 · 도루) — 부채꼴 · 반원과 같은 말투: 판 · 머리 · 이모지 없이 단추만, 이름 15px · 설명 11px 한 줄 ══ */
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel{background:none!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-head{display:none!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:5px!important;filter:drop-shadow(0 4px 4px #0007)}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns .tactic-btn{flex:none!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:center!important;gap:2px!important;width:100%!important;height:42px!important;min-height:0!important;margin:0!important;padding:0 12px!important;box-sizing:border-box!important;border:1px solid #7b8b934f!important;border-radius:10px!important;background:linear-gradient(180deg,#3b4b55,#25343e)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important;color:#f1f1e6!important;text-align:left!important;font-size:15px!important;white-space:nowrap!important;overflow:hidden!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns .tactic-btn:not(:disabled):active{background:linear-gradient(180deg,#52665f,#34463f)!important;border-color:#deecd7!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns .tb-label{display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;margin:0!important;font:800 15px/1.15 'Noto Sans KR',Arial,sans-serif!important;color:#f1f1e6!important;letter-spacing:-.3px!important;white-space:nowrap!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns .tb-label .c9-ic,html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns .tb-label .c9-paren{display:none!important}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns .tb-label .c9-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns .tb-label .c9-rate{flex:none;padding:1px 6px;border-radius:9px;background:rgba(255,210,60,.14);border:1px solid rgba(255,210,60,.55);color:#ffd23c;font:800 11px/1.25 Arial,'Noto Sans KR',sans-serif;letter-spacing:-.2px}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="tactic"] #tactic-panel #tactic-btns .tb-desc{display:block!important;flex:none!important;min-width:0!important;margin:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font:600 11px/1.25 'Noto Sans KR',Arial,sans-serif!important;color:#b9c7cf!important;letter-spacing:-.2px!important}
+/* 고른 작전의 잔상 — 작전창은 고르는 즉시 닫히므로(엔진) 22 가 그 자리에 0.26초 띄운다(누를 수 없음 · 글자 장식) */
+#s-game .c9-tgh{position:fixed;z-index:37;pointer-events:none;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 12px;border-radius:10px;border:1.5px solid #ffd23c;background:linear-gradient(180deg,#6b5520,#3d3011);box-shadow:0 0 0 1px rgba(255,210,60,.3),0 0 14px rgba(255,200,40,.45);color:#fff;white-space:nowrap;overflow:hidden}
+#s-game .c9-tgh .tb-label{display:flex;align-items:center;gap:6px;font:800 15px/1.15 'Noto Sans KR',Arial,sans-serif;letter-spacing:-.3px}
+#s-game .c9-tgh .c9-ic,#s-game .c9-tgh .c9-paren{display:none}
+#s-game .c9-tgh .c9-rate{padding:1px 6px;border-radius:9px;border:1px solid rgba(255,230,140,.7);color:#ffe38a;font:800 11px/1.25 Arial,'Noto Sans KR',sans-serif}
+#s-game .c9-tgh .tb-desc{font:600 11px/1.25 'Noto Sans KR',Arial,sans-serif;color:#efe2bd;overflow:hidden;text-overflow:ellipsis}
+
+/* ══ §9 타격 ⓘ(투구 ⓘ 와 같은 화면 자리: 작전창 아래에서 142px · 오른끝) · 구종 ON/OFF ══ */
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns#tactic-btns .mlog-info.c9-fan-info{position:absolute!important;left:auto!important;right:0!important;top:32px!important;width:22px!important;height:22px!important;margin:0!important;display:grid!important;place-items:center!important;z-index:5;font-size:15px!important;line-height:1!important;border-radius:50%!important;background:rgba(13,19,29,.85)!important;box-shadow:0 1px 3px #0008;color:#e9eef2;cursor:pointer}
+html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns#tactic-btns .mlog-info.c9-fan-info:focus-visible{outline:2px solid #ffd572;outline-offset:1px}
+/* 구종을 바꾸면: 새 알약은 튀며 빛이 쓸고(ON), 옛 알약은 금빛 판이 걷힌다(OFF) — 22 가 같은 선택창 안에서 바뀐 때만 클래스를 단다 */
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk.c9-pk-on{animation:c9PkOn .3s cubic-bezier(.2,.9,.3,1.3)}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk.c9-pk-on::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,rgba(255,240,180,0) 30%,rgba(255,240,180,.6) 50%,rgba(255,240,180,0) 70%) 0 0/250% 100% no-repeat;animation:c9PkSweep .4s ease-out forwards}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk.c9-pk-on .c9-pm{animation:c9PmPop .34s cubic-bezier(.2,.9,.3,1.4)}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk.c9-pk-off{animation:c9PkOff .26s ease-out}
+html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk.c9-pk-off::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-sizing:border-box;border:1.5px solid #ffd23c;background:rgba(104,78,18,.55);animation:c9PkFade .26s ease-out forwards}
+@keyframes c9PkOn{0%{scale:.9}55%{scale:1.08}100%{scale:1}}
+@keyframes c9PkOff{0%{scale:1}40%{scale:.95}100%{scale:1}}
+@keyframes c9PkSweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes c9PkFade{from{opacity:1}to{opacity:0}}
+@keyframes c9PmPop{0%{scale:.6}60%{scale:1.3}100%{scale:1}}
+
+/* ══ §10 유저캐 얼굴 — 원화 구도가 카드 원화와 달라(헬멧 위 · 배트 · 글러브) 따로 자른다(18 이 data-art 를 단다). 자르기 · 크기만 ══ */
+html body #s-game.c9-ui.c9-ui #c9-matchup .c9-face[data-art="uc-batter"]{background-size:auto 165%!important;background-position:100% 44%!important}
+html body #s-game.c9-ui.c9-ui #c9-matchup .c9-face[data-art="uc-pitcher"]{background-size:auto 160%!important;background-position:73% 3%!important}
+
+/* ══ §11 사기 판 — 점수판 아래에 매달린 판(모든 폭). 사선 남색 판 + 상태 색 선(충천 주황 · 저하 파랑) · 상태 글자 · 값 · 단계 점 2 · i ══
+   배지는 엔진이 body 에 붙인 fixed 요소 — 옮기지 않고 CSS 로만 자리. 판은 ::before 에(누르는 영역은 사각형 그대로). display 는 엔진 몫 */
+html:has(#s-game.c9-ui.on) #morale-badge{top:calc(var(--c9-hud-bottom, 78px) + 5px)!important;left:var(--c9-hud-left, 12px)!important;transform:none!important;z-index:60!important;padding:4px 11px 4px 9px!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#fff!important;font:800 11px/16px 'Noto Sans KR',Arial,sans-serif!important;letter-spacing:-.2px!important;isolation:isolate;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));white-space:nowrap;user-select:none;-webkit-user-select:none;--c9-mor:#ff8a3d;--c9-mor2:#ffb36b}
+/* 낮은 가로(높이 ≤395 · 가로세로비 ≥6/5 · 폭 ≥520): 점수판 오른쪽 옆에 세로 가운데로(판 높이 24) — 점수판 아래에 두면 왼쪽 열(대결 카드 · 이력)과 겹친다.
+   툴팁은 §11 끝(툴팁 기본 규칙 뒤). 폭 520 미만이면 메뉴 단추와 부딪혀 아래 자리 그대로 */
+@media (min-aspect-ratio:6/5) and (max-height:395px) and (min-width:520px){
+ html:has(#s-game.c9-ui.on) #morale-badge{top:calc((var(--c9-hud-top, 12px) + var(--c9-hud-bottom, 64px)) / 2 - 12px)!important;left:calc(var(--c9-hud-right, 269px) + 6px)!important}
+}
+html:has(#s-game.c9-ui.on) #morale-badge[data-c9-mor="down"]{--c9-mor:#4f9dff;--c9-mor2:#9ecbff}
+html:has(#s-game.c9-ui.on) #morale-badge::before{content:'';position:absolute;inset:2px 0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--c9-mor),rgba(0,0,0,0) 75%) 0 100%/100% 2px no-repeat,linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.2) 35%,rgba(255,255,255,0) 80%) 0 0/100% 1px no-repeat,linear-gradient(180deg,rgba(30,46,72,.97),rgba(9,15,27,.97));clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+html:has(#s-game.c9-ui.on) #morale-badge:focus-visible{outline:0}
+html:has(#s-game.c9-ui.on) #morale-badge:focus-visible::before{box-shadow:inset 0 0 0 2px #ffd572}
+html:has(#s-game.c9-ui.on) #morale-badge .c9-mor{display:inline-flex;align-items:center;gap:6px;vertical-align:top}
+html:has(#s-game.c9-ui.on) #morale-badge .c9-mor-t{font:800 11px/16px 'Noto Sans KR',Arial,sans-serif}
+html:has(#s-game.c9-ui.on) #morale-badge .c9-mor-v{display:inline-block;min-width:14px;font:900 italic 13px/16px Arial,sans-serif;color:var(--c9-mor2)}
+html:has(#s-game.c9-ui.on) #morale-badge .c9-mor-d{display:inline-flex;gap:3px}
+html:has(#s-game.c9-ui.on) #morale-badge .c9-mor-d i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html:has(#s-game.c9-ui.on) #morale-badge .c9-mor-d i.on{background:var(--c9-mor);box-shadow:0 0 5px var(--c9-mor)}
+html:has(#s-game.c9-ui.on) #morale-badge .c9-mor-i{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);font:700 italic 9px/1 Georgia,serif;color:#dfe9f2}
+/* 효과 툴팁 — 같은 판 말투, 판 바로 아래(글자는 엔진 그대로, 머리 이모지만 22 가 뺀다) */
+html:has(#s-game.c9-ui.on) #morale-tip{top:calc(var(--c9-hud-bottom, 78px) + 33px)!important;left:var(--c9-hud-left, 12px)!important;transform:none!important;border:0!important;border-radius:0!important;padding:9px 18px 10px 14px!important;background:linear-gradient(90deg,var(--c9-mor,#ff8a3d),rgba(0,0,0,0) 80%) 0 100%/100% 2px no-repeat,linear-gradient(180deg,rgba(30,46,72,.98),rgba(9,15,27,.98))!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);box-shadow:none!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));font:500 11.5px/1.6 'Noto Sans KR',Arial,sans-serif!important;color:#dfe9ff!important;--c9-mor:#ff8a3d}
+html:has(#s-game.c9-ui.on) #morale-tip[data-c9-mor="down"]{--c9-mor:#4f9dff}
+html:has(#s-game.c9-ui.on) #morale-tip>div:first-child{font-weight:800!important}
+/* 낮은 가로: 툴팁도 옆자리 판 아래(+4) · 화면 오른끝을 넘지 않게(위 사기 판 규칙과 같은 조건) */
+@media (min-aspect-ratio:6/5) and (max-height:395px) and (min-width:520px){
+ html:has(#s-game.c9-ui.on) #morale-tip{top:calc((var(--c9-hud-top, 12px) + var(--c9-hud-bottom, 64px)) / 2 + 16px)!important;left:calc(var(--c9-hud-right, 269px) + 6px)!important;max-width:min(300px, calc(100vw - var(--c9-hud-right, 269px) - 18px))!important}
+}
+
+/* ══ §12 모션 최소화 — 이 층과 50~53 층의 효과 · 전이(JS 효과는 22 가 matchMedia 로 거른다) ══ */
+@media (prefers-reduced-motion:reduce){
+ html body #s-game.c9-ui.c9-ui #c9-tools,html body #s-game.c9-ui.c9-ui #c9-tools>*,html body #s-game.c9-ui.c9-ui #c9-tools button{transition:none!important;animation:none!important}
+ html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns button,html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-sub-btn,html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns .c9-picked,html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk,html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk::after,html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk .c9-pm{transition:none!important;animation:none!important}
+ html body #s-game.c9-ui.c9-ui.c9-hist-anim[data-c9-mode]:not(.c9-ctx-dock) #c9-context{transition:none!important}
+ #s-game .c9-tgh{display:none!important}
+}

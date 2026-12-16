@@ -1,0 +1,41 @@
+{
+  "schema": "callup9.release/1",
+  "version": "v205",
+  "package_version": "2.0.5",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "archive": "callup-nine-full-v205.zip",
+  "standalone": "callup-nine-merged.html",
+  "scope": "a forced runner now breaks for the next base and returns instead of standing frozen; outfielders are kept inside the visible frame",
+  "checks": {
+    "verify_v202": "103/103",
+    "verify_layout": "0 defects / 6 viewports",
+    "cell_coverage": "277/277",
+    "play_feel": "9 PASS / 0 FAIL",
+    "motion_contract": "11 PASS / 0 FAIL",
+    "rules_oracle": "72/72",
+    "wiring": "pass",
+    "js_syntax": "14 files"
+  },
+  "frame_ids": 277,
+  "cels_reachable_at_runtime": 277,
+  "runtime_textures": 12,
+  "stadiums": 7,
+  "viewports": 6,
+  "clipped_sprite_states": 0,
+  "network_requests_during_qa": 0,
+  "image_generation_requests": 0,
+  "physical_device_tested": false,
+  "full_legacy_npm_test_completed": false,
+  "handoff": "AGENT_HANDOFF.md",
+  "continuation_state": "CONTINUATION_v201.json",
+  "qa_report": "verify/character-camera-results/QA_REPORT_v205.md",
+  "standalone_sha256": "c908035d630d5193e4be65f0e1b167c60c165d0d240683fc82f611996892abbf",
+  "play_time_scale": 0.38,
+  "measured_home_to_first_s": 2.14,
+  "measured_seconds_per_plate_appearance_median": 8.5,
+  "open_decisions": [
+    "lineup-size: 타자 4장 덱이라 출루 중인 카드가 다시 타석에 설 수 있다"
+  ],
+  "stand_max_screen_mps": 1.5,
+  "catcher_max_screen_mps": 3.0
+}

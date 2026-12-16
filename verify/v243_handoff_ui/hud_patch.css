@@ -1,0 +1,241 @@
+/* v241 actual-game HUD. The original canvas, state and action buttons are retained. */
+#s-game.c9-ui{--c9-paper:#eeeae1;--c9-ink:#151d25;--c9-line:rgba(226,233,237,.19);--c9-muted:#b0bac1;--c9-accent:#d3e4d4;position:relative!important;width:100%!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;overflow:hidden!important;background:#17251d!important;color:var(--c9-paper);font-family:Arial,'Noto Sans KR',sans-serif}
+#s-game.c9-ui.on{display:block!important}
+#s-game.c9-ui .field-w{position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;flex:none!important;border:0!important;overflow:hidden!important}
+#s-game.c9-ui #field-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:fill!important}
+#s-game.c9-ui .field-w:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:15;background:linear-gradient(180deg,rgba(12,19,23,.24),transparent 17%,transparent 58%,rgba(12,19,23,.18) 72%,rgba(12,19,23,.8) 100%)}
+#s-game.c9-ui #build-ver,#s-game.c9-ui #sb-board{display:none!important}
+/* The transparent gctrl rectangle also tells the existing camera where the lower HUD ends. */
+#s-game.c9-ui .gctrl{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height:232px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none;z-index:40!important;display:block!important}
+#s-game.c9-ui #game-hud{position:absolute!important;left:12px!important;top:max(12px,env(safe-area-inset-top))!important;right:auto!important;bottom:auto!important;gap:0!important;width:calc(100% - 76px)!important;max-width:334px!important;min-height:58px;z-index:42!important;filter:none!important;border:1px solid var(--c9-line)!important;border-radius:9px!important;background:rgba(18,26,33,.94)!important;box-shadow:0 5px 16px #0004!important;overflow:hidden}
+#s-game.c9-ui #game-hud.on{display:flex!important;align-items:stretch!important}
+#s-game.c9-ui .hud-score{display:grid!important;grid-template-columns:minmax(90px,1fr) 56px!important;grid-template-rows:27px 27px!important;gap:0!important;min-width:0!important;flex:1!important;border:0!important;border-radius:0!important;background:none!important;padding:2px 0!important}
+#s-game.c9-ui .hud-row{grid-column:1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;height:27px!important;padding:0 10px 0 12px!important;gap:8px!important;background:none!important;border:0!important;position:relative;min-width:0!important}
+#s-game.c9-ui .hud-row:first-child{border-left:3px solid #b96a67!important}
+#s-game.c9-ui .hud-row:nth-child(2){border-left:3px solid #6b91b4!important}
+#s-game.c9-ui .hud-row.atk:before{content:'›'!important;position:absolute;left:2px;color:var(--c9-paper);font-size:13px}
+#s-game.c9-ui .hud-tn{font-size:11px!important;line-height:1.1!important;font-weight:700!important;letter-spacing:0!important;max-width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#s-game.c9-ui .hud-rn{font-size:20px!important;font-weight:800!important;line-height:1!important;min-width:16px!important;text-align:center!important;color:var(--c9-paper)!important;background:none!important;border:0!important}
+#s-game.c9-ui .hud-inn{grid-column:2!important;grid-row:1/3!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:5px 0!important;padding:0 6px!important;font-size:12px!important;font-weight:700!important;background:none!important;border:0!important;border-left:1px solid var(--c9-line)!important;border-radius:0!important;white-space:nowrap}
+#s-game.c9-ui .hud-status{display:flex!important;align-items:center!important;gap:6px!important;padding:7px 8px!important;background:none!important;border:0!important;border-left:1px solid var(--c9-line)!important;border-radius:0!important}
+#s-game.c9-ui .hud-bases{width:27px!important;height:27px!important;flex:none!important}
+#s-game.c9-ui .hud-cnt{display:flex!important;flex-direction:column!important;gap:2px!important}
+#s-game.c9-ui .hud-cnt-row{height:12px!important;display:flex!important;align-items:center!important;gap:2px!important;line-height:1!important}
+#s-game.c9-ui .hud-lbl{font:700 9px Arial!important;width:9px!important;color:#acb6bf!important}
+#s-game.c9-ui .hud-dot{font-size:9px!important;line-height:1!important;width:8px!important;color:#48525b!important;text-shadow:none!important}
+#s-game.c9-ui .hud-dot.on{color:#e9e6db!important;text-shadow:none!important}
+#s-game.c9-ui .hud-o.on{color:#d49c80!important}
+#c9-menu-toggle{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));width:46px;height:46px;border-radius:9px;border:1px solid var(--c9-line);background:rgba(18,26,33,.94);color:var(--c9-paper);font:700 24px Arial;z-index:45;box-shadow:0 5px 16px #0003;cursor:pointer}
+#c9-tools{position:fixed;right:12px;top:68px;width:226px;padding:12px;border:1px solid var(--c9-line);border-radius:10px;background:#18222bf5;box-shadow:0 14px 30px #0005;pointer-events:auto;display:none;z-index:80}
+#s-game.c9-menu-open #c9-tools{display:block}
+#c9-tools .gctrl-l,#c9-tools .gctrl-r{position:static!important;display:flex!important;gap:6px!important;flex-wrap:wrap!important;margin-bottom:9px!important}
+#c9-tools .gctrl-lab{display:none!important}
+#c9-tools button{min-height:40px!important;border-radius:5px!important;background:#28343e!important;border:1px solid #58616a!important;color:#f3eee4!important;font-size:12px!important;flex:1}
+#c9-tools button.act{background:#e2e3d9!important;color:#202b32!important}
+#c9-tools #auto-tactic-btn{margin-left:0!important;flex-basis:100%}
+#c9-tools #zoom-ctrl{position:static!important;display:flex!important;width:100%!important;max-width:none!important;gap:4px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#c9-tools #zoom-lv{align-self:center;font-size:11px;padding:0 6px}
+/* Two genuine commentary lines remain visible; the same log can be expanded. */
+#s-game.c9-ui #cw-wrap{position:absolute!important;left:12px!important;right:12px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;height:61px!important;min-height:0!important;flex:none!important;border:1px solid var(--c9-line)!important;border-radius:7px!important;background:rgba(16,24,31,.91)!important;padding:7px 10px 6px!important;z-index:35!important;overflow:hidden!important;box-shadow:none!important;transition:none!important}
+#s-game.c9-ui #cw-handle{display:none!important}
+#c9-live-label{display:flex;justify-content:space-between;align-items:center;height:13px;margin-bottom:3px;font-size:9px;letter-spacing:1.4px;font-weight:700;color:#c0c8cb}
+#c9-live-label button{border:0;background:none;color:#aab7be;padding:0;font-size:10px;cursor:pointer;letter-spacing:0}
+#c9-live-label .c9-live-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:#cad9b7;vertical-align:2px;margin-right:5px}
+#s-game.c9-ui #commentary{position:static!important;display:block!important;height:32px!important;max-height:32px!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;overflow-y:auto!important;font-size:10px!important;line-height:16px!important;scrollbar-width:none!important}
+#s-game.c9-ui #commentary::-webkit-scrollbar{display:none}
+#s-game.c9-ui #commentary .cl{margin:0!important;padding:0!important;min-height:16px!important;font-size:10px!important;line-height:16px!important;font-weight:400!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#d3d9db!important;background:none!important;border:0!important}
+#s-game.c9-ui #commentary .cl:last-child{color:#fff9ed!important}
+#s-game.c9-ui.c9-commentary-open #cw-wrap{height:210px!important;z-index:70!important}
+#s-game.c9-ui.c9-commentary-open #commentary{height:180px!important;max-height:180px!important}
+#c9-context{position:absolute;left:14px;bottom:204px;max-width:calc(100% - 28px);z-index:32;color:var(--c9-paper);text-shadow:0 2px 5px #0009;pointer-events:none}
+#c9-game-state{font-size:9px;font-weight:600;color:#c9d0ce;margin-bottom:5px;letter-spacing:.3px}
+#s-game.c9-ui #game-info{position:static!important;display:block!important;margin:0!important;padding:0!important;font-size:inherit!important;font-weight:inherit!important;line-height:1.3!important;text-align:left!important;color:inherit!important;background:none!important;white-space:nowrap!important}
+#c9-matchup{font-size:12px;line-height:1.5;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+#c9-matchup span{font-size:9px;color:#b6c2c3;font-weight:400;margin-right:4px}
+#c9-matchup .c9-matchup-vs{color:#8d9b9c;margin:0 7px;font-size:8px}
+#c9-history{position:absolute;left:12px;bottom:83px;width:145px;z-index:32;color:var(--c9-paper);padding:0}
+.c9-history-head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:7px}
+#c9-history-title{font-size:10px;font-weight:700;color:#e1e5de;letter-spacing:.1px}
+#c9-history-count{font-size:9px;color:#b0b9b7}
+#c9-history-list{display:flex;flex-direction:column;gap:4px}
+.c9-history-item{display:flex;align-items:center;min-height:29px;padding:4px 6px;border:1px solid #aebbb323;border-radius:4px;background:rgba(20,29,35,.86);font-size:10px;line-height:1.2;gap:6px}
+.c9-history-item:first-child{border-color:#d5dfd54f;background:rgba(42,53,57,.94)}
+.c9-history-number{width:16px;flex:none;font:600 9px Arial;color:#98a5a8}
+.c9-history-type{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c9-history-course{font-size:9px;color:#c4cec7;white-space:nowrap}
+.c9-history-empty{font-size:10px;color:#bec6bf;line-height:1.6;padding:8px 0}
+#c9-history-more{border:0;background:none;color:#bdc8c4;font-size:9px;margin-top:6px;padding:0;cursor:pointer}
+#s-game.c9-history-open #c9-history{padding:12px;background:#18232bf5;border:1px solid var(--c9-line);border-radius:8px;max-height:55vh;overflow:auto;z-index:65;width:220px;box-shadow:0 10px 30px #0005}
+/* The engine owns these nodes and their original click handlers. */
+#s-game.c9-ui #tactic-panel{position:absolute!important;left:auto!important;right:12px!important;bottom:80px!important;top:auto!important;width:210px!important;max-width:none!important;min-width:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:36!important;transform:none!important;transition:none!important;opacity:1!important}
+#s-game.c9-ui #tactic-panel.hidden{visibility:hidden!important;pointer-events:none!important}
+#s-game.c9-ui #tactic-box{width:100%!important;min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+#s-game.c9-ui #tactic-head{padding:0 0 7px!important;margin:0!important;min-height:0!important;height:auto!important;background:none!important;border:0!important;font-size:10px!important;color:#b7c6bf!important;pointer-events:none}
+#s-game.c9-ui #tactic-title{font-size:10px!important;letter-spacing:.1px;color:#c8d2cd!important}
+#s-game.c9-ui #tactic-vw,#s-game.c9-ui #tactic-sit,#s-game.c9-ui #tactic-oppo{display:none!important}
+#s-game.c9-ui #tactic-body{height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;overflow:visible!important;background:none!important;display:block!important;opacity:1!important;transition:none!important}
+#s-game.c9-ui #tactic-btns{display:block!important;padding:0!important;margin:0!important;gap:5px!important;overflow:visible!important}
+#s-game.c9-ui #tactic-panel.locked #tactic-btns{opacity:.48!important;pointer-events:none!important}
+#s-game.c9-ui #tactic-btns button{touch-action:manipulation;box-shadow:0 4px 8px #0003!important;color:#e9e9df!important;border:1px solid #7b8b934f!important;background:linear-gradient(145deg,#34444f,#1c2933)!important;font-size:12px!important;font-weight:700!important;min-height:42px!important;transition:background .1s,border-color .1s!important}
+#s-game.c9-ui #tactic-btns button:active{background:#52665f!important;border-color:#deecd7!important}
+#s-game.c9-ui #tactic-btns .ptk[style*="2px solid"],#s-game.c9-ui #tactic-btns .ptpow[style*="2px solid"]{background:#40534b!important;border-color:#d0dfcc!important;box-shadow:inset 0 0 0 1px #d0dfcc60!important}
+#s-game.c9-ui #tactic-btns button .btn-sub{font-size:9px!important;font-weight:400!important;line-height:1.3!important;color:#bac6c6!important}
+#s-game.c9-ui[data-c9-mode="fan"] #tactic-btns>div{position:relative!important;width:210px!important;height:145px!important;display:block!important;gap:0!important;margin:0!important;padding:0!important;filter:drop-shadow(0 8px 8px #0005)}
+#s-game.c9-ui .pg{position:absolute!important;margin:0!important;padding:0!important;flex:none!important;line-height:1.15!important;white-space:nowrap!important}
+#s-game.c9-ui .pg[data-i="0"]{left:0;top:28px;width:72px!important;height:104px!important;border-radius:70px 10px 7px 10px!important;clip-path:polygon(0 100%,0 53%,7% 31%,24% 11%,45% 0,100% 78%,88% 100%)}
+#s-game.c9-ui .pg[data-i="0"] .c9-action-label{position:absolute;left:12px;top:57px}
+#s-game.c9-ui .pg[data-i="1"]{left:59px;top:0;width:92px!important;height:92px!important;border-radius:44px 44px 10px 10px!important;clip-path:polygon(0 13%,24% 2%,50% 0,76% 2%,100% 13%,74% 100%,26% 100%)}
+#s-game.c9-ui .pg[data-i="1"] .c9-action-label{display:block;margin-top:-10px;font-size:11px}
+#s-game.c9-ui .pg[data-i="2"]{right:0;top:28px;width:72px!important;height:104px!important;border-radius:10px 70px 10px 7px!important;clip-path:polygon(0 78%,55% 0,76% 11%,93% 31%,100% 53%,100% 100%,12% 100%)}
+#s-game.c9-ui .pg[data-i="2"] .c9-action-label{position:absolute;right:7px;top:57px;font-size:11px}
+#s-game.c9-ui .pg[data-i="3"]{left:66px;bottom:-3px;width:78px!important;height:78px!important;border-radius:50%!important;background:linear-gradient(145deg,#46575e,#23333d)!important;border-color:#a4b0ad70!important;font-size:11px!important;z-index:3}
+#s-game.c9-ui .c9-watch-icon{display:block;margin:0 auto 5px;width:22px;height:14px}
+#s-game.c9-ui[data-c9-mode="pitch"] .gctrl{height:324px!important}
+#s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel{left:12px!important;right:12px!important;width:auto!important;bottom:81px!important;padding:10px!important;border:1px solid var(--c9-line)!important;background:rgba(20,30,38,.92)!important;border-radius:8px!important}
+#s-game.c9-ui[data-c9-mode="pitch"] #c9-history{left:12px;right:12px;width:auto;bottom:307px}
+#s-game.c9-ui[data-c9-mode="pitch"] #c9-history-list{flex-direction:row}
+#s-game.c9-ui[data-c9-mode="pitch"] .c9-history-item{flex:1;min-width:0}
+#s-game.c9-ui[data-c9-mode="pitch"] #c9-context{bottom:372px}
+#s-game.c9-ui[data-c9-mode="pitch"] #c9-history-more{display:none}
+#s-game.c9-ui #tactic-sub-btn{position:relative!important;top:auto!important;right:auto!important;float:right;margin:-4px 0 5px!important;border:1px solid #657675!important;background:#25393e!important;color:#e3e7de!important;font-size:10px!important;padding:5px 8px!important}
+#s-game.c9-ui[data-c9-mode="tactic"] #tactic-panel{background:#18242bed!important;padding:10px!important;border-radius:8px!important}
+#s-game.c9-ui[data-c9-mode="tactic"] #tactic-btns{display:flex!important;flex-wrap:wrap!important}
+#s-game.c9-ui[data-c9-mode="tactic"] #tactic-btns button{flex:1 1 40%!important;font-size:10px!important}
+@media (min-width:700px) and (min-aspect-ratio:6/5){
+ #s-game.c9-ui #game-hud{max-width:334px!important;width:334px!important}
+ #s-game.c9-ui .gctrl{height:86px!important}
+ #s-game.c9-ui #cw-wrap{right:254px!important;height:62px!important;max-width:630px!important}
+ #s-game.c9-ui #tactic-panel{right:18px!important;bottom:18px!important;width:210px!important}
+ #c9-context{bottom:190px;left:16px;max-width:55%}
+ #c9-history{bottom:88px;width:306px;left:14px}
+ #c9-history-list{flex-direction:row}
+ .c9-history-item{flex:1;min-width:0;flex-wrap:wrap;gap:2px 5px;min-height:42px}
+ .c9-history-type{flex:1;min-width:50px}
+ .c9-history-course{padding-left:21px;width:100%}
+ #c9-history-more{margin-top:5px}
+ #s-game.c9-ui[data-c9-mode="pitch"] .gctrl{height:90px!important}
+ #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel{left:auto!important;right:12px!important;width:310px!important;bottom:12px!important}
+ #s-game.c9-ui[data-c9-mode="pitch"] #cw-wrap{right:338px!important}
+ #s-game.c9-ui[data-c9-mode="pitch"] #c9-history{bottom:88px;width:306px;right:auto}
+ #s-game.c9-ui[data-c9-mode="pitch"] #c9-context{bottom:190px}
+ #s-game.c9-ui[data-c9-mode="pitch"] .c9-history-course{width:100%}
+}
+@media (min-width:1100px) and (min-height:650px){
+ #s-game.c9-ui #game-hud{left:24px!important;top:22px!important;transform:scale(1.12);transform-origin:top left}
+ #c9-menu-toggle{top:22px;right:24px}
+ #s-game.c9-ui #tactic-panel{right:36px!important;bottom:40px!important;transform:scale(1.24)!important;transform-origin:bottom right}
+ #s-game.c9-ui #cw-wrap{left:24px!important;bottom:22px!important;right:340px!important;height:70px!important;max-width:720px!important;padding:9px 12px!important}
+ #s-game.c9-ui #commentary,#s-game.c9-ui #commentary .cl{font-size:12px!important;line-height:18px!important}
+ #s-game.c9-ui #commentary{height:36px!important;max-height:36px!important}
+ #c9-context{left:28px;bottom:228px}
+ #c9-matchup{font-size:16px}
+ #c9-game-state{font-size:11px}
+ #c9-history{left:26px;bottom:110px;width:378px}
+ .c9-history-item{min-height:48px;font-size:12px;padding:6px 8px}
+ .c9-history-course{font-size:11px}
+ #c9-history-title{font-size:12px}
+}
+
+/* Readability pass: real phone pixels, compact single-row scorebug. */
+#s-game.c9-ui #game-hud,#s-game.c9-ui #game-hud.on{flex-direction:row!important;align-items:stretch!important;min-height:64px!important;height:66px!important;max-height:76px!important}
+#s-game.c9-ui .hud-score{height:64px!important;grid-template-rows:30px 30px!important;grid-template-columns:minmax(92px,1fr) 46px!important;padding:2px 0!important}
+#s-game.c9-ui .hud-row{height:30px!important;padding-left:10px!important;padding-right:7px!important;gap:5px!important}
+#s-game.c9-ui .hud-tn{font-size:14px!important;font-weight:700!important}
+#s-game.c9-ui .hud-rn{font-size:18px!important}
+#s-game.c9-ui .hud-inn{font-size:13px!important;padding:0 4px!important}
+#s-game.c9-ui .hud-status{flex-direction:row!important;gap:5px!important;padding:7px 7px!important;flex:0 0 94px!important;height:64px!important;box-sizing:border-box!important}
+#s-game.c9-ui .hud-bases{width:26px!important;height:26px!important}
+#s-game.c9-ui .hud-cnt{gap:1px!important}
+#s-game.c9-ui .hud-cnt-row{height:15px!important;gap:1px!important}
+#s-game.c9-ui .hud-lbl{font-size:12px!important;width:10px!important}
+#s-game.c9-ui .hud-dot{font-size:12px!important;width:9px!important}
+#c9-menu-toggle{height:66px;padding:8px 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+#c9-menu-toggle .c9-menu-speed{display:block;font-size:16px;font-weight:700;line-height:1.1}
+#c9-menu-toggle .c9-menu-mode{display:block;font-size:12px;font-weight:400;line-height:1.1;color:#c9d3d0}
+#c9-tools{top:85px}
+#s-game.c9-ui .field-w:after{background:linear-gradient(180deg,rgba(12,19,23,.2),transparent 16%,transparent 61%,rgba(10,18,24,.32) 70%,rgba(10,18,24,.77) 83%,rgba(10,18,24,.94) 100%)}
+#s-game.c9-ui .gctrl{height:250px!important}
+#s-game.c9-ui #cw-wrap{height:80px!important;padding:8px 10px!important}
+#c9-live-label{height:16px;margin-bottom:3px;font-size:12px;letter-spacing:.4px}
+#c9-live-label button{font-size:12px}
+#s-game.c9-ui #commentary{height:40px!important;max-height:40px!important;font-size:14px!important;line-height:20px!important}
+#s-game.c9-ui #commentary .cl{min-height:20px!important;font-size:14px!important;line-height:20px!important}
+#s-game.c9-ui.c9-commentary-open #cw-wrap{height:238px!important}
+#s-game.c9-ui.c9-commentary-open #commentary{height:198px!important;max-height:198px!important}
+#c9-context{left:14px;bottom:212px;width:146px;max-width:146px}
+#c9-game-state{display:none!important}
+#c9-matchup{max-width:146px;white-space:normal;font-size:14px;line-height:21px;overflow:visible}
+#c9-matchup .c9-player-row{display:flex;gap:7px;align-items:baseline;min-height:21px;line-height:21px}
+#c9-matchup .c9-player-role{flex:none;width:24px;margin:0;font-size:12px;line-height:21px;color:#bdc9c7;font-weight:400}
+#c9-matchup .c9-player-name{font-size:14px;line-height:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f3f0e6}
+#c9-history{bottom:104px;width:145px}
+.c9-history-head{min-height:14px;margin-bottom:6px;gap:3px}
+#c9-history-title{font-size:11px;line-height:14px;letter-spacing:0}
+#c9-history-count{font-size:11px;line-height:14px;white-space:nowrap}
+.c9-history-item{height:30px;min-height:30px;box-sizing:border-box;gap:4px;padding:4px 4px;font-size:14px;line-height:20px;border-radius:4px}
+.c9-history-number{font-size:12px;line-height:20px;width:14px}
+.c9-history-type{font-size:14px;line-height:20px;min-width:0}
+.c9-history-course{font-size:14px;line-height:20px;letter-spacing:-.4px}
+.c9-history-empty{font-size:13px}
+#c9-history-more{font-size:12px;line-height:12px;margin-top:4px}
+#s-game.c9-ui:has(#c9-history-list>.c9-history-item:nth-child(3)) #c9-context{bottom:246px}
+#s-game.c9-ui:has(#c9-history-list>.c9-history-item:first-child:last-child) #c9-context{bottom:178px}
+#s-game.c9-ui:has(.c9-history-empty) #c9-context{bottom:170px}
+#s-game.c9-ui #tactic-panel{bottom:98px!important}
+#s-game.c9-ui #tactic-title{font-size:12px!important;line-height:16px!important}
+#s-game.c9-ui #tactic-head{padding-bottom:0!important}
+#s-game.c9-ui #tactic-btns button{font-size:14px!important}
+#s-game.c9-ui[data-c9-mode="fan"] #tactic-btns>div{height:174px!important;filter:drop-shadow(0 4px 4px #0007)}
+/* One continuous semicircular annulus, split into three true action hit regions. */
+#s-game.c9-ui .pg[data-i="0"],#s-game.c9-ui .pg[data-i="1"],#s-game.c9-ui .pg[data-i="2"]{top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:210px!important;height:132px!important;border-radius:0!important;border:0!important;background:linear-gradient(180deg,#3b4b55,#25343e)!important}
+#s-game.c9-ui .pg[data-i="0"]{clip-path:path('M 0 128 A 105 105 0 0 1 51 37 L 79.5 87.5 A 47 47 0 0 0 58 128 Z')!important}
+#s-game.c9-ui .pg[data-i="1"]{clip-path:path('M 54 35.5 A 105 105 0 0 1 156 35.5 L 127.9 87 A 47 47 0 0 0 82.1 87 Z')!important}
+#s-game.c9-ui .pg[data-i="2"]{clip-path:path('M 159 37 A 105 105 0 0 1 210 128 L 152 128 A 47 47 0 0 0 130.5 87.5 Z')!important}
+#s-game.c9-ui .pg[data-i="0"] .c9-action-label{left:13px!important;top:91px!important;font-size:14px!important}
+#s-game.c9-ui .pg[data-i="1"] .c9-action-label{position:absolute!important;left:67px!important;top:53px!important;width:76px!important;margin:0!important;font-size:14px!important}
+#s-game.c9-ui .pg[data-i="2"] .c9-action-label{right:auto!important;left:153px!important;top:91px!important;font-size:14px!important}
+#s-game.c9-ui .pg[data-i="3"]{left:63px!important;top:86px!important;bottom:auto!important;width:84px!important;height:84px!important;font-size:14px!important;border:1px solid #b5bfb582!important;background:linear-gradient(145deg,#4b5b60,#2b3a43)!important}
+#s-game.c9-ui .pg[data-i="3"] .c9-action-label{font-size:14px!important}
+#s-game.c9-ui .c9-watch-icon{width:24px;height:16px;margin-bottom:6px}
+#s-game.c9-ui #tactic-btns button:active{background:#617369!important}
+#s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel{bottom:98px!important}
+#s-game.c9-ui[data-c9-mode="pitch"] #c9-history{bottom:325px}
+#s-game.c9-ui[data-c9-mode="pitch"] #c9-context{bottom:395px!important}
+@media (min-width:700px) and (min-aspect-ratio:6/5){
+ #s-game.c9-ui .gctrl{height:102px!important}
+ #s-game.c9-ui #tactic-panel{bottom:14px!important}
+ #s-game.c9-ui #cw-wrap{height:80px!important}
+ #c9-history{width:350px;bottom:106px}
+ .c9-history-item{height:auto;min-height:52px;padding:5px 6px}
+ .c9-history-type{min-width:65px}
+ .c9-history-course{padding-left:18px}
+ #s-game.c9-ui #c9-context,#s-game.c9-ui:has(#c9-history-list>.c9-history-item:nth-child(3)) #c9-context,#s-game.c9-ui:has(#c9-history-list>.c9-history-item:first-child:last-child) #c9-context,#s-game.c9-ui:has(.c9-history-empty) #c9-context{bottom:208px;max-width:350px;width:350px}
+ #c9-matchup{max-width:350px}
+ #c9-matchup .c9-player-row{display:inline-flex;margin-right:14px}
+ #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel{bottom:12px!important}
+ #s-game.c9-ui[data-c9-mode="pitch"] #c9-history{bottom:106px;width:350px}
+ #s-game.c9-ui[data-c9-mode="pitch"] #c9-context{bottom:208px!important}
+}
+@media (min-width:1100px) and (min-height:650px){
+ #s-game.c9-ui #tactic-panel{bottom:32px!important}
+ #s-game.c9-ui #cw-wrap{height:82px!important}
+ #c9-history{bottom:120px;width:414px}
+ #s-game.c9-ui #c9-context,#s-game.c9-ui:has(#c9-history-list>.c9-history-item:nth-child(3)) #c9-context,#s-game.c9-ui:has(#c9-history-list>.c9-history-item:first-child:last-child) #c9-context{bottom:222px;left:28px;max-width:420px;width:420px}
+ #c9-menu-toggle{top:22px}
+ #c9-tools{top:97px}
+}
+
+/* Final contrast pass: use the engine's existing attack marker only. */
+#s-game.c9-ui .hud-row.atk:before{content:none!important}
+#c9-history-title{font-size:12px!important;letter-spacing:0!important;white-space:nowrap}
+#c9-history-count{font-size:12px!important;white-space:nowrap}
+#c9-context{padding:6px 3px!important;border-radius:5px;background:rgba(15,23,29,.78);text-shadow:none!important;box-sizing:border-box}
+#c9-matchup .c9-player-row{gap:5px!important}
+@media(max-width:699px){#c9-context{width:150px!important;left:10px!important}}
+@media(min-width:700px){#c9-context{width:auto!important;padding:6px 9px!important}}
+/* Expanded history stays readable at every viewport width. */
+#s-game.c9-history-open #c9-history{width:min(290px,calc(100vw - 24px))!important;overflow-y:auto!important;overflow-x:hidden!important}
+#s-game.c9-history-open #c9-history-list{display:flex!important;flex-direction:column!important;gap:5px!important}
+#s-game.c9-history-open .c9-history-item{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;flex:none!important;width:100%!important;min-height:34px!important;box-sizing:border-box!important;gap:8px!important}
+#s-game.c9-history-open .c9-history-course{width:auto!important;padding-left:0!important;flex:none!important}
+#s-game.c9-history-open .c9-history-type{flex:1!important;min-width:0!important}

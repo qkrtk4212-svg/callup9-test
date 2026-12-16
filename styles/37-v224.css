@@ -1,0 +1,259 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   37-v224.css — v224 (2026-10-13)
+
+   [사용자 지시]
+     1. 덱구성에서 필드 위 카드에 걸린 투명 블럭및 그림자 제거, 필드위는 가로폭 유지한 상태에서 정방형 아이콘으로 축소        → ①
+        (7차 정정) 정방형으로 하라했지, 기존 카드 테두리 배경 이펙트 등을 무시하라고는 안 했다. 이름도 카드 안으로 넣을 것.      → ① 다시 씀
+     2. 불펜12는 좌측 구석에 1열 종대로, 지명타자는 그에 대응되는 우측에.
+        (7차 정정) 불펜 1은 선발투수 왼쪽에 2는 오른쪽으로 이동. 지명타자는 포수 오른쪽. 지명타자와 불펜2의 x축 좌표는 같아야함. → ①
+     3. 외야수 내야수 선발 포수 일직선으로 가운데정렬                                                                → ①
+     4. 프로필-닉네임-티어등수-승점 묶음은 대전권/포인트 영역처럼 검은 반투명 영역처리. 모바일에선 승점 그래프 좌우길이 축소.
+        이 묶음의 전체 높이는 대전권/포인트 영역 묶음이 점유하는 높이와 동일하게 할 것.                                  → ④
+     5. 대전권/포인트는 아이콘을 2배 확대, +버튼은 영역 끝에 두어 바깥으로 비져나온 게 없도록 할 것.
+        그리고 둘 다 가로세로 영역을 축소. 대전권과 포인트 숫자 폰트크기 약간 축소.                                     → ④
+     6. 전반적으로 메뉴의 상단영역 높이가 너무 높음. 30% 단축.                                                       → ③
+     7. 덱구성에서 세트효과가 라인업보드 밑으로 가도록 변경.                                                         → game.html(자식 순서) · ①
+     8. 덱구성에서 카드 넣고 빼고 할 때 이펙트와 모션을 줄 것.                                                       → ② (+ src/03-ui.js deckSlotFx)
+     9. 메인에서 이벤트 배너 좌우 이동버튼은 배너영역의 세로축과 가운데 정렬. 배너 클릭 시 공지 팝업 나오도록 추가.
+        팝업 나오고 닫히고 배너 클릭 마우스오버 모두 모션이 있어야 함. 팝업은 팝업외 영역 클릭시에도 닫혀야함.            → ⑤ ⑥ (+ src/03-ui.js openLbNotice)
+    10. (7차) 뽑기 도감 덱구성에서 전반적으로 카드의 선수명 폰트 굵기를 한단계 얇게 할 것.                               → ⑦
+    11. (7차) 도감 메뉴명은 카드 도감이 아니라 그냥 도감                                                              → game.html
+    12. (8차) 선발에 옥색 사각형 제거할 것.                                                                          → ① (활성 칸의 외곽선)
+    13. (8차) 덱구성의 정방형 아이콘에서 테두리 굵기를 현재보다 50% 늘릴 것                                             → ① (등급 프레임 1.5배 — 9조각)
+
+   ⚠ ③ ④ 는 메뉴 화면(굿즈샵·도감·덱·기록실·카드뽑기)의 것이다. 로비 메인의 스테이터스(불투명 판)는 그대로다.
+   ⚠ ⑤ 는 로비 — 그러데이션·블러·번진 그림자를 두지 않는다(v217 3차 지시). ⑥ 공지 팝업은 body 직속 창(대전권 충전 창과 같은 층)이다.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 덱 — 필드 위는 정방형 카드 · 가운데 일직선 + 선발 양옆의 불펜 + 포수 오른쪽의 지명타자 ─────────────────────
+   [7차 정정] "정방형으로 하라했지, 기존 카드 테두리 배경 이펙트 등을 무시하라고는 안 했다. 이름도 카드 안으로 넣을 것."
+   칸 폭(구장 폭의 18.5%)은 그대로, 높이만 폭과 같게. 카드는 **키트 카드 그대로**다 — 구단×등급 배경 · 포트레이트 · 하단 가독성 셰이드 · 등급 프레임 · 이름 · 구단 아이콘.
+   · 등급 프레임 PNG(800×1000, 4:5)를 정방형에 100%×100% 로 넣으면 찌그러진다(에셋 변형 금지).
+     [8차] "테두리 굵기를 현재보다 50% 늘릴 것" → 프레임 그림을 **1.5배 배율**(가로세로 같은 배율)로 그린다. 그러면 정방형 칸보다 커서 다 들어가지 않는다 → 9조각(border-image):
+       네 모서리는 프레임의 120px 조각(모서리 블록 + 그 옆 장식까지 — 9종 실측) = 카드 폭의 22.5%(120 × 1.5 ÷ 800), 네 변은 **가운데 부분**을 같은 배율로 잘라 넣는다
+       (border-image-repeat:repeat — 한 장이 가운데 놓여 양끝이 잘린다. stretch 가 아니다 → 늘어나지 않는다). 위 변 가운데의 등급 장식(다이아 줄)이 남는다.
+       링 굵기: 카드 폭의 4% → 6%. (7차의 방식 = 원래 배율의 위 절반 + 아래 절반을 대체.) 검출기 menu_hero B14.
+   · 배경은 cover(위아래가 잘린다) · 모서리 계단(clip-path)은 굵어진 프레임의 바깥 계단(3% · 6%)에 맞춘다 · 포트레이트는 cover 로 얼굴 쪽.
+   · 이름은 카드 안 좌하단(키트 자리), 구단 아이콘은 우하단. 여백은 링(6%) 안쪽으로 2% 더(8cqw), 아이콘 18cqw, 글자는 이름 상자에 맞춘다(가장 긴 낱말이 한 줄 — 낱말을 쪼개지 않는다).
+   · [8차] "선발에 옥색 사각형 제거할 것" — 활성 칸(지금 고르는 칸)에 두르던 옥색 외곽선이다. 덱에 들어오면 기본 활성 칸이 선발이라 채워진 선발에 늘 떠 있었다 → 없앤다(어느 칸이든).
+     지금 고르는 칸은 보유 카드 제목('보유 카드 — 불펜 2')이 알려 준다. 검출기 menu_hero B15.
+     (보드에서 표시가 사라진 만큼, 카드를 뺀 칸이 곧바로 '고르는 칸'이 되게 했다 — src/03-ui.js removeFromDeck · 검출기 B17 [검토].)
+   · 카드 바깥의 것은 없다: 테두리(3px 투명)·바탕색·그림자 0 — v223 에서 카드 둘레에 보이던 투명한 띠와 아래 그림자.
+   좌표(카드 중심, 구장 %): 외야수 50/11 · 내야수 50/34 · 선발 50/57(마운드) · 포수 50/80(홈) · 불펜 1 = 선발 왼쪽 24/57 · 불펜 2 = 선발 오른쪽 76/57 ·
+     지명타자 = 포수 오른쪽 76/80(불펜 2 와 같은 x). 값은 verify/menu_hero.py SLOT_XY 와 같이 고친다. */
+#s-deck #ds-b2{ --x:50%; --y:11%; }      /* 외야수 */
+#s-deck #ds-b1{ --x:50%; --y:34%; }      /* 내야수 */
+#s-deck #ds-pitcher{ --x:50%; --y:57%; } /* 선발 — 마운드 */
+#s-deck #ds-b0{ --x:50%; --y:80%; }      /* 포수 — 홈 */
+#s-deck #ds-bp0{ --x:24%; --y:57%; }     /* 불펜 1 — 선발 왼쪽 */
+#s-deck #ds-bp1{ --x:76%; --y:57%; }     /* 불펜 2 — 선발 오른쪽 */
+#s-deck #ds-b3{ --x:76%; --y:80%; }      /* 지명타자 — 포수 오른쪽(불펜 2 와 같은 x) */
+#s-deck .df-pitch .dslot{ transition:none; }   /* 02-main:132 의 transition:all .2s 가 좌표·크기 변화를 흘려 움직였다 [조사] */
+#s-deck .df-pitch .dslot > .card[data-cskin]{
+  aspect-ratio:1 / 1; width:100%; min-width:0; max-width:none; padding:0; border:0; background:none; box-shadow:none; transition:none;
+  --card-inset:8cqw; --logo-size:18cqw;   /* 아이콘 18cqw: 여백이 8cqw 로 늘어난 만큼 이름 상자(100 − 2×8 − 18 = 66cqw − 4px)를 지킨다 */
+}
+#s-deck .df-pitch .dslot > .card[data-cskin] > .cd-bg{   /* 모서리 계단: 1.5배 프레임의 바깥 계단(16px · 32px × 1.5 ÷ 800 = 3% · 6%) — 정방형이라 세로도 같은 % */
+  clip-path:polygon(6% 0,94% 0,94% 3%,97% 3%,97% 6%,100% 6%,100% 94%,97% 94%,97% 97%,94% 97%,94% 100%,6% 100%,6% 97%,3% 97%,3% 94%,0 94%,0 6%,3% 6%,3% 3%,6% 3%);
+}
+#s-deck .df-pitch .dslot > .card[data-cskin] > .em{ left:3%; bottom:4%; width:94%; height:92%; }
+#s-deck .df-pitch .dslot > .card[data-cskin] > .em > img,
+#s-deck .df-pitch .dslot > .card[data-cskin] > .em > img.cspr.por{ object-fit:cover; object-position:center 6%; }
+#s-deck .df-pitch .dslot > .card[data-cskin] > .cd-shade{
+  height:40%;
+  clip-path:polygon(0 0,100% 0,100% 85%,97% 85%,97% 92.5%,94% 92.5%,94% 100%,6% 100%,6% 92.5%,3% 92.5%,3% 85%,0 85%);   /* 아래 두 모서리의 계단(카드의 6% · 3% = 셰이드 높이의 15% · 7.5%) */
+}
+/* 등급 프레임 1.5배 — 9조각(border-image). 모서리 조각 = 프레임의 120px(모서리 블록 + 그 옆 다이아 · 안쪽 꺾쇠 112px 까지 — 9종 실측) → 카드 폭의 22.5%(120 × 1.5 ÷ 800).
+   네 변은 가운데 부분을 같은 배율로(repeat — 한 장이 가운데 놓여 양끝이 잘린다. 늘이지 않는다): 위·아래 변은 x 253~547(다이아 줄과 판의 양 끝), 옆 변은 y 353~647(밝은 토막 둘이 온전히).
+   그림은 테두리 영역에만 그려진다(가운데는 버린다 — fill 없음). 실제 테두리는 1px 투명(자리 차지 없음 — 절대 배치 · 자식 없음).
+   ⚠ 조각 폭은 **퍼센트**다(테두리 그림 영역 = 카드 상자 기준 · 정방형이라 가로세로 같다). cqw 로 쓰면 컨테이너 단위가 없는 브라우저에서 이 선언이 무효가 되는데
+     background:none 은 살아 프레임이 통째로 사라진다 [검토].
+   ⚠ + .5px: Chromium 은 조각 폭을 **정수 CSS px 로 내림**해서 그린다(실측 scratch probe_biw.py — 18.87px 와 18px 의 카드 픽셀이 같다, DPR 1 · 3. 계산값만 보면 안 보인다 [검토]).
+     .5px 를 더해 가장 가까운 정수가 되게 한다: 320 폰 12px(1.44배) · 360 폰 14px(1.48배) · 375 폰 15px(1.52배) · 710/PC 19px(1.49배) — 정수 px 한 칸 안에서 1.5배.
+     검출기 menu_hero B14(내림한 폭으로 배율을 잰다 + DPR 3 화면에서 링 깊이를 픽셀로). */
+#s-deck .df-pitch .dslot > .card[data-cskin] > .cd-frame{
+  inset:0; background:none;
+  border:1px solid transparent;
+  border-image:var(--cd-frame) 120 / calc(22.5% + .5px) / 0 repeat;
+}
+#s-deck .df-pitch .dslot > .card[data-cskin] > .nm{
+  display:block; line-height:1.12;
+  /* 가장 긴 낱말이 이름 상자 한 줄에 들어가는 크기. 여유 5px = 상자의 4px + 1px(키트와 같다 — 3px 로 두면 상자보다 1px 넓어 낱말이 쪼개진다).
+     하한 5px: 가장 좁은 폰(320, 카드 55.5px)의 6자 낱말이 5.3px — 쪼개지는 것('브레이크타 / 임')보다 낫다. 360 폰은 6.08px. 검출기 menu_hero B9 · B16. */
+  font-size:clamp(5px, min(13cqw, calc((100cqw - 2 * var(--card-inset) - var(--logo-size) - 5px) / var(--nw, 4))), 14px);
+}
+#s-deck .df-pitch .dslot-empty{ aspect-ratio:1 / 1; border-radius:6px; background:rgba(6,14,30,.38); }
+#s-deck .df-pitch .dslot.active > .dslot-empty, #s-deck .df-pitch .dslot.active > .card{ outline:none; }   /* [8차] 옥색 사각형(활성 칸의 외곽선 — 35-v223:130)을 없앤다 */
+/* 세트 효과 띠는 라인업 보드 아래(지시 7) — 보드 기둥 아래 가운데 */
+#s-deck :is(.deck-m, .deck-side) > .team-set-panel{ margin:0 auto 2px !important; }   /* v228: 세트 효과가 .deck-side(폰에서는 display:contents) 안으로 들어갔다 — 같은 특이도 */   /* 16-v176 의 margin:0 0 2px!important(왼쪽 붙임)를 가운데로 */
+
+/* ── ② 덱 — 카드를 넣고 뺄 때의 연출 ─────────────────────────────────────────────────────────────────────
+   넣기: 카드가 튀어 들어오고(.dfx-in) 테두리 고리가 퍼진다 · 보유 목록의 그 카드가 눌렸다 돌아온다(.pfx-used)
+   빼기: (확인 창이 걷힌 뒤) 카드가 줄어들며 사라지고(.dfx-out, 190ms) 빈 칸이 들어선다(.dfx-empty) · 목록의 그 카드가 돌아온다(.pfx-back)
+   칸(.dslot)은 자리 잡는 데 transform 을 쓴다 → 연출은 자식(.card · .dslot-empty · ::after)에만 건다. 모션 최소화면 전부 끈다.
+   ⚠ 클래스는 dfx-* / pfx-* 다 — 처음 쓴 이름은 세트 패널의 것과 같아서 17-v177:73 의 overflow:hidden 이 칸에도 걸려,
+     넣는 연출 내내 고리·튀어 오름·역할 칩이 칸 상자에서 잘렸다 [검토]. 검출기 menu_hero B10(연출 중 칸의 overflow = visible). */
+@keyframes dslotIn{ 0%{ transform:scale(.5); opacity:.15; } 60%{ transform:scale(1.14); opacity:1; } 100%{ transform:scale(1); opacity:1; } }
+@keyframes dslotRing{ 0%{ transform:scale(.72); opacity:.95; } 100%{ transform:scale(1.6); opacity:0; } }
+@keyframes dslotOut{ 0%{ transform:scale(1) rotate(0); opacity:1; } 100%{ transform:scale(.45) rotate(-10deg); opacity:0; } }
+@keyframes dslotEmptyIn{ 0%{ transform:scale(.78); opacity:0; } 100%{ transform:scale(1); opacity:1; } }
+/* 목록 카드는 크기만 움직인다 — filter 를 건드리면 '사용중' 카드(.dim)의 회색 필터를 덮었다가 끝에서 툭 바뀐다 [검토] */
+@keyframes poolUsed{ 0%{ transform:scale(1); } 40%{ transform:scale(.91); } 100%{ transform:scale(1); } }
+@keyframes poolBack{ 0%{ transform:scale(.9); } 60%{ transform:scale(1.05); } 100%{ transform:scale(1); } }
+#s-deck .df-pitch .dslot.dfx-in > .card{ animation:dslotIn .34s cubic-bezier(.34,1.56,.64,1) both; }
+#s-deck .df-pitch .dslot.dfx-in::after{
+  content:""; position:absolute; left:0; top:0; width:100%; aspect-ratio:1 / 1; box-sizing:border-box; z-index:8; pointer-events:none;
+  border:3px solid #ffe27a; border-radius:11px; animation:dslotRing .46s ease-out both;
+}
+#s-deck .df-pitch .dslot.dfx-out > .card{ animation:dslotOut .19s ease-in both; }
+#s-deck .df-pitch .dslot.dfx-empty > .dslot-empty{ animation:dslotEmptyIn .26s ease-out both; }
+#s-deck .pool-grid > .card.pfx-used{ animation:poolUsed .36s ease-out both; }
+#s-deck .pool-grid > .card.pfx-back{ animation:poolBack .42s ease-out both; }
+@media (prefers-reduced-motion: reduce){
+  #s-deck .df-pitch .dslot.dfx-in > .card, #s-deck .df-pitch .dslot.dfx-out > .card,
+  #s-deck .df-pitch .dslot.dfx-empty > .dslot-empty, #s-deck .pool-grid > .card.pfx-used, #s-deck .pool-grid > .card.pfx-back{ animation:none; }
+  #s-deck .df-pitch .dslot.dfx-in::after{ content:none; }
+}
+
+/* ── ③ 메뉴 상단 배경 — 높이 30% 단축 ────────────────────────────────────────────────────────────────────
+   v223 실측 320: 177 · 360: 190 · 430: 218 · 710: 240 · 1248: 252 → 목표(×0.7) 124 · 133 · 153 · 168 · 176.
+   높이 = 8 + 스테이터스(④ 폰 56 · 600 이상 30) + --mh-open, 하한은 예전 식의 0.7 배. */
+.mh{
+  --mh-open:clamp(60px, 19vw, 105px);
+  min-height:84px; min-height:max(84px, min(28vw, 210px, 21vh));
+}
+/* 상단이 낮아진 채로 58% 부터 녹이면 폰에서 스테이터스 아래로 그림이 8~13px 만 온전했다 → 70% 부터(아래 30% 를 배경에 녹인다) [검토].
+   35-v223 ① 의 두 규칙(아래 녹임 · 넓은 화면의 좌우 녹임)과 같은 선택자·같은 꼴 — 멈춤 값만 다르다. 검출기 menu_hero U1(스테이터스 아래 온전한 그림 ≥ 20px). */
+.mh>.mh-img{
+  -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 70%, transparent 100%);
+          mask-image:linear-gradient(to bottom, #000 0, #000 70%, transparent 100%);
+}
+:where([data-bp~="820"]) :is(#s-col, #s-shop, #s-deck, #s-gacha) .mh>.mh-img,
+:where([data-bp~="1040"]) #s-records .mh>.mh-img{
+  -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 70%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+          mask-image:linear-gradient(to bottom, #000 0, #000 70%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+
+/* ── ④ 메뉴 상단의 유저 스테이터스 — 두 묶음(프로필 · 재화), 같은 높이 ───────────────────────────────────────
+   프로필 묶음(아바타 · 닉네임 · 티어/등수 · 승점): 재화 칩과 같은 검은 반투명 판. 아바타 칸과 이름 칸 두 상자가 틈 없이 붙어 한 판이 된다
+     (둘 다 줄 높이에 맞춰 늘어난다 → 재화 묶음과 높이가 같다. 높이는 --us-h 한 값이 정한다).
+   재화 묶음(대전권 · 포인트): 칩을 줄이고(높이 --us-chip-h, 폭은 내용만큼) 아이콘은 2배(17×11.6 → 34×23 — 그림 주변의 투명 여백 덕에 칩 안에 든다),
+     ＋ 버튼은 칩의 **오른쪽 끝 마개**(칩 높이 그대로, 칩의 둥근 끝에 잘린다 — 밖으로 나오는 것이 없다). 숫자는 14 → 13px.
+   폰(600 미만): 재화 2줄(26 + 4 + 26 = 56px) = 프로필 판 56px(아바타 40 · 이름/승점 2줄, 승점 그래프 64px 로 짧게).
+   600 이상: 재화 1줄 26px = 프로필 판 26px(아바타 20 · 이름·티어·승점을 한 줄로).
+   좁을 때(320 + 대전권 카운트다운): 재화는 내용 폭 그대로 두고 프로필 판이 줄어든다(이름 말줄임 · 승점 그래프 24px 까지).
+   모양의 바탕(글꼴·티어 캡슐 색 …)은 36-v223-userstatus.css(로비 규칙)가 그대로 대고, 여기는 메뉴에서만 다른 것을 덮는다. 로비는 그대로다. */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top{
+  --us-h:56px; --us-chip-h:26px; --us-plate:rgba(6,20,48,.86); --us-line:rgba(255,255,255,.2);
+  grid-template-columns:auto minmax(0, 1fr) max-content; grid-template-rows:var(--us-h);   /* 아바타 | 이름(남는 폭 — 좁으면 줄어든다) | 재화(내용 폭 그대로 — 줄지 않는다) */
+  column-gap:0; padding:0; align-items:stretch;
+}
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top{ --us-h:26px; }   /* 칩 높이는 모든 폭에서 26px — 로비(28~34px)보다 늘 작다 */
+/* 프로필 판 — 왼쪽 반(아바타) + 오른쪽 반(이름·티어·승점) */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top > .lb-avwrap{
+  grid-column:1; grid-row:1; align-self:stretch; display:flex; align-items:center; gap:0; padding:0 0 0 7px;
+  background:var(--us-plate); border:1px solid var(--us-line); border-right:0; border-radius:14px 0 0 14px; box-shadow:0 2px 0 rgba(0,0,0,.45);
+}
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top > .lb-prof{
+  grid-column:2; grid-row:1; align-self:stretch; justify-self:start; max-width:100%; justify-content:center; min-width:0; gap:4px; padding:0 12px 0 8px;   /* 판은 내용만큼(왼쪽 붙임) — 남는 폭은 두 묶음 사이의 틈 */
+  background:var(--us-plate); border:1px solid var(--us-line); border-left:0; border-radius:0 14px 14px 0; box-shadow:0 2px 0 rgba(0,0,0,.45);
+}
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-av{ width:40px; height:40px; font-size:17px; box-shadow:none; }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-nm{ filter:none; flex-wrap:nowrap; overflow:hidden; }   /* 한 줄 — 판 높이가 고정이라 티어 캡슐이 줄바꿈하면 판 밖으로 나간다(이름이 말줄임) */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-xpw small{ text-shadow:none; color:#cfe0ff; }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-xp{ flex:0 1 auto; width:64px; min-width:24px; background:rgba(0,0,0,.42); }   /* 모바일: 승점 그래프 좌우 길이 축소(64px, 더 좁으면 24px 까지 줄어든다).
+   ⚠ flex-basis 가 아니라 **width** 로 준다 — 프로필 판은 내용만큼인 상자라, 줄어들 수 있는 항목을 basis 로만 주면 내재 폭 기여가 0 이 되어 그래프가 하한(24px)으로 잡힌다(710 실측) */
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top > .lb-prof{ flex-direction:row; align-items:center; gap:10px; }
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top > .lb-avwrap{ padding-left:5px; border-radius:15px 0 0 15px; }
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top > .lb-prof{ border-radius:0 15px 15px 0; }
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-av{ width:30px; height:22px; font-size:11px; border-width:1.5px; border-radius:7px; }   /* 누르는 대상(프로필) — 한 변은 28px 이상(터치 타깃 규칙 verify_layout: 두 변 다 28 미만이면 과소) [검토].
+   ⚠ 딱 28px 로 두면 820px 미만의 진입 애니메이션(scrIn2 — scale .996)이 도는 동안 27.99px 로 잡힌다(verify_layout 은 진입 260ms 뒤에 잰다 — t768 에서 5화면 실패) → 30px */
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-nm > b{ font-size:14px; }
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-xpw{ max-width:none; }
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-xp{ width:96px; }
+/* 재화 묶음 */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top > .lb-res{
+  grid-column:3; grid-row:1; align-self:stretch; align-content:space-between; justify-items:stretch; gap:4px;
+  margin-left:8px;   /* 두 묶음 사이 최소 틈 — 좁은 폰에서 프로필 판이 칩에 붙었다(0px) [검토]. max-content 열이라 이 여백까지가 열 폭이다 */
+}
+:where([data-bp~="600"]) :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top > .lb-res{ column-gap:6px; }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-chip{
+  height:var(--us-chip-h); min-width:0; width:auto; gap:3px; padding:0 0 0 3px; overflow:hidden;
+  border-radius:calc(var(--us-chip-h) / 2); background:var(--us-plate); border:1px solid var(--us-line); box-shadow:0 2px 0 rgba(0,0,0,.45);
+}
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-chip img{ width:34px; height:23px; }   /* 2배 */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-chip b{ font-size:13px; }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-chip .lb-cl{ display:none; }   /* 말머리(대전권·포인트): 아이콘이 2배라 겹친다 — 메뉴에서는 숨겨 칩 폭을 줄인다 */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-chip .lb-plus{
+  align-self:stretch; width:30px; min-width:30px; height:auto; min-height:0; margin:0 0 0 5px; border-radius:0 !important; box-shadow:none;
+}
+/* 마개는 칩에 잘린다(overflow:hidden) → 초점 고리는 안쪽으로 그리고, 오버 때 1px 뜨는 공용 규칙(27-v217-motion:30)은 끈다(칩 위에 1px 틈이 열린다) [검토] */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-chip .lb-plus:focus-visible{ outline-offset:-3px; }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-chip .lb-plus:not(:disabled):hover{ transform:none; }
+/* 좁은 폰: 대전권 카운트다운(HH:MM)이 뜨면 재화 묶음이 35px 넓어져 닉네임 자리가 모자랐다(320: 34px — 말줄임표만 남는다 · 360: 45px) [검토 + 실측]
+   → 390px 미만에서 카운트다운이 떠 있는 동안은 등수 배지를 접고(티어 캡슐은 남는다), 360px 미만에서는 카운트다운과 등수 배지를 둘 다 접는다.
+     (둘 다 로비의 스테이터스에는 그대로 있다.) 이름 자리: 320 61px · 340 81px · 360 74px 이상. 검출기 menu_hero U10. */
+@media (max-width:389px){
+  :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top:has(.lb-tixt:not(:empty)) .lb-tier-rk{ display:none; }
+}
+@media (max-width:359px){
+  :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-tixt,
+  :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-tier-rk{ display:none; }
+}
+
+/* ── ⑤ 로비 — 이벤트 배너: 좌우 버튼을 배너의 세로 가운데로 · 마우스오버/누름 모션 ─────────────────────────────
+   버튼 상자는 처음부터 가운데였는데 **꺾쇠가 7.75px 위**에 그려졌다: display:grid 안에서 ::before(13px)와 버튼 글자(‹, 글자 크기 0)가
+   두 줄로 놓이고, 남는 높이(44 − 13)가 두 줄에 반씩 나뉘어 꺾쇠가 윗줄(28.5px)의 가운데에 앉았다 → flex 로 한 줄에.
+   슬라이드는 자리 잡는 데 transform 을 쓴다(--k − --lb-ev-i) → 모션은 개별 변형 속성 `scale` 과 filter 로 준다(transform 과 겹치지 않는다).
+   배너 상자가 overflow:hidden 이라 오버 때는 그림이 살짝 커지고(안쪽으로 확대), 누르면 살짝 들어간다. */
+#s-lobby .lb-ev-nav{ display:flex; align-items:center; justify-content:center; }
+#s-lobby .lb-ev-slide{ transition:transform .42s cubic-bezier(.22,.9,.3,1), scale .22s cubic-bezier(.22,.9,.3,1), filter .18s ease; cursor:pointer; }
+/* 특이도: 26-v217:183 `#s-lobby .lb-ev:hover .lb-ev-slide{filter:brightness(1.06)}`(id 1 · class 3)에 지지 않게 같은 꼴로 쓴다 — 예전 꼴(.lb-ev-slide:hover)은 밝기가 안 먹었다 [검토] */
+@media (hover:hover){ #s-lobby .lb-ev:hover .lb-ev-slide{ scale:1.035; filter:brightness(1.08); } }
+#s-lobby .lb-ev .lb-ev-slide:active{ scale:.975; filter:brightness(.94); }
+#s-lobby .lb-ev.swiping .lb-ev-slide{ scale:1; filter:none; }   /* 넘기는 동안은 원래 크기 — 눌린 크기(.975)가 남으면 두 배너 사이에 어두운 틈이 보인다 [검토] */
+@keyframes lbEvTap{ 0%{ scale:.965; filter:brightness(1.18); } 100%{ scale:1; filter:brightness(1); } }
+#s-lobby .lb-ev-slide.tapped{ animation:lbEvTap .24s ease-out both; }
+/* 누르는 순간 .lb-ev 에 .dragging 이 붙어 25-v216:107 이 transition 을 통째로 끈다(손 따라가기용) → 자리(transform)만 즉시, 누름(scale·filter)은 흐르게 */
+#s-lobby .lb-ev.dragging .lb-ev-slide{ transition:scale .12s ease, filter .12s ease; }
+@media (prefers-reduced-motion: reduce){
+  #s-lobby .lb-ev-slide{ transition:none; }
+  #s-lobby .lb-ev:hover .lb-ev-slide, #s-lobby .lb-ev .lb-ev-slide:active{ scale:1; }
+  #s-lobby .lb-ev-slide.tapped{ animation:none; }
+}
+
+/* ── ⑥ 공지 팝업(#lb-notice · .ln-wrap) — 배너를 누르면 뜬다. 바깥(어두운 곳)을 눌러도 닫힌다 ───────────────────────────
+   body 직속 창. 뜰 때 lnBgIn + lnIn(아래에서 튀어 오름), 닫힐 때는 closeModalFx(mdBgOut · mdOut — 다른 창과 같은 퇴장).
+   ⚠ 스타일은 **클래스**(.ln-wrap)에 건다: closeModalFx 는 닫을 때 id 를 먼저 떼어 낸다 — id 로 걸면 퇴장 애니메이션 동안 스타일이 사라진다 [조사].
+   로비 위에 뜨는 창이라 판은 불투명 단색, 그림자는 번짐 없는 하드 섀도. */
+@keyframes lnBgIn{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes lnIn{ 0%{ opacity:0; transform:translateY(22px) scale(.92); } 62%{ opacity:1; transform:translateY(-3px) scale(1.012); } 100%{ opacity:1; transform:none; } }
+.ln-wrap{
+  position:fixed; inset:0; z-index:9300; padding:18px; display:flex; align-items:center; justify-content:center;
+  background:rgba(3,8,20,.82); animation:lnBgIn .18s ease both;
+}
+.ln-wrap .ln-box{
+  position:relative; width:min(420px, 94vw); max-height:min(86vh, 640px); display:flex; flex-direction:column; overflow:hidden;
+  border-radius:16px; background:#0c2552; border:1px solid rgba(255,255,255,.22); box-shadow:0 4px 0 rgba(2,8,22,.85);
+  animation:lnIn .3s cubic-bezier(.22,.9,.3,1) both;
+}
+.ln-wrap .ln-img{ flex:0 0 auto; height:clamp(110px, 30vw, 160px); background-color:#0b1b3a; background-size:cover; background-repeat:no-repeat; }
+.ln-wrap .ln-body{ flex:1 1 auto; min-height:0; overflow-y:auto; padding:14px 16px 4px; color:#eaf2ff; }
+.ln-wrap .ln-tag{ display:inline-block; font-size:11px; font-weight:900; letter-spacing:.04em; padding:3px 9px; border-radius:999px; background:#ff5a50; color:#fff; }
+.ln-wrap .ln-tag.notice{ background:#288cff; }
+.ln-wrap .ln-title{ margin:8px 0 8px; font-size:20px; font-weight:900; line-height:1.2; letter-spacing:-.02em; color:#fff; }
+.ln-wrap .ln-body p{ margin:0 0 8px; font-size:13.5px; line-height:1.55; color:#cfe0ff; }
+.ln-wrap .ln-ok{
+  flex:0 0 auto; margin:8px 16px 16px; min-height:44px; border:0; border-radius:12px; cursor:pointer;
+  background:#1787ff; color:#fff; font-size:15px; font-weight:900; box-shadow:0 3px 0 #0a4fb0;
+}
+.ln-wrap .ln-x{
+  position:absolute; right:8px; top:8px; width:36px; height:36px; border:0; border-radius:50%; cursor:pointer;
+  background:rgba(3,10,26,.72); color:#fff; font-size:20px; font-weight:900; line-height:1; display:grid; place-items:center;
+}
+@media (prefers-reduced-motion: reduce){ .ln-wrap, .ln-wrap .ln-box{ animation:none; } }
+
+/* ── ⑦ 카드의 선수명 — 한 단계 얇게 ──────────────────────────────────────────────────────────────────────
+   [사용자 지시 7차] "뽑기 도감 덱구성에서 전반적으로 카드의 선수명 폰트 굵기를 한단계 얇게 할 것."
+   키트 이름(.nm)은 900 이었다. 실린 글꼴(Noto Sans KR)은 400 · 700 · 900 세 굵기 — 한 단계 아래는 700(800 은 900 으로 그려진다). 검출기 gres_cards K9. */
+.card[data-cskin] > .nm{ font-weight:700; }

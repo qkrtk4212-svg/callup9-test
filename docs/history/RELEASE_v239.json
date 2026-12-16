@@ -1,0 +1,42 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v239",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "(이번 회차는 zip 을 만들지 않았다 — 요청 시 release_package.py --zip · maps/ 는 zip 에 넣지 않는다)",
+ "standalone": "callup-nine-merged.html",
+ "base": "v238",
+ "base_sha256": "c1b0c7e7822bf8d746df683b9e968d23b5701a097444e85d736fab76d3c0fba3",
+ "rules": {
+  "season": "분기(S1 = 2026 4분기) · 초기화 floor(승점×80÷100)",
+  "tiers": "아이언 0 · 브론즈 100 · 실버 250 · 골드 450 · 플래티넘 700 · 다이아몬드 1,000 · 챌린저 1,400+자격",
+  "delta": "승 +25 · 무 0 · 패 −10/−15/−20/−25/−25/−25(경기 시작 시 실제 승점 구간) · 최저 0",
+  "demotion": "진입점 − 25 미만이면 강등 · 재승급은 원래 진입점",
+  "challenger": "1,400점 · 시즌 30경기 · 최근 14일 · 정원(첫 시즌 30 · 이후 1% · 1~100) · 매일 04시 심사",
+  "matching": "±100(20명) → ±150 → ±200 · 0명이면 시작 불가",
+  "opponent_adjust": "표만 있고 꺼짐(경쟁전 도입 시)",
+  "first_tier_reward": "시즌·티어별 1회 — 금액 임시값(500/1,000/2,000/3,000/5,000/10,000 P)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v239.html",
+  "maps": "C:\\CALLUP9\\release\\maps\\1.0.0\\ (v238 과 같다 — 단독본과 같은 폴더에 둔다)",
+  "mobile_artifact": "https://claude.ai/artifact/1RGYRHVzKKqyyroviPt1m5 (v237 그대로 — 12/07 보류 지시)"
+ },
+ "gate": "27차 지시대로 관련 검사만 — QA_REPORT_v239 표.",
+ "scope": "사용자 지시(2026-12-07 30차): 티어 및 승점 운영(v238 기준)",
+ "built_with": "작업 트리 그대로(v238 + 30차)",
+ "user_instructions_2026_12_07_round30": [
+  "콜업나인 티어 및 승점 운영. v238을 기준으로 작업하여 v239작성. (운영 표 + 매칭 기준)"
+ ],
+ "standalone_bytes": 103859615,
+ "standalone_sha256": "57566e9f6ba8e96a9cdc3a0cfd82778b8260acc54b7b4f8d75cb4e75e5371f81",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214141592,
+  "manifests": {
+   "1.0.0": "a11bc329a0590e68639d818dbff2ece896ba1d61e5afb0606ca70a1900d1798d"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

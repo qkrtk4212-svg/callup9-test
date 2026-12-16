@@ -1,0 +1,91 @@
+/* 34-v222-kitmap.css — 생성 파일(tools/import_card_kit.py). 카드 키트 매핑: 등급 프레임 9 · 구단 아이콘 8(+그림 영역 계수) · 구단×등급 배경 72.
+   키트 v220-icons-v3-minimal-card. 손으로 고치지 말 것 — 키트를 다시 반입하면 스크립트가 다시 쓴다. 레이어 규칙은 33-v222-cards.css. */
+.card[data-cskin="catchballer"]{ --cd-frame:url("../assets/cards/kit/frame-catchballer.png"); }
+.card[data-cskin="neighborhood"]{ --cd-frame:url("../assets/cards/kit/frame-neighborhood.png"); }
+.card[data-cskin="amateur"]{ --cd-frame:url("../assets/cards/kit/frame-amateur.png"); }
+.card[data-cskin="former_pro"]{ --cd-frame:url("../assets/cards/kit/frame-former_pro.png"); }
+.card[data-cskin="trainee"]{ --cd-frame:url("../assets/cards/kit/frame-trainee.png"); }
+.card[data-cskin="futures"]{ --cd-frame:url("../assets/cards/kit/frame-futures.png"); }
+.card[data-cskin="first"]{ --cd-frame:url("../assets/cards/kit/frame-first.png"); }
+.card[data-cskin="allstar"]{ --cd-frame:url("../assets/cards/kit/frame-allstar.png"); }
+.card[data-cskin="legend"]{ --cd-frame:url("../assets/cards/kit/frame-legend.png"); }
+.card[data-cteam="team_wangjo"]{ --cd-logo:url("../assets/cards/kit/logo-team_wangjo.webp"); --lg-w:1.000000; --lg-h:0.651934; --lg-bw:1.154696; --lg-bh:1.154696; --lg-x:-0.077348; --lg-y:-0.258748; }
+.card[data-cteam="team_nakyeop"]{ --cd-logo:url("../assets/cards/kit/logo-team_nakyeop.webp"); --lg-w:0.992417; --lg-h:1.000000; --lg-bw:1.188626; --lg-bh:1.188626; --lg-x:-0.098578; --lg-y:-0.094787; }
+.card[data-cteam="team_jeonmu"]{ --cd-logo:url("../assets/cards/kit/logo-team_jeonmu.webp"); --lg-w:1.000000; --lg-h:0.846361; --lg-bw:1.126685; --lg-bh:1.126685; --lg-x:-0.064690; --lg-y:-0.164420; }
+.card[data-cteam="team_jegu"]{ --cd-logo:url("../assets/cards/kit/logo-team_jegu.webp"); --lg-w:1.000000; --lg-h:0.745205; --lg-bw:1.230137; --lg-bh:1.065753; --lg-x:-0.127854; --lg-y:-0.165297; }
+.card[data-cteam="team_geopo"]{ --cd-logo:url("../assets/cards/kit/logo-team_geopo.webp"); --lg-w:1.000000; --lg-h:0.700457; --lg-bw:1.145205; --lg-bh:1.145205; --lg-x:-0.073059; --lg-y:-0.222831; }
+.card[data-cteam="team_saebyeok"]{ --cd-logo:url("../assets/cards/kit/logo-team_saebyeok.webp"); --lg-w:0.830462; --lg-h:1.000000; --lg-bw:1.136899; --lg-bh:1.136899; --lg-x:-0.190390; --lg-y:-0.081596; }
+.card[data-cteam="team_yadeokri"]{ --cd-logo:url("../assets/cards/kit/logo-team_yadeokri.webp"); --lg-w:1.000000; --lg-h:0.931545; --lg-bw:1.160037; --lg-bh:1.160037; --lg-x:-0.085106; --lg-y:-0.135060; }
+.card[data-cteam="team_boyak"]{ --cd-logo:url("../assets/cards/kit/logo-team_boyak.webp"); --lg-w:1.000000; --lg-h:0.749343; --lg-bw:1.099036; --lg-bh:1.099036; --lg-x:-0.064855; --lg-y:-0.197195; }
+.card[data-cteam="team_wangjo"][data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-catchballer.webp"); }
+.card[data-cteam="team_wangjo"][data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-neighborhood.webp"); }
+.card[data-cteam="team_wangjo"][data-cskin="amateur"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-amateur.webp"); }
+.card[data-cteam="team_wangjo"][data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-former_pro.webp"); }
+.card[data-cteam="team_wangjo"][data-cskin="trainee"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-trainee.webp"); }
+.card[data-cteam="team_wangjo"][data-cskin="futures"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-futures.webp"); }
+.card[data-cteam="team_wangjo"][data-cskin="first"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-first.webp"); }
+.card[data-cteam="team_wangjo"][data-cskin="allstar"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-allstar.webp"); }
+.card[data-cteam="team_wangjo"][data-cskin="legend"]{ --cd-bg:url("../assets/cards/kit/bg-team_wangjo-legend.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-catchballer.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-neighborhood.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="amateur"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-amateur.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-former_pro.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="trainee"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-trainee.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="futures"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-futures.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="first"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-first.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="allstar"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-allstar.webp"); }
+.card[data-cteam="team_nakyeop"][data-cskin="legend"]{ --cd-bg:url("../assets/cards/kit/bg-team_nakyeop-legend.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-catchballer.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-neighborhood.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="amateur"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-amateur.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-former_pro.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="trainee"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-trainee.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="futures"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-futures.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="first"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-first.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="allstar"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-allstar.webp"); }
+.card[data-cteam="team_jeonmu"][data-cskin="legend"]{ --cd-bg:url("../assets/cards/kit/bg-team_jeonmu-legend.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-catchballer.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-neighborhood.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="amateur"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-amateur.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-former_pro.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="trainee"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-trainee.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="futures"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-futures.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="first"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-first.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="allstar"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-allstar.webp"); }
+.card[data-cteam="team_jegu"][data-cskin="legend"]{ --cd-bg:url("../assets/cards/kit/bg-team_jegu-legend.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-catchballer.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-neighborhood.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="amateur"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-amateur.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-former_pro.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="trainee"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-trainee.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="futures"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-futures.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="first"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-first.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="allstar"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-allstar.webp"); }
+.card[data-cteam="team_geopo"][data-cskin="legend"]{ --cd-bg:url("../assets/cards/kit/bg-team_geopo-legend.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-catchballer.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-neighborhood.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="amateur"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-amateur.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-former_pro.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="trainee"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-trainee.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="futures"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-futures.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="first"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-first.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="allstar"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-allstar.webp"); }
+.card[data-cteam="team_saebyeok"][data-cskin="legend"]{ --cd-bg:url("../assets/cards/kit/bg-team_saebyeok-legend.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-catchballer.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-neighborhood.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="amateur"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-amateur.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-former_pro.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="trainee"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-trainee.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="futures"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-futures.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="first"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-first.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="allstar"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-allstar.webp"); }
+.card[data-cteam="team_yadeokri"][data-cskin="legend"]{ --cd-bg:url("../assets/cards/kit/bg-team_yadeokri-legend.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-catchballer.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-neighborhood.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="amateur"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-amateur.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-former_pro.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="trainee"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-trainee.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="futures"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-futures.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="first"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-first.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="allstar"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-allstar.webp"); }
+.card[data-cteam="team_boyak"][data-cskin="legend"]{ --cd-bg:url("../assets/cards/kit/bg-team_boyak-legend.webp"); }

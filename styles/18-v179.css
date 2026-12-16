@@ -1,0 +1,144 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   18-v179.css — 효과 패널 교차 전환 · 세트 발동 강조 · 리더보드 전환 연출
+   ★ 캐스케이드 마지막(17-v177.css 다음)
+   ★ 전 항목 prefers-reduced-motion 에서 정지(마지막 절)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ════════════ 1. 칩줄 ↔ 전체 목록 교차 전환 ════════════
+   [전체] 를 누르면 칩줄이 접히며 상세가 펼쳐지고, 닫으면 역순으로 돌아온다.
+   ★ 순서는 transition-delay 로 만든다.
+       열 때  : 칩 먼저 접힘(0s) → 상세 펼침(.14s 지연)
+       닫을 때: 상세 먼저 접힘(0s) → 칩 펼침(.14s 지연)
+     동시에 움직이면 두 높이 변화가 겹쳐 화면이 출렁인다.
+   ★ [전체] 버튼은 .fx-line 직속이라 칩줄이 접혀도 남는다.
+     칩줄 안에 두면 접힐 때 함께 사라져 다시 닫을 방법이 없어진다. */
+/* v180 속도 재조정 — v179 는 지연 .14s + 길이 .26s 로 **반응이 느리다**는 지적을 받았다.
+   지연 .05s / 길이 .2s 로 줄인다. 순서는 유지하되 '기다린다'는 느낌이 사라진다. */
+#s-deck .fx-line{ display:block; margin-top:6px; }
+#s-deck .fx-chips-w{
+  display:grid; grid-template-rows:1fr; opacity:1;
+  transition:grid-template-rows .2s cubic-bezier(.22,.9,.3,1) .05s,
+             opacity .14s ease .05s;
+}
+#s-deck .fx-line.all .fx-chips-w{
+  grid-template-rows:0fr; opacity:0;
+  transition:grid-template-rows .2s cubic-bezier(.22,.9,.3,1) 0s,
+             opacity .12s ease 0s;
+}
+#s-deck .fx-chips{
+  min-height:0; overflow:hidden;
+  display:flex; gap:6px; flex-wrap:wrap; align-items:center;
+}
+/* v180 칩 재등장 — 높이만 펴지면 '뭉개졌다 펴지는' 느낌이라 어색했다.
+   칩 하나하나가 살짝 아래에서 올라오며 차례로 나타나게 한다(스태거). */
+#s-deck .fx-line:not(.all) .fx-chips > .fx-chip{
+  animation:v180ChipIn .22s cubic-bezier(.22,.9,.3,1) both;
+}
+#s-deck .fx-line:not(.all) .fx-chips > .fx-chip:nth-child(1){ animation-delay:.05s; }
+#s-deck .fx-line:not(.all) .fx-chips > .fx-chip:nth-child(2){ animation-delay:.09s; }
+#s-deck .fx-line:not(.all) .fx-chips > .fx-chip:nth-child(3){ animation-delay:.13s; }
+#s-deck .fx-line:not(.all) .fx-chips > .fx-chip:nth-child(n+4){ animation-delay:.17s; }
+@keyframes v180ChipIn{
+  from{ opacity:0; transform:translateY(6px); }
+  to  { opacity:1; transform:none; }
+}
+
+/* ① [전체] 버튼 — 수치줄과 같은 행 오른쪽에 고정 */
+#s-deck .fx-top{ display:flex; align-items:stretch; gap:6px; }
+#s-deck .fx-top .fx-strip{ flex:1 1 auto; min-width:0; }
+#s-deck .fx-top .fx-all{ flex:0 0 auto; align-self:stretch; }
+
+/* 상세 — 칩과 반대 순서 */
+#s-deck .fx-wrap{
+  transition:grid-template-rows .2s cubic-bezier(.22,.9,.3,1) 0s,
+             opacity .14s ease 0s,
+             margin-top .2s cubic-bezier(.22,.9,.3,1) 0s;
+}
+#s-deck .fx-wrap.open{
+  transition:grid-template-rows .2s cubic-bezier(.22,.9,.3,1) .05s,
+             opacity .16s ease .05s,
+             margin-top .2s cubic-bezier(.22,.9,.3,1) .05s;
+}
+
+/* ⑦ AD 칸 등장/퇴장 — 유저캐가 덱에 들어오고 나갈 때 */
+#s-deck .fx-adw{
+  display:grid; grid-template-rows:0fr; opacity:0; margin-top:0;
+  transition:grid-template-rows .24s cubic-bezier(.22,.9,.3,1),
+             opacity .18s ease, margin-top .24s cubic-bezier(.22,.9,.3,1);
+}
+#s-deck .fx-adw.on{ grid-template-rows:1fr; opacity:1; margin-top:6px; }
+#s-deck .fx-adi{ min-height:0; overflow:hidden; }
+#s-deck .fx-adw .tset-i{ margin-bottom:0; }
+
+/* ════════════ 2. 세트 발동 순간 강조 ════════════
+   새로 3세트/5세트가 켜진 항목만 한 번 반짝인다(매 렌더가 아니라 '넘어간 순간'). */
+/* ⚠ scale() 로 키우면 좁은 화면에서 칩이 **부모 밖으로 넘친다**
+   (m360 실측 4px 초과 → layout 검증 결함). box-shadow 는 레이아웃 박스에 잡히지 않으므로
+   확산 링 + 밝기만으로 '터지는' 느낌을 만든다. 크기는 건드리지 않는다. */
+#s-deck .fx-chip.just{ animation:v179ChipPop .72s cubic-bezier(.22,.9,.3,1) 1; }
+@keyframes v179ChipPop{
+  0%   { box-shadow:0 0 0 0 var(--tc,#22c55e); filter:brightness(1);    }
+  30%  { box-shadow:0 0 0 7px rgba(255,255,255,0); filter:brightness(1.5); }
+  60%  { box-shadow:0 0 0 3px rgba(255,255,255,0); filter:brightness(1.15); }
+  100% { box-shadow:0 0 0 0 rgba(255,255,255,0);  filter:brightness(1);   }
+}
+#s-deck .tset.just{ animation:v179RowGlow .9s ease-out 1; }
+@keyframes v179RowGlow{
+  0%   { box-shadow:0 0 0 0 rgba(47,224,122,.75); }
+  60%  { box-shadow:0 0 0 7px rgba(47,224,122,0); }
+  100% { box-shadow:0 0 0 0 rgba(47,224,122,0); }
+}
+/* 발동한 세트 설명줄 — 왼쪽에서 초록빛이 훑고 지나간다 */
+#s-deck .tset-e.just{
+  position:relative; animation:v179LineOn .8s ease-out 1;
+}
+@keyframes v179LineOn{
+  0%   { color:#fff; text-shadow:0 0 10px rgba(47,224,122,.9);
+         background:linear-gradient(90deg, rgba(47,224,122,.30), transparent 60%); }
+  70%  { background:linear-gradient(90deg, rgba(47,224,122,.10), transparent 80%); }
+  100% { color:inherit; text-shadow:none; background:transparent; }
+}
+
+/* ════════════ 3. 리더보드 — 화면 진입 · 축 전환 · 목록 펼침 ════════════ */
+#s-leaderboard .lbd-wrap.lbd-in > *{
+  animation:v179WrapIn .34s cubic-bezier(.22,.9,.3,1) both;
+}
+#s-leaderboard .lbd-wrap.lbd-in > *:nth-child(2){ animation-delay:.07s; }
+@keyframes v179WrapIn{
+  from{ opacity:0; transform:translateY(10px); }
+  to  { opacity:1; transform:none; }
+}
+
+/* 목록 — 위에서부터 차례로 펼쳐진다.
+   ⚠ transform 기반으로만 만든다. height/margin 을 건드리면 '내 티어' 모드의
+     자동 스크롤 위치 계산이 흔들린다(v170 에서 rect 기반으로 고친 부분). */
+#s-leaderboard .lbd-body.lbd-enter .lbd-me,
+#s-leaderboard .lbd-body.lbd-enter .lbd-tools,
+#s-leaderboard .lbd-body.lbd-enter .lbd-club-h,
+#s-leaderboard .lbd-body.lbd-enter .lbd-picks{
+  animation:v179WrapIn .3s cubic-bezier(.22,.9,.3,1) both;
+}
+#s-leaderboard .lbd-body.lbd-enter .lbd-tools{ animation-delay:.05s; }
+#s-leaderboard .lbd-body.lbd-enter .lbd-row{
+  animation:v179RowIn .34s cubic-bezier(.22,.9,.3,1) both;
+  animation-delay:calc(var(--i, 0) * 28ms + 60ms);
+}
+@keyframes v179RowIn{
+  from{ opacity:0; transform:translateY(12px) scale(.985); }
+  to  { opacity:1; transform:none; }
+}
+/* 세그먼트 탭 — 선택 이동 시 살짝 눌림 */
+#s-leaderboard .lbd-seg button{ transition:background .18s, color .18s, transform .14s; }
+#s-leaderboard .lbd-seg button:active{ transform:scale(.94); }
+
+@media (prefers-reduced-motion: reduce){
+  #s-deck .fx-chips-w, #s-deck .fx-wrap, #s-deck .fx-adw{ transition:none !important; }
+  #s-deck .fx-line:not(.all) .fx-chips > .fx-chip{ animation:none !important; }
+  #s-deck .fx-chip.just, #s-deck .tset.just, #s-deck .tset-e.just,
+  #s-leaderboard .lbd-wrap.lbd-in > *,
+  #s-leaderboard .lbd-body.lbd-enter .lbd-row,
+  #s-leaderboard .lbd-body.lbd-enter .lbd-me,
+  #s-leaderboard .lbd-body.lbd-enter .lbd-tools,
+  #s-leaderboard .lbd-body.lbd-enter .lbd-club-h,
+  #s-leaderboard .lbd-body.lbd-enter .lbd-picks{ animation:none !important; }
+}

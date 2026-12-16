@@ -1,0 +1,10 @@
+{
+  "version": "v247",
+  "base": "v246",
+  "summary": "선수 통합팩 V8.5 캐릭터 교체(tools/bake_v8_pack.py) · 옛 팩 legacy/v246-character-pack 보존 · 검사 최소",
+  "docs": [
+    "CHANGELOG_v247.md",
+    "QA_REPORT_v247.md"
+  ],
+  "previous": "v246"
+}

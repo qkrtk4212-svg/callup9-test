@@ -1,0 +1,32 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v226",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v226.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v225",
+ "scope": "사용자 지시 3건(2026-10-14 16차) + 2건(17차): PC 덱은 보유 카드 안에서만 스크롤 · 폰 저장 버튼 재디자인(저장/저장됨) · 폰 가로 목록(누르기·끌어 놓기 교체) · 가로 목록의 정렬·구단 선택 · 이름 가로 한 줄",
+ "measured": {
+  "덱 두 열": "1248×841 보드 414.5×518 · 페이지 넘침 0 · 보유 카드 그리드 안쪽 스크롤 367px / 1366×660 보드 320(하한) · 페이지 넘침 47(관중석) · 목록 아래 576 ≤ 내비 584 / 710×800 395 · 넘침 ≤ 1 / 1920×1080 460 · 넘침 0 — 세트 효과·목록 이음매 0(모든 창)",
+  "폰 저장 버튼": "30px · 남색 rgba(10,28,66,.94) · 1px 테두리 · 금색 체크 17px — 저장됨(차분) / 저장(금색 테두리 + 빛)",
+  "가로 목록": "360×800: 보드 아래 8px · 340×151 · 머리 줄 28px(제목 · 정렬 · 구단 · ✕ — 320px 폰에서도 한 줄) · 카드 64×80 · 이름 11px 한 줄(카드 아래)",
+  "병합본": "60,952,836 B (v225 60,918,694)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v226.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본, iframe → callup-nine-v226.html)"
+ },
+ "gate": "59개 스크립트 호출(게이트 체인 전 단계) · 실패 0 · **GATE_EXIT=0** — v226 2026-10-14 18:51:43 시작 · 52분 57초(재실행 — 1차 18:36 는 F18 간헐로 멈춤, 아래 '게이트가 잡은 것' 5). play feel 22 PASS/0 FAIL/4 SKIP · menu_hero 414항목 · gres_cards 198항목 · 로그 scratch gate226b.log.",
+ "user_instructions_2026_10_14_round16": [
+  "PC덱구성에서 보유카드 스크롤 시 전체페이지가 스크롤되는 오류 발생. 보유카드 안에서만 스크롤 될 수 있도록.",
+  "모바일에서 필드 내 저장버튼이 너무 안 어울림. 재디자인 진행.",
+  "모바일 가로 목록 + 터치·드래그 교체 한 번 적용해볼 것."
+ ],
+ "user_instructions_2026_10_14_round17": [
+  "가로 스크롤 시, 정렬기준 및 팀별 선택이 가능하되 지나치게 많은 공간을 차지하도록 하지는 말 것",
+  "선수 이름은 세로쓰기가 아니라 가로로 표시."
+ ],
+ "standalone_bytes": 60952836,
+ "standalone_sha256": "267f1a13384f987d853bf53c9e688a86474f913f4260c67161b27b90ce172e77"
+}

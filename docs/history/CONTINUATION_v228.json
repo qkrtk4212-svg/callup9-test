@@ -1,0 +1,1638 @@
+{
+ "schema": "callup9.handoff/1",
+ "version": "v228",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "base": "v227",
+ "headline": "뜬공 다이빙 포구(공을 향한 런지 · 간격 0 m) · 대전 준비 화면(에셋팩 고화질본 · 사선 대치 · 겹친 라인업) · PC 덱 오른쪽 열 전체 스크롤 · 대전권 잔량 3px",
+ "entry_points": {
+  "handoff": "AGENT_HANDOFF.md",
+  "changelog": "CHANGELOG_v228.md",
+  "development": "game.html",
+  "standalone": "callup-nine-merged.html",
+  "qa_report": "QA_REPORT_v228.md",
+  "embed_preview": "embed/mlbpark-preview.html",
+  "mailbox": "docs/MAILBOX.md",
+  "season": "docs/SEASON.md",
+  "card_assets": "docs/CARD_ASSETS.md",
+  "backlog": "deferred_findings 참조",
+  "working_tree": "C:\\CALLUP9\\workspace",
+  "release_dir": "C:\\CALLUP9\\release",
+  "portraits": "docs/CARD_ASSETS.md §6 · src/01-portraits.js",
+  "card_kit": "docs/CARD_ASSETS.md §7 · tools/import_card_kit.py · styles/33-v222-cards.css · styles/34-v222-kitmap.css(생성)",
+  "menu_hero": "styles/37-v224.css ③ · 35-v223.css ① · game.html(.mh role=group aria-label — 제목 없음) · verify/menu_hero.py H0~H6",
+  "lineup_board": "styles/38-v225.css ①~⑥ ⑧(두 열 — 보유 카드 안쪽 스크롤) ⑪(폰 저장 버튼) ⑫(가로 목록) + 37-v224.css ①② + 35-v223.css ② · src/03-ui.js updateDeckSlots · removeFromDeck · deckFitBoard(--df-top · --fx-h) · deckSaveState · deckTray* · verify/menu_hero.py B1~B23",
+  "user_status": "styles/38-v225.css ⑦(로비 + 메뉴 한 벌 — 선택자는 #s-lobby.scr …) · 37-v224.css ④ · 35-v223.css ⑤(자리) · 36-v223-userstatus.css(자동 생성) · src/03-ui.js usSync · verify/menu_hero.py U1~U13 · verify_v171",
+  "userchar_art": "assets/userchar · src/01-portraits.js ucRole · docs/CARD_ASSETS.md §8",
+  "lobby_notice": "styles/37-v224.css ⑤⑥ · src/03-ui.js startLobbyEvents · lbEvTap · openLbNotice · LB_NOTICE_MAIL(본문 = src/14-mailbox.js MAIL_FEED) · verify/menu_hero.py A1~A8",
+  "card_name_weight": "styles/37-v224.css ⑦(.card[data-cskin] > .nm 700) · verify/gres_cards.py K9",
+  "leaderboard_back": "src/02-state.js LBD_BACK_OK · _lbdFrom · lbdBack · goScreen · game.html #s-leaderboard .back-b · verify/menu_hero.py L1 · R1 · A9",
+  "collection_grid": "styles/38-v225.css ⑩ + 32-v221.css ②(2열) + 29-v217-cards.css ④ · verify/gres_cards.py G5 · G6 · G12 · G13",
+  "deck_tray": "game.html #deck-tray(.df-tray-h · .df-tray-ctl · #deck-tray-list) · styles/38-v225.css ⑫ · src/03-ui.js deckTrayOpen/Close/Render/Controls · deckRevealTray · deckTrayTap/Drop · deckCardFits · deckTrayInput(포인터) · verify/menu_hero.py B7 · B22",
+  "deck_save_state": "src/03-ui.js deckSig · deckMarkSaved · deckSaveState · src/02-state.js saveGame(끝에서 deckMarkSaved) · styles/38-v225.css ⑧ ⑪ · verify/menu_hero.py B8 · B23",
+  "throw_rules": "src/06-render.js overThrowTarget · errorFielderPool · relayCutId · animateDoublePlay(_dpX) · animateFlyOut(_tx) · verify/verify_v227.py ③",
+  "batter_box": "src/06-render.js boxXY(BOX_OUT_U) · verify/verify_v227.py ②",
+  "error_float_size": "src/06-render.js FLOAT_SCALE · verify/verify_v227.py ①",
+  "lobby_shadow": "styles/39-v227.css ① · verify/menu_hero.py U13 · A1 · A10 · verify/menu_layout.py K3",
+  "faceoff": "src/15-faceoff.js (PORTRAITS_HQ · FO_SLOTS · renderFaceoff · faceoffStart) · styles/40-v228.css ② · verify/verify_v228.py",
+  "dive_catch": "src/06-render.js lungeIntoDive(a._diveAim) · actAtAim · _groundLunge · animateFlyOut _dv · verify/dive_catch_probe.py",
+  "deck_side_scroll": "game.html .deck-side · styles/38-v225.css ⑧ · verify/menu_hero.py B20",
+  "ticket_padding": "styles/40-v228.css ① · verify/menu_hero.py U14"
+ },
+ "user_instructions_2026_10_06": [
+  {
+   "n": 1,
+   "text": "첨부 파일을 메인 키비주얼로 — 배경+캐릭터 합본, 캐릭터 라이브 애니메이션",
+   "fix": "#lb-kv 합본 레이어(1672:941 프레임 안에 배경·타자·콘페티). 타자 위치는 템플릿 매칭 실측(left 3.04% top 10.42% width 39.59%). 프레임 배치는 LB.placeKeyVisual()(영역 실측 → --kv-*). lbIdlePlayer 유지",
+   "where": "game.html #lb-kv · styles/26-v217-lobby.css · src/03-ui.js placeKeyVisual",
+   "verifier": "menu_layout L5(프레임 위치)·대조 18"
+  },
+  {
+   "n": 2,
+   "text": "반투명 레이어 제거 · 콘페티를 배경에 맞게",
+   "measured": "레이어의 정체 = .lb-hero-sun(mix-blend screen, .lb-main 에 잘린 사각형) + 퀵아이콘 유리 박스",
+   "fix": "둘 다 제거. 어두운 셰이드는 영역 아래에서만. 콘페티 2층·바람 오른쪽·팔랑임·프레임 비례",
+   "where": "styles/26-v217-lobby.css · src/03-ui.js startHeroAmbient",
+   "verifier": "K3(blend 0·sun 0)·K4(≥24 조각 애니메이션)·대조 21/24"
+  },
+  {
+   "n": 3,
+   "text": "히어로/게임시작 이동 제거 · 버튼 오버/클릭 모션 전반",
+   "fix": "TILT 전부 제거. 27-v217-motion.css 토큰(전역 누름 (0,4,1) 재정의, (hover:hover) 오버, 포커스 링, 네비 아이콘 팝). CTA 숨쉬기를 img 로 옮겨 transform 합성",
+   "where": "src/03-ui.js · src/02-state.js goScreen · styles/27-v217-motion.css · styles/26-v217-lobby.css"
+  },
+  {
+   "n": 4,
+   "text": "게임시작 버튼 가로 세로 2배",
+   "fix": ".lb-cta{width:min(100%,640px)} (320→640, 폰 전폭)",
+   "measured": "710: 326×83 → 640×163",
+   "verifier": "K1·대조 20"
+  },
+  {
+   "n": 5,
+   "text": "카드뽑기~리더보드 버튼 제거",
+   "fix": ".lb-grid 마크업·규칙 제거. placeWeekly orderKids 목록 갱신",
+   "verifier": "M8→배너, L3→퀵아이콘, v170 ⑥→퀵아이콘"
+  },
+  {
+   "n": 6,
+   "text": "퀵아이콘 카드뽑기·우편함·리더보드(박스 없이 60px) + 우편함 데이터 구조",
+   "fix": "ul.lb-quick 3종 data-go, 우편함 배지. src/14-mailbox.js(MailItem 모델·MAIL_FEED·G.mail·Api.fetchMail/claimMail·#s-mail)",
+   "where": "game.html · styles/26 · src/14-mailbox.js · api.js · docs/MAILBOX.md · docs/SERVER_CONTRACT.md §5",
+   "verifier": "L3·Q1·mail_season M1~M5"
+  },
+  {
+   "n": 7,
+   "text": "공지 배너 100px",
+   "fix": "--lb-ev-h:100px, 제목 확대, BETA 배지 아이콘(2번 슬라이드)",
+   "verifier": "E4 98~102·대조 25"
+  },
+  {
+   "n": 8,
+   "text": "미션 현황 모바일 현재 미션만 / PC 좌 현재미션·우 출루상황 · 정렬",
+   "fix": "단일 열 한 줄 가운데 정렬(66~82px) · 와이드 \"h h\" \"side route\" \"chips chips\"",
+   "verifier": "K5·K6·대조 22/23"
+  },
+  {
+   "n": 9,
+   "text": "시즌 보상 — 3개월 시즌 업적",
+   "fix": "src/13-season.js S1(2026-10-01~12-31) 19종, G.season, 집계 훅, [시즌] 탭, Api.claimSeason",
+   "where": "src/13-season.js · api.js · docs/SEASON.md",
+   "verifier": "mail_season S1~S4"
+  },
+  {
+   "n": 10,
+   "text": "도감 구단 엠블럼 30% 증대",
+   "fix": ".tcard-em 102→133 · .ti-crest 124→161(288px 원본, DPR2 업스케일 12% 문서화)",
+   "where": "styles/10-v102-final.css · src/03-ui.js"
+  },
+  {
+   "n": 11,
+   "text": "도감 3열 우선 · 2열이면 가운데 · 화면 크기 가변",
+   "fix": ":is(#s-col .col-grid, #s-gres .gres-grid) 공통 트랙 clamp(104px,(100%−2gap)/3,130px) + justify-content:center + 카드 width:100%",
+   "verifier": "gres_cards G1~G7·대조 1/2"
+  },
+  {
+   "n": 12,
+   "text": "카드를 첨부 에셋으로 · 육성선수 svg 생성",
+   "fix": "assets/cards 9등급(원본 4 + 팔레트 치환 5), cardHTML .cd-bg/.cd-frame 자식 레이어, cardBodyStyle 커스텀 속성",
+   "where": "assets/cards · styles/29-v217-cards.css · src/01-data.js TIER_ASSET · src/03-ui.js cardHTML · docs/CARD_ASSETS.md"
+  }
+ ],
+ "findings": [
+  {
+   "id": "g1",
+   "title": "구현 에이전트가 사용량 한도로 중단 — 디스크의 부분 작업을 스모크로 점검한 뒤 '이어서' 재개(처음부터 다시 하지 않음)",
+   "state": "fixed"
+  },
+  {
+   "id": "g2",
+   "title": "menu_layout 평시 L5 — ① 로비 진입 애니메이션(scrIn2 scale .996) 중 잰 프레임이 0.4% 작아 710 cover 가 708 로 ② 1874/1920 에서 cover 강제 시 타자 960px → 규칙을 채움∨cover(≤채움×1.25)+블러 백드롭으로, 340ms 뒤 재배치",
+   "state": "fixed"
+  },
+  {
+   "id": "g3",
+   "title": "블러 백드롭 img 가 02-main `#s-lobby img{max-width:100%}` 에 잘려 우측 13px 가 비었다(L5 실측) → max-width:none",
+   "state": "fixed"
+  },
+  {
+   "id": "g4",
+   "title": "710×800 에서 3번째 퀵아이콘 클릭이 '게임 시작' 그림(음수 마진으로 70px 위로 삐져나온 img)에 가로채임(Q1) → img pointer-events:none + 아이콘 열 축소(72px)",
+   "state": "fixed"
+  },
+  {
+   "id": "g5",
+   "title": "[검토] doTraining 이 saveGame() 뒤에 시즌 집계·스탯·재료 소모 → markSave 추가",
+   "state": "fixed"
+  },
+  {
+   "id": "g6",
+   "title": "[검토] 주석 속 `assets/cards/` 리터럴을 merge.py 가 인라인 대상으로 오인(빌드 실패) → 문구 변경, 빌드 leftover 0 확인",
+   "state": "fixed"
+  },
+  {
+   "id": "g7",
+   "title": "[검토] 우편 id 문자 미검증(인라인 onclick 깨짐)·보상 모달 innerHTML 비이스케이프·첨부 있는 비선물 우편 수령 불가 → 검증·이스케이프·hasGift=첨부 유무",
+   "state": "fixed"
+  },
+  {
+   "id": "g8",
+   "title": "[검토] menu_layout L5 의 '발 버튼 앞 ∨ 영역 아래 35%' 는 뒤 조건이 늘 참(죽은 검사) → AND(발 버튼 바닥 위 ∧ 이음새 버튼 범위 안)",
+   "state": "fixed"
+  },
+  {
+   "id": "g9",
+   "title": "[검토] 마스터 패널의 죽은 패럴랙스 진단(umTiltRefresh/umTiltForce, 'tiltStatus() 없음' 메시지) 제거",
+   "state": "fixed"
+  },
+  {
+   "id": "g10",
+   "title": "[에이전트 C] 엠블럼 161px 가 구단 모달 13자 구단명을 잘라 세로 머리글 분기 420→479px·가로 배치 이름 15px / 가챠 'n' 배지가 구단 캡슐 첫 글자를 덮던 것(v168 잠복) → 스킨 카드에서 캡슐을 배지 아래로",
+   "state": "fixed"
+  },
+  {
+   "id": "g11",
+   "title": "[에이전트 M] 두 번째 수령에서 ALREADY_CLAIMED 가 오면 버튼이 다시 살아나던 결함 / 검증기 S5 가 진입 애니메이션 중 44×.996 을 재던 측정 결함",
+   "state": "fixed"
+  },
+  {
+   "id": "g12",
+   "title": "verify_layout [m360] 게임 시작 img 숨쉬기(scale 1.025)가 버튼 상자를 3.1px 넘음 → 버튼 aspect-ratio 700/178.4 고정 + img absolute(top −42.8%)",
+   "state": "fixed"
+  },
+  {
+   "id": "g13",
+   "title": "verify_v167 [pc] 2열 와이드에서 .lb-route.sm 배지(9px)와 현재 미션 배지(10px) 규격 불일치 → :has(.lb-route.sm) 으로 동일 규격",
+   "state": "fixed"
+  },
+  {
+   "id": "g14",
+   "title": "v217e — 그러데이션/블러 백드롭 전면 제거, 합본 키비주얼 true cover(네비 위까지). 측정을 offset*(변환 무관)로 바꿔 진입 애니메이션 중 cover 부족 해소",
+   "state": "fixed"
+  },
+  {
+   "id": "g15",
+   "title": "320×568: 로비 세로 60px 넘침(미션 카드가 네비 뒤) → 비주얼 영역 하한 clamp(110,24vh,200)·높이<600 배너 80px. 이어서 퀵아이콘 열이 '게임 시작'·배너 위로 흘러내려 셋째 아이콘 클릭이 경기 시작으로 → fitQuick(44~72px, 안 되면 가로 한 줄). 미션 이름 '대…' 잘림 → 320 에서 배지 접음",
+   "state": "fixed"
+  },
+  {
+   "id": "g16",
+   "title": "[검토] 그림 위로 번지는 부드러운 그림자(HUD·네비·배너·미션 카드·CTA·퀵아이콘)와 반투명 판(HUD 80%·미션 90%·네비 97%+blur)이 그러데이션 띠로 읽힘 → 로비는 불투명 단색 + 번짐 0 하드 섀도. K3 가 센다(대조 32·33)",
+   "state": "fixed"
+  },
+  {
+   "id": "g17",
+   "title": "[검토] 홈인 보상 오버레이(.lb-home-ov)의 방사형 그러데이션 + blur(3px) → 단색 반투명. verify_v167 재조준",
+   "state": "fixed"
+  },
+  {
+   "id": "g18",
+   "title": "[검토] KV.HEAD 0.132 는 배트 끝 — 헬멧 0.256·턱 0.452 로 교정, y 규칙을 얼굴 가운데 맞춤으로(짧고 넓은 창에서 턱이 버튼 밑으로 들어가던 것)",
+   "state": "fixed"
+  },
+  {
+   "id": "g19",
+   "title": "[검토] 퀵아이콘 예산이 '게임 시작' 상자 14px 걸침을 써서 360×640·375×667 에서 셋째 라벨 클릭이 경기 시작 → hh−14",
+   "state": "fixed"
+  },
+  {
+   "id": "g20",
+   "title": "[검토] 짧은 와이드 창(1366×660·1280×540)에서 배너가 네비 뒤로(왼쪽 열 549px > 500px) — v217 1차 납품부터 잠복 → 하한 clamp·버튼 78vh. L1w·대조 34",
+   "state": "fixed"
+  },
+  {
+   "id": "g21",
+   "title": "[검토] 콘페티 56% 가 화면 밖(프레임 기준 배치) → 보이는 영역 기준 · 리사이즈 즉시 재배치",
+   "state": "fixed"
+  },
+  {
+   "id": "g22",
+   "title": "[검토] 검출기: L5 한 ck 묶음(cover 절 미증명)·K3 범위·대조 13 부분문자열 충돌·작은 폰 미측정 → L5a/b/c 분리, 대조 30~34, 작은 폰 3종",
+   "state": "fixed"
+  },
+  {
+   "id": "g23",
+   "title": "[v218] 보상 수령 연출 '소박' 의 정체 — 단일 열 로비에서 playClaimFx 대상 #lb-stage 가 display:none(v215 압축 카드 이후 잠복). 보이는 조상으로 올리고 터짐 추가",
+   "state": "fixed"
+  },
+  {
+   "id": "g24",
+   "title": "[v218] 덱 카드 바깥 사각 영역 = 02-main .card 의 3px 3px 0 오프셋 그림자(스킨 프레임 바깥) → 스킨 카드는 box-shadow 없음",
+   "state": "fixed"
+  },
+  {
+   "id": "g25",
+   "title": "[v218] 새 합본(정사각)은 스프라이트를 그대로 얹은 그림이 아님 — 전체 템플릿 매칭 실패(SSD 2만). 헬멧+얼굴 크롭 매칭(.725)으로 배치",
+   "state": "fixed"
+  },
+  {
+   "id": "g26",
+   "title": "[v218] 정사각 세트는 세로 화면에서 턱이 버튼 밑으로(320×568·710×800) → 바닥 고정 + H 확대 규칙, 얼굴 띠 경계(topMin/topMax) 추가",
+   "state": "fixed"
+  },
+  {
+   "id": "g27",
+   "title": "[v218] `window.LB` 는 늘 undefined(`const LB`) — menu_layout(세트별 비율 폴백·WRAP710 render·대조 10)과 src/00-layout-width.js(호스트 폭 즉시 재렌더)가 조용히 비활성이었다 → typeof LB",
+   "state": "fixed"
+  },
+  {
+   "id": "g28",
+   "title": "[v219] 키비주얼 자동 랜드마크(모자/턱 색 마스크)가 세트마다 흔들렸다(턱이 모자 안에, 소매와 모자 병합) — 배치는 매칭, 기준점은 눈금 스프라이트에서 직접 읽는 방식으로 확정",
+   "state": "fixed"
+  },
+  {
+   "id": "g29",
+   "title": "[v219] 정사각 세트 중 머리가 그림 위쪽(투수 와인드업)·아래쪽(오렌지 B)에 치우친 것은 세로 화면에서 각각 '위 고정 확대'·'바닥 고정 확대(캡 1.8)'가 필요 — placeKeyVisual 에 둘 다",
+   "state": "fixed"
+  },
+  {
+   "id": "g30",
+   "title": "[v220] 폴더 이름 변경은 세션이 작업 폴더를 잠가 불가 — 세션을 폴더 밖으로 옮긴 뒤 다음 턴에 해야 한다",
+   "state": "open"
+  },
+  {
+   "id": "g31",
+   "title": "[v221] 카드 상세 팝업 ≤379px: 가로 배치용 flex-basis 150px 이 세로 배치에서 높이가 되어 카드가 눌리고 이름과 겹쳤다(v218 부터 잠복) → basis auto",
+   "state": "fixed"
+  },
+  {
+   "id": "g32",
+   "title": "[v221] 보상 연출의 링 2겹(.cb-ring)은 사용자가 \"도넛형 레이어 … 완성도가 떨어져\" → 안이 찬 후광·광선·별 + 박스 팝으로 교체",
+   "state": "fixed"
+  },
+  {
+   "id": "g33",
+   "title": "[v221 검토] 모바일 도감 2열 규칙이 auto-fill 이라 560~599px 호스트에서 176px 3열이 됐다 → repeat(2, var(--card-w)) 로 고정(580 뷰 추가)",
+   "state": "fixed"
+  },
+  {
+   "id": "g34",
+   "title": "[v221 검토] 포트레이트 파생본은 잉크 크롭이라 폭/높이가 .786~.875 로 제각각 — 폭 기준 높이 auto 면 카드마다 그림 높이가 달라 이름 줄이 어긋났다 → 상자 aspect-ratio 176/224 + contain·bottom(실측 6장 85.3×108.5 동일)",
+   "state": "fixed"
+  },
+  {
+   "id": "g35",
+   "title": "[v221 검토] kv_sets K7 이 변수(--pl-l)만 보고 렌더 위치는 안 봤다 → offsetLeft(px, ±1) 비교 추가 · 지시값 표 세트 존재(K7t) · 리사이즈로 600 경계 통과(K7r 19.08→16.08→19.08)",
+   "state": "fixed"
+  },
+  {
+   "id": "g36",
+   "title": "[v221 검토] 수령 연출 검사가 모바일(박스=패널)에서만 돌아 박스=아이콘이 동어반복이었다 → [pc] 박스=.lb-home-ic·--bs=아이콘 크기·링 0 검사 + 대조 box/ring · 오버레이 없으면 표본 0 실패",
+   "state": "fixed"
+  },
+  {
+   "id": "g37",
+   "title": "[v221 검토] 후광 핵(.98)이 팝 순간(180~400ms) 박스를 덮었다 → 핵 .7/.6 · 아이콘 없는 대상(행·패널)의 --bs 는 짧은 변 기준 ≤140 · 우편 행 overflow:hidden 이 팝을 자르던 것 → .ml-row.claim-fx overflow:visible · claimFxBox 후보 순회",
+   "state": "fixed"
+  },
+  {
+   "id": "g38",
+   "title": "[v221 검토] G6(320 가운데 정렬)이 repeat(2) 로 꽉 차 동어반복·대조 2 사망 → 폰 전 뷰(430/580 에 여유)로 확대 · 상세 팝업 지시에 검출기가 없었다 → G10(≤379 카드 상자 안·이름 아래) + 대조 7 · G9 덱 슬롯 유저캐는 덱 상태로 센다",
+   "state": "fixed"
+  },
+  {
+   "id": "g40",
+   "title": "[v222] 옛 카드 스킨(29-v217 SVG 프레임 border-image·구단 캡슐 글자·등급 배지)을 키트 레이어로 전면 교체 — 29/32 의 포트레이트 크기 규칙·프레임 SVG 선언은 제거",
+   "state": "fixed"
+  },
+  {
+   "id": "g41",
+   "title": "[v222] verify_v176 덱 자식 순서·verify_v168 ⑥·gres_cards G7/G9/G10/대조 3 이 옛 DOM 을 주장 → 재조준",
+   "state": "fixed"
+  },
+  {
+   "id": "g42",
+   "title": "[v222] 카드의 .card 는 02-main 의 투명 테두리 3px 을 갖는다 — 자식의 right/bottom 은 패딩 상자 기준이라 getBoundingClientRect(테두리 상자)로 재면 3px 더 크다. 검출기 KIT 는 패딩 상자(clientLeft/clientWidth) 기준으로 잰다",
+   "state": "fixed"
+  },
+  {
+   "id": "g43",
+   "title": "[v222 검토] 작은 카드(폭 ~100px)에서 6자 낱말 이름('브레이크타임')이 줄 중간에서 끊겼다 — 글자 식의 '57cqw' 근사가 여백·아이콘의 px 하한 때문에 실제 이름 상자(56.3cqw)보다 넓었다 → 상자 폭을 식에 그대로((100cqw − 2·여백 − 아이콘 − 5px) ÷ --nw). 검출기 K4(기대 글자 ±0.6 · 줄 수 ≤ 낱말 수) · K6(80종 × 폭 4종)",
+   "state": "fixed"
+  },
+  {
+   "id": "g44",
+   "title": "[v222 검토] 이름의 var() 위치 선언이 @supports 밖에 있어 cqw 를 모르는 브라우저에서 % 폴백이 아니라 unset 이 됐다 → @supports 안으로",
+   "state": "fixed"
+  },
+  {
+   "id": "g45",
+   "title": "[v222 검토] 게이트 안의 구형 검증기 5개(verify_v168·v170·v172·v173·v175)가 실패를 찍기만 하고 종료코드 0 으로 끝났다 — && 체인이 실패를 못 봤다(v168 이후 잠복). exit 추가, 다섯 개 모두 현재 통과(숨은 실패 없음)",
+   "state": "fixed"
+  },
+  {
+   "id": "g46",
+   "title": "[v222 검토] K2 는 아이콘 요소 상자만 재서 '그림이 보이는 위치'를 못 봤다 → K7: 8구단 아이콘을 캔버스로 읽어 알파 경계가 요소 상자를 채우는지(±1.2px) · 대조 14(--lg-x/y 0)",
+   "state": "fixed"
+  },
+  {
+   "id": "g47",
+   "title": "[v222 검토] 검출기 동어반복·모호 라벨: K4 '넘침 0' 은 overflow-wrap 때문에 못 깨짐 · 글자 하한은 작은 카드에서 키트 기본(10px)을 통과 · G2(.em 글자)는 0px==0px · expects('G1')·('H3') 가 다른 검사 라벨과 겹침 · 건너뜀 라벨이 검사 토큰을 달고 있어 표본 0 이 '발화'가 됨 → 전부 재조준(G2 퇴역)",
+   "state": "fixed"
+  },
+  {
+   "id": "g48",
+   "title": "[v222 검토] 상세 팝업의 유저캐 도트 스프라이트가 팝업 셀렉터에 밀려 100% 로 늘어나 뭉개졌다 · 와이드에서 포트레이트 없는 카드의 글자 폴백('⭐')이 드러날 수 있었다 · 단일 뽑기 결과 카드가 낮은 화면에서 높이만 줄 수 있었다 · 덱 구장에서 슬롯이 왼쪽으로 쏠렸다(≤480px 5열 그리드) → 각각 수정, 카드 폴백의 별 제거",
+   "state": "fixed"
+  },
+  {
+   "id": "g49",
+   "title": "[v222 검토] 납품본(단일 HTML)의 카드 키트·상단 비주얼을 보는 검출기가 없었다(모든 브라우저 검증기가 game.html) → merged_smoke M7a(72조합 실제 디코드)·M7b · 대조 3/4. 반입 스크립트가 세션 스크래치에만 있었다 → tools/import_card_kit.py",
+   "state": "fixed"
+  },
+  {
+   "id": "g50",
+   "title": "[v223] aspect-ratio + max-height 를 준 블록 상자는 높이 상한이 비율을 타고 **폭 상한**으로 옮겨진다(710 에서 상단 배경이 600px 로 줄었다 — flex 컨테이너는 stretch 라 괜찮고 블록 컨테이너 .col-m 만) → min-width:calc(100% + 20px)",
+   "state": "fixed"
+  },
+  {
+   "id": "g51",
+   "title": "[v223] verify_v175 ③ \"목록이 첫 화면에 일부 노출\"은 구장 전체를 보여 달라는 지시와 양립하지 않는다 → \"보드 바로 아래 인접(≤ 24px)\"으로 재조준(v175 의 원 요구는 인접)",
+   "state": "fixed"
+  },
+  {
+   "id": "g52",
+   "title": "[v223 검토] 상세 팝업 '카드 밖 아무 곳 = 닫힘': 카드를 두 번 연달아 누르면 둘째 클릭이 방금 뜬 팝업에 떨어져 열리자마자 닫혔다 → 열린 뒤 300ms 의 클릭은 무시",
+   "state": "fixed"
+  },
+  {
+   "id": "g53",
+   "title": "[v223 검토] 라인업 보드: 불펜 카드가 3루·1루 베이스를 덮고 내야수가 외야 잔디에 걸쳤다 → 불펜 11·89/61(베이스 바깥 파울 지역) · 내야수 30/38. 이름표(.dslot-n 170%)가 이웃 카드·보드 밖에 닿았다 → 130%(불펜·내야수 112%). 검출기 B3(불펜이 베이스를 안 덮는다)·B4(이름표 포함)",
+   "state": "fixed"
+  },
+  {
+   "id": "g54",
+   "title": "[v223 검토] 좌우 녹임이 data-bp 900 부터라 881~899px 화면에 딱딱한 옆 끝이 남았다 → 820(기록실 1040)부터",
+   "state": "fixed"
+  },
+  {
+   "id": "g55",
+   "title": "[v223 검토] 보드 칩은 포수·내야수·외야수·지명타자인데 확인 창과 보유 카드 제목은 '타자 N' 이었다 → deckSlotChip 으로 같은 이름. 도감 '수집 현황' 칩이 openCol 에서만 갱신돼 화면이 열린 동안 낡았다 → renderCol 에서 갱신",
+   "state": "fixed"
+  },
+  {
+   "id": "g56",
+   "title": "[v223 검토·게이트 전] 검출기: menu_hero B5 가 확인 창('제외')을 안 눌러 늘 실패 · menu_layout M4 가 상단 바 없는 화면 4곳에서 조용히 사라짐(28건) → M4n '상단 바 없음' 으로 명시 · A1 그림자 검사가 부분 문자열 · G9 가 유저캐 몫 허용치를 그대로 둠 · H5/B5/좌우 녹임/v175 ③ 인접에 대조 없음 → 대조 chip·noremove·sidefade·softshadow·nochev·gap · B6 · MERGED 5",
+   "state": "fixed"
+  },
+  {
+   "id": "g57",
+   "title": "[v223 검토] 덱: 구장 전체가 들어가면서 ⓐ 빈 칸을 눌러도 바뀐 보유 카드 목록이 화면 밖(칸 테두리만 켜짐) ⓑ 저장 버튼이 보드 머리와 함께 스크롤돼 사라짐(예전엔 고정 상단 바) → 보드 머리 sticky + deckRevealPool(빈 칸 → 목록까지 스크롤). 검출기 B7 · 대조 noreveal/nosticky",
+   "state": "fixed"
+  },
+  {
+   "id": "g58",
+   "title": "[v223 대조에서] openCol 이 #col-total 을 가드 없이 써서, 칩이 없으면 도감 진입이 예외로 죽었다(대조 chip 이 검출기를 통째로 쓰러뜨림) → null 가드. 검출기: 화면 진입(goScreen) 예외를 '검사 실패'로 기록",
+   "state": "fixed"
+  },
+  {
+   "id": "g59",
+   "title": "[v223 대조에서] A1 의 꺾쇠 검사가 ::before 의 width·border 계산값만 봐서 display:none 이어도 통과(대조 nochev 침묵) → content · display 도 본다. 의사 요소는 '그려지는가'를 따로 물어야 한다",
+   "state": "fixed"
+  },
+  {
+   "id": "g60",
+   "title": "[v223 스크린샷에서] sticky 보드 머리가 가운데 460px 만 덮어 710·1248 화면에서 아래로 지나가는 보유 카드 제목이 양옆으로 샜고, 붙기 전에는 단색 판이 배경 위에 띠로 보였다 → 판을 끝에서 끝으로 · 붙기 전 투명/붙으면 불투명(g62). 검출기 B8(화면 픽셀) · 대조 narrowhead/solidhead",
+   "state": "fixed"
+  },
+  {
+   "id": "g61",
+   "title": "[v223 검토 2차] deckRevealPool 이 '보드 머리가 맨 위'에서 멈춰 낮은 창(폭 ≥ 480 · 높이 ≤ ~757 — 1366×660 · 820×600 등 지원 대상)에서는 빈 칸을 눌러도 목록이 내비 밑이었고, 보드 높이에 상한이 없어 그 창에서는 구장 전체를 한 번에 볼 수 없었다. B7 은 목록 **상자**의 40px 만 재서 카드가 한 장도 안 보여도 통과(710×800)했고 뷰가 전부 800 이상이었다 → 목록 첫 줄이 반쯤 보이는 데까지 내림 · 보드 폭을 높이로도 제한(--df-w) · B7 은 첫 카드(≥ 45%) + 누르기 전에는 안 보였음을 확인 · 낮은 뷰 2종 추가 · 대조 headonly/tallboard",
+   "state": "fixed"
+  },
+  {
+   "id": "g62",
+   "title": "[v223 검토 2차] 머리 판을 화면 배경과 같은 그러데이션 + background-attachment:fixed 로 그리면 Chromium 에서만 이어진다 — 조상에 transform 이 걸리면(.scr.on 진입 애니메이션, Firefox) scroll 로 처리되고 iOS 는 fixed 를 안 그린다 → 붙기 전 투명 / 붙으면 불투명을 스크롤 위치로 판정(.is-stuck, deckHeadWatch). 검출기 B8(붙으면 불투명) · 대조 clearhead. 교훈: Chromium 게이트만으로는 엔진 차이를 못 본다 — 엔진에 기대는 기법 대신 상태를 직접 판정",
+   "state": "fixed"
+  },
+  {
+   "id": "g63",
+   "title": "[v223 4차 · 조사 비평] 로비 스테이터스 규칙을 옮겨 적는 생성기가 태그만 쓴 규칙(#s-lobby button{font:inherit;cursor:pointer} · img{display:block;max-width:100%})을 놓쳤다 — ＋ 버튼의 커서와 아이콘 폭 상한이 메뉴에서 갈렸다 → :where(.lb-top.us-top) 로 스테이터스 안에만(특이도는 원본 그대로 — 클래스를 보태면 font:inherit 가 .lb-plus 의 글자 크기를 이긴다). 생성기의 --check 가 어느 게이트에도 없었다 → test:usercss + verify_wiring. U2 가 기본 상태만 봤다 → 상태 행렬(칭호 · 대전권 0 · 골드 · 다이아몬드 · 999,999)과 계산된 스타일 14 → 34종",
+   "state": "fixed"
+  },
+  {
+   "id": "g64",
+   "title": "[v223 4차 · 조사 비평] 숫자 맥동(num-pulse)의 '다시 시작'이 비춘 쪽에 안 실렸다(클래스를 뗐다 붙이면 끝난 값이 같아 속성 비교로는 안 보인다) → 관찰 기록에서 잡아 비춘 쪽에서도 다시 건다. usVisibleEl 이 offsetParent 로 '보임'을 봐서 나가는 중(.leaving 220ms)인 로비 칸을 잡았다 → 켜진 화면(.scr.on) 기준",
+   "state": "fixed"
+  },
+  {
+   "id": "g65",
+   "title": "[v223 4차 · 검토] 세션의 첫 메뉴 진입(경기 뒤 결과 화면에서 하단 내비로)에서 비춘 쪽이 아직 빈 채로 LB.renderHud 가 먼저 돌아, 증감 플로팅이 숨은 로비 칸(0,-6)에 뜨고 사라졌다 → usEnter 가 먼저 비춘다. 상단 배경이 스크롤돼 나간 뒤의 플로팅은 화면 위 밖에 떴다 → 화면 맨 위 8px 로 당김, 기준 칸이 아예 없으면 띄우지 않는다. 검출기 U4 스크롤 변형 · 대조 usfloat",
+   "state": "fixed"
+  },
+  {
+   "id": "g66",
+   "title": "[v223 5차 · 검토] 큰 판을 빼자 칭호 캡슐(.lb-title — 남색 판 위에 얹히게 만든 색조 22% 반투명)이 그림 위에서 안 읽혔다 → 메뉴에서는 남색 바탕에 같은 색조. 이름의 글자 그림자는 이름 자신의 overflow:hidden(말줄임)에 잘려 번짐이 네모로 끊겼다 → 이름 줄(.lb-nm)에 drop-shadow. 검출기 U6 · 상태 행렬(칭호 캡슐 불투명 ≥ .8)",
+   "state": "fixed"
+  },
+  {
+   "id": "g67",
+   "title": "[v223 4차 · 검토] 검출기: ⓐ H4 의 위쪽 띠를 스테이터스 아래로 옮기면서 '그림이 상단 배경 맨 위부터 있다'는 커버리지를 잃었다 — 그림이 스테이터스 아래에서 시작해도(= 별도 바) 전부 초록 → U6 에 img 상자 + 숨긴 화면의 띠 ≠ 화면 배경, 대조 usabove. ⓑ U1 이 가장 넉넉한 상태(대전권 5/5)와 뿌리 상자만 봤다 → 내용 넘침 + 320 에서 빡빡한 상태, 대조 usfit. ⓒ 대조 uslow 는 '아래 자리 ≥ 60' 만 깨서 제목 겹침 검사가 죽어 있어도 발화했다 → ustitle 추가. ⓓ H2 '제목만' 이 .mh-t 만 봐서 스테이터스가 들어온 뒤 눈이 멀었다 → 자식 화이트리스트, 대조 kids",
+   "state": "fixed"
+  },
+  {
+   "id": "g68",
+   "title": "[v223 4차·5차 · 본 실행이 잡은 것] 넓힌 U2 가 카드뽑기 배너의 text-align:left 상속(로비는 start)을 잡았다 → 스테이터스 뿌리에서 start. U6 의 '안쪽 띠 ≈ 바로 위 줄' 비교는 그림의 가로 경계에 걸려 오탐(카드뽑기 360 Δ 27) → 스테이터스를 숨긴 화면과 같은 띠를 견준다(Δ ≤ 3). 색 계산값은 color-mix 면 color(srgb …) 꼴로 온다 — rgb() 정규식으로 불투명도를 읽으면 0 이 된다 → 문자열 파서(ALPHA_JS)",
+   "state": "fixed"
+  },
+  {
+   "id": "g69",
+   "title": "[v224] 로비 배너 꺾쇠가 7.75px 위에 그려졌다 — 버튼 상자(top:50% − 22px)는 가운데인데 display:grid 안에서 ::before(13px)와 버튼 글자(글자 크기 0)가 두 줄이 되어 남는 높이(31px)를 반씩 나눠 가졌다 → flex 한 줄. 검출기 A1(꺾쇠를 자홍으로 칠해 화면 픽셀의 세로 중심) · 대조 chevup. 교훈: 상자가 가운데여도 그림이 가운데인 것은 아니다 — 의사 요소는 화면 픽셀로 잰다",
+   "state": "fixed"
+  },
+  {
+   "id": "g70",
+   "title": "[v224] 배너의 '탭 = 다음 장'은 마우스/터치에서 죽어 있었다 — .lb-ev 가 pointerdown 에서 setPointerCapture 를 걸면 click 의 대상이 슬라이드가 아니라 .lb-ev 가 되는데 리스너는 트랙에 있었다(키보드 Enter 만 닿았다). 검증기는 JS .click() 과 lbEvGo() 만 써서 못 봤다 → 리스너를 .lb-ev 로, 검출기 A2~A7 은 실제 마우스로 누른다",
+   "state": "fixed"
+  },
+  {
+   "id": "g71",
+   "title": "[v224] closeModalFx 는 닫을 때 id 를 먼저 떼어 낸다 — id 로 스타일을 건 창은 퇴장 애니메이션 동안 스타일을 잃는다(기존 #profile-modal · #ticket-buy 등도 같다, d58). 새 공지 팝업은 클래스(.ln-wrap)에 건다. 검출기 A2(닫히는 중에도 position:fixed · 바탕) · 대조 idstyle",
+   "state": "fixed"
+  },
+  {
+   "id": "g71b",
+   "title": "[v224 · 7차 정정] '정방형 아이콘으로 축소'를 프레임·셰이드·이름을 걷어낸 색 테두리 아이콘으로 만들었다가 정정받았다 — \"정방형으로 하라했지, 기존 카드 테두리 배경 이펙트 등을 무시하라고는 안 했다. 이름도 카드 안으로\". 모양을 바꾸라는 지시는 그 모양만 바꾼다(있던 것을 빼지 않는다). 4:5 전용 프레임은 늘이지 않고 원래 비율의 위 절반 + 아래 절반으로 붙였다. 검출기 B9(프레임 두 절반 · 100% auto · 셰이드 · 배경 레이어 · 이름이 카드 안) · 대조 iconsquash · iconflat · iconnoname",
+   "state": "fixed"
+  },
+  {
+   "id": "g72",
+   "state": "fixed",
+   "title": "[v224 검토] 넣는 연출의 클래스 이름(.fx-in)이 세트 패널의 옛 규칙 `#s-deck .fx-in{overflow:hidden}`(17-v177:73)과 겹쳐, 연출 560ms 내내 칸이 잘렸다(고리가 퍼지지 못하고 튀어 오름·역할 칩이 칸 상자에서 잘림). B10 은 클래스·애니메이션 이름만 봐서 통과했다 → 클래스를 dfx-in/dfx-out/dfx-empty · pfx-used/pfx-back 로. 검출기 B11(연출 중 칸의 overflow = visible) · 대조 fxclip. 교훈: 새 클래스는 그 화면의 id 아래 옛 규칙과 이름이 겹치는지 먼저 찾는다 — 화면 id + 짧은 클래스 한 개짜리 규칙은 어디든 걸린다"
+  },
+  {
+   "id": "g73",
+   "state": "fixed",
+   "title": "[v224 검토] 빼는 연출을 넣으며 상태 변경(setSlotCard null)까지 190ms 뒤로 미뤘다 — 그 사이 덱 탭을 바꾸면 **다른 덱의 같은 칸**이, 목록의 카드를 넣으면 **방금 넣은 카드**가 지워졌다(확인 창은 '제외'를 누르는 순간 pointer-events:none). → 상태는 그 자리에서 비우고 늦추는 것은 그림뿐. 그림도 그 칸이 아직 빠진 카드를 그리고 있을 때만(덱·칸·화면이 그대로일 때). 사라지는 카드의 onclick 은 뗀다(확인 창이 또 뜬다). 검출기 B12 · 대조 staleremove. 교훈: 연출 때문에 **상태**를 늦추지 않는다"
+  },
+  {
+   "id": "g74",
+   "state": "fixed",
+   "title": "[v224 검토] ⓐ 덱 탭을 바꾸면 카드가 다른 칸이 전부 한꺼번에 튀었다(updateDeckSlots 가 바뀐 칸마다 연출) → selectDeckForEdit 은 연출을 끄고 그린다. 검출기 B13 · 대조 tabfx. ⓑ 빼는 연출(190ms)이 확인 창의 닫힘(205ms) 밑에서 다 끝나 보이지 않았다 → 170ms 뒤에 시작. ⓒ 목록 카드의 연출이 filter 를 써서 '사용중' 카드(.dim)의 회색 필터를 덮었다가 520ms 에 툭 돌아왔다 → 크기만 움직인다"
+  },
+  {
+   "id": "g75",
+   "state": "fixed",
+   "title": "[v224 검토] 600 이상에서 메뉴의 아바타가 20×20 의 누르는 대상이었다 — verify_layout 의 터치 타깃 규칙(두 변 다 28px 미만이면 과소)에 5화면이 걸린다(게이트 test:layout). menu_hero 는 아바타 크기를 견주지 않아(US_RESIZED) 못 봤다 → 30×22(처음 고친 28×22 는 test:layout 에서 또 걸렸다 — verify_layout 은 화면 진입 260ms 뒤에 재는데 820px 미만은 진입 애니메이션 scrIn2 의 scale(.996)이 아직 돌아 27.99px 로 잡힌다. 하한에 걸치는 값은 여유를 둔다). 검출기 U9 · 대조 ussmallav"
+  },
+  {
+   "id": "g76",
+   "state": "fixed",
+   "title": "[v224 검토 + 실측] 좁은 폰에서 대전권 카운트다운(HH:MM)이 뜨면 재화 묶음이 35px 넓어져 닉네임 자리가 모자랐다(320: 34px — 말줄임표만 · 360: 45px), 프로필 판은 칩에 0px 로 붙었다. → 두 묶음 사이 최소 틈 8px(.lb-res margin-left) · 390px 미만에서 카운트다운이 뜬 동안은 등수 배지를 접고, 360px 미만에서는 카운트다운과 등수 배지를 둘 다 접는다(로비의 스테이터스에는 그대로). 이름 자리 320: 61px · 360: 74px. 검출기 U10(긴 닉네임 + 대전권 3 + 등수) · 대조 usnogap · usrank · ustixt. U2 의 '의도한 차이' 표에 등수 배지의 display 추가"
+  },
+  {
+   "id": "g77",
+   "state": "fixed",
+   "title": "[v224 검토] 공지 팝업의 선물 우편 본문 끝에 '선물은 우편함에서 받을 수 있습니다.' 를 덧붙였는데, 이미 받았거나 지운 사람에게도 나왔다 — 운영 문구에 없는 지어낸 문장이다 → 뺐다('[받기] 버튼' 줄만 빠진다). A2 는 지금 떠 있는 배너 하나만 열고 본문을 '피드 어딘가에 있는 글'로만 봐서, 배너를 엉뚱한 우편에 짝지어도 통과했다 → 검출기 A8(모든 배너를 열어 검증기의 표로 짝지은 우편과 줄 단위로 같다) · 대조 lbgiftline · lbwrongmail"
+  },
+  {
+   "id": "g78",
+   "state": "fixed",
+   "title": "[v224 검토] 공지 팝업의 클릭 경합 — ⓐ 더블클릭/더블탭: 둘째 클릭이 방금 뜬 팝업의 어두운 곳에 떨어져 열리자마자 닫혔다 → 뜬 지 350ms 안의 클릭은 닫지 않는다(A3 · lbdblclose). ⓑ 닫힌 직후의 둘째 클릭이 배너에 떨어져 다시 열렸다 → 닫힌 지 400ms 안의 배너 누름은 무시, 떠 있는지는 클래스(.ln-wrap)로 본다 — 닫히는 중엔 id 가 없다(A4 · lbreopen). ⓒ 팝업 안에서 글자를 끌다 바깥에서 떼면 닫혔다(click 이 공통 조상인 오버레이에 떨어진다) → 누르기 시작한 곳도 바깥일 때만(A5 · lbdragclose). ⓓ 배너를 누른 채 벗어나 떼도 팝업이 떴다(.lb-ev 가 포인터를 잡고 있어 어디서 떼든 click 이 온다) → 10px 넘게 움직였으면 클릭이 아니다(A6 · lbfar)"
+  },
+  {
+   "id": "g79",
+   "state": "fixed",
+   "title": "[v224 검토] 배너 모션 — ⓐ ⑤ 의 오버/누름 밝기(1.08 · .94)가 옛 규칙 `#s-lobby .lb-ev:hover .lb-ev-slide{filter:brightness(1.06)}`(26-v217:183)에 특이도로 져서 마우스로는 한 번도 안 먹었다 → 같은 꼴의 선택자로(A2 가 밝기 값을 본다 · lbfilter). ⓑ 넘기는 동안 눌린 크기(.975)가 남아 두 배너 사이에 어두운 틈이 보였다 → .swiping 에서는 원래 크기(A7 · lbswipe)"
+  },
+  {
+   "id": "g80",
+   "state": "fixed",
+   "title": "[v224 검토] 메뉴 스테이터스 다듬기 — ⓐ ＋ 마개는 칩에 잘려(overflow:hidden) 키보드 초점 고리가 보이지 않았고, 공용 오버 규칙(27-v217-motion: 1px 뜸)이 칩 위에 1px 틈을 열었다 → 고리는 안쪽(outline-offset −3px), 뜨지 않게. 검출기 U11 · 대조 uspluslift · usplusring. ⓑ 상단이 30% 낮아진 채 마스크가 58% 부터 녹아 폰에서 스테이터스 아래 온전한 그림이 8~13px 뿐이었다 → 70% 부터(320: 23px · 360: 29px). 검출기 U12 · 대조 maskearly"
+  },
+  {
+   "id": "g81",
+   "state": "fixed",
+   "title": "[v224 검토] 검출기 — ⓐ 대조 rows 가 없어진 라벨('B3 실제 수비 위치')을 기대해 죽어 있었다(43) → 'B3 배치'. ⓑ U7 의 '프로필 판 높이 = 재화 묶음 높이'가 보이지 않는 .lb-res 상자(줄 높이에 늘어난다)를 견줘 구조상 늘 참이었다 → 칩들의 맨 위·맨 아래로(대조 usrowh — 줄 높이만 바꾼다). ⓒ 프로필 판의 '모양'은 불투명도 ≥ .8 만 봤다 — 불투명 남색도 통과 → U8(칩의 판과 바탕·테두리·그림자가 같고 반투명) · 대조 usplate. ⓓ B9 가 background-size 계산값을 '100% auto' 글자로만 견줬다(엔진에 따라 '100%') → 둘 다. ⓔ U2 머리말은 폭도 견준다고 적었는데 코드는 높이만 봤다 → 머리말을 고쳤다"
+  },
+  {
+   "id": "g82",
+   "state": "fixed",
+   "title": "[v224 · 8차] 테두리 1.5배가 화면에서는 1.43배였다 — 두 번 틀렸다. ① 조각 폭을 border-width 의 배수(1)로 줬더니 테두리 폭이 정수 px 로 내림됐다(18.87 → 18px). 새 검출기 B14 가 계산값으로 잡았다. ② 그래서 border-image-width 에 길이(30cqw)로 줬고 계산값은 18.87px 가 됐지만, **Chromium 은 그 길이도 정수 CSS px 로 내림해서 그린다** — 30cqw · 배수 1 · 18px 세 상태의 카드 픽셀이 같았다(DPR 1 · 3, scratch probe_biw.py). 검출기가 계산값만 읽어 '고쳐졌다'고 했다(검토가 스크린샷의 모서리 조각 길이를 재서 잡았다). → 조각 폭에 .5px 를 더해 가장 가까운 정수가 되게 하고, B14 는 내림한 폭으로 배율을 재며(허용 = 정수 px 양자화) DPR 3 화면을 따로 띄워 링 깊이를 픽셀로 잰다(1.0배 .034 · 1.2배 .045 · clip 2% .043 · 지금 .056). 교훈: 그리기 단계의 양자화는 계산값에 안 보인다 — 비율을 약속한 값은 픽셀로 잰다. 대조가 '숫자만 바꾸고 픽셀은 그대로'면 그 대조는 아무것도 증명하지 않는다(framesnap)"
+  },
+  {
+   "id": "g83",
+   "state": "fixed",
+   "title": "[v224 · 8차 검토] 프레임 규칙에 cqw 를 쓰면 컨테이너 단위가 없는 브라우저(Safari < 16 · Chrome < 105 · Firefox < 110)에서 필드 카드의 프레임이 통째로 사라진다 — 'border:30cqw' 는 파싱에서 버려지고, var() 가 든 border-image 는 계산 시점에 무효(none)가 되는데 같은 규칙의 background:none 은 살아 33-v222 의 기본 프레임을 지운다(7차 방식은 cqw 를 안 써서 그려졌다). → 조각 폭을 퍼센트로(테두리 그림 영역 기준 — 카드는 정방형), 테두리는 1px. 같은 검토에서: 160px 조각은 옆 변의 밝은 토막(y 360~399 · 600~639, 9종 중 7종)을 반씩 잘라 모서리에 2px 조각으로 붙였다 → 120px 조각(옆 변의 창 353~647 에 두 토막이 온전히, 위 변의 창 253~547 에 다이아 줄과 판의 양 끝). 교훈: var() 가 든 선언은 지원하지 않는 단위가 있어도 파싱을 통과한 뒤 무효가 된다 — 앞선 선언으로 떨어지지 않는다. 같은 규칙에서 기본값을 지우는 선언(background:none)과 같이 쓰면 둘 다 잃는다"
+  },
+  {
+   "id": "g84",
+   "state": "fixed",
+   "title": "[v224 · 8차 검토] 옥색 외곽선을 없애자 '지금 고르는 칸'이 보드에서 안 보이게 됐다 — 불펜 2 를 빼면 고르는 칸은 그대로 선발이라, 목록의 투수를 누르면 확인 없이 선발이 바뀌고 불펜 2 는 빈 채로 남는다(동작은 예전부터였고 외곽선이 그걸 알려 줬다). → 카드를 뺀 칸이 곧바로 고르는 칸이 된다(그 사이 사용자가 다른 칸을 골랐으면 그 선택을 따른다). 검출기 B17 · 대조 stayactive. 지시의 부작용은 같이 푼다"
+  },
+  {
+   "id": "g85",
+   "state": "fixed",
+   "title": "[v224 · 8차 검토] 검출기 — ⓐ B15 의 옥색 픽셀 조항에 그 조항만 깨는 대조가 없었다(activebox 는 계산값 조항에서 먼저 울었다) → activering(의사 요소 고리 — 계산값에는 안 보인다). ⓑ 빈 칸이 활성인 상태는 outline 만 봤다(칸 장식은 7칸이 다 찼을 때만 읽었다) → 덱 블록 끝에서 빈 상자의 테두리색·그림자·칸 장식 + 상자 가장자리의 옥색 픽셀 · 대조 activeempty. ⓒ framelopsided 가 '네 변 같은 배율'이 아니라 배율 조항에서 울었다(위 변의 폭으로 배율을 재는데 위·아래를 얇게 했다) → 좌우만 얇게, 링 깊이 조항이 없는 뷰(short-wide)에서. ⓓ B14 의 화면 픽셀 띠(4.5%)는 1.0배 링도 통과시켰다 → DPR 3 링 깊이 · 대조 frameclip(계산값 그대로 링만 얇게) · framecut(한 변만 없음). ⓔ 8차 뒤 스크린샷에서: 여백을 8cqw 로 늘리자 320 폰에서 6자 낱말('브레이크타임')이 쪼개졌다 → 아이콘 18cqw · 식의 여유 5px · 하한 5px, B9 에 '낱말을 쪼개지 않는다' + B16(320 뷰) · 대조 namebreak"
+  },
+  {
+   "id": "g86",
+   "title": "[v225] 두 열 격자의 행을 auto 로 두자 목록이 행 밖으로 넘치고 스페이서가 그 위에 겹쳤다 — 높이가 정해진 스크롤 컨테이너 안의 격자는 행을 '가장 작은 기여'로 줄이는데 .deck-pool 은 min-height:0!important(15-v175 · 16-v176)라 기여가 0 이다. → grid-template-rows 를 max-content 로(4행은 minmax(max-content, 1fr) — 보드가 목록보다 길 때 남는 높이가 세트 효과와 목록 사이를 벌리지 않게). 교훈: flex 열을 격자로 바꿀 때는 자식의 min-height/overflow 가 트랙 크기에 주는 뜻이 달라진다",
+   "state": "fixed"
+  },
+  {
+   "id": "g87",
+   "title": "[v225] 둘 다 sticky 로 붙이려던 첫 시안(보드 + 세트 효과를 같은 칸에 겹쳐 놓고 세트 효과를 보드 높이만큼 내림)은 13차 지시로 접었다 — 세트 효과는 오른쪽 묶음의 맨 위(목록과 함께 스크롤), 보드만 sticky. sticky 는 제 격자 칸 안에서만 움직인다(칸이 제 높이면 붙을 자리가 없다 → 보드는 3~4행에 걸친다)",
+   "state": "fixed"
+  },
+  {
+   "id": "g88",
+   "title": "[v225] 아이콘 상자를 35px 로 키우면 26px 칩보다 커서 '내용이 상자 안(U1)'이 깨진다 — 상자가 아니라 **보이는 그림**(PNG 의 알파 > 3% 상자, 캔버스로 잰다)으로 재야 한다: 대전권 35×19 · 포인트 26×25px 는 칩 안. 검출기 U7(보이는 그림 칩 안 · 숫자를 덮지 않는다 · 비율 그대로) · 대조 usiconoff · usiconsquash",
+   "state": "fixed"
+  },
+  {
+   "id": "g89",
+   "title": "[v225] 좁은 오른쪽 묶음(710 임베드: 270px)에서 보유 카드 제목('보유 카드 — 선발 투수 10장 (+유저캐릭터)')이 nowrap 이라 정렬 버튼 밑으로 잘렸다 → 두 열에서는 장수 표시를 통째로 다음 줄로 넘긴다(38-v225 ⑧)",
+   "state": "fixed"
+  },
+  {
+   "id": "g90",
+   "state": "fixed",
+   "title": "[v225 검토] 도감 2열의 '좌 = 가운데 = 우'를 그리드 상자 안에서만 나눴다 — 그리드는 스크롤 컨테이너(.col-m)의 좌우 패딩 10px 안쪽이라 화면에서는 양옆이 늘 10px 넓었고(430 폰 29.3 | 19.3 | 29.3), 화면의 좌우 공백이 10px 를 넘는 383~402px(아이폰 390·393)에서는 규칙이 아예 안 걸렸다. → 분배에 패딩 20px 를 넣는다(calc((100% + 20px − 카드 2장) ÷ 3)): 390 폰 12.7 ×3 · 430 폰 26 ×3. 검출기 gres_cards G12 를 화면 기준으로 + 창 폭 훑기 · 대조 21. 교훈: 사용자가 말하는 '공백'은 화면에서 보이는 것이다 — 상자 안의 여백이 아니다"
+  },
+  {
+   "id": "g91",
+   "state": "fixed",
+   "title": "[v225 검토] 확인 창이 없어지자 146ms 안에 두 칸을 잇달아 뺄 수 있게 됐는데, 먼저 뺀 칸의 다시 그리기가 일곱 칸을 한꺼번에 그려 나중 칸의 다시 그리기를 건너뛰게 했다 — 고르는 칸(금색 점멸·보유 카드 목록)이 **먼저** 누른 칸에 남았다. → 가장 나중의 빼기(_deckOutLast)를 따른다. 검출기 menu_hero B21 · 대조 firstwins"
+  },
+  {
+   "id": "g92",
+   "state": "fixed",
+   "title": "[v225 검토 — v224 에서 물려받은 것] 빼는 연출(.dfx-out)이 걸린 채 덱 탭을 바꾸면 새 덱의 그 칸 카드가 '사라지는' 연출을 물려받아 0.4초쯤 안 보였다(연출 클래스는 칸에 붙고 칸의 내용만 새로 그려진다). → 연출 없이 다시 그리는 길(덱 탭 전환 · 화면 진입)에서 deckFxClear. 검출기 B13 · 대조 fxleft"
+  },
+  {
+   "id": "g93",
+   "state": "fixed",
+   "title": "[v225 검토] PC 두 열의 sticky 보드가 아주 낮은 창(가로로 든 폰 — 높이 400 미만)에서는 하한 240px(높이 300)라 보이는 높이보다 길다 — 붙으면 포수·지명타자 칸이 내비 밑에 갇혔다(v224 는 붙지 않아 스크롤로 볼 수 있었다). → max-height:399px 에서는 붙이지 않는다. 검출기 B20(창 높이 360) · 대조 pinlow"
+  },
+  {
+   "id": "g94",
+   "state": "fixed",
+   "title": "[v225] 로비 스테이터스가 낮아지자(82 → 56px) 320×568 의 가로 퀵아이콘 줄이 26px 올라가 kv_sets C3 의 '자리가 모자라면 생략' 조건이 풀렸고, 투수 와인드업 세트의 얼굴(눈높이 128)이 아이콘 줄(~135)에 7px 걸린 것이 드러났다. → placeKeyVisual: 가로 아이콘 줄이면 눈높이를 줄 아래 4px 로(위를 고정한 채 H 를 8.6% 키움 — 턱이 '게임 시작' 위에 남을 때만). 다른 세트·다른 폭은 그대로(실측)"
+  },
+  {
+   "id": "g95",
+   "state": "fixed",
+   "title": "[v225 검토] 검출기 — ⓐ B20 이 격자가 아닐 때 l0['cols'][0] 을 가드 없이 읽어 IndexError 로 쓰러졌다(대조 onecol 이 42 를 낼 수 없었다) ⓑ U13 의 픽셀 조항이 색종이 층 위에서 시차를 두고 찍은 두 장을 견줬다(간헐 오탐 가능 → 색종이를 숨기고 찍는다) ⓒ U10 의 '이름 줄은 한 줄'을 격자가 56px 로 묶는 판 높이로 쟀다(늘 참 → 캡슐의 위 끝을 직접 잰다 · 대조 uswrap) ⓓ B5 의 '빈 칸을 누르면 활성'이 뺀 직후(이미 활성)에 재져 늘 참이었다(→ 다른 칸을 골라 놓고 누른다 · 대조 noselect)"
+  },
+  {
+   "id": "g96",
+   "state": "wontfix",
+   "title": "[v225 검토 — 실측 뒤 유지] 360~389 폰에서 카운트다운이 뜬 동안 등수 배지를 남기면, 가장 긴 캡슐(다이아몬드 + '1,234위') + 8자 닉네임에서 닉네임 자리가 49.7px(360) · 55.1px(390)까지 준다(보통 캡슐은 73px). 접지 않기로 했다 — 대전권이 5장 미만인 동안은 늘 카운트다운이 떠 있어, 접으면 그 폭의 폰에서 등수 배지가 거의 늘 안 보인다. 하한 48px 를 menu_hero U10 이 지킨다(대조 uswidetixt)"
+  },
+  {
+   "id": "g97",
+   "state": "wontfix",
+   "title": "[v225 검토 — 기각] ⓐ 기록실의 경기 상세에서 티어 캡슐로 리더보드에 갔다가 ◀ 로 오면 상세가 닫힌 기록실 홈이다(openRecords 는 원래 들어올 때마다 상세를 닫는다 — 지시는 '이전 메뉴'). ⓑ 대전권·포인트 아이콘 원본(100×68 · 64×43)을 35px 상자로 그리면 DPR 3 폰에서 1.5배 · 2.4배 확대다 — image-rendering 이 crisp-edges 라 흐려지지는 않고 도트가 커진다. 지시(35px) 그대로이며, 더 큰 원본이 있으면 교체하면 된다 ⓒ verify_v175 · v176 의 덱 인접 검사는 잰 배치(격자 여부)에 맞는 조항을 고른다 — '어느 폭에서 어느 배치인가'는 menu_hero B6 · B20 이 폭으로 본다"
+  },
+  {
+   "id": "g98",
+   "title": "[v226] 두 열 격자의 행을 전부 max-content 로 두면, 3~4행에 걸친 보드가 [세트 효과 + 보유 카드]보다 길 때(1366×660 의 하한 320px 보드) 격자가 남는 높이를 두 행에 나눠 넣는다 — 세트 효과와 목록 사이가 23px 벌어지고 목록이 내비 밑 15px 로 밀렸다(B6 · B20 이 잡음). → 4행 minmax(max-content, 1fr): 남는 높이는 4행만 받는다(목록은 align-self:start 라 제자리)",
+   "state": "fixed"
+  },
+  {
+   "id": "g99",
+   "title": "[v226] 저장 버튼의 금색이 남색 재디자인을 이겼다 — .btn.b-gold(10-v102-final.css)의 background/color/box-shadow 가 !important. → 같은 속성에 !important + 더 높은 특이도(#s-deck .df-pitch > .df-save)",
+   "state": "fixed"
+  },
+  {
+   "id": "g100",
+   "title": "[v226] 가로 목록의 카드를 마우스로 끌면 포인터가 곧바로 취소됐다(pointercancel) — 카드 안 포트레이트 <img> 의 브라우저 '그림 끌기'가 먼저 시작된다. → 목록 안 dragstart 를 막고 img 에 -webkit-user-drag:none",
+   "state": "fixed"
+  },
+  {
+   "id": "g101",
+   "title": "[v226] PC 에서 구장 안 저장 버튼이 다시 보였다 — ⑪ 의 display:inline-flex 가 ⑧ 의 두 열 숨김보다 뒤·같은 특이도. → 보이기 규칙을 :where(:not([data-bp~=\"600\"])) > #s-deck … 로 한 열에만",
+   "state": "fixed"
+  },
+  {
+   "id": "g102",
+   "title": "[v226] 64px 카드의 이름이 글자마다 줄이 바뀌었다(키트 기본 여백 clamp(9px) · 아이콘 22px 하한 → 이름 자리 20px). 첫 고침(여백 8cqw · 아이콘 18cqw)은 낱말 단위 두 줄 — 17차 '세로쓰기가 아니라 가로로' 가 뒤집었다 → 카드 아래 한 줄",
+   "state": "fixed"
+  },
+  {
+   "id": "g103",
+   "title": "[v226 검토] 가로 목록: 넘어가던(관성) 목록을 손가락으로 멈추는 누름이 그 밑의 카드를 넣었다 — 브라우저는 그 누름에 click 을 내지 않지만 pointerdown/up 은 보낸다. 넣기를 pointerup('10px 안에 뗐다')으로 정했었다. → 넣기는 진짜 click 에서만, 끌기·옆으로 넘기기·누른 사이 목록이 움직인 누름·목록이 막 멈춘(160ms) 누름은 click 이 와도 넣지 않는다. 검출기 B22(누른 채 목록 40px 이동 → 그대로) · 대조 traytapup",
+   "state": "fixed"
+  },
+  {
+   "id": "g104",
+   "title": "[v226 검토] 낮은 폰(높이 ≤ 약 600 — 360×540 · 아이폰 SE)에서 외야수 칸을 누르면 가로 목록을 보이느라 보드가 올라가 그 칸이 화면 위로 나갔다 — 가로 목록 위에서는 세로 스크롤이 막혀 있고 끄는 동안 스크롤도 없어 그 칸에는 끌어 놓을 수 없었다. → 끄는 손가락이 화면 맨 위 56px 안이면 보드를 조금씩 내린다(deckTrayEdgeScroll · 프레임당 ≤ 14px). 검출기 B22(360×540 에서 외야수 칸 밖 → 맨 위에 대고 있다가 놓기) · 대조 noedgescroll",
+   "state": "fixed"
+  },
+  {
+   "id": "g105",
+   "title": "[v226 검토] 폰: 채워진 칸을 누르면 가로 목록이 146ms 동안 앞 칸의 목록(예: '선발 투수')을 보였다 — removeFromDeck 은 고르는 칸을 다시 그릴 때(146ms 뒤) 정한다. 그 사이 누른 카드는 앞 칸에 들어갔다. → 뺀 칸을 먼저 고르고(setActivePool) 연다. 검출기 B17(누른 직후 70ms 의 가로 목록 제목) · 대조 trayoldslot",
+   "state": "fixed"
+  },
+  {
+   "id": "g106",
+   "title": "[v226 검토] PC 1366×660: 보유 카드 묶음 중 스스로 스크롤하지 않는 자리(목록 제목·정렬 버튼·구단 칩 줄·넘칠 것이 없는 세트 효과) 위의 휠이 페이지로 넘어가 묶음째 47px 움직였다(하한 320px 보드 때문에 그 창의 페이지에는 넘침이 있다). → .deck-m 의 wheel 처리기(deckBundleWheel): 그 자리의 휠은 목록으로 돌려 보내고, 목록·세트 효과는 끝이거나 넘칠 것이 없을 때만 막는다. 검출기 B20(세 자리 실제 휠 → 페이지 0) · 대조 nowheelguard",
+   "state": "fixed"
+  },
+  {
+   "id": "g107",
+   "title": "[v226 검토] PC 두 열의 세트 효과 상한 calc(보이는 높이 − 180px)가 창 높이 약 505px 이하에서 음수 → 0 으로 눌려 세트 효과가 통째로 사라졌다(가로로 든 폰 · 낮은 창). → 하한 96px. 검출기 B20(창 높이 480 → 세트 효과 ≥ 90px) · 대조 setcollapse",
+   "state": "fixed"
+  },
+  {
+   "id": "g108",
+   "title": "[v226 검토] --df-top 을 화면이 뜨는 연출(scrIn2 — scale .996) 중에 재 1px 모자랐다 → 710×800 에서 페이지에 1px 넘침. → 배율(화면 높이 ÷ offsetHeight)로 나눠 잰다. 검출기 B20(pc · embed 넘침 0)",
+   "state": "fixed"
+  },
+  {
+   "id": "g109",
+   "title": "[v226 검토] 저장 상태를 덱 전체로 비교했다 — 덱 1 을 바꾼 채 덱 2 탭으로 가도 '저장'이 빛나는데 saveDeck 은 덱 2 만 검사해 '채워 주세요'로 거절, 지울 수 없었다. → 덱마다 기준(_deckSaved = {덱 id: 서명}), 버튼은 지금 고치는 덱만 본다. 검출기 B23(다른 덱만 바뀜 → 저장됨) · 대조 dirtyall",
+   "state": "fixed"
+  },
+  {
+   "id": "g110",
+   "title": "[v226 검토] 재디자인한 구장 안 저장 버튼이 .btn(10-v102)의 border-radius:14px!important · text-shadow!important 를 이기지 못해 30px 버튼이 거의 알약이었다 → 두 속성도 !important. 검출기 B8(모서리 9px · 글자 그림자 없음) · 대조 savepill",
+   "state": "fixed"
+  },
+  {
+   "id": "g111",
+   "title": "[v226 검토] 쓰기가 실패해도(용량 초과·저장소 차단·서버 오류) '저장됨'이 남았다 — saveGame 이 Api.saveProfile 의 결과를 보지 않았다. → 결과가 실패가 아닐 때, 부를 때의 구성으로 기준을 잡는다. 검출기 B23(saveProfile → ok:false → 저장 그대로) · 대조 savefailok",
+   "state": "fixed"
+  },
+  {
+   "id": "g112",
+   "title": "[v226 검토] PC 탭 줄의 저장 버튼 글자가 '저장' ↔ '저장됨' 으로 바뀔 때 폭이 한 글자만큼 변해 1군 지정·덱 탭이 옆으로 밀렸다 → 폭 72px 고정. 검출기 B23(두 열 — 폭 그대로) · 대조 barshift",
+   "state": "fixed"
+  },
+  {
+   "id": "g113",
+   "title": "[v226 검토] 폰에서 가로 목록의 카드를 길게 누르면 그림 메뉴(열기·저장·공유)가 떠 끌기가 취소됐다 → 그림은 누르는 대상이 아니게(pointer-events none) · -webkit-touch-callout none · 목록 안 contextmenu 막기. 검출기 B22 · 대조 traymenu",
+   "state": "fixed"
+  },
+  {
+   "id": "g114",
+   "title": "[v226 검토] 아주 좁은 폰(보드 < 약 273px — 280px 화면)에서 가로 목록 머리 줄이 칸 이름('지명…')을 잘랐다 → 칸 이름은 줄지 않고 선택 상자가 먼저 줄어든다(하한 44px). 실측 280×653: '지명타자' 온전 · 상자 68/70px",
+   "state": "fixed"
+  },
+  {
+   "id": "g115",
+   "title": "[v226 검토] 키보드(Enter)로 가로 목록의 카드를 넣으면 목록을 다시 그려 초점이 사라졌다 → 같은 자리(없으면 마지막) 카드로, 카드가 없으면 닫기 버튼으로 되돌린다. 검출기 B22 · 대조 keyfocus",
+   "state": "fixed"
+  },
+  {
+   "id": "g116",
+   "title": "[v226 검토 — 검출기] B20 이 1366×660 에서 320px 보드를 통과시키면서 이름표에는 '12 의 시안(334px)보다 크다'고 적었다 · smallboard 대조가 그 뷰에서는 그 조항으로 울 수 없었다 → 그 뷰의 이름표를 사실대로('한 화면이 우선 — 시안보다 작다, 보고에 적음') · smallboard 는 pc 뷰로",
+   "state": "fixed"
+  },
+  {
+   "id": "g117",
+   "title": "[v226 검토 — 검출기] notray 대조가 죽어 있었다(43) — 가로 목록이 안 열리면 B7 이 실패가 아니라 건너뛰기였다 → 요소가 없을 때만 건너뛰고, 닫혀 있거나 카드 0 이면 실패",
+   "state": "fixed"
+  },
+  {
+   "id": "g118",
+   "title": "[v226 검토 — 검출기] B7(폰)이 '빈 칸 누름 → 가로 목록'을 재지 못했다 — B5 의 채워진 칸 누름이 이미 열어 둔 목록을 보고 있었다 → 닫고 맨 위로 되돌린 뒤 빈 칸 누름만으로 열리는지",
+   "state": "fixed"
+  },
+  {
+   "id": "g119",
+   "title": "[v226 검토 — 검출기] B23 이 '빛난다/밝아진다'를 이름표에만 적고 재지 않았다 → 두 열: filter 흐림 → none · 한 열: 저장됨일 때 금색 아님 → 저장일 때 금색",
+   "state": "fixed"
+  },
+  {
+   "id": "g120",
+   "title": "[v226 검토 — 검출기] B22 '옆으로 끌면 그대로'가 늘 참이었다(옆으로 끌어 집어도 놓을 칸이 없어 덱은 그대로) → 떼기 전에 그림자·들린 카드·드래그 표시가 없는지 · 대조 sidegrab",
+   "state": "fixed"
+  },
+  {
+   "id": "g121",
+   "title": "[v226 검토 — 검출기] B22 '투수 3칸만 빛난다'가 클래스만 봤다(빛은 #s-deck.tray-dragging 범위의 그림자) → 계산된 그림자: 넣을 칸 ≠ 못 넣을 칸 · 놓을 칸 ≠ 넣을 칸 · 대조 noglow",
+   "state": "fixed"
+  },
+  {
+   "id": "g122",
+   "title": "[v226 검토 — 기각 6] 키보드 초점이 페이지 맨 위로 간다(Chromium 은 지운 자리부터 이어 간다 — 다만 초점 자체는 잃어 g115 로 고쳤다) · 좁은 PC 창에서 마우스로 가로 목록을 옆으로 못 끈다(가로 스크롤바·Shift+휠 — 폰용 설계) · 두 열 목록의 스크롤 위치가 정렬을 바꿔도 남는다(v225 와 같은 동작) · 다른 saveGame 이 '저장됨'으로 바꾼다(실제로 저장됐다) · 빼고 146ms 동안 저장 상태가 늦다(칸 그림과 함께) · 바뀐 상태에 체크 아이콘(디자인 판단)",
+   "state": "rejected"
+  },
+  {
+   "id": "g123",
+   "title": "[v227] 송구 방향 — v215 ⑥ 규칙이 악송구에만 걸려 있었다: 높은 송구(방향 없는 동료 선택 → 장타에서 파울 지역 · 외야로 되던짐) · 1루수 약송구(beyondM 음수 거리가 베이스 거리보다 커서 뒤집힘) · 귀구 중계맨(더 깊은 야수) · 병살 1루수 바깥(x+6) · 태그업 목표 불일치. 실측 프로브 51~56 송구 + 코드 추적 에이전트",
+   "state": "fixed"
+  },
+  {
+   "id": "g124",
+   "title": "[v227] 경기 캔버스 TX/TY 는 장치 픽셀 — 화면 거리 지시(2px)를 논리 단위로 바꿀 때 DPR 을 빼먹으면 3배 틀린다(390 폰 1 단위 = 0.837 CSS px)",
+   "state": "fixed"
+  },
+  {
+   "id": "g125",
+   "title": "[v227] 높은 송구 목표를 페어 지역으로 접은 뒤 깊이 상한을 접기 전 방향으로 쟀다 — 가로·세로 환산(FIELD_UX ≠ FIELD_UY)이 달라 최대 2 m 깊어졌다(공터 8/300, verify_v227 ③ⓐ 가 잡음). 접은 뒤 그 방향의 미터/유닛으로",
+   "state": "fixed"
+  },
+  {
+   "id": "g126",
+   "title": "[v227 감사] rules_oracle 이 규칙 위반·페이지 오류를 찾아도 종료 0(asyncio.run(main()) 이 None) — 게이트가 그 검사를 못 봤다. 실패면 1 + 대조",
+   "state": "fixed"
+  },
+  {
+   "id": "g127",
+   "title": "[v227 감사] 그려지지 않는 대상(#lb-wk 주간 트랙 · .lb-ms-c · 폰의 홈인 오버레이 마름모)과 늘 참인 조건(v178 ③ · v181 ③ · play_feel F10 · motion 타석 입장 띠)을 재던 검사들이 통과로 집계됐다 — 지금 계약의 실제 검사로 바꾸거나 SKIP 으로 표시",
+   "state": "fixed"
+  },
+  {
+   "id": "g128",
+   "title": "[v228] 다이빙 · 슬라이딩 뜬공 포구 간격 3.7~9.6 m(매번) — 고정 440 ms 런지 · 홈 쪽 출발점 · 바라보는 방향 런지 · 길이 불일치. 겨냥 런지 + 실제 접근선 + 순서대로 → 0 m (d81 해소)",
+   "state": "fixed"
+  },
+  {
+   "id": "g129",
+   "title": "[v228] 프로브 맹점 — 포구 종류를 actAt 가로채기로 적어, 고친 코드(다이빙을 playAct 로 직접)의 다이빙 판이 기록에서 빠져 \"다이빙 0\" 으로 보였다. 결과 상태(a.act.key)로 판정",
+   "state": "fixed"
+  },
+  {
+   "id": "g130",
+   "title": "[v228] 강제 연출 프로브 — 앞 판이 기다리지 않는 공 돌려보내기 꼬리가 다음 판 측정에 섞여 간격 19~60 m 로 튐. 판 사이 awaitBallHome · 루프는 수동 전술 + wait_panel 로 멈춤",
+   "state": "fixed"
+  },
+  {
+   "id": "g131",
+   "title": "[v228] 대전 준비 배치표를 선수 수로 고르면 빠진 칸이 있을 때 불펜이 표에 없는 자리로 떨어져 얼굴을 덮었다 — 불펜 수로 고른다(verify_v228 F6)",
+   "state": "fixed"
+  }
+ ],
+ "deferred_findings": [
+  {
+   "id": "d1",
+   "title": "camIdlePoint 깊이 예산에 이름표 칩 높이가 없다 — 6.7% 축소로 가려졌을 뿐 폰에서 짧은 창이면 재발 가능",
+   "where": "src/06-render.js camIdlePoint headPx"
+  },
+  {
+   "id": "d2",
+   "title": "1안의 우측 세로 퀵아이콘(미션·출석·이벤트·패스)은 실제 목적지가 있는 것이 둘뿐이라 넣지 않았다 — 사용자 결정 사항",
+   "where": "styles/25-v216-keyvisual.css"
+  },
+  {
+   "id": "d3",
+   "title": "'160%' 의 확정 경로 미확인(휠 추정). 사용자가 휠·핀치 없이 봤다면 다른 경로",
+   "where": "src/06-render.js bindZoomGestures"
+  },
+  {
+   "id": "d4",
+   "title": "motion_contract 셀 체류 검사 미증명 · 돔 1루 4.34 m · 공터 lf/rf 1.68 m · effectiveViewZoom 상한 없음 (v215 이월)",
+   "where": "CHANGELOG_v215.md 남은 것"
+  },
+  {
+   "id": "d5",
+   "title": "배너 PNG 2장 4.7MB 가 병합본에 base64 로 +6.5MB — 손실 없는 webp 로 바꾸면 ≈1/3. 원본 무변경 원칙 때문에 보류(사용자 결정)",
+   "where": "assets/banner-*.png"
+  },
+  {
+   "id": "d6",
+   "title": "퀵아이콘 '보상' 은 미션 화면으로만 간다(주간 보상 탭 직행 API 없음)",
+   "where": "game.html .lb-quick"
+  },
+  {
+   "id": "d7",
+   "title": "[검토·미검증] 와이드 네비가 두 열 어디에도 정렬되지 않고 오른쪽 열 바닥이 47px 짧다 · 미션→네비 간격 6px(나머지 8px) · 반경 단계 혼재",
+   "where": "styles/02-main.css:639 · 24-v215-wide.css ③"
+  },
+  {
+   "id": "d8",
+   "title": "[검토·미검증] 퀵아이콘 두 개의 아이콘 스타일이 다르다(CSS 다이아몬드 vs 픽셀 PNG) — 미션용 픽셀 아이콘이 없다",
+   "where": "game.html .lb-quick"
+  },
+  {
+   "id": "d9",
+   "title": "[검토·미검증] 배너 탭이 '다음 장'일 뿐 공지 상세 화면이 없다(쉐브론이 '더 보기'를 암시)",
+   "where": "src/03-ui.js startLobbyEvents"
+  },
+  {
+   "id": "d10",
+   "title": "[검토·미검증] 로비 이탈 200ms 크로스페이드 · 와이드 타자 배치 — 반증 단계가 세션 한도로 끊겨 미확인",
+   "where": "wf_deec151f-40b journal"
+  },
+  {
+   "id": "d11",
+   "title": "play_feel 의 알려진 간헐 쌍 — F15 '홈 밟은 타자주자가 0.92~0.93초 뒤 4.5~4.7 m 걸어 나감' · F18 '포수 정지 자세 1.41초 9.2 m 글라이드(6.5 m/s)'. 오늘 11판 중 F15 3·F18 2. 서명이 매번 같아 결정적 경로다 — 전용 세션에서 A/B 로 고칠 것(단발로 고치지 말 것)",
+   "where": "verify/play_feel.py F15/F18 · src/06-render.js 홈인 소멸/포수 귀환 경로"
+  },
+  {
+   "id": "d12",
+   "title": "사구 리코일의 타석 복귀가 1 m(2.5·1.5 유닛)를 한 프레임에 '툭' 옮긴다 — 세 대입(1.61→0.63→0.99 m) 중 마지막. 사용자가 v213 에서 타석 입장에 '미끄러짐'보다 '즉시 배치'를 택했으므로 유지. 바꾼다면 STAND_MAX_MPS(화면 1.5 m/s) 아래의 짧은 걸음(≈0.7 s)으로 — 그때는 hbp_probe H3 창(0.9 s)과 F15류 '걸어 나감' 검출을 같이 손봐야 한다",
+   "where": "src/06-render.js hbpImpact · src/05-playback.js animateHBPPitch · verify/motion_contract.py one-frame placements"
+  },
+  {
+   "id": "d13",
+   "title": "덱 미완성 알림 점(#lb-deck-dot)은 메뉴 타일과 함께 사라졌다 — 하단 네비 '덱' 버튼에 점을 달 자리가 필요",
+   "where": "src/03-ui.js render dd · src/02-state.js commonNavMarkup"
+  },
+  {
+   "id": "d14",
+   "title": "BETA 배지(첨부)는 '베타 시즌 안내' 배너 아이콘으로 올렸다 — 사용자가 다른 자리를 원하면 이동",
+   "where": "game.html #lb-ev 2번 슬라이드 .lb-ev-ic"
+  },
+  {
+   "id": "d15",
+   "title": "우편함 피드는 빌드에 든 시드(MAIL_FEED)뿐 — 운영진 발송은 서버 GET /mail 이 붙어야 실제로 동작(Mailbox.ingest 준비됨)",
+   "where": "src/14-mailbox.js · docs/SERVER_CONTRACT.md §5"
+  },
+  {
+   "id": "d16",
+   "title": "시즌 통계는 클라 집계(G.season.stats) — 기기 시계·세이브 조작에 약함. 서버 재집계 전제",
+   "where": "src/13-season.js · docs/SEASON.md"
+  },
+  {
+   "id": "d17",
+   "title": "카드 스킨 프레임을 130px 카드에서 18px 로 줄여 쓴다(원본 24px) — 1원본px=.75px 라 픽셀 라인이 약간 뭉갬. 820↑ 는 24px 원본 비율",
+   "where": "styles/29-v217-cards.css --cd-fw"
+  },
+  {
+   "id": "d18",
+   "title": "[검토] mail_season.py 의 M1 pinned 우선·M2 배지 계산은 현재 시드(3통 전부 안 읽음·pinned 1)로는 사소하게 통과한다 — ingest 로 읽은 선물/비고정 항목을 섞어 재보강할 것",
+   "where": "verify/mail_season.py M1·M2"
+  },
+  {
+   "id": "d19",
+   "title": "전역 .back-b 뒤로가기 버튼이 32×32px(44px 미만) — 이전부터, 모든 화면 공통",
+   "where": "styles/02-main.css .back-b"
+  },
+  {
+   "id": "d20",
+   "title": "assets/cards 의 PNG 래스터 36장(2.2MB)은 CSS 가 SVG 만 써서 병합본에 들어가지 않는다 — zip 에만 포함. 지울지 결정",
+   "where": "assets/cards/*.png"
+  },
+  {
+   "id": "d21",
+   "title": "구단 모달 머리글 타협(세로 분기 479px·가로 이름 15px) — 다른 안: 이름 줄바꿈 허용(keep-all 해제)",
+   "where": "styles/10-v102-final.css 구단 모달"
+  },
+  {
+   "id": "d22",
+   "title": "full-bleed 의 대가 — 세로 폰에서 타자가 상반신 클로즈업이고 배트가 잘린다 / 710×800 에서 전광판이 화면 밖. 다른 구도를 원하면 ⓐ 세로용 키비주얼(세로 비율 원화) ⓑ 폰만 x 정렬 기준을 배트 쪽으로(얼굴이 아이콘 뒤) 중 선택",
+   "where": "src/03-ui.js placeKeyVisual · assets/lobby-kv-bg.webp(16:9)"
+  },
+  {
+   "id": "d23",
+   "title": "홈인 보상 오버레이는 v167 에서 '블러 레이어'로 설계됐던 것을 3차 지시('일체')에 따라 단색 반투명으로 바꿨다 — 그 상태(4/4 미수령)에서만 보인다. 블러를 되돌리길 원하면 26-v217-lobby.css 의 .lb-home-ov 한 줄과 verify_v167 검사를 함께",
+   "where": "styles/26-v217-lobby.css .lb-home-ov · verify/verify_v167.py"
+  },
+  {
+   "id": "d24",
+   "title": "로비 밖 화면(덱·도감·굿즈샵 등)의 하단 네비는 여전히 97% + blur(12px) + 위쪽 그림자 — 로비만 :has 로 평탄화했다. 전 화면 통일은 02-main/03-v76 의 원 규칙을 고치면 된다",
+   "where": "styles/02-main.css:1232 · styles/03-v76-overrides.css:18-20 · styles/24-v215-wide.css:42"
+  },
+  {
+   "id": "d26",
+   "title": "신규(정사각) 키비주얼은 16:9 PC 창에서 위아래 크롭이 크다(1874×845: 그림의 28~73% 띠) — 와이드용 원화가 있으면 세트에 wide 변형을 추가할 수 있다(KV_SETS 한 줄 + 에셋)",
+   "where": "src/03-ui.js KV_SETS"
+  },
+  {
+   "id": "d27",
+   "title": "카드 상세 팝업의 카드(150px)는 보유 수 배지를 그대로 보여 준다 — 덱 '사용중' 상태는 표시하지 않는다(상세는 도감/덱 공용)",
+   "where": "src/03-ui.js openCardDetail"
+  },
+  {
+   "id": "d28",
+   "title": "키비주얼 6종 모두 정사각(blue~pitchB) — 16:9 PC 창에서 위아래 크롭이 크다(d26 과 같음). 와이드 원화가 오면 세트에 AR 만 다르게 추가",
+   "where": "src/03-ui.js KV_SETS"
+  },
+  {
+   "id": "d30",
+   "title": "가운데 선 구도의 세트(투수 와인드업·투구)는 와이드(PC) 로비에서 얼굴을 퀵아이콘 왼쪽으로 보내려고 1.16~1.8배 확대된다(다리 잘림). 대안: 와이드 전용 원화(캐릭터 왼쪽) 또는 퀵아이콘 열을 세트별로 왼쪽/오른쪽 선택",
+   "where": "src/03-ui.js placeKeyVisual needW"
+  },
+  {
+   "id": "d31",
+   "title": "폴더명: C:/c9 → C:/CALLUP9, v198 → workspace (세션 밖에서 Rename-Item) + 기억 저장소 복사(C--CALLUP9-workspace) + change_directory",
+   "where": "C:/c9"
+  },
+  {
+   "id": "d32",
+   "title": "스프라이트 이동의 'PC' 경계를 호스트 600(710 엠팍 틀 = PC)으로 두었다 — 얼굴 목표점(tgtP/tgtM)은 820. 사용자가 710 에서 모바일 값을 원하면 kvPlLeft·kv_sets K7 기준을 wide()/820 으로",
+   "where": "src/03-ui.js kvPlLeft · verify/kv_sets.py PLL_DIRECTIVE"
+  },
+  {
+   "id": "d33",
+   "title": "경기 전 라인업 미리보기(fc)·구단 모달 등 카드 밖의 선수 그림은 포지션 도트 스프라이트 그대로(지시는 도감·뽑기·덱) — 원하면 cardSprite 와 같은 분기",
+   "where": "src/03-ui.js fc()"
+  },
+  {
+   "id": "d34",
+   "title": "포트레이트 원본(1122×1402 PNG 80장, 120MB)은 키트 zip 에만 있다 — 작업 트리·납품 zip 에는 224px WebP 파생본만. 더 큰 표시(상세 팝업 150px 카드는 92px 그림)가 필요하면 파생 높이를 올린다(현재 224)",
+   "where": "assets/portraits · docs/CARD_ASSETS.md §6"
+  },
+  {
+   "id": "d35",
+   "title": "뽑기 결과(.gres-grid)는 폰에서 3열(104~130) 그대로 — 도감 2열과 카드 크기가 다르다(G1m). 결과도 2열로 원하면 32-v221.css ② 셀렉터에 #s-gres .gres-grid 추가 + G1 복원",
+   "where": "styles/32-v221.css ②"
+  },
+  {
+   "id": "d36",
+   "title": "[검토] 같은 화면에서 900ms 안에 두 번째 수령(다른 시즌 행)을 하면 첫 수령의 renderMissionScreen 이 #ms-body 를 갈아 끼워 두 번째 연출 대상이 떨어진다 — v218 부터의 기존 동작, 연출만 끊기고 보상은 정상. 버튼을 연출 중 잠그면 해결",
+   "where": "src/13-season.js claimSeasonMission · src/03-ui.js playClaimFx"
+  },
+  {
+   "id": "d37",
+   "title": "[검토] 주간 칸(.wk-cell)·시즌 행 수령은 박스(아이콘)가 없어 대상 자체가 약하게(--pop 1.06) 뛴다 — 주간 탭 아래의 보상 아이콘을 박스로 쓰려면 claimFxBox 에 후보 한 줄",
+   "where": "src/03-ui.js claimFxBox"
+  },
+  {
+   "id": "d39",
+   "title": "카드 면에서 능력치·구종·포지션이 빠져(지시 6) 덱 풀에서 이름·초상·테두리 색만으로 고른다 — 작은 수치 배지를 원하면 cardHTML 한 줄 + K3 재조준",
+   "where": "src/03-ui.js cardHTML · verify/gres_cards.py K3"
+  },
+  {
+   "id": "d41",
+   "title": "카드 키트 배경 파생본 400×500 q80 은 430 폰 DPR3(528px) 에서 1.3배 확대된다 — 더 선명히 원하면 tools/import_card_kit.py --bg-width 를 올린다(72장 × 용량)",
+   "where": "tools/import_card_kit.py"
+  },
+  {
+   "id": "d42",
+   "title": "경기 전 라인업(fc)·구단 소개 모달·덱 슬롯의 엠블럼(emblem-*.png)은 v221 그대로 — 키트 아이콘 V3 로 통일할지 결정",
+   "where": "src/03-ui.js fc · TEAMS.emblem"
+  },
+  {
+   "id": "d43",
+   "title": "포트레이트 파생본은 높이 224px(v221 의 54~92px 표시 기준) — v222 카드에선 130~230px 로 그려져 DPR2 폰에서 1.6배 확대. 더 선명히 원하면 포트레이트 키트를 높이 400 안팎으로 다시 반입(+3MB)",
+   "where": "assets/portraits · docs/CARD_ASSETS.md §6"
+  },
+  {
+   "id": "d46",
+   "title": "[검토] verify/css-baseline.json 이 v216(2026-10-02) 것 — test:css 는 게이트(npm test)가 아니라 test:all 에만 있어 v217 부터 계속 diff 로 exit 1(뒤의 balance·vqa:full 이 안 돈다). npm run test:css:save 로 다시 찍을 것",
+   "where": "verify/css-baseline.json · package.json test:all"
+  },
+  {
+   "id": "d47",
+   "title": "보유 수 ×n · 신규 n · 사용중 표시는 상태 표시라 카드 위에 남겼다 — 지시 6(\"이름·구단아이콘만\")을 엄격히 읽어 이것도 빼길 원하면 cardHTML countBadge·showGachaResult new-badge",
+   "where": "src/03-ui.js cardHTML · showGachaResult"
+  },
+  {
+   "id": "d48",
+   "title": "기록실 상단 배경은 전용 이미지가 없어 로비 구장 그림(lobby-kv-bg.webp)을 쓴다 — 전용 이미지(2000×667 권장)를 받으면 game.html 의 <img src> 한 줄 + menu_hero SCREENS 의 원본 크기",
+   "where": "game.html #s-records .mh · verify/menu_hero.py SCREENS"
+  },
+  {
+   "id": "d49",
+   "title": "덱 레퍼런스의 팀 OVR·능력 합계 패널, 선택 선수 상세 패널, 자동 라인업 버튼은 대응 기능이 없어 넣지 않았다 — 원하면 세트 효과 띠를 보드 오른쪽 패널로(820↑) 옮기는 것부터",
+   "where": "styles/35-v223.css ② · src/03-ui.js updateTeamSetPanel"
+  },
+  {
+   "id": "d54",
+   "title": "메뉴의 유저 스테이터스는 상단 배경과 함께 스크롤돼 나간다(로비 것은 고정). 미션·우편·리더보드 화면에는 없다(상단 배경이 없는 화면). 항상 보이게 하려면 스크롤 컨테이너 밖의 고정 줄이 되는데, 그건 3차 지시의 \"별도 GNB\"와 덱의 한 화면 예산(--df-w)에 걸린다 — 결정 필요",
+   "where": "styles/35-v223.css ⑤ · game.html"
+  },
+  {
+   "id": "d55",
+   "title": "굿즈샵 상단 배경의 포인트 칩(#shop-pts)을 뺐다 — 4차 지시에 없던 변경(스테이터스와 같은 숫자가 겹쳐서). 되돌리려면 game.html 의 칩 한 줄 + openShop 의 쓰기 + menu_hero H5",
+   "where": "game.html #s-shop .mh · src/03-ui.js openShop"
+  },
+  {
+   "id": "d56",
+   "title": "게이트 밖의 낡은 것: verify_css_snapshot 기준선(test:css — 메뉴에 스테이터스 요소가 새로 생겨 전부 \"새 요소\"로 뜬다, d46 연장) · PACKAGE_CONTENTS.txt(zip 용 색인 — 36-v223-userstatus.css · tools/gen_userstatus_css.py 미기재)",
+   "where": "verify/css-baseline.json · PACKAGE_CONTENTS.txt"
+  },
+  {
+   "id": "d57",
+   "title": "U2(로비와 같은 모양)는 3뷰 × 기본 상태 + 상태 5종만 실제로 그려 대조한다. 381~599px 폭의 미디어 규칙·:hover·움직임 줄이기는 그려 보지 않고 test:usercss(옮겨 적은 CSS = 원본)에 기댄다",
+   "where": "verify/menu_hero.py US_STATES · tools/gen_userstatus_css.py --check"
+  },
+  {
+   "id": "d52",
+   "title": "굿즈샵·도감·덱·기록실의 ◀ 뒤로 버튼이 없어졌다(하단 내비 홈). 미션·우편·리더보드 화면은 상단 바가 그대로다(상단 배경 에셋 없음) — 통일할지 결정",
+   "where": "game.html"
+  },
+  {
+   "id": "d53",
+   "title": "상세 팝업은 카드 그림·버튼을 뺀 어디를 눌러도 닫힌다(지시 8 을 글자 그대로) — 어두운 바깥만 원하면 openCardDetail 리스너에서 .cdm-box 를 제외 대상으로",
+   "where": "src/03-ui.js openCardDetail"
+  },
+  {
+   "id": "d58",
+   "title": "기존 창들(#profile-modal · #ticket-buy · #reward-modal · #user-deck · #stadium-preview · 카드 상세/티어/구단 창의 상자)은 id 로 스타일이 걸려 있어 닫히는 205ms 동안 스타일을 잃는다(closeModalFx 가 id 를 먼저 뗀다, g71). v224 는 새 공지 팝업만 클래스로 걸었다 — 기존 창을 고치려면 closeModalFx 가 id 대신 data-closing 만 붙이게 하고 중복 조회를 다른 방법으로 막는다",
+   "where": "src/03-ui.js closeModalFx"
+  },
+  {
+   "id": "d59",
+   "title": "정방형 카드의 등급 프레임은 1.5배 9조각이라 그림의 일부만 보인다: 네 모서리 120px 조각 + 각 변의 가운데(위·아래 변 x 253~547 · 옆 변 y 353~647 — 카드 폭에 따라 몇 px 달라진다). 지금 9종은 어떤 장식도 잘리지 않는다(검토의 PIL 실측). 모서리에서 120px 넘게 뻗는 장식(legend 의 164~195 다이아는 창 밖이라 안 보인다)이나 창의 경계에 걸리는 장식을 가진 프레임을 새로 넣으면 조각 값을 다시 잰다(scratch frame_sim.py 로 미리 본다). 그려지는 배율은 정수 px 양자화 때문에 1.44~1.52배(목표 1.5). 활성 칸 표시(옥색 외곽선)는 8차 지시로 없앴다 — 빈 칸을 고른 상태를 보드에서 보여 줄 표시가 따로 필요하면 다른 모양으로 넣는다(지금은 보유 카드 제목과 \"뺀 칸 = 고르는 칸\" 규칙)",
+   "where": "styles/37-v224.css ① .cd-frame · .dslot.active · src/03-ui.js removeFromDeck"
+  },
+  {
+   "id": "d61",
+   "title": "공지 팝업의 본문은 우편함 피드(MAIL_FEED)의 같은 글이다(LB_NOTICE_MAIL: 배너 제목 → 우편 id). 배너를 늘리면 이 표와 verify/menu_hero.py A8 의 NOTICE_MAIL 에 짝을 넣는다 — 짝이 없으면 '자세한 내용은 추후 안내드리겠습니다.' 한 줄(A8 은 실패한다 — 일부러). 선물 공지에는 '어디서 받는지' 안내가 없다(운영 문구에 없는 말은 붙이지 않았다 — 필요하면 우편 본문에 넣는다). 서버 피드(ingest)로 합쳐진 글은 읽지 않는다(정적 MAIL_FEED 만)",
+   "where": "src/03-ui.js LB_NOTICE_MAIL · lbNoticeBody · verify/menu_hero.py A8"
+  },
+  {
+   "id": "d62",
+   "title": "배너를 누르면 공지 팝업이 뜬다 — 예전 설계의 '탭 = 다음 장'은 없앴다(마우스/터치에서는 원래 죽어 있었다, g70). 넘기기는 좌우 버튼 · 스와이프 · 자동(5.2s). 누른 채 10px 넘게 움직이면 클릭으로 치지 않는다",
+   "where": "src/03-ui.js startLobbyEvents"
+  },
+  {
+   "id": "d63",
+   "title": "채워진 칸을 누르면 확인 없이 바로 빠진다(9차 3) — 되돌리기가 없다. 잘못 눌렀으면 목록에서 다시 넣는다(목록의 그 카드가 돌아오는 연출이 자리를 알려 준다). 빼기는 저장 전까지 서버에 가지 않는다",
+   "where": "src/03-ui.js removeFromDeck"
+  },
+  {
+   "id": "d64",
+   "title": "선택 표시(금색 점멸)는 빈 활성 칸에만 뜬다. 채워진 칸은 누르면 바로 빠지므로 '채워진 채 선택된' 상태는 덱에 들어온 직후의 선발뿐이고, 거기에는 표시하지 않는다(8차). 칸이 다 차 있으면 선택 표시도 없다. 색(#ffd84a)·주기(1.8s)는 38-v225 ② 한 곳",
+   "where": "styles/38-v225.css ②"
+  },
+  {
+   "id": "d67",
+   "title": "메뉴 제목은 상단 배경 5화면에서만 뺐다. 미션·우편함·리더보드의 상단 바(.hd)에는 화면 이름이 남아 있다(뒤로가기가 있는 내비게이션 바). 카드 뽑기는 하단 내비에 탭이 없어 화면 어디에도 이름이 보이지 않는다(aria-label 만)",
+   "where": "game.html"
+  },
+  {
+   "id": "d68",
+   "title": "로비의 닉네임은 한 줄 말줄임이다(v171 의 두 줄 넘김 없음 — 판 높이 56px 고정). 360 미만에서는 로비에서도 카운트다운·등수 배지를 접는다. 360~389 에서는 접지 않는다 — 가장 긴 캡슐(다이아몬드 + 4자리 등수) + 카운트다운이면 닉네임 자리가 49.7px(3자)까지 준다(g96)",
+   "where": "styles/38-v225.css ⑦"
+  },
+  {
+   "id": "d69",
+   "title": "대전권·포인트 아이콘 원본은 100×68 · 64×43px 다. 35px 상자로 그리면 DPR 3 폰에서 1.5배 · 2.4배 확대(도트가 커진다 — image-rendering crisp-edges 라 흐려지지는 않는다). 더 큰 원본을 받으면 파일만 바꾸면 된다(규칙은 높이 35px · 비율 그대로)",
+   "where": "styles/38-v225.css ⑦ · assets(대전권·포인트 아이콘)"
+  },
+  {
+   "id": "d51",
+   "title": "덱 화면(폰 — 한 열): 구장 전체가 들어가 아래 세로 보유 카드 목록은 첫 화면 밖이다. v226 부터 칸을 누르면 보드 바로 아래 가로 목록이 떠서 내려가지 않고 넣을 수 있다(세로 목록은 그대로 있다 — 정렬·구단 필터의 큰 버전). 저장 버튼은 구장 안이라 세로 목록까지 내려가면 화면 밖",
+   "where": "styles/38-v225.css ⑤ ⑪ ⑫ · src/03-ui.js deckTray*"
+  },
+  {
+   "id": "d65",
+   "title": "PC 두 열: 페이지는 스크롤하지 않는다. 창 높이가 약 690px 미만이면 보드가 하한 320px 에서 멈춰 보드 아래 관중석만 내비 밑으로 들어간다(1366×660: 47px — 포수·지명타자 칸과 목록은 내비 위). 약 600px 미만(1366×560 · 가로로 든 폰)에서는 보드가 화면보다 길어 그만큼 페이지가 스크롤한다 — 목록 위의 휠은 여전히 목록만 움직인다",
+   "where": "styles/38-v225.css ⑧ · src/03-ui.js deckFitBoard"
+  },
+  {
+   "id": "d71",
+   "title": "저장 상태의 기준은 '마지막으로 saveGame 이 끝난 때의 덱 구성' 이다(덱 화면을 처음 연 때 · 저장할 때마다). 덱을 바꿨다가 손으로 원래대로 되돌리면 다시 '저장됨'(내용이 같다). 덱이 완성되지 않아 저장이 거절되면(선발 + 타자 4) '저장' 그대로",
+   "where": "src/03-ui.js deckSaveState"
+  },
+  {
+   "id": "d72",
+   "title": "가로 목록: 채워진 칸을 누르면 바로 빠지는 것(9차 3)은 그대로다 — 교체는 가로 목록에서 카드를 그 칸으로 끌어 놓거나, 빠진 칸에 카드를 누른다. 끌기는 세로로 먼저 10px(가로로 먼저 움직이면 목록 넘기기). 마우스 끌기도 된다",
+   "where": "src/03-ui.js deckTrayInput"
+  },
+  {
+   "id": "d73",
+   "title": "가로 목록의 정렬·구단 선택은 기기 기본 선택 창(native select)이다 — 열린 목록의 모양은 OS 마다 다르다(닫힌 상자는 게임 모양). 구단 이름은 세트 칩과 같은 짧은 이름",
+   "where": "game.html .df-tray-ctl · styles/38-v225.css ⑫"
+  },
+  {
+   "id": "d75",
+   "title": "결정 필요 — 1366×660(작은 PC 창)의 보드는 320px 다(v225 는 400px + 페이지 스크롤). 16-1('보유카드 안에서만 스크롤')과 12('보드+세트효과가 한 화면')를 함께 지키려면 그 창에서는 보드가 작아진다 — 13('저거보단 컸으면', 시안 334px)보다 작다. 대안: 보드를 400px 로 두고 보드 위의 휠로만 페이지가 140px 움직이게(보유 카드 위의 휠은 그대로 목록만)",
+   "where": "styles/38-v225.css ⑧ --df-w"
+  },
+  {
+   "id": "d76",
+   "title": "가로 목록의 넣기는 진짜 click 에서만 된다 — 목록이 막 멈춘 직후(160ms 안)의 누름은 넣지 않는다(넘어가던 목록을 멈추려던 누름으로 본다). 끄는 동안 손가락이 화면 맨 위 56px 안이면 보드가 내려온다(아래쪽은 하지 않는다 — 카드를 집는 자리가 내비 바로 위)",
+   "where": "src/03-ui.js deckTrayInput · deckTrayEdgeScroll"
+  },
+  {
+   "id": "d74",
+   "title": "선수 이름을 카드 아래 한 줄로 옮긴 것은 가로 목록(과 끄는 카드)뿐이다. 보드 위 카드는 v225 9차 5 대로 카드 안에서 낱말마다 줄을 바꾼다. 보드도 한 줄로 하려면 글자가 작아진다(60px 카드에 6자 ≈ 7px)",
+   "where": "styles/38-v225.css ④ ⑫"
+  },
+  {
+   "id": "d77",
+   "title": "로비의 '게임 시작' 버튼 그림자는 하드 오프셋(0 5px 0 — 입체감) 그대로다. 18차의 '등' 에 들어가는지 확인 필요",
+   "where": "styles/26-v217-lobby.css .lb-cta"
+  },
+  {
+   "id": "d78",
+   "title": "복고풍 경기장(assets/stadium-5-retro.png)에 실제 상표가 그려져 있다 — 해태 타이거즈(옛 KBO 구단 · 호랑이 마스코트), 간판 삼성전기 · 서울우유 · 미도파 · 럭키 · 금성사 · 한일은행 · 동아일보. 정식 서비스 전에 바꾸거나 지울 것(그림 수정은 사용자 승인 필요)",
+   "where": "assets/stadium-5-retro.png"
+  },
+  {
+   "id": "d79",
+   "title": "verify_v227 ③ⓒ(병살 1루 송구)는 실린 코드 검사다 — 실제 병살 재생은 MASTER 강제로도 150초에 0번이라 게이트에서 표본을 보장할 수 없었다. 대신 ③ⓐ·ⓓ 는 실제 함수를 무작위 자리로 부른다",
+   "where": "verify/verify_v227.py"
+  },
+  {
+   "id": "d80",
+   "title": "verify_v181 ③(FLIP)은 감사에서 늘 참이던 조건을 실제 조건으로 바꿨다 — 시간에 민감하므로 A/B(FLIP 끔 대조)를 아직 못 돌렸다(세 번 연속 통과만 확인)",
+   "where": "verify/verify_v181.py"
+  },
+  {
+   "id": "d82",
+   "title": "고화질 포트레이트는 에셋팩의 14명뿐 — 나머지 66명은 게임의 224px 포트레이트라 대전 준비 화면(특히 폰 DPR3 의 큰 칸)에서 부드럽게 보인다. 원본 키트(1122×1402)를 받으면 같은 방식(투명 여백만 자름 · 무손실)으로 전부 바꿀 수 있다",
+   "where": "src/15-faceoff.js PORTRAITS_HQ · assets/portraits-hq"
+  },
+  {
+   "id": "d83",
+   "title": "병합본이 92 MB(v227 61 MB) — 고화질본(무손실)의 대가. 모바일 첫 로드가 길어질 수 있다. 줄이려면 대전 준비 그림을 화면 크기에 맞춘 고품질 손실 WebP 로(사용자 확인 필요)",
+   "where": "assets/faceoff · assets/portraits-hq"
+  },
+  {
+   "id": "d84",
+   "title": "대전 준비 화면의 두 벽화 사이 사선 띠에는 구장 배경의 관중석이 비친다(시안은 잔디 · 흙) — 배경이 높이 기준 cover 라 위치 조절이 듣지 않는다",
+   "where": "styles/40-v228.css ②"
+  }
+ ],
+ "user_instructions_2026_10_06_round3": [
+  {
+   "n": 1,
+   "text": "그라데이션/블러 백드롭 등이 일체 없는 메인을 원한다.",
+   "fix": "채움 레이어 전부 제거(블러 백드롭·그러데이션·셰이드·HUD backdrop-filter·판 그러데이션·타자 drop-shadow). 합본 프레임이 로비를 통째로 cover(네비 뒤 10px 까지). x=챙 끝을 퀵아이콘 열 왼쪽에(안 들어갈 때), y=머리 영역 위 3%",
+   "where": "game.html #lb-kv · styles/26-v217-lobby.css ① · src/03-ui.js placeKeyVisual/kvBox/fitQuick",
+   "verifier": "menu_layout L5(cover)·K3(그러데이션/블러 0)·L1s·L1q · 대조 18/26/27/28/29",
+   "tradeoff": "세로 폰은 타자 상반신 클로즈업(배트 크롭), 710×800 은 전광판 화면 밖 — 채움 없이 16:9 를 덮는 한 불가피"
+  }
+ ],
+ "user_instructions_2026_10_07": [
+  {
+   "n": 1,
+   "text": "v198 v197 폴더는 더 필요가 없다. 삭제.",
+   "done": "_v197_source 삭제. C:/c9/v198 은 현재 작업 트리라 보류(보고에서 확인 요청)"
+  },
+  {
+   "n": 2,
+   "text": "공지배너 좌우 버튼 클릭으로 이동하는 것이 필요",
+   "done": ".lb-ev-nav prev/next(30-v218.css ①, 03-ui.js startLobbyEvents)"
+  },
+  {
+   "n": 3,
+   "text": "덱구성에서 카드 바깥쪽에 영역처리로 그림자가 있다. 제거.",
+   "done": ".card[data-cskin]{box-shadow:none}(29-v217-cards.css) — 02-main 의 3px 3px 0 오프셋"
+  },
+  {
+   "n": 4,
+   "text": "도감 상세팝업의 디자인을 이번에 적용한 선수카드UI를 넣어 고도화",
+   "done": "openCardDetail 재구성(.cdm-*, 30-v218.css ⑤) — 기능 동일"
+  },
+  {
+   "n": 5,
+   "text": "베타 아이콘 제거",
+   "done": "img.lb-ev-ic·CSS·에셋 제거"
+  },
+  {
+   "n": 6,
+   "text": "보상 수령 시 이펙트가 지나치게 소박 — 재점검",
+   "done": "원인 = 단일 열에서 #lb-stage 가 display:none(보이지 않는 요소에 연출). claimFxTarget + .claim-burst(30-v218.css ②)"
+  },
+  {
+   "n": 7,
+   "text": "메인비주얼을 첨부한 파일로 추가 적용, 기존/추가 중 설정에서 선택",
+   "done": "KV_SETS classic/blue · setKeyVisual · 설정 세그먼트 · 검증기 --kvset=blue"
+  }
+ ],
+ "user_instructions_2026_10_07_round2": [
+  {
+   "n": 1,
+   "text": "v198은 작업이 이뤄지는 폴더임을 나타내는 이름으로 바꿀 것. deliverables도 완성품 제출용 명칭으로 변경",
+   "done": "workspace / release (마지막 단계에서 변경, 기억 저장소 사본·세션 폴더 이동)"
+  },
+  {
+   "n": 2,
+   "text": "미션 현황 하단 2x2 목록을 우측 1열 종대로. 필요 시 출루상황표 확대. 전체 칸 크기 유지",
+   "done": "26-v217-lobby.css ⑧ 템플릿 \"route side\"/\"route chips\", 마름모 146→167, 패널 높이 동일(실측)"
+  },
+  {
+   "n": 3,
+   "text": "홈인보상 수령 이펙트 개선 — 너무 밋밋함",
+   "done": "playRewardFx 한 벌(31-v219.css) — 네 수령 공용"
+  },
+  {
+   "n": 4,
+   "text": "메인 비주얼 추가 옵션 첨부",
+   "done": "KV_SETS 4종 추가(6종), 설정 썸네일 그리드, verify/kv_sets.py"
+  }
+ ],
+ "user_instructions_2026_10_12": [
+  {
+   "n": 1,
+   "text": "c9 폴더를 CALLUP9 로 변경",
+   "done": "세션 잠금으로 보류 — 다음 세션 첫 일(절차: 메모리 callup9-working-copy)"
+  },
+  {
+   "n": 2,
+   "text": "보상 이펙트 너무 촌스러움. 롤백할 것.",
+   "done": "v218 수준으로 롤백(playClaimFx), 31-v219.css ①~③ 삭제"
+  },
+  {
+   "n": 3,
+   "text": "마스터에 시즌 보상 수령 관련 메뉴",
+   "done": "04-engine.js 마스터 '시즌 미션 보상' 섹션(전부 달성·전부 수령·수령 기록 초기화·시즌 초기화)"
+  },
+  {
+   "n": 4,
+   "text": "키비주얼 캐릭터 왼쪽(상단) 배치·세트별 조정·블루 B 삭제·오렌지 B 줌",
+   "done": "KV_SETS tgtP/tgtM/zoom/spFace, placeKeyVisual 얼굴 목표점 규칙"
+  }
+ ],
+ "user_instructions_2026_10_12_round2": [
+  {
+   "n": 1,
+   "text": "투수와인드업 모바일 캐릭터 살짝만 더 오른쪽으로 이동. --pl-l 기준 +3%",
+   "done": "KV_SETS pitchA plShiftM:3 → 모바일 --pl-l 8.11(PC 5.11). kv_sets K7"
+  },
+  {
+   "n": 2,
+   "text": "투수 투구는 캐릭터 오른쪽으로 이동. --pl-l 기준 모바일 16.08%, PC 19.08%",
+   "done": "pitchB plShiftM:4 plShiftP:7 → 16.08 / 19.08(PC = 호스트 600 이상). 배경 배치는 기준 plL"
+  },
+  {
+   "n": 3,
+   "text": "도감에서 선수 선택 시 모바일에서 카드 위에 선수 이름이 겹치는 오류",
+   "done": "32-v221.css ④ — ≤379px 세로 배치에서 .cdm-card flex-basis 150px(높이) → auto"
+  },
+  {
+   "n": 4,
+   "text": "카드뽑기에서 카드에 초록색 테두리 제거",
+   "done": "32-v221.css ③ #s-gres .card.is-new box-shadow:none(배지 유지). G8"
+  },
+  {
+   "n": 5,
+   "text": "모바일에서 도감은 2열로",
+   "done": "32-v221.css ② 호스트 600 미만 도감 --card-w 2열(130~176). G5 2열·G1m"
+  },
+  {
+   "n": 6,
+   "text": "선수별 포트레이트키트 추가 — 도감·뽑기·덱구성에 적용",
+   "done": "assets/portraits/<id>.webp 80장(224px 파생본, 원칙 예외 명시) · 01-portraits.js · cardSprite/cardSpriteImg/덱 슬롯 · .cspr.por. G9"
+  },
+  {
+   "n": 7,
+   "text": "보상 수령 이펙트 도넛형 레이어 완성도 — 보상박스가 빛나며 터지는 연출",
+   "done": "과거에 그런 구현은 없었음(v167~v217 은 발광+플래시만) → 새 연출: .claim-box 팝 + .cb-halo/.cb-ray/.cb-star(+.cb-sp). verify_v167 재조준"
+  }
+ ],
+ "user_instructions_2026_10_13": [
+  {
+   "n": 1,
+   "text": "카드 테두리, 배경과 표시형식을 첨부한 파일을 기준으로 바꾼다",
+   "done": "cardHTML 키트 레이어 · 33-v222 ①② · 34-v222-kitmap(72+9+8) · 파생본(아이콘 224px 무손실·배경 400×500 webp) 원칙 예외 명시 · tools/import_card_kit.py"
+  },
+  {
+   "n": 2,
+   "text": "예시 메뉴 사진을 토대로 첨부 상단 배경이미지로 상단부를 꾸민다",
+   "done": "굿즈샵·도감·덱·카드뽑기 .mh(2000×667 바이트 그대로, cover, 제목 판). 기록실은 에셋 없음"
+  },
+  {
+   "n": 3,
+   "text": "덱구성의 야구장 배경은 첨부이미지",
+   "done": ".deck-field(슬롯 두 줄 감쌈) 배경 = assets/menu/field-deck.webp(바이트 그대로)"
+  },
+  {
+   "n": 4,
+   "text": "카드에 별표시는 사용되지 않는다",
+   "done": "카드 면에 별 없음(K3: ★☆⭐ 0)"
+  },
+  {
+   "n": 5,
+   "text": "구단별 아이콘은 우측 하단 꼭지점에서 상하단이 같은 px",
+   "done": "요소 상자 = 그림 영역(--lg-*), right = bottom = --card-inset. K2 ±1px"
+  },
+  {
+   "n": 6,
+   "text": "카드 이미지에 표시되는 것은 좌하단 이름, 우하단 구단아이콘, 등급은 테두리가 표시하니 제거",
+   "done": ".tier-b/.pos/.stats/.pchip 제거 · K3"
+  },
+  {
+   "n": 7,
+   "text": "(2차) 로고 및 카드 정보 변경됨. 다만 실제로는 이름이 너무 작고, 로고와 이름 모두 너무 구석에 붙어있음. 더 뗄 것.",
+   "done": "키트 V3 재반입 · --card-inset 4cqw → 8.5cqw(clamp 9~22px) · 이름 7.5cqw → min(11.5cqw, 57cqw÷가장 긴 낱말). K2 여백 ≥7.5% · K4 글자 ≥9.3% · 대조 12/13"
+  }
+ ],
+ "user_instructions_2026_10_13_round4": [
+  {
+   "n": 10,
+   "text": "메뉴들 상단에 메인 상단부에 있는 유저 스테이터스를 넣을 것",
+   "done": "메뉴 5화면의 .mh 첫 자식 header.lb-top.us-top — 로비 것을 비춤(usSync) · 모양은 36-v223-userstatus.css(자동 생성). U1~U5"
+  },
+  {
+   "n": 11,
+   "text": "스테이터스 창은 하나의 영역으로 묶지 않아도 된다. 레퍼런스처럼 각 요소를 대배경 없이 떨어뜨려도 된다",
+   "done": "메뉴에서는 큰 판 없음(뿌리 투명) — 요소가 각자 판/그림자. 로비는 그대로. U6"
+  }
+ ],
+ "user_instructions_2026_10_13_round3": [
+  {
+   "n": 1,
+   "text": "공지배너 좌우 이동버튼은 원형이 아니라 그냥 < > 표시(+그림자효과)만",
+   "done": "30-v218 ① — 꺾쇠(::before) + 하드 섀도, 상자 36×44 투명. menu_hero A1"
+  },
+  {
+   "n": 2,
+   "text": "메뉴상단배경은 박스 안이 아니라 상단부에 배경으로(이미지 하단부에 배경색으로 그라데이션)",
+   "done": "35-v223 ① — 스크롤 컨테이너 첫 자식 · 끝에서 끝 · mask 로 아래(넓은 화면은 좌우도) 녹임. H1·H4"
+  },
+  {
+   "n": 3,
+   "text": "메뉴 상단 배경 위에 별도 GNB를 두지 말 것",
+   "done": "굿즈샵·도감·덱·기록실의 .hd 제거(뒤로 = 하단 내비 홈). 위젯은 칩/보드 머리로. H3·H5"
+  },
+  {
+   "n": 4,
+   "text": "좋은 선수가 위대한 팀을 만든다 등의 문구 제거. CALLUPNINE 노란 텍스트도 제거",
+   "done": ".mh-k · .mh-s 삭제, 제목만. H2"
+  },
+  {
+   "n": 5,
+   "text": "덱구성은 레퍼런스와 같은 구성. 경기장은 잘리지 말고 전체, 그 위 실제 선수 위치에 선수 카드 아이콘",
+   "done": ".df-pitch(1122/1402, 100% 100%) + 칸 7개 좌표 배치 + 키트 카드 · 보드 머리 sticky(저장) · 빈 칸 → 목록까지 스크롤. B1~B8"
+  },
+  {
+   "n": 6,
+   "text": "기록실은 상단배경화가 이뤄지지 않음",
+   "done": "기록실 .mh 추가 — 전용 이미지가 없어 로비 구장 그림(lobby-kv-bg.webp). H0"
+  },
+  {
+   "n": 7,
+   "text": "전반적으로 메뉴의 구성을 레퍼런스 참고",
+   "done": "상단 배경·칩(수집 현황) · 덱 보드 · 카드뽑기 3타일. 상품 그리드·리그 순위 등 기능이 없는 것은 넣지 않음(d49). 프로필·대전권·포인트는 4차 지시로 넣음(n 10)"
+  },
+  {
+   "n": 8,
+   "text": "도감 카드 상세보기에서 카드 밖 아무곳을 클릭하면 닫을 것",
+   "done": "openCardDetail 클릭 리스너 — 카드 그림·조작 요소를 뺀 어디든 닫힘. G11"
+  },
+  {
+   "n": 9,
+   "text": "유저캐 전용 포트레이트와 배경. 투수 능력과 타자 능력 중 더 우위인 쪽으로 표시",
+   "done": "assets/userchar 3장(바이트 그대로) · ucRole: def > (atk+spd)/2 → 투수, 아니면 타자. K8 · M7b"
+  }
+ ],
+ "user_instructions_2026_10_13_round6": [
+  {
+   "n": 1,
+   "text": "덱구성에서 필드 위 카드에 걸린 투명 블럭및 그림자 제거, 필드위는 가로폭 유지한 상태에서 정방형 아이콘으로 축소",
+   "done": "37-v224 ① — 칸 폭 18.5% 그대로 1:1 · 카드 바깥의 띠·그림자 없음. (7차 정정) 키트 카드 그대로(프레임 위/아래 절반 · 배경 · 셰이드 · 이름은 카드 안). B9"
+  },
+  {
+   "n": 2,
+   "text": "불펜12는 좌측 구석에 1열 종대로, 지명타자는 그에 대응되는 우측에.",
+   "done": "(7차 정정으로 대체) 불펜 1 = 선발 왼쪽 24/57 · 불펜 2 = 선발 오른쪽 76/57 · 지명타자 = 포수 오른쪽 76/80. B2·B3"
+  },
+  {
+   "n": 3,
+   "text": "외야수 내야수 선발 포수 일직선으로 가운데정렬",
+   "done": "x 50%: 11 · 34 · 57 · 80. B3"
+  },
+  {
+   "n": 4,
+   "text": "프로필-닉네임-티어등수-승점 묶음은 대전권/포인트 영역처럼 검은 반투명 영역처리. 모바일에선 승점 그래프 좌우길이 축소. 이 묶음의 전체 높이는 대전권/포인트 영역 묶음이 점유하는 높이와 동일하게 할 것.",
+   "done": "37-v224 ④ — 아바타 칸 + 이름 칸 = 한 판(칩과 같은 판), 줄 높이 --us-h(폰 56 · 600↑ 26) = 칩들의 위·아래 끝. U6·U7·U8"
+  },
+  {
+   "n": 5,
+   "text": "대전권/포인트는 아이콘을 2배 확대, +버튼은 영역 끝에 두어 바깥으로 비져나온 게 없도록 할 것. 그리고 둘 다 가로세로 영역을 축소. 대전권과 포인트 숫자 폰트크기 약간 축소.",
+   "done": "칩 26px · 아이콘 34×23 · ＋ 끝 마개 · 13px · 말머리 숨김. U7"
+  },
+  {
+   "n": 6,
+   "text": "전반적으로 메뉴의 상단영역 높이가 너무 높음. 30% 단축.",
+   "done": "37-v224 ③ — 360: 190 → 132 · 710: 240 → 168 · 1248: 252 → 177. H6"
+  },
+  {
+   "n": 7,
+   "text": "덱구성에서 세트효과가 라인업보드 밑으로 가도록 변경.",
+   "done": "game.html — #team-set-panel 을 .deck-field 뒤로. B5·B6 · v175 ③ · v176 ①"
+  },
+  {
+   "n": 8,
+   "text": "덱구성에서 카드 넣고 빼고 할 때 이펙트와 모션을 줄 것.",
+   "done": "37-v224 ② · deckSlotFx/deckPoolFx — 바뀐 칸만 · 상태는 곧바로. B10~B13"
+  },
+  {
+   "n": 9,
+   "text": "메인에서 이벤트 배너 좌우 이동버튼은 배너영역의 세로축과 가운데 정렬. 배너 클릭 시 공지 팝업 나오도록 추가. 팝업 나오고 닫히고 배너 클릭 마우스오버 모두 모션이 있어야 함. 팝업은 팝업외 영역 클릭시에도 닫혀야함.",
+   "done": "37-v224 ⑤⑥ · lbEvTap/openLbNotice/closeLbNotice. A1~A8"
+  }
+ ],
+ "user_instructions_2026_10_13_round7": [
+  {
+   "n": 1,
+   "text": "잠깐. 덱구성에서 정방형으로 하라했지, 기존 카드 테두리 배경 이펙트 등을 무시하라고는 안 했다. 이름도 카드 안으로 넣을 것.",
+   "done": "37-v224 ① 을 다시 썼다 — 키트 카드 그대로 정방형으로(프레임은 원래 비율의 위/아래 절반). 이름은 카드 안(.nm), 카드 아래 이름표 없음. B9 · 대조 iconsquash · iconflat · iconnoname"
+  },
+  {
+   "n": 2,
+   "text": "그리고 불펜 1은 선발투수 왼쪽에 2는 오른쪽으로 이동. 지명타자는 포수 오른쪽. 지명타자와 불펜2의 x축 좌표는 같아야함.",
+   "done": "#ds-bp0 24/57 · #ds-bp1 76/57 · #ds-b3 76/80. B2·B3(지명타자 x = 불펜 2 x ±1%)"
+  },
+  {
+   "n": 3,
+   "text": "뽑기 도감 덱구성에서 전반적으로 카드의 선수명 폰트 굵기를 한단계 얇게 할 것.",
+   "done": "37-v224 ⑦ — .card[data-cskin] > .nm 900 → 700(실린 굵기 400·700·900). gres_cards K9 · 대조 18"
+  },
+  {
+   "n": 4,
+   "text": "도감 메뉴명은 카드 도감이 아니라 그냥 도감",
+   "done": "game.html — 도감 화면 제목 '도감'. menu_hero H2"
+  }
+ ],
+ "user_instructions_2026_10_13_round8": [
+  {
+   "n": 1,
+   "text": "선발에 옥색 사각형 제거할 것.",
+   "done": "37-v224 ① — 활성 칸의 외곽선(.dslot.active > .card/.dslot-empty outline 2px #5fd0ff)을 없앴다(선발뿐 아니라 어느 칸이든). 뺀 칸이 곧바로 고르는 칸이 된다(removeFromDeck). menu_hero B15 · B17 · 대조 activebox · activering · activeempty · stayactive"
+  },
+  {
+   "n": 2,
+   "text": "덱구성의 정방형 아이콘에서 테두리 굵기를 현재보다 50% 늘릴 것",
+   "done": "37-v224 ① — 등급 프레임을 1.5배(가로세로 같은 배율)로: 9조각 border-image(모서리 120px 조각 = 카드 폭의 22.5% + .5px, 변은 가운데를 잘라 repeat). 링 4% → 6%. menu_hero B14 · B16 · 대조 framethin · framefloor · framestretch · framelopsided · frameghost · framecut · frameclip · namebreak"
+  }
+ ],
+ "user_instructions_2026_10_14_round9": [
+  {
+   "n": 1,
+   "text": "덱구성에서 포지션 선택시 해당 포지션의 외곽선이 다른 색으로 빛나며 약간 느릿하게 점멸하도록 변경.",
+   "done": "38-v225 ② — 빈 활성 칸에 금색 고리(::before) 1.8s 점멸 · 빈 상자 테두리 금색. 채워진 칸에는 표시 없음(8차 유지). B15"
+  },
+  {
+   "n": 2,
+   "text": "덱구성의 모든 포지션에 --y 3% 추가.",
+   "done": "38-v225 ① — 14 · 37 · 60 · 83. B2 · B3"
+  },
+  {
+   "n": 3,
+   "text": "이미 카드가 있는 포지션 선택 시 확인창 없이 바로 제거.",
+   "done": "removeFromDeck — gameConfirm 제거, 상태는 곧바로. B5 · B12 · B17"
+  },
+  {
+   "n": 4,
+   "text": "포지션에서 선수 카드 제거 애니메이션 재생속도 30% 상향",
+   "done": "38-v225 ③ + DECK_OUT_MS 146 — .146 · .2 · .323s. B10"
+  },
+  {
+   "n": 5,
+   "text": "필드 내 선수명 폰트 크기 상향",
+   "done": "38-v225 ④ + cardHTML --nc — 상한 17cqw · 상자 +3px. B18"
+  },
+  {
+   "n": 6,
+   "text": "라인업보드 텍스트 제거, 저장버튼은 필드 내부로 이동",
+   "done": "game.html(.df-head 삭제) · 38-v225 ⑤ — 한 열: 구장 안 오른쪽 위 / (13차) 두 열: 1군 지정 옆. B8"
+  },
+  {
+   "n": 7,
+   "text": "덱1231군지정됨 버튼들 세로폭 축소",
+   "done": "38-v225 ⑥ — 55 → 32px(30 · 34). B19"
+  },
+  {
+   "n": 8,
+   "text": "각 메뉴에서 흰색 메뉴명 텍스트 제거",
+   "done": "game.html — .mh-t 5곳 삭제, role=group + aria-label. H2"
+  },
+  {
+   "n": 9,
+   "text": "메인메뉴의 스테이터스도 다른 메뉴들처럼 변경",
+   "done": "38-v225 ⑦ — 로비와 메뉴에 같은 규칙. U2 · U13 · verify_v171"
+  }
+ ],
+ "user_instructions_2026_10_14_round10": [
+  {
+   "n": 1,
+   "text": "추가적으로 PC의 경우 상단 스테이터스가 1행인데, 2행으로 변경해도 됨. 현재 PC에서 프로필이미지가 가로형으로 찌그러짐.",
+   "done": "38-v225 ⑦ — 모든 폭에서 2행 56px · 아바타 40×40. U7 · U9 · 대조 uswideav · usrowh · lbonerow"
+  },
+  {
+   "n": 2,
+   "text": "또한 티켓과 포인트 아이콘 크기 세로폭 기준 35px까지 상향",
+   "done": "38-v225 ⑦ — 아이콘 상자 높이 35px(비율 그대로 · 보이는 그림은 칩 안). U7 · 대조 usicon · usiconsquash · usiconoff"
+  }
+ ],
+ "user_instructions_2026_10_14_round12_13": [
+  {
+   "n": 12,
+   "text": "PC에선 라인업보드를 소폭 축소해서 좌측으로 보내고, 보유카드 목록을 우측으로 보낸다면?\n요점은 라인업보드+세트효과가 한 화면에 담기는 것",
+   "done": "38-v225 ⑧ — 2열 격자(DOM 은 그대로). 첫 시안은 보드 334px + 세트 효과를 보드 아래에 두었다 → 13차에서 고침"
+  },
+  {
+   "n": 13,
+   "text": "PC에서 라인업보드가 저거보단 컸으면 좋겠고, 710*800 사이즈에서도 구현바람. PC에서 저장 버튼은 1군지정 옆으로 이동. 세트효과를 보유카드 위로 넣되 같은 묶음 안에 둘 것.",
+   "done": "38-v225 ⑧ — 보드 450px(1248×841) · 710×800 에도(상자 폭 600 이상) · 저장 버튼은 탭 줄의 1군 지정 옆(game.html 에 버튼 둘) · 세트 효과는 보유 카드 상자의 윗부분(한 묶음). B6 · B8 · B20 · verify_v175 ③ · verify_v176 ①"
+  }
+ ],
+ "user_instructions_2026_10_14_round14": [
+  {
+   "n": 1,
+   "text": "추가적으로 리더보드에서 뒤로가기 누를 시 이전 메뉴로 돌아갈 것. 지금은 무조건 메인으로 감.",
+   "done": "src/02-state.js lbdBack — 들어온 화면으로(메뉴 8화면, 그 밖은 로비). L1"
+  },
+  {
+   "n": 2,
+   "text": "기록실 안의 랭킹 버튼을 내 순위로 변경 및 지난경기의 점수판과~있습니다 텍스트 아래로 이동.",
+   "done": "game.html · 38-v225 ⑨ — '🏆 내 순위', 안내문 바로 아래. R1"
+  },
+  {
+   "n": 3,
+   "text": "메인의 리더보드 아이콘명도 내 순위로 변경",
+   "done": "game.html — 퀵아이콘 글자·title '내 순위'. A9 · verify_v170 ⑥"
+  }
+ ],
+ "user_instructions_2026_10_14_round15": [
+  {
+   "n": 1,
+   "text": "모바일에서 라인업보드의 포지션 선택 시 라인업보드 최하단에 가로 스크롤로 해당 포지션의 선수들 목록이 나오고 그 중에 터치 혹은 드래그해서 교체하는 방식도 검토.",
+   "done": "검토만(구현 안 함) — 납품 보고의 검토 의견 · deferred d66"
+  },
+  {
+   "n": 2,
+   "text": "그리고 모바일 도감에서 선수들 이미지가 지나치게 중앙에 2열로 모여있음. 2열일 때 좌측과 우측의 공백이 10px를 넘길 경우 좌측, 중간, 우측의 공백 가로폭을 동일하게 변경하도록 수정.",
+   "done": "38-v225 ⑩ — 화면 기준: 가운데 틈 = max(10px, (화면 폭 − 카드 2장) ÷ 3). gres_cards G12"
+  },
+  {
+   "n": 3,
+   "text": "또 지금은 화면크기에 따라 2열에서 바로 4열로 넘어가는데, 3열 옵션도 추가할 것.",
+   "done": "38-v225 ⑩ — 화면 폭 480~599 3열. gres_cards G5 · G13"
+  }
+ ],
+ "user_instructions_2026_10_14_round16": [
+  {
+   "n": 1,
+   "text": "PC덱구성에서 보유카드 스크롤 시 전체페이지가 스크롤되는 오류 발생. 보유카드 안에서만 스크롤 될 수 있도록.",
+   "done": "38-v225 ⑧ — 두 열: 페이지 고정 · 보유 카드 그리드만 스크롤(contain) · 보드 sticky 해제 · 하한 320px. B20 · B6 · verify_v175 ③ · verify_v176 ②"
+  },
+  {
+   "n": 2,
+   "text": "모바일에서 필드 내 저장버튼이 너무 안 어울림. 재디자인 진행.",
+   "done": "38-v225 ⑪ + deckSaveState — 남색 판 · 금색 체크 · 저장/저장됨. B8 · B23"
+  },
+  {
+   "n": 3,
+   "text": "모바일 가로 목록 + 터치·드래그 교체 한 번 적용해볼 것.",
+   "done": "game.html .df-tray · 38-v225 ⑫ · deckTray* — 보드 바로 아래 가로 목록 · 누르기/위로 끌어 놓기. B7 · B22"
+  }
+ ],
+ "user_instructions_2026_10_14_round17": [
+  {
+   "n": 1,
+   "text": "가로 스크롤 시, 정렬기준 및 팀별 선택이 가능하되 지나치게 많은 공간을 차지하도록 하지는 말 것",
+   "done": "game.html .df-tray-ctl · deckTrayControls — 머리 줄 안 작은 선택 상자 둘(아래 목록과 같은 값). B22"
+  },
+  {
+   "n": 2,
+   "text": "선수 이름은 세로쓰기가 아니라 가로로 표시.",
+   "done": "38-v225 ⑫ — 가로 목록의 이름을 카드 아래 한 줄로(--nt). B22"
+  }
+ ],
+ "user_instructions_2026_10_15_round18": [
+  {
+   "n": 1,
+   "text": "타자를 2px만 바깥으로 이동",
+   "done": "boxXY − 2.4 단위(390 폰 기본 시점 2.0 CSS px). verify_v227 ②"
+  },
+  {
+   "n": 2,
+   "text": "상단의 유저 스탯창, 공지, 미션현황 등에 그림자효과가 지나치게 뚜렷하고 좁으며 그라데이션도 없어 어색함. 자연스럽고 은은하게 나오도록 변경.",
+   "done": "39-v227.css ① — 짧게 번지는 두 겹 그림자(하드 섀도 규칙 폐기). menu_hero U13 · A1 · A10"
+  },
+  {
+   "n": 3,
+   "text": "게임 진행 시 안쪽이 아닌 바깥쪽으로 송구하는 오류 발견.",
+   "done": "높은 송구 · 1루수 송구 실책 · 귀구 중계맨 · 병살 1루 · 태그업을 안쪽으로. verify_v227 ③ⓐ~ⓓ"
+  },
+  {
+   "n": 4,
+   "text": "마이너한 실수 폰트 크기도 그냥 키우는 게 낫겠다. 아예 안 보임.",
+   "done": "FLOAT_SCALE C 0.62 → 1.0(B 1.05 · A 1.15). verify_v227 ①"
+  },
+  {
+   "n": 5,
+   "text": "그리고 작업에 지나치게 오랜 시간이 소요되는데, 후검증에 불필요하거나 이미 바뀌어서 없는 대상에 검증하느라 시간을 소요하는 건 아닌지, 검증기의 항목들이 현재 버전에 맞는 것인지 체크하고 보완.",
+   "done": "감사 워크플로(감사 5 · 반증 5 · 편집 5) — v210~v213 은퇴 · scenario 조기 종료 · kv2 세트 무관 검사 생략 · 중복 2 · 늘 참이던 검사 9곳 · rules_oracle 종료코드 · py.mjs 시간 기록"
+  }
+ ],
+ "user_instructions_2026_10_15_round19": [
+  {
+   "n": 1,
+   "text": "뜬공 다이빙 포구 이슈 해결할 것"
+  },
+  {
+   "n": 2,
+   "text": "게임시작의 경우 첨부한 이미지처럼 만들기 위하여 에셋팩을 전달하니 재구성할 것. 더불어서 선수들은 어깨 부근에서 사진이 잘리는데, 더 나와도 됨."
+  },
+  {
+   "n": 3,
+   "text": "추가 수정. 에셋팩은 기존의 고화질본을 우선할 것."
+  },
+  {
+   "n": 4,
+   "text": "태블릿/PC 대화면에서 덱구성 시 왼쪽에 보드, 오른쪽에 선수목록이 있다만, 선수목록이 전체가 스크롤되는 게 아니라 보유카드 하단만 스크롤되어 스크롤 가능영역이 지나치게 작음. 수정필요."
+  },
+  {
+   "n": 5,
+   "text": "그리고 우상단의 대전권 아이콘과 대전권잔량폰트가 지나치게 붙어있음. 대전권잔량 폰트 좌우를 3px만 더 벌릴 것."
+  },
+  {
+   "n": 6,
+   "text": "(1차 시안을 보고) 너무 인원들이 각각 떨어져있고 벽화가 많은 부분을 차지함. 인원은 규칙적으로 배열되는 게 아니라 정사각형에 딱딱 넣는 게 아니라 이것처럼 뭔가 대전! 싸움! 라인업! 이런 느낌을 넣고 싶다. 선발 이런 태그 필요 없음. 모든 선수를 같은 크기로 노출시키는 것보다, 선발투수(대) 불펜투수(소) 지명타자(대) 나머지(중) 으로 바꾸고, 배열 또한 규칙적이 아니게끔 작성. 더불어서 선수들은 어깨 부근에서 사진이 잘리는데, 더 나와도 됨. 첨부했듯 사선으로 진영이 갈리는 느낌으로."
+  }
+ ]
+}

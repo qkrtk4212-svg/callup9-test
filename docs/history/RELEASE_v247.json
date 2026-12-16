@@ -1,0 +1,22 @@
+{
+ "version": "v247",
+ "base": "v246",
+ "summary": "선수 통합팩 V8.5 캐릭터 교체(tools/bake_v8_pack.py) · 옛 팩 legacy/v246-character-pack 보존 · 검사 최소",
+ "docs": [
+  "CHANGELOG_v247.md",
+  "QA_REPORT_v247.md"
+ ],
+ "previous": "v246",
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 121281246,
+ "standalone_sha256": "2cb099dcaabf885475f3bb9f43a2602fc6f022167d42bf866a69b75b9084c638",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

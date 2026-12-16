@@ -1,0 +1,30 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v227",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v227.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v226",
+ "scope": "사용자 지시 5건(2026-10-15 18차): 타자 2px 바깥 · 로비 그림자 은은하게 · 송구는 안쪽으로 · 실책 문구 크게 · 게이트 감사",
+ "measured": {
+  "타자": "390 폰 기본 타석 시점에서 2.0 CSS px 바깥(2.4 논리 단위)",
+  "실책 문구(390 폰 CSS px)": "일반 알림 7.16 · C 7.16(예전 4.44) · B 7.52(5.15) · A 8.23(6.01)",
+  "송구": "verify_v227 ③ — 7개 구장 × 300 무작위 자리, 높은 송구 위반 0 · 중계맨 위반 0",
+  "병합본": "60,963,138 B (v226 60,952,836)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v227.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본, iframe → callup-nine-v227.html)"
+ },
+ "gate": "56개 npm 스크립트 · 파이썬 검증기 53회 호출 · 실패 0 · **GATE_EXIT=0** — v227 2026-10-15 14:36:58 시작 · **47분 18초**(v226 52분 57초 · 3차 — 1차는 알려진 간헐 F18, 2차는 v226 에도 있는 F22 경로에서 멈춤, 아래 '게이트가 잡은 것' 7 · 8). play feel 22 PASS/0 FAIL/4 SKIP · menu_hero 417항목 · gres_cards 198항목 · 로그 scratch gate227c.log(스크립트마다 `[py.mjs] <스크립트> <초>s exit <코드>`).",
+ "user_instructions_2026_10_15_round18": [
+  "타자를 2px만 바깥으로 이동",
+  "상단의 유저 스탯창, 공지, 미션현황 등에 그림자효과가 지나치게 뚜렷하고 좁으며 그라데이션도 없어 어색함. 자연스럽고 은은하게 나오도록 변경.",
+  "게임 진행 시 안쪽이 아닌 바깥쪽으로 송구하는 오류 발견.",
+  "마이너한 실수 폰트 크기도 그냥 키우는 게 낫겠다. 아예 안 보임.",
+  "그리고 작업에 지나치게 오랜 시간이 소요되는데, 후검증에 불필요하거나 이미 바뀌어서 없는 대상에 검증하느라 시간을 소요하는 건 아닌지, 검증기의 항목들이 현재 버전에 맞는 것인지 체크하고 보완."
+ ],
+ "standalone_bytes": 60963138,
+ "standalone_sha256": "c7e529479bf3e25b81c4a6151fb902c1bdb945cdc5bfdfe80114dcf731ddc6be"
+}

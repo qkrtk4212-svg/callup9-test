@@ -1,0 +1,65 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   14-v172.css — 유저 1군 덱 모달 확장 (전력 요약 · 세트 효과 · 장착 슬롯)
+   ★ 캐스케이드 마지막(13-v170.css 다음).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 전력 요약 ── 상대 덱에서 가장 먼저 궁금한 값을 맨 위에 둔다 */
+#user-deck .ud-sum{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:4px;
+}
+#user-deck .ud-sum > div{
+  padding:8px 4px; border-radius:9px; text-align:center;
+  background:rgba(255,255,255,.05); border:1px solid var(--v170-line,#1c3a63);
+}
+#user-deck .ud-sum small{ display:block; font-size:9px; color:var(--v170-dim,#8fa6c8); }
+#user-deck .ud-sum b{
+  display:block; margin-top:3px; font-size:15px; font-weight:900; color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+@media (max-width:380px){
+  #user-deck .ud-sum{ grid-template-columns:repeat(2,1fr); }
+}
+
+/* ── 팀 세트 효과 (2장부터 표시, 3/5 발동 구분) ── */
+#user-deck .ud-set{
+  display:grid; grid-template-columns:auto 1fr; align-items:start; gap:9px;
+  padding:9px 11px; margin-bottom:5px; border-radius:9px;
+  background:rgba(255,255,255,.04); border:1px solid var(--v170-line,#1c3a63);
+}
+#user-deck .ud-set.on{ border-color:rgba(47,224,122,.4); background:rgba(18,160,90,.10); }
+#user-deck .ud-dot{ width:10px; height:10px; border-radius:50%; margin-top:4px; }
+#user-deck .ud-set b{ font-size:11.5px; font-weight:900; color:#e8f1ff; }
+#user-deck .ud-cnt{ color:#ffd700; font-variant-numeric:tabular-nums; }
+#user-deck .ud-need{ font-size:9.5px; font-weight:900; color:var(--v170-dim,#8fa6c8); }
+#user-deck .ud-set small{
+  display:block; margin-top:3px; font-size:10px; line-height:1.45; color:#cfe3ff;
+}
+#user-deck .ud-set small.off{ color:#6d7d95; }
+#user-deck .ud-none{
+  padding:10px 12px; border-radius:9px; font-size:10.5px; line-height:1.5;
+  background:rgba(255,255,255,.03); border:1px dashed var(--v170-line,#1c3a63);
+  color:var(--v170-dim,#8fa6c8);
+}
+
+/* ── 카드별 장착 아이템 슬롯 (기능 오픈 시 자동 노출) ── */
+#user-deck .ud-eq{
+  display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; padding-top:6px;
+  border-top:1px dashed var(--v170-line,#1c3a63);
+}
+#user-deck .ud-eqi{
+  padding:2px 6px; border-radius:999px; font-size:9px; font-weight:900;
+  background:rgba(123,224,255,.12); border:1px solid rgba(123,224,255,.4); color:#9fe6ff;
+  white-space:nowrap;
+}
+#user-deck .ud-club.uc{
+  background:#3b3f8f; color:#fff;
+}
+
+/* ── 순위 칸 높이 균일화 ──
+   1~3위는 메달 이모지(16px)를 쓰고 4위 이하는 숫자(12px)라 행 높이가 44 / 41px 로
+   3px 어긋났다. 순위 칼럼에 고정 높이를 줘 모든 칸을 같은 높이로 맞춘다. */
+#s-leaderboard .lbd-r,
+#s-leaderboard .lbd-m{
+  display:flex; align-items:center; justify-content:center;
+  height:22px; line-height:1;
+}

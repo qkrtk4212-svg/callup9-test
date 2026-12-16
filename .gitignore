@@ -1,0 +1,9 @@
+# 빌드 산출물 — merge.py 로 언제든 재생성된다. 35MB 라 커밋하면 저장소가 급격히 커진다.
+callup-nine-merged.html
+
+node_modules/
+shots/
+*.zip
+.DS_Store
+__pycache__/
+*.pyc

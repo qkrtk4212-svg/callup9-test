@@ -1,0 +1,29 @@
+/* ══════════════════════════════════════════════════════════════
+   07-v80-deck-icon-fix.css
+   game.html 의 7번째 <style id="v80-deck-icon-fix"> 블록을 그대로 옮긴 것.
+   ★ 파일 순서가 캐스케이드다. 이름 앞 번호를 바꾸지 말 것.
+   ★ 선택자 위치는 docs/CSS_INDEX.md 참조.
+   ══════════════════════════════════════════════════════════════ */
+/* v80: 덱 아이콘을 카드 3장이 개별로 구분되는 부채꼴 형태로 재정의 */
+.app-bottom-nav .lb-i-deck,#s-lobby .lb-nav.app-bottom-nav .lb-i-deck{
+  background:
+    linear-gradient(currentColor,currentColor) 1px 8px / 7px 1.6px no-repeat,
+    linear-gradient(currentColor,currentColor) 1px 14px / 7px 1.6px no-repeat,
+    linear-gradient(currentColor,currentColor) 1px 8px / 1.6px 7px no-repeat,
+    linear-gradient(currentColor,currentColor) 6.4px 8px / 1.6px 7px no-repeat,
+
+    linear-gradient(currentColor,currentColor) 7.5px 4px / 7px 1.6px no-repeat,
+    linear-gradient(currentColor,currentColor) 7.5px 13px / 7px 1.6px no-repeat,
+    linear-gradient(currentColor,currentColor) 7.5px 4px / 1.6px 10.6px no-repeat,
+    linear-gradient(currentColor,currentColor) 12.9px 4px / 1.6px 10.6px no-repeat,
+
+    linear-gradient(currentColor,currentColor) 14px 8px / 7px 1.6px no-repeat,
+    linear-gradient(currentColor,currentColor) 14px 14px / 7px 1.6px no-repeat,
+    linear-gradient(currentColor,currentColor) 14px 8px / 1.6px 7px no-repeat,
+    linear-gradient(currentColor,currentColor) 19.4px 8px / 1.6px 7px no-repeat,
+
+    radial-gradient(circle at center, transparent 48%, currentColor 50% 61%, transparent 63%) 10.3px 8.2px / 4.4px 4.4px no-repeat !important;
+  -webkit-mask:none !important;
+  mask:none !important;
+  border:none !important;
+}

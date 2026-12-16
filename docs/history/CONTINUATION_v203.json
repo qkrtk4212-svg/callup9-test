@@ -1,0 +1,119 @@
+{
+  "schema": "callup9.handoff/1",
+  "version": "v203",
+  "package_version": "2.0.3",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "base": "v202 (field/panel decoupling, batter-named commentary, AI deck)",
+  "entry_points": {
+    "handoff": "AGENT_HANDOFF.md",
+    "changelog": "CHANGELOG_v203.md",
+    "development": "game.html",
+    "standalone": "callup-nine-merged.html",
+    "review": "docs/REVIEW_v202_playvideo.md",
+    "qa_report": "verify/character-camera-results/QA_REPORT_v203.md"
+  },
+  "headline": "이름표 테두리를 빼고, 타석 입장이 화면에서 전력질주였던 단위 오류를 잡아 '주로 밖 주루'와 '일시적으로 커짐'을 함께 해소했다",
+  "completed_scope": [
+    "이름표 팀 구분을 테두리(선)에서 옅은 색면으로 - 작은 칩에서 선이 글자를 가리던 문제",
+    "타석 입장을 화면 속도(1.25 m/s)로 직접 재도록 - travelMs 가 PLAY_TIME_SCALE 로 압축해 6.8 m/s 로 뛰던 문제",
+    "입장 거리 절반으로 - 한두 걸음 들어서는 동작에 맞춤(방향은 그대로라 anchor 8셀 유지)",
+    "배율 블렌딩이 숨었다 나타난 액터에 적용되지 않도록 - 제자리에서 27% 커지던 문제",
+    "play_feel 에 F9(주로 이탈)·F10(배율 왕복)·F11(포스 주자 정지) 추가"
+  ],
+  "qa_principle": {
+    "statement": "검증은 수치 범위가 아니라 '경기 상태와 화면의 불일치'를 직접 찾는다",
+    "invariants": {
+      "F1": "같은 선수의 표시 배율이 한 프레임에 급변하지 않는다",
+      "F2": "움직이면 이동 모션이 재생된다. 판정은 '한 프레임 이동량'이 아니라 **속도**다 - 느린 미끄러짐이 문턱 아래로 빠져나간다",
+      "F3": "이동 모션이 재생되면 실제로 움직인다",
+      "F4": "다음 투구가 시작될 때 이전 플레이의 주자가 이동 중이지 않다",
+      "F5": "선수가 순간이동하지 않는다",
+      "F6": "한 선수가 같은 팀 안에서 동시에 두 곳에 있지 않는다",
+      "F7": "스프라이트가 화면 밖으로 잘리지 않는다",
+      "F8": "투구는 기본 시점에서 시작한다",
+      "F2b": "포수는 걸음 속도 상한을 넘지 않는다(달리기 원화 없음). 상한은 반드시 화면 속도로 적는다 - travelMs 는 PLAY_TIME_SCALE 로 압축한다",
+      "F9": "주루 중에는 주로(베이스↔베이스 선)에서 크게 벗어나지 않는다",
+      "F10": "표시 배율이 커졌다가 되돌아오지 않는다(F1 은 한 프레임 급변만 본다)",
+      "F11": "타자가 1루로 나아가는 동안 1루의 포스 주자가 멈춰 있지 않다"
+    },
+    "rules": [
+      "새 연출을 추가하면 그 연출이 깨뜨릴 수 있는 불변식을 play_feel.py 에 함께 추가한다",
+      "검출 문턱은 '사용자가 말한 정도'에 맞춘다. '느릿하게 미끄러진다'를 놓치던 F2 가 그 예다",
+      "검증기가 실패하면 먼저 '검증기가 옳은가'를 확인한다. v201 의 단일 스레드 서버는 게임 결함과 구별되지 않는 실패를 만들었다",
+      "검사에 걸리면 무엇이 범인인지 이름을 찍게 한다. 추측으로 좁히면 엉뚱한 곳을 고친다",
+      "표본이 얇으면 판정하지 말고 SKIP 한다. 거짓 실패는 진짜 실패를 가린다",
+      "CSS 와 JS 가 같은 요소를 다르게 다루고 있지 않은지 본다. v202 의 줌 결함은 CSS 가 오버레이로 설계한 전술창을 JS 가 자리 차지하는 것으로 다뤄 생겼다",
+      "레이아웃 계측은 게임이 실제로 하는 경로로 재현한다. v201 은 hidden 클래스를 손으로 토글해 재서 '필드는 모든 상태에서 627px' 이라는 결론을 냈지만, 실제 경로(_panelNeed 갱신)에서는 519px 로 줄었다",
+      "사용자가 든 예를 그대로 불변식 이름으로 적는다. 재현되지 않아도 검출은 걸어 두고 KNOWN 으로 남긴다"
+    ]
+  },
+  "open_decisions": [
+    {
+      "id": "lineup-size",
+      "issue": "덱이 타자 4장이라 4타석마다 같은 카드가 다시 타석에 선다. 앞 타석의 주자가 아직 루상이면 한 선수가 출루 중인데 동시에 타석에 서 있는 상태가 된다(야구에서 불가능)",
+      "current": "이름표에 순번 표식(②)을 붙여 표시상으로만 구분. play_feel.py 가 F6 으로 계속 검출하며 KNOWN 으로 보고한다",
+      "options": [
+        "라인업을 9명으로 확장",
+        "출루 중인 카드가 타석에 설 때 대타 인스턴스로 취급",
+        "현행 추상화 유지"
+      ],
+      "needs": "게임 디자인 결정"
+    },
+    {
+      "id": "unreproduced-reports",
+      "issue": "'1루 주자가 멈춰있음'과 '플라이아웃 뒤 1루까지 감'은 150초+140초 표본에서 재현되지 않았다",
+      "current": "F11 과 F4 로 검출을 계속 걸어 두었다. 다시 나오면 건수로 찍힌다",
+      "needs": "재현 표본(더 긴 소크) 또는 사용자 영상의 해당 구간"
+    }
+  ],
+  "preserved_contracts": {
+    "save_key": "callupNine.save.v86",
+    "direction_order": [
+      "UP",
+      "UP-RIGHT",
+      "RIGHT",
+      "DOWN-RIGHT",
+      "DOWN",
+      "DOWN-LEFT",
+      "LEFT",
+      "UP-LEFT"
+    ],
+    "general_pivot_top_left_px": [
+      64,
+      112
+    ],
+    "batter_pivot_top_left_px": [
+      74,
+      110
+    ],
+    "default_camera_percent": 150,
+    "art_recolored": false,
+    "art_mirrored": false,
+    "art_resized": false,
+    "per_frame_batter_scaling": false,
+    "min_cel_ms": 48,
+    "play_time_scale": 0.38,
+    "stand_max_screen_mps": 1.5,
+    "catcher_max_screen_mps": 3.0,
+    "moving_eps_m": 0.022,
+    "field_height_independent_of_tactic_panel": true
+  },
+  "verification": {
+    "static_contract": "verify/verify_v203.py (111 checks)",
+    "cel_coverage": "verify/cell_coverage.py",
+    "measured_motion": "verify/motion_contract.py",
+    "play_feel": "verify/play_feel.py",
+    "rules_oracle": "verify/rules_oracle.py (CHROME_BIN 지정 시 이 환경에서도 동작, 72/72 통과)",
+    "physical_device_tested": false,
+    "full_legacy_npm_test_completed": false,
+    "test_server": "verify/_game_harness.py serve() 는 ThreadingTCPServer 여야 한다",
+    "layout": "verify/verify_layout.py (m412/m540/t768/pc1280 결함 0건)"
+  },
+  "known_asset_gaps": [
+    "주자 전용 슬라이드 원화 없음",
+    "포수 달리기 원화 없음 - 이동해도 서 있는 자세. 화면 3.0 m/s 상한으로 완화 중",
+    "걸음(walk) 사이클 원화 없음 - 타석 입장은 batter.anchor 정지 자세로 그린다(화면 1.1 m/s 이하)",
+    "일반 야수 제자리 포구 원화 없음 - 다이빙 시트의 서 있는 3셀로 근사"
+  ],
+  "network_policy": "offline-first; do not download or generate images unless the user explicitly authorizes it"
+}

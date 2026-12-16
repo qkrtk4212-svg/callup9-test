@@ -1,0 +1,704 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   11-v167.css — v167 신규 UI
+   ──────────────────────────────────────────────────────────────────────────
+   ★ 캐스케이드 주의: 이 파일이 마지막 링크다. 기존 블록과 같은 선택자를
+     다시 쓰면 이 파일이 이긴다. 신규 클래스 위주로 작성하고, 기존 요소를
+     덮어쓸 때는 그 이유를 주석으로 남긴다.
+   ★ 반응형 원칙: 폭은 clamp()/그리드 auto-fit 로 잡고 고정 px 를 피한다.
+     로비는 문서 스크롤 0 을 유지해야 하므로 세로는 vh 기반 clamp 를 쓴다.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --v167-gold:#ffd700;
+  --v167-gold2:#ff9f1a;
+  --v167-green:#22c55e;
+  --v167-blue:#1787ff;
+  --v167-panel:#0d1b33;
+  --v167-panel2:#0a1526;
+  --v167-line:#1c3a63;
+  --v167-dim:#8fa6c8;
+}
+
+/* ════════════════════ 1. 로비 — 미션 패널 헤더 ════════════════════ */
+/* 패널 전체가 미션 메뉴 진입 버튼이 된다. 클릭 가능함을 시각적으로 알린다. */
+#s-lobby .lb-ms{ cursor:pointer; position:relative; }
+#s-lobby .lb-ms:focus-visible{ outline:2px solid var(--v167-gold); outline-offset:2px; }
+@media (hover:hover){
+  #s-lobby .lb-ms:hover{ filter:brightness(1.06); }
+  #s-lobby .lb-ms:hover .lb-ms-go{ color:var(--v167-gold); }
+}
+#s-lobby .lb-ms:active{ transform:translateY(1px); }
+
+/* '전체 보기 ›' — 기존 n/4 카운터(.lb-ms-c) 자리를 대체한다 */
+#s-lobby .lb-ms-c{ display:none !important; }
+/* v168: 알림 점을 '전체 보기' 왼편에 둔다(마크업 순서로 이미 앞에 온다). */
+#s-lobby .lb-ms-go{
+  display:inline-flex; align-items:center; gap:6px; flex-direction:row;
+  font-size:clamp(9px,2.4vw,11px); font-weight:800; letter-spacing:.02em;
+  color:var(--v167-dim); white-space:nowrap; transition:color .18s;
+}
+#s-lobby .lb-ms-dot{
+  width:7px; height:7px; border-radius:50%; background:#ff4d4f;
+  box-shadow:0 0 0 2px rgba(255,77,79,.28);
+  animation:v167Pulse 1.5s ease-in-out infinite;
+}
+#s-lobby .lb-ms-dot[hidden]{ display:none; }
+@keyframes v167Pulse{ 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.55;transform:scale(.82)} }
+
+/* ════════════════════ 2. 주루상황도 — 배지 + 홈인 오버레이 ════════════════════ */
+#s-lobby .lb-stage{ position:relative; }
+
+/* v167b: '데일리 미션' 배지 — 좌측 상단으로 이동.
+   디자인·간격은 우측 '현재 미션' 배지(.lb-pill, 02-main.css:1148)를 그대로 따른다.
+     padding 4px 9px · border-radius 999px · font-size 10px/900 · 파란 그라데이션 + 그림자 */
+/* ★ 배치 근거(실측). 마름모 좌상단 코너의 빈 영역은 뷰포트마다 다르다.
+     스테이지 기준 가용 폭 = 2루 노드 좌측단, 가용 높이 = 3루 노드 상단.
+        mobile 59x70 · tablet 102x110 · pc 169x176   (배지 66x23)
+     mobile 에서만 폭이 7px 모자라 겹쳤다. 반대로 스테이지 위쪽 여백은
+        mobile 34px · tablet 10px · pc 200px 로 편차가 커서 음수 top 오프셋도 못 쓴다.
+     → 스테이지가 아니라 **.lb-route 카드의 좌상단 패딩(8px)** 에 고정한다.
+       카드 좌표계는 스테이지 크기와 무관하므로 전 뷰포트에서 안정적이다. */
+#s-lobby .lb-route{ position:relative; }
+#s-lobby .lb-dm-badge{
+  position:absolute; top:8px; left:8px; z-index:4;
+  padding:4px 9px; border-radius:999px;
+  background:linear-gradient(135deg,#38a7ff,#1675ff);
+  box-shadow:0 6px 14px rgba(25,112,255,.24);
+  color:#fff; font-size:10px; font-weight:900;
+  letter-spacing:0; white-space:nowrap; pointer-events:none;
+}
+/* 스테이지가 좁아지면(sm/xs) '현재 미션' 배지의 t2/t3 축소 규칙과 같은 폭으로 줄인다 */
+/* 좁은 스테이지에서는 '현재 미션' 배지의 t2/t3 축소 규칙과 같은 폭으로 줄인다 */
+#s-lobby .lb-route.sm .lb-dm-badge{ font-size:9px; padding:3px 8px; }
+#s-lobby .lb-route.xs .lb-dm-badge{ display:none; }
+/* 홈인 보상 오버레이가 떠 있는 동안에는 함께 숨긴다(배지가 오버레이 바깥이라 안 가려진다) */
+#s-lobby .lb-route.hm-on .lb-dm-badge{ display:none; }
+
+/* 4/4 달성 시 주루상황도 위에 덮이는 반투명 블러 레이어 */
+#s-lobby .lb-home-ov{
+  position:absolute; inset:0; z-index:6;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  background:radial-gradient(ellipse at 50% 45%, rgba(255,215,0,.20), rgba(3,10,24,.72) 70%);
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  border-radius:8px; cursor:pointer;
+  animation:v167OvIn .34s cubic-bezier(.22,.9,.3,1) both;
+}
+#s-lobby .lb-home-ov[hidden]{ display:none; }
+@keyframes v167OvIn{ from{opacity:0;backdrop-filter:blur(0)} to{opacity:1} }
+
+/* v167b: 아이콘 가로·세로 4배 확대. 마름모 폭 기준 비율도 함께 올린다. */
+#s-lobby .lb-home-ic{
+  width:clamp(112px,36%,176px); height:auto; image-rendering:pixelated;
+  filter:drop-shadow(0 0 8px rgba(255,215,0,.85));
+  animation:v167Bob 1.8s ease-in-out infinite;
+}
+@keyframes v167Bob{ 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-4px) scale(1.05)} }
+
+#s-lobby .lb-home-b{
+  padding:6px 12px; border:0; border-radius:7px; cursor:pointer;
+  background:linear-gradient(135deg,var(--v167-gold),var(--v167-gold2));
+  color:#20160a; font-weight:900; letter-spacing:.01em;
+  font-size:clamp(9px,2.5vw,12px); white-space:nowrap;
+  box-shadow:0 3px 0 #a86c00, 0 0 14px rgba(255,190,60,.55);
+  animation:v167Ready 1.5s ease-in-out infinite;
+}
+#s-lobby .lb-home-b:active{ transform:translateY(2px); box-shadow:0 1px 0 #a86c00; }
+#s-lobby .lb-home-b:disabled{ opacity:.6; animation:none; cursor:default; }
+@keyframes v167Ready{ 0%,100%{box-shadow:0 3px 0 #a86c00,0 0 12px rgba(255,190,60,.45)}
+                      50%{box-shadow:0 3px 0 #a86c00,0 0 22px rgba(255,215,0,.85)} }
+/* 마름모가 접히는 단계(no-dm)에서는 오버레이도 함께 사라진다 */
+#s-lobby .lb-ms.no-dm .lb-home-ov{ display:none; }
+
+/* ════════════════════ 3. 로비 — 주간 보상 미니 카드 ════════════════════ */
+/* 기존 홈인 보상 칸(.lb-rw)의 레이아웃을 재사용하되 내부 구성을 바꾼다.
+   기존 .lb-rw 는 가로 flex(아이콘+텍스트)였으므로 세로 스택으로 되돌린다. */
+/* ★ 두 가지를 반드시 덮어야 한다.
+   ① .lb-rw 는 align-items:center 다 → 그대로 두면 트랙 폭이 0으로 붕괴한다(실측 0px).
+      stretch 로 되돌려야 일자형 바가 카드 폭 전체를 차지한다.
+   ② .lb-rw 는 크림색 라이트 테마다(#fff9ea→#fff2cf, 테두리 #f0ddb2).
+      v167 기본 팔레트(다크)를 그대로 쓰면 흰 글자가 크림 배경에 얹혀 판독이 안 된다.
+      기존 .lb-rw 의 글자색(#5b4300 / #8b6b10)에 맞춘 라이트 테마로 작성한다. */
+#s-lobby .lb-wk{
+  display:flex; flex-direction:column; justify-content:center;
+  align-items:stretch;                 /* ① 붕괴 방지 */
+  gap:5px !important; padding:8px 10px; min-width:0;
+}
+#s-lobby .lb-wk .lb-wk-h{
+  display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%;
+}
+/* 제목은 '현재 미션' 배지(.lb-pill)와 같은 형태. 색만 주간 보상 톤으로 구분 */
+#s-lobby .lb-wk .lb-wk-pill{
+  align-self:center; flex:none; padding:4px 9px; border-radius:999px;
+  font-size:10px; font-weight:900; color:#4a3200;
+  background:linear-gradient(135deg,#ffd75e,#ffab21);
+  box-shadow:0 6px 14px rgba(196,132,10,.28);
+}
+#s-lobby .lb-wk .lb-wk-h b{
+  font-size:11px; font-weight:900; color:#8b6b10; font-variant-numeric:tabular-nums;
+}
+
+/* ── 일자형 트랙 + 요일 구분점 ──
+   구분점은 0%~100% 등간격 절대배치, 채움 폭은 (done-1)/(N-1).
+   두 값이 같은 기준을 쓰므로 바 끝과 점이 정확히 겹친다. */
+#s-lobby .lb-wk-track{
+  position:relative; width:100%; height:14px; flex:none;
+  padding:0 5px;                       /* 좌우 여백 = 구분점 반지름 */
+  box-sizing:border-box;
+}
+#s-lobby .lb-wk-track::before{          /* 바탕선 */
+  content:""; position:absolute; left:5px; right:5px; top:50%; transform:translateY(-50%);
+  height:5px; border-radius:999px; background:#ecdcb4;
+  box-shadow:inset 0 1px 2px rgba(120,86,0,.18);
+}
+#s-lobby .lb-wk-fill{
+  position:absolute; left:5px; top:50%; transform:translateY(-50%);
+  height:5px; border-radius:999px;
+  /* 구분점과 같은 기준폭(트랙 인셋 영역 = 100% - 10px)으로 계산해야 끝점이 정확히 겹친다 */
+  width:calc((100% - 10px) * var(--wkp, 0) / 100);
+  background:linear-gradient(90deg,#1ca8ff,#37d4ff);
+  box-shadow:0 1px 4px rgba(20,140,230,.4);
+  transition:width .35s cubic-bezier(.22,.9,.3,1);
+}
+#s-lobby .lb-wk-nodes{ position:absolute; left:5px; right:5px; top:0; bottom:0; }
+#s-lobby .lb-wk-nodes .wk-n{
+  position:absolute; top:50%; transform:translate(-50%,-50%);
+  width:8px; height:8px; border-radius:50%; box-sizing:border-box;
+  background:#fff8e8; border:2px solid #d9c18a;
+}
+#s-lobby .lb-wk-nodes .wk-n.big{ width:11px; height:11px; border-color:#c39a3e; }
+#s-lobby .lb-wk-nodes .wk-n.done{ background:#1ca8ff; border-color:#0d7fd0; }
+#s-lobby .lb-wk-nodes .wk-n.wait{ background:#fff3d6; border-color:#c39a3e; }
+/* ★ v168 좌표 오류 수정.
+   v167Pulse 는 transform:scale() 을 쓴다. transform 은 단일 속성이라
+   애니메이션이 도는 동안 구분점의 중앙 정렬용 translate(-50%,-50%) 가
+   통째로 덮여 없어졌다. 그 결과 'next' 구분점만 자기 폭의 절반만큼
+   오른쪽으로 밀렸다(실측: 일반 +4.00px / big +5.50px = 각각 8px·11px의 1/2).
+   → translate 를 포함한 전용 키프레임을 쓴다. */
+#s-lobby .lb-wk-nodes .wk-n.next{
+  background:#ff9f1a; border-color:#c76d00;
+  box-shadow:0 0 0 3px rgba(255,159,26,.28);
+  animation:v168NodePulse 1.4s ease-in-out infinite;
+}
+@keyframes v168NodePulse{
+  0%,100%{ opacity:1;   transform:translate(-50%,-50%) scale(1);    }
+  50%    { opacity:.62; transform:translate(-50%,-50%) scale(.84);  }
+}
+#s-lobby .lb-wk small{
+  font-size:10px; font-weight:700; color:#8b6b10; line-height:1.3; text-align:center;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#s-lobby .lb-wk.ready small{ color:#a05a00; }
+#s-lobby .lb-wk.ready{ box-shadow:inset 0 0 0 1px rgba(255,159,26,.4); }
+/* 세로 공간이 부족해 압축(t1/t2)될 때 단계적으로 접는다 */
+#s-lobby .lb-wk.t1 .lb-wk-track{ height:10px; }
+#s-lobby .lb-wk.t2 small{ display:none; }
+
+/* ════════════════════ 4. 로비 — 칭호 캡슐 / 아바타 이미지 ════════════════════ */
+#s-lobby .lb-tier.lb-title{
+  background:color-mix(in srgb, var(--tc) 22%, transparent);
+  border-color:color-mix(in srgb, var(--tc) 55%, transparent);
+  color:var(--tc); text-shadow:0 0 8px color-mix(in srgb, var(--tc) 45%, transparent);
+}
+/* color-mix 미지원 브라우저 폴백 — 최소한 글자색은 칭호 색으로 나온다 */
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+  #s-lobby .lb-tier.lb-title{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.24); color:var(--tc); }
+}
+#s-lobby .lb-av img{
+  width:100%; height:100%; object-fit:cover; border-radius:inherit;
+  image-rendering:pixelated; display:block;
+}
+
+/* ════════════════════ 5. 미션 화면 ════════════════════ */
+#s-mission .ms-wrap{
+  display:flex; flex-direction:column; gap:10px;
+  padding:12px clamp(10px,3.2vw,22px) calc(18px + env(safe-area-inset-bottom));
+  max-width:760px; margin:0 auto; width:100%;
+}
+#s-mission .ms-seg{
+  display:grid; grid-template-columns:1fr 1fr; gap:6px;
+  background:var(--v167-panel2); border:1px solid var(--v167-line);
+  border-radius:10px; padding:4px;
+}
+#s-mission .ms-seg button{
+  position:relative; padding:9px 6px; border:0; border-radius:7px; cursor:pointer;
+  background:transparent; color:var(--v167-dim);
+  font-size:clamp(11px,3vw,13px); font-weight:900; letter-spacing:.01em;
+  transition:background .18s, color .18s;
+}
+#s-mission .ms-seg button.on{
+  background:linear-gradient(180deg,#1c4fa0,#123a78);
+  color:#fff; box-shadow:inset 0 0 0 1px rgba(126,180,255,.35);
+}
+#s-mission .ms-seg .ms-dot{
+  position:absolute; top:5px; right:8px; width:7px; height:7px; border-radius:50%;
+  background:#ff4d4f; box-shadow:0 0 0 2px rgba(255,77,79,.3);
+  animation:v167Pulse 1.5s ease-in-out infinite;
+}
+#s-mission .ms-seg .ms-dot[hidden]{ display:none; }
+
+#s-mission .ms-body{
+  background:var(--v167-panel); border:1px solid var(--v167-line);
+  border-radius:12px; padding:clamp(12px,3.4vw,18px);
+}
+#s-mission .ms-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+#s-mission .ms-head h4{ margin:0; font-size:clamp(13px,3.6vw,16px); font-weight:900; color:#e8f1ff; }
+#s-mission .ms-head span{ font-size:clamp(11px,3vw,13px); font-weight:900; color:var(--v167-gold); font-variant-numeric:tabular-nums; }
+#s-mission .ms-lead,
+#s-mission .ms-note{ font-size:clamp(10px,2.7vw,12px); color:var(--v167-dim); line-height:1.6; margin:8px 0 0; }
+#s-mission .ms-lead b{ color:#cfe3ff; }
+#s-mission .ms-bar{ height:6px; border-radius:3px; background:#16233c; overflow:hidden; margin-top:9px; }
+#s-mission .ms-bar i{ display:block; height:100%; background:linear-gradient(90deg,#2fe07a,#7be0ff); transition:width .35s; }
+
+/* 일일 미션 목록 */
+#s-mission .ms-list{ list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; }
+#s-mission .ms-row{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:10px;
+  padding:9px 11px; border-radius:9px;
+  background:var(--v167-panel2); border:1px solid var(--v167-line);
+}
+#s-mission .ms-row.on{ border-color:rgba(47,224,122,.42); background:rgba(18,160,90,.13); }
+#s-mission .ms-bs{
+  display:grid; place-items:center; width:30px; height:30px; flex:0 0 auto;
+  background:#16233c; border:1px solid #26456f; transform:rotate(45deg);
+  font-size:9px; font-weight:900; color:var(--v167-dim);
+}
+#s-mission .ms-bs > *{ transform:rotate(-45deg); }
+#s-mission .ms-row.on .ms-bs{ background:linear-gradient(135deg,#18d86f,#0fae54); border-color:#0fae54; color:#04240f; }
+#s-mission .ms-tx{ min-width:0; display:flex; flex-direction:column; gap:2px; }
+#s-mission .ms-tx strong{ font-size:clamp(11px,3vw,13px); font-weight:900; color:#e8f1ff; }
+#s-mission .ms-tx small{ font-size:clamp(9px,2.5vw,11px); color:var(--v167-dim); line-height:1.4; }
+#s-mission .ms-st{ font-size:clamp(9px,2.5vw,11px); font-weight:900; color:var(--v167-dim); white-space:nowrap; }
+#s-mission .ms-row.on .ms-st{ color:var(--v167-green); }
+
+/* 보상 수령 줄 (일일·주간 공용) */
+#s-mission .ms-reward{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:10px;
+  margin-top:12px; padding:10px 12px; border-radius:10px;
+  background:var(--v167-panel2); border:1px solid var(--v167-line);
+}
+#s-mission .ms-reward.ready{
+  border-color:rgba(255,215,0,.5);
+  background:linear-gradient(180deg, rgba(255,215,0,.10), rgba(10,21,38,.9));
+}
+#s-mission .ms-reward img{ width:34px; height:34px; object-fit:contain; image-rendering:pixelated; }
+#s-mission .ms-reward strong{ display:block; font-size:clamp(11px,3vw,13px); font-weight:900; color:#e8f1ff; }
+#s-mission .ms-reward small{ display:block; font-size:clamp(9px,2.5vw,11px); color:var(--v167-dim); margin-top:2px; }
+#s-mission .ms-btn{
+  padding:9px 13px; border:0; border-radius:8px; cursor:pointer; white-space:nowrap;
+  background:#2a3346; color:#6d7d95; font-weight:900; font-size:clamp(10px,2.8vw,12px);
+}
+#s-mission .ms-btn:not(:disabled){
+  background:linear-gradient(135deg,var(--v167-gold),var(--v167-gold2)); color:#20160a;
+  box-shadow:0 3px 0 #a86c00;
+}
+#s-mission .ms-btn.ad:not(:disabled){
+  background:linear-gradient(135deg,#38a7ff,#1675ff); color:#fff; box-shadow:0 3px 0 #0f4ea8;
+}
+#s-mission .ms-btn:not(:disabled):active{ transform:translateY(2px); box-shadow:none; }
+#s-mission .ms-btn:disabled{ cursor:default; }
+
+/* 주간 보상 7칸 — 모바일 4+3, 태블릿/PC 7칸 1행 */
+#s-mission .wk-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:12px;
+}
+@media (min-width:600px){ #s-mission .wk-grid{ grid-template-columns:repeat(7,1fr); } }
+#s-mission .wk-cell{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3px; min-height:78px; padding:8px 4px; border-radius:9px;
+  background:var(--v167-panel2); border:1px solid var(--v167-line); overflow:hidden;
+}
+#s-mission .wk-cell.big{ border-color:rgba(255,215,0,.34); }
+#s-mission .wk-cell.done{ background:rgba(18,160,90,.14); border-color:rgba(47,224,122,.4); }
+#s-mission .wk-cell.next{
+  border-color:var(--v167-gold);
+  background:linear-gradient(180deg, rgba(255,215,0,.16), rgba(10,21,38,.92));
+  box-shadow:0 0 14px rgba(255,190,60,.35);
+}
+#s-mission .wk-cell.lock{ opacity:.62; }
+#s-mission .wk-lb{ font-size:clamp(8px,2.2vw,10px); font-weight:900; color:var(--v167-dim); letter-spacing:.02em; }
+#s-mission .wk-cell.next .wk-lb{ color:var(--v167-gold); }
+#s-mission .wk-rw{ display:flex; flex-direction:column; align-items:center; line-height:1.15; }
+#s-mission .wk-rw b{ font-size:clamp(12px,3.4vw,15px); font-weight:900; color:#e8f1ff; font-variant-numeric:tabular-nums; }
+#s-mission .wk-rw small{ font-size:clamp(7px,2vw,9px); color:var(--v167-dim); }
+#s-mission .wk-cell.big .wk-rw b{ color:var(--v167-gold); }
+#s-mission .wk-stamp{
+  position:absolute; inset:auto 0 0 0; padding:2px 0; text-align:center;
+  background:rgba(18,160,90,.85); color:#04240f;
+  font-size:clamp(7px,2vw,9px); font-weight:900; letter-spacing:.04em;
+}
+#s-mission .wk-now{
+  position:absolute; top:0; right:0; padding:2px 5px; border-radius:0 8px 0 6px;
+  background:var(--v167-gold); color:#20160a; font-size:8px; font-weight:900;
+}
+
+/* ════════════════════ 6. 프로필 메뉴 ════════════════════ */
+#profile-modal{
+  position:fixed; inset:0; z-index:9200; padding:16px;
+  background:rgba(3,8,20,.88); display:flex; align-items:center; justify-content:center;
+  animation:v167FadeIn .18s ease both;
+}
+@keyframes v167FadeIn{ from{opacity:0} to{opacity:1} }
+#profile-modal .pf-box{
+  width:min(440px,95vw); max-height:min(88vh,720px);
+  display:flex; flex-direction:column;
+  background:var(--v167-panel); border:2px solid var(--v167-gold); border-radius:13px;
+  box-shadow:0 18px 44px rgba(0,0,0,.6);
+  animation:v167PopIn .24s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes v167PopIn{ from{opacity:0;transform:translateY(14px) scale(.97)} to{opacity:1;transform:none} }
+#profile-modal .pf-hd{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:13px 15px 10px; border-bottom:1px solid var(--v167-line);
+}
+#profile-modal .pf-hd b{ font-size:clamp(13px,3.6vw,15px); color:var(--v167-gold); font-weight:900; }
+#profile-modal .pf-x{ cursor:pointer; color:var(--v167-dim); padding:2px 6px; font-size:15px; }
+#profile-modal .pf-seg{ display:flex; gap:5px; padding:9px 12px 0; flex-wrap:wrap; }
+#profile-modal .pf-seg button{
+  flex:1 1 0; min-width:64px; padding:8px 4px; border:0; border-radius:7px 7px 0 0; cursor:pointer;
+  background:var(--v167-panel2); color:var(--v167-dim);
+  font-size:clamp(10px,2.8vw,12px); font-weight:900;
+}
+#profile-modal .pf-seg button.on{ background:#1c4fa0; color:#fff; }
+#profile-modal .pf-body{
+  flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:13px 15px 16px; border-top:1px solid var(--v167-line);
+}
+
+#profile-modal .pf-card{ display:flex; align-items:center; gap:13px; }
+#profile-modal .pf-big{
+  display:grid; place-items:center; flex:0 0 auto;
+  width:62px; height:62px; border-radius:12px; overflow:hidden;
+  background:var(--v167-panel2); border:2px solid var(--v167-gold);
+  font-size:24px; font-weight:900; color:var(--v167-gold);
+}
+#profile-modal .pf-big img{ width:100%; height:100%; object-fit:cover; image-rendering:pixelated; }
+#profile-modal .pf-nm{ font-size:clamp(15px,4.2vw,19px); font-weight:900; color:#fff; }
+#profile-modal .pf-badges{ display:flex; gap:5px; margin-top:5px; flex-wrap:wrap; }
+#profile-modal .pf-title{
+  padding:2px 8px; border-radius:11px; font-size:clamp(9px,2.5vw,11px); font-weight:900;
+  color:var(--tc); border:1px solid var(--tc); background:rgba(255,255,255,.06);
+}
+#profile-modal .pf-tier{
+  display:inline-flex; align-items:center; gap:4px;
+  padding:2px 8px; border-radius:11px; font-size:clamp(9px,2.5vw,11px); font-weight:900;
+  color:#cfe3ff; border:1px solid var(--v167-line); background:var(--v167-panel2);
+}
+#profile-modal .pf-tier img{ width:13px; height:13px; object-fit:contain; }
+#profile-modal .pf-stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:6px; margin-top:13px;
+}
+#profile-modal .pf-stats > div{
+  padding:8px 6px; border-radius:8px; text-align:center;
+  background:var(--v167-panel2); border:1px solid var(--v167-line);
+}
+#profile-modal .pf-stats small{ display:block; font-size:9px; color:var(--v167-dim); }
+#profile-modal .pf-stats b{ display:block; margin-top:3px; font-size:clamp(11px,3vw,13px); color:#e8f1ff; font-weight:900; }
+#profile-modal .pf-sec{
+  margin:15px 0 7px; font-size:clamp(10px,2.8vw,12px); font-weight:900; color:var(--v167-gold);
+}
+#profile-modal .pf-avs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(50px,1fr)); gap:7px; }
+#profile-modal .pf-av{
+  aspect-ratio:1; display:grid; place-items:center; cursor:pointer;
+  border-radius:9px; border:2px solid var(--v167-line); background:var(--v167-panel2);
+  color:var(--v167-dim); font-size:17px; font-weight:900; overflow:hidden; padding:0;
+}
+#profile-modal .pf-av img{ width:100%; height:100%; object-fit:cover; image-rendering:pixelated; }
+#profile-modal .pf-av.on{ border-color:var(--v167-gold); color:var(--v167-gold); box-shadow:0 0 11px rgba(255,215,0,.4); }
+#profile-modal .pf-note,
+#profile-modal .pf-lead{ margin-top:9px; font-size:clamp(9px,2.5vw,11px); color:var(--v167-dim); line-height:1.6; }
+
+#profile-modal .pf-titles{ display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+#profile-modal .pf-trow{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:9px;
+  padding:9px 11px; border-radius:9px; cursor:pointer; text-align:left;
+  background:var(--v167-panel2); border:1px solid var(--v167-line);
+}
+#profile-modal .pf-trow.on{ border-color:var(--v167-gold); background:rgba(255,215,0,.10); }
+#profile-modal .pf-trow.lock{ opacity:.48; cursor:default; }
+#profile-modal .pf-tn{ font-size:clamp(10px,2.8vw,12px); font-weight:900; color:var(--tc); white-space:nowrap; }
+#profile-modal .pf-td{ font-size:clamp(9px,2.4vw,10px); color:var(--v167-dim); line-height:1.35; }
+#profile-modal .pf-tk{ font-size:9px; font-weight:900; color:var(--v167-dim); white-space:nowrap; }
+#profile-modal .pf-trow.on .pf-tk{ color:var(--v167-gold); }
+/* 마스터 탭 — 딤 래퍼 없이 본문만 */
+#profile-modal .um-embed{ font-family:monospace; color:#fff; }
+
+/* ════════════════════ 7. 보상 수령 연출 ════════════════════ */
+/* 대상이 흰색 → 금빛으로 물들며 발광하다가 한 번 번쩍인다 */
+.claim-fx{ animation:v167Claim .9s cubic-bezier(.3,.7,.4,1) both; will-change:filter,transform; }
+@keyframes v167Claim{
+  0%   { filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,255,0)); transform:scale(1); }
+  30%  { filter:brightness(2.1) saturate(.15) drop-shadow(0 0 16px rgba(255,255,255,.95)); transform:scale(1.05); }
+  62%  { filter:brightness(1.9) saturate(2.2) drop-shadow(0 0 26px rgba(255,205,60,1)); transform:scale(1.08); }
+  74%  { filter:brightness(3.4) saturate(1.6) drop-shadow(0 0 40px rgba(255,235,160,1)); transform:scale(1.13); }
+  100% { filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,255,0)); transform:scale(1); }
+}
+.claim-flash{
+  position:fixed; inset:0; z-index:9400; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%, rgba(255,245,205,.92), rgba(255,205,60,.34) 45%, transparent 72%);
+  animation:v167Flash .62s ease-out both;
+}
+@keyframes v167Flash{ 0%{opacity:0} 46%{opacity:0} 58%{opacity:1} 100%{opacity:0} }
+
+/* 보상 결과 모달 */
+#reward-modal{
+  position:fixed; inset:0; z-index:9450; padding:20px;
+  background:rgba(3,8,20,.9); display:flex; align-items:center; justify-content:center;
+  animation:v167FadeIn .18s ease both;
+}
+#reward-modal .rwm-box{
+  width:min(340px,92vw); padding:22px 20px 18px; text-align:center;
+  background:linear-gradient(180deg,#122a4d,#0a1526);
+  border:2px solid var(--v167-gold); border-radius:15px;
+  box-shadow:0 0 34px rgba(255,190,60,.32), 0 18px 44px rgba(0,0,0,.6);
+  animation:v167PopIn .3s cubic-bezier(.22,.9,.3,1) both;
+}
+/* v167b: 아이콘 1.5배(60 → 90px). 회전 광선(conic-gradient)은 '돌아가는 바퀴살'로 보여
+   선물 상자와 어울리지 않았다. 아이콘에서 퍼져 나가는 글로우 2겹 + 방사 파티클로 교체한다. */
+#reward-modal .rwm-ico{ position:relative; display:grid; place-items:center; height:126px; }
+/* 파티클이 상자 경계에서 잘리지 않도록 오버플로를 열어 둔다 */
+#reward-modal .rwm-box{ overflow:visible; }
+#reward-modal .rwm-ico img{
+  width:90px; height:90px; object-fit:contain; image-rendering:pixelated; position:relative; z-index:3;
+  filter:drop-shadow(0 0 18px rgba(255,215,0,.92)); animation:v167Bob 2.2s ease-in-out infinite;
+}
+/* v169: 완전한 원이 일정하게 커졌다 작아지는 '심장박동'을 걷어내고,
+   360도 방향마다 다른 속도로 부풀었다 꺼지는 부정형 파동으로 바꾼다.
+   방법 — border-radius 를 8방향 각각 다른 값으로 두고 그 값 자체를 애니메이트하면
+   원이 물결처럼 일렁인다. 여기에 회전과 비균등 scale 을 겹쳐 주기를 어긋나게 한다.
+   세 겹의 주기(5.6 / 7.3 / 9.1초)를 서로 나누어떨어지지 않게 잡아
+   전체 패턴이 반복되는 지점을 사람이 인지하지 못하게 했다. */
+#reward-modal .rwm-glow{
+  position:absolute; left:50%; top:50%; width:170px; height:170px; z-index:1;
+  transform:translate(-50%,-50%); pointer-events:none; will-change:border-radius,transform;
+  background:radial-gradient(circle, rgba(255,231,150,.50) 0%, rgba(255,196,60,.24) 40%, transparent 70%);
+  border-radius:52% 48% 44% 56% / 46% 54% 46% 54%;
+  animation:v169Wave 5.6s ease-in-out infinite;
+}
+#reward-modal .rwm-glow.g2{
+  width:224px; height:224px;
+  background:radial-gradient(circle, rgba(255,215,0,.28) 0%, rgba(255,160,40,.12) 48%, transparent 74%);
+  border-radius:44% 56% 58% 42% / 56% 42% 58% 44%;
+  animation:v169Wave2 7.3s ease-in-out infinite; animation-delay:-2.1s;
+}
+#reward-modal .rwm-glow.g3{
+  width:280px; height:280px;
+  background:radial-gradient(circle, rgba(255,236,180,.18) 0%, rgba(255,150,30,.07) 52%, transparent 78%);
+  border-radius:58% 42% 46% 54% / 42% 58% 42% 58%;
+  animation:v169Wave 9.1s ease-in-out infinite reverse; animation-delay:-4.4s;
+}
+@keyframes v169Wave{
+  0%   { border-radius:52% 48% 44% 56% / 46% 54% 46% 54%;
+         transform:translate(-50%,-50%) rotate(0deg)   scale(.92,1.02); opacity:.58; }
+  27%  { border-radius:38% 62% 58% 42% / 60% 40% 60% 40%;
+         transform:translate(-50%,-50%) rotate(38deg)  scale(1.10,.94); opacity:.95; }
+  54%  { border-radius:62% 38% 40% 60% / 38% 64% 36% 62%;
+         transform:translate(-50%,-50%) rotate(96deg)  scale(1.02,1.14); opacity:.78; }
+  78%  { border-radius:46% 54% 62% 38% / 56% 44% 58% 42%;
+         transform:translate(-50%,-50%) rotate(168deg) scale(1.14,1.00); opacity:1;   }
+  100% { border-radius:52% 48% 44% 56% / 46% 54% 46% 54%;
+         transform:translate(-50%,-50%) rotate(216deg) scale(.92,1.02); opacity:.58; }
+}
+@keyframes v169Wave2{
+  0%   { border-radius:44% 56% 58% 42% / 56% 42% 58% 44%;
+         transform:translate(-50%,-50%) rotate(0deg)    scale(1.06,.93); opacity:.42; }
+  33%  { border-radius:60% 40% 36% 64% / 40% 62% 38% 60%;
+         transform:translate(-50%,-50%) rotate(-52deg)  scale(.94,1.12); opacity:.86; }
+  66%  { border-radius:36% 64% 60% 40% / 62% 38% 64% 36%;
+         transform:translate(-50%,-50%) rotate(-124deg) scale(1.13,1.02); opacity:.6;  }
+  100% { border-radius:44% 56% 58% 42% / 56% 42% 58% 44%;
+         transform:translate(-50%,-50%) rotate(-198deg) scale(1.06,.93); opacity:.42; }
+}
+/* 빛 파티클 방사 — 중심에서 --a 방향으로 --d 만큼 흘러 나가며 사라진다 */
+#reward-modal .rwm-sp{
+  position:absolute; left:50%; top:50%; z-index:2; pointer-events:none;
+  width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius:50%; background:#fff6d5;
+  box-shadow:0 0 6px 1px rgba(255,222,120,.95);
+  animation:v167Spark var(--du) ease-out infinite; animation-delay:var(--dl);
+}
+/* v169: 직선 방사 → 진행하면서 --dr 만큼 각도가 틀어지는 완만한 곡선 궤적.
+   거리도 늘려(최대 165px) 모달 밖까지 흩뿌려지도록 했다. */
+@keyframes v167Spark{
+  0%  { opacity:0;   transform:rotate(var(--a)) translateX(12px) scale(.4); }
+  14% { opacity:1; }
+  55% { opacity:.9;  transform:rotate(calc(var(--a) + var(--dr,0deg) * .5))
+                               translateX(calc(var(--d) * .58)) scale(1.1); }
+  100%{ opacity:0;   transform:rotate(calc(var(--a) + var(--dr,0deg)))
+                               translateX(var(--d)) scale(.55); }
+}
+#reward-modal .rwm-t{ margin-top:5px; font-size:clamp(14px,4vw,17px); font-weight:900; color:var(--v167-gold); }
+#reward-modal .rwm-rows{ margin-top:13px; display:flex; flex-direction:column; gap:6px; }
+#reward-modal .rwm-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:9px 13px; border-radius:9px;
+  background:rgba(0,0,0,.34); border:1px solid var(--v167-line);
+}
+#reward-modal .rwm-row span{ font-size:clamp(10px,2.8vw,12px); color:var(--v167-dim); }
+#reward-modal .rwm-row b{ font-size:clamp(12px,3.4vw,15px); font-weight:900; color:#fff; font-variant-numeric:tabular-nums; }
+#reward-modal .rwm-note{ margin-top:11px; font-size:clamp(9px,2.5vw,11px); color:var(--v167-dim); line-height:1.6; }
+#reward-modal .rwm-ok{
+  margin-top:15px; width:100%; padding:12px; border:0; border-radius:9px; cursor:pointer;
+  background:linear-gradient(135deg,var(--v167-gold),var(--v167-gold2)); color:#20160a;
+  font-size:clamp(12px,3.2vw,14px); font-weight:900; box-shadow:0 3px 0 #a86c00;
+}
+#reward-modal .rwm-ok:active{ transform:translateY(2px); box-shadow:none; }
+
+/* ════════════════════ 8. 결과 화면 — 한 판 더 ════════════════════ */
+#s-result .post-result-topline{ flex-wrap:wrap; row-gap:5px; }
+#s-result .post-top-actions{ display:flex; align-items:center; gap:7px; margin-left:auto; }
+#s-result .post-rematch-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:0 12px; min-height:44px; border:0; border-radius:9px; cursor:pointer; white-space:nowrap;
+  background:linear-gradient(135deg,var(--v167-gold),var(--v167-gold2)); color:#20160a;
+  font-size:clamp(11px,3vw,13px); font-weight:900; letter-spacing:.01em;
+  box-shadow:0 3px 0 #a86c00;
+}
+/* 나란히 놓이는 '홈으로' 버튼도 같은 터치 타깃을 갖도록 맞춘다 */
+#s-result .post-home-btn{ min-height:44px; }
+#s-result .post-rematch-btn:active{ transform:translateY(2px); box-shadow:none; }
+#s-result .post-rematch-btn .rm-ic{ width:19px; height:auto; object-fit:contain; image-rendering:pixelated; }
+#s-result .post-rematch-btn .rm-n{
+  display:inline-grid; place-items:center; min-width:19px; height:19px; padding:0 4px;
+  border-radius:10px; background:rgba(0,0,0,.34); color:#fff5cf;
+  font-size:10px; font-weight:900; font-variant-numeric:tabular-nums;
+}
+/* 대전권 0 — 아이콘을 탈색하고 톤을 낮춘다. 비활성화는 하지 않는다(누르면 광고 안내) */
+#s-result .post-rematch-btn.empty{
+  background:linear-gradient(135deg,#3a4560,#26304a); color:#c9d6ea; box-shadow:0 3px 0 #1a2135;
+}
+#s-result .post-rematch-btn.empty .rm-ic{ filter:grayscale(1) opacity(.62); }
+#s-result .post-rematch-btn.empty .rm-n{ background:rgba(0,0,0,.4); color:#ff9d9d; }
+#s-result .post-rematch-sub{
+  width:100%; text-align:right; font-size:clamp(8px,2.2vw,10px); color:var(--v167-dim);
+}
+#s-result .post-rematch-sub[hidden]{ display:none; }
+/* 좁은 화면에서는 라벨을 줄이고 아이콘+숫자만 남긴다 */
+@media (max-width:380px){
+  #s-result .post-rematch-btn{ padding:0 9px; }
+  #s-result .post-rematch-btn .rm-t{ font-size:11px; }
+}
+
+/* ════════════════════ 9. 대진 화면 — 구장 파크 팩터 ════════════════════ */
+#s-faceoff .fo-park{
+  display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+  margin-top:9px; padding:8px 12px; border-radius:9px;
+  background:var(--v167-panel2); border:1px solid var(--v167-line);
+  max-width:520px; margin-left:auto; margin-right:auto;
+}
+#s-faceoff .fo-pk-n{ font-size:clamp(10px,2.8vw,12px); font-weight:900; color:#e8f1ff; }
+#s-faceoff .fo-pk-t{
+  padding:2px 8px; border-radius:10px; font-size:clamp(9px,2.4vw,10px); font-weight:900;
+  background:rgba(255,255,255,.08); border:1px solid var(--v167-line); color:var(--v167-dim);
+}
+#s-faceoff .fo-park.hitter .fo-pk-t{ color:#ff9f43; border-color:rgba(255,159,67,.5); background:rgba(255,159,67,.12); }
+#s-faceoff .fo-park.pitcher .fo-pk-t{ color:#7be0ff; border-color:rgba(123,224,255,.5); background:rgba(123,224,255,.12); }
+#s-faceoff .fo-pk-d{
+  flex:1 1 100%; font-size:clamp(9px,2.4vw,11px); color:var(--v167-dim); line-height:1.5;
+}
+#s-faceoff .fo-title{
+  margin-left:6px; padding:1px 7px; border-radius:10px;
+  font-size:clamp(8px,2.2vw,10px); font-weight:900;
+  color:var(--tc); border:1px solid var(--tc); background:rgba(255,255,255,.06);
+}
+
+/* ════════════════════ 10. 가챠 — 마일스톤 공시 ════════════════════ */
+#s-gacha .gr-row.gr-ms{ border-top:1px dashed var(--v167-line); margin-top:4px; padding-top:6px; }
+#s-gacha .gr-row.gr-ms small{ font-size:.8em; opacity:.75; }
+#s-gacha .gr-note{
+  margin-top:7px; padding-top:6px; border-top:1px solid var(--v167-line);
+  font-size:clamp(9px,2.4vw,11px); color:var(--v167-dim); line-height:1.5;
+}
+#s-gacha .gr-note b{ color:var(--v167-gold); font-variant-numeric:tabular-nums; }
+
+/* ════════════════════ 11. 접근성 — 모션 최소화 ════════════════════ */
+@media (prefers-reduced-motion: reduce){
+  #s-lobby .lb-ms-dot,
+  #s-mission .ms-seg .ms-dot,
+  #s-lobby .lb-wk-nodes .wk-n.next,
+  #s-lobby .lb-home-b,
+  #s-lobby .lb-home-ic,
+  #reward-modal .rwm-ico img,
+  #reward-modal .rwm-glow,
+  #reward-modal .rwm-sp{ animation:none !important; }
+  #reward-modal .rwm-glow{ border-radius:50%; }
+  #reward-modal .rwm-sp{ opacity:.5; }
+  .claim-fx,
+  .claim-flash,
+  #profile-modal .pf-box,
+  #reward-modal .rwm-box,
+  #s-lobby .lb-home-ov{ animation:none !important; }
+}
+
+/* ════════════════════ 12. 프로필 모달 — 설정 탭 (v167b) ════════════════════
+   [원인] 기존 설정 UI 스타일은 전부 `#settings-modal .st-*` 로 스코프돼 있다
+   (styles/10-v102-final.css:1145~1173). 설정을 프로필 모달의 한 탭으로 옮기면서
+   마크업만 이관하고 스타일은 따라오지 않아, 토글 스위치가 크기 없는 빈 <button> 으로
+   렌더돼 '점 하나'로 보이고 나머지는 평문으로 흘렀다.
+   [조치] 같은 수치를 `#profile-modal` 스코프로 이관한다. 원본은 건드리지 않는다
+   (독립 설정 모달 진입점 openSettingsLegacy() 가 아직 살아 있다). */
+#profile-modal .st-sec{
+  margin:14px 0 7px; font-size:11px; font-weight:900; color:#8fb2d8; letter-spacing:.04em;
+}
+#profile-modal .st-sec:first-child{ margin-top:2px; }
+#profile-modal .st-row{
+  display:flex; align-items:center; gap:10px; padding:10px 12px; margin-bottom:6px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:12px;
+}
+#profile-modal .st-row.off{ opacity:.55; }
+#profile-modal .st-t{ flex:1; min-width:0; }
+#profile-modal .st-n{ font-size:13px; font-weight:900; color:#fff; }
+#profile-modal .st-d{
+  margin-top:3px; font-size:10.5px; color:#93aac6; line-height:1.45; word-break:keep-all;
+}
+#profile-modal .st-na{ font-size:10.5px; color:#7d94b4; font-weight:900; white-space:nowrap; }
+#profile-modal .st-sw{
+  position:relative; width:48px; height:28px; flex:0 0 48px; padding:0; cursor:pointer;
+  border-radius:999px; border:1px solid rgba(255,255,255,.16); background:#243149;
+  transition:background .18s, border-color .18s;
+}
+#profile-modal .st-sw span{
+  position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%;
+  background:#8fa6c8; transition:transform .18s, background .18s;
+}
+#profile-modal .st-sw.on{ background:linear-gradient(135deg,#178cff,#0a63e8); border-color:#2c98ff; }
+#profile-modal .st-sw.on span{ transform:translateX(20px); background:#fff; }
+#profile-modal .st-danger{
+  flex:0 0 auto; padding:9px 14px; border-radius:12px; cursor:pointer;
+  border:1px solid rgba(255,107,107,.4); background:rgba(255,107,107,.12);
+  color:#ff8f8f; font-size:12px; font-weight:900;
+}
+#profile-modal .st-danger:active{ transform:translateY(1px); }
+#profile-modal .st-info{
+  display:flex; justify-content:space-between; padding:8px 12px; margin-bottom:5px;
+  background:rgba(255,255,255,.03); border-radius:10px; font-size:11.5px; color:#93aac6;
+}
+#profile-modal .st-info b{ color:#fff; }
+
+/* ════════════════════ 13. 도감/덱 카드 — 구단 캡슐 (v168) ════════════════════
+   [변경] 카드 상단 4px 띠지 → 좌상단 구단색 캡슐 + 구단명 2글자.
+   [이유] 8구단을 색만으로 구분하기 어려웠다. 특히 낙엽동(#8a5a2b)·야덕리(#7a2434)
+          처럼 어두운 갈색·자주 계열은 카드 배경(등급색)과 섞여 거의 읽히지 않았다.
+          캡슐은 색과 문자를 함께 실어 색 구분이 안 되는 환경에서도 판별된다.
+   [배치] 등급 배지(.tier-b)는 top:6px right:6px 이므로 좌상단은 비어 있다. 충돌 없음. */
+.card .cd-club{
+  position:absolute; top:6px; left:6px; z-index:3;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:26px; height:16px; padding:0 5px; border-radius:999px;
+  background:var(--club); color:var(--clubT,#fff);
+  font-size:9px; font-weight:900; letter-spacing:.02em; line-height:1;
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 1px 3px rgba(0,0,0,.45);
+  pointer-events:none; white-space:nowrap;
+}
+/* 카드가 작아지는 목록(도감 그리드)에서도 최소 판독 크기를 지킨다 */
+@media (max-width:400px){
+  .card .cd-club{ min-width:24px; height:15px; padding:0 4px; font-size:8.5px; }
+}
+/* 이름이 캡슐과 겹치지 않도록 상단 여백만 살짝 확보 */
+.card .em{ margin-top:2px; }
+
+/* ════════════════════ 14. 덱 — 세트 효과 패널 위치 (v168) ════════════════════
+   타자 슬롯과 보유 카드 목록 사이에 있던 패널을 '보유 카드' 바로 위로 옮겼다.
+   세트 효과는 카드를 고르는 동안 참조하는 정보이므로 목록에 붙어 있어야 한다. */
+#s-deck .team-set-panel{ margin:10px 0 0; }
+#s-deck .team-set-panel:empty{ display:none; margin:0; }

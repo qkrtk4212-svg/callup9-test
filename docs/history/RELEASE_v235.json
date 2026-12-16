@@ -1,0 +1,37 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v235",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v235.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v234",
+ "measured": {
+  "병합본": "107,216,369 B (v234 106,306,312)",
+  "누름 → 깃발(4 Mbps · 미리 받은 뒤)": "0.09 ~ 0.09초(소프트웨어 렌더 · 대전권 처리 포함 — 깃발 그림 요청 0)",
+  "착지 섬광 살아 있는 합": "≤ 0.6(묶음 없으면 3.8~5.7)",
+  "배치 옮김(보낸 자리에서)": "phone/home 24.9 · phone/away 16.3 · pcp/home 0.0 · pcp/away 0.0 · pcw/home 0.0 · pcw/away 0.0"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v235.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본 — iframe → callup-nine-v235.html)",
+  "layout_editor": "https://claude.ai/artifact/MmtoKAaCRHM2ipm5cNYmfq",
+  "playball_proto": "https://claude.ai/artifact/FB5kVBKpYcFMEZdkuUebtN"
+ },
+ "gate": "61개 npm 스크립트 · 파이썬 검증기 58회 호출 · 실패 0 · **GATE_EXIT=0** — v235 2026-10-22 17:13:58 시작 · **71분 19초**. play feel 23 PASS/0 FAIL/3 SKIP · 로그 scratch gate235.log.",
+ "scope": "사용자 지시(2026-10-22 26차): 등장 '빡!' · VS → PLAY BALL(2배) · 흐르는 빛줄기 · 깜빡임 · 누름 → 깃발 지연 · 착지 섬광 겹침 · 블루 불펜 겹 · 폰 배치",
+ "user_instructions_2026_10_22_round26": [
+  "(첨부 callup-nine-faceoff-fx-01.zip) 선수 위치 새로 보냄.",
+  "블루팀 진영 제일 아랫쪽의 불펜투수는 지명타자보다 상위 레이어로 설정.",
+  "깃발이 퇴장하고, 선수들이 등장 후 화면이 한 번 깜빡인다. 해결필요.",
+  "선수 등장 모션은 선수들이 슥 제시되는 것이 아닌, 선수들이 빡! 하고 들어와 대치구도가 되는 느낌으로.",
+  "선수 등장이 끝난 후, 게임시작 버튼의 경우 가운데 vs가 무언가 힘찬 이펙트와 함께 플레이볼 버튼으로 변경되었으면 좋겠음.",
+  "이펙트가 화살처럼 주기적으로 가는 것보다, 계속해서 빛줄기와 파티클 등이 흐르는 게 나아보임.",
+  "플레이볼 버튼은 지금보다 2배 키워야하며, 원형 플레이볼 버튼도 제작해볼 것. 플레이볼 버튼은 제시안도 있지만 원형으로 네가 UI 톤에 맞게 생성해본 버전도 전달.",
+  "각 플레이볼 버튼은 게임시작을 누르고 이어지는 위의 일련의 과정만 html로 떼어내어 전달해볼 것. 확인 후 신버전 생성 여부를 결정하겠음. 해당 html에서는 세부 내용에 대한 커스텀이 가능하도록 할 것.",
+  "(시안 확인 뒤) 보냈다. 다만 메인화면에서 게임시작 클릭 후 지연이 있다가 깃발로 넘어가는데 이 지연을 없애달라.",
+  "(시안 확인 뒤) 진행 / 착지섬광겹침 해결필요"
+ ],
+ "standalone_bytes": 107216369,
+ "standalone_sha256": "ce643ed308a667125b8ab4d5a260c7579f3983f940b253380a44e0d41c58b22f"
+}

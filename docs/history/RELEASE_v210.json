@@ -1,0 +1,146 @@
+{
+  "schema": "callup9.release/1",
+  "version": "v210",
+  "package_version": "2.1.0",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "archive": "callup-nine-full-v210.zip",
+  "standalone": "callup-nine-merged.html",
+  "scope": "out/score wrap-up brought in line with real baseball: out at first is called where the runner is, no needless throw home, scoring runners vanish at the plate with a firework and the scoreboard moves on the same frame",
+  "user_report_2026_09_22": [
+    "타격 후 선수 사라짐",
+    "이미 플라이아웃됐는데 굳이 루까지 진루",
+    "전체적으로 선수 주루 속도가 너무 느림 — 더 빠른 템포"
+  ],
+  "measured": {
+    "run_speed_screen_mps_median": {
+      "v208": 15.1,
+      "v209": 19.9
+    },
+    "run_speed_screen_mps_max": {
+      "v208": 29.9,
+      "v209": 22.4
+    },
+    "leg_cycle_at_top_speed_per_s": {
+      "v208": 7.3,
+      "v209": 5.12,
+      "cap": 4.9
+    },
+    "swing_interval_s": {
+      "v208": 5.2,
+      "v209": 3.67
+    },
+    "pitches_per_169s": {
+      "v208": 48,
+      "v209": 65
+    },
+    "out_call_to_result_log_s": {
+      "v208": 1.56,
+      "v209": 0.0,
+      "n": "17/17"
+    },
+    "batter_hidden_after_hit_s": {
+      "v208": "2.8~4.0",
+      "v209": "0 (측정 3~5건 전부 없음)"
+    },
+    "home_run_ball_on_screen_pct": {
+      "v208": 29,
+      "v209": 86
+    },
+    "home_run_camera_zoom": {
+      "v208": "150% -> 252% -> 138%",
+      "v209": "150% -> 192% -> 114%"
+    },
+    "run_speed_design_mps_median_runner_band": {
+      "v208": 4.3,
+      "v209": 6.6,
+      "band": "5.0-10.0"
+    },
+    "runner_first_baseman_separation_units": {
+      "v208": "~7 (겹침)",
+      "v209": 17.2
+    },
+    "character_height_by_clip_family": {
+      "note": "원화 머리~발(pivot.y − ink.top) × 계열 상수. 모든 계열이 같아야 한다",
+      "v208": {
+        "batter_swing_back": 87.6,
+        "runner_anchor": 93.0,
+        "불일치": "타자만 5.4% 작음"
+      },
+      "v209": {
+        "batter_swing_back": 93.2,
+        "batter_anchor": 92.9,
+        "runner_anchor": 93.0,
+        "runner_run": 92.0
+      }
+    },
+    "first_base_close_play_margin_s": {
+      "n": 29,
+      "median": 0.5,
+      "range": [
+        0.17,
+        1.22
+      ],
+      "note": "1루 포구 → 타자 도달. + = 공이 먼저(아웃 판정과 화면이 일치). 실제 MLB 땅볼은 0.2~0.8초"
+    }
+  },
+  "checks": {
+    "verify_v210": "178/178",
+    "play_feel": "17 PASS / 0 FAIL (표본: F13 12 · F14 1 · F15 6 · F16 5)",
+    "motion_contract": "12 PASS / 0 FAIL",
+    "cell_coverage": "277/277 PASS"
+  },
+  "frame_ids": 277,
+  "runtime_textures": 12,
+  "network_requests_during_qa": 0,
+  "image_generation_requests": 0,
+  "handoff": "AGENT_HANDOFF.md",
+  "changelog": "CHANGELOG_v210.md",
+  "detector_fixes": [
+    "F13: '포수까지 돌린다' 를 **살아 나간 타구**(안타·장타·실책)로 범위 축소. 아웃은 F14 가 본다",
+    "F13: 판정 창을 고정 4초 → **다음 투구가 시작될 때까지**. 고정 창은 표식 위치에 흔들린다(v209 가 중계를 낙구 시점으로 당기자 정상 장타 2건이 뒤집혔다)",
+    "F14 신설: 1루 아웃으로 끝났고 2·3루가 비었는데 공이 포수까지 갔는가",
+    "F15 신설: 홈을 밟은 주자가 그 자리에서 사라지는가",
+    "F16 신설: 점수판이 홈 접촉과 같은 순간에 올라가는가(점수판 DOM 값을 직접 읽는다)",
+    "표본 수 보고: 표본 0 인 검출은 PASS 가 아니라 **SKIP**. 네 키를 미리 등록해 '건드려지지 않은 키' 구멍도 막았다",
+    "marks 에 **중계 로그(addComm)** 추가 — floatText 만 담고 있어 중계 문구로만 알 수 있는 상황을 전혀 못 봤다(F14 가 영원히 표본 0 이던 원인)",
+    "F12 기록에 양 끝의 가장 가까운 야수(near_from/near_to) — 좌표만으로는 경로를 특정할 수 없다"
+  ],
+  "refuted_from_video": [
+    "아웃 선언과 동시에 주자가 주로 한복판에서 증발 — 아웃 점멸(130ms) OFF 위상에 1fps 샘플이 걸린 착시",
+    "같은 플레이에서 두 주자의 속도가 극단적으로 다름 — 실측 비 1.5배(리드 잡은 선행주자 vs 막 출발한 타자주자)",
+    "타자주자가 1루 라인이 아니라 마운드 쪽으로 달림"
+  ],
+  "video_review": {
+    "confirmed": 27,
+    "single_root_cause_share": "9/27 = stepIntoBox 복구 경합",
+    "refuted": 6,
+    "not_fixed_by_decision": [
+      "아웃 타자가 그 자리에서 점멸 후 소멸 — v55 의 기록된 설계(exitToDugout 은 득점 전용)",
+      "득점 배너가 주루 중인 주자를 가림 [low] — 오버레이 레이아웃 작업",
+      "주자·야수 이름표 겹침 [low] — 야수 회피 폭 확대로 완화, 충돌 회피는 별도 작업"
+    ]
+  },
+  "standalone_sha256": "0ae567f8dfa9cee376fada82946c5bb6d8526221a7a6d9def3d3887e807a2c92",
+  "change_review": {
+    "agents": 40,
+    "confirmed": 10,
+    "refuted": 25,
+    "distinct_defects": 6,
+    "introduced_by_v209": 5,
+    "pre_existing": 1,
+    "deepest": "배율 승수를 사람 크기로 착각한 오류가 세 곳(블렌딩·F1·F10)에 있었다 — srcH 를 진단에 실어 (B-T)/srcH 로 함께 고쳤다"
+  },
+  "user_request_2026_09_22b": [
+    "1루 아웃이면 주자는 출루를 완료하지 말고 그대로 아웃 — 포수 송구도 불필요",
+    "2·3루에 주자가 있으면 가장 높은 루 +1루까지 송구",
+    "인플레이 종료 후의 송구는 빠르게",
+    "홈을 밟은 주자는 폭죽과 함께 그 자리에서 소멸",
+    "점수 카운트는 홈 접촉과 동시에",
+    "어색한 부분을 잡아내는 로직 보완",
+    "앞으로 모든 납품은 QA 통과 필수"
+  ],
+  "regressions_caught_by_qa": [
+    "F8: 1루 아웃 뒤 포수 귀구를 없애자 카메라가 기본 시점으로 돌아오기 전에 다음 공이 나갔다(204%, 2건) → camSettleIdle(700) 신설",
+    "F12: 공이 1루 근처에서 7.6 m 순간이동(화면 422 m/s)"
+  ]
+}

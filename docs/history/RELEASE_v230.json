@@ -1,0 +1,29 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v230",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v230.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v229",
+ "measured": {
+  "병합본": "88,397,429 B (v229 88,393,371)",
+  "보이는 몫": "검출기 덱 5종 실측 최소: 폰 0.79 · PC 정방 0.80 · PC 와이드 0.81 / 무작위 80덱(오프라인 실측) 최소 0.74~0.78 · 중앙 0.81~0.83"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v230.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본 — 대전 준비는 PC 정방 모드, iframe → callup-nine-v230.html)"
+ },
+ "gate": "58개 npm 스크립트 · 파이썬 검증기 55회 호출 · 실패 0 · **GATE_EXIT=0** — v230 2026-10-17 21:42:13 시작 · **56분 56초**. play feel 20 PASS/0 FAIL/6 SKIP · menu_hero 446항목 · gres_cards 198항목 · 로그 scratch gate230.log.",
+ "scope": "사용자 지시(2026-10-17 21차): 대전 준비 — 네임택 제거 · 원화 전체 · PC 전용 배치 · 위치/크기 전면 재조정 · 가운데 사선 침범 금지",
+ "user_instructions_2026_10_17_round21": [
+  "네임택은 없애도 됨.",
+  "포트레이트 전체 사용 권장.",
+  "Pc용은 pc전용으로 개발.",
+  "블루팀 포트레이트들 너무 좁닥하게 붙어있음.",
+  "블루 레드 모두 캐릭터 위치, 크기 전면 재조정.",
+  "단 가운데 사선을 침범하면 안 됨"
+ ],
+ "standalone_bytes": 88397429,
+ "standalone_sha256": "d00ee0576eb8ea12779c601ea2bf49db99c333093206a8a3015e9c13e7193c87"
+}

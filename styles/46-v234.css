@@ -1,0 +1,81 @@
+/* ══ v234 — 사용자 지시 25차 (2026-10-21) ═══════════════════════════════════════════════════════════════════════════════════════
+   (첨부 callup-nine-flag-motion-11.zip) "첨부파일은 게임시작을 눌렀을 때 요소들이 화면을 뒤덮거나 전환하는 효과를 내며 장면전환을 하고 광고가 나온 뒤
+    해당 요소들이 해제되거나 퇴장하며 선수단 대치 화면이 나오도록 하는 계획의 구성요소." + "광고 화면의 경우 첨부한 이미지처럼 좀 더 유려하도록 바꿔볼 것."
+   이 파일: ① 깃발 전환 겹(#flag-wipe — src/16-flags.js 가 body 에 붙였다 뗀다) ② 광고 카드(.c9-adcard — 깃발 위 매치 광고 · 광고 화면 #s-ad 의 다른 광고 둘 다)
+   ③ 광고 화면 #s-ad 를 카드 모양으로(아이디는 그대로 — showAd 가 채운다).
+   카드 시안: 남색 카드 · 금색 두 겹 테두리 · 모서리 장식 · 위 가운데 야구공과 금 줄 · 제목(CallupDisplay — Black Han Sans · 금빛) · 300 × 250 광고 자리 ·
+   'ADVERTISEMENT' · 금색 알약 버튼(양끝 야구공). 버튼은 기다리는 동안 흐리게(남은 초) · 준비되면 빛난다. */
+
+/* ① 깃발 전환 겹 — 모든 화면 위(z 9580: 게임 끝 · 등급 연출 9550~9560 위 · 말풍선 .mtip 9999 · 오류 상자 아래). 진행 중에는 아래를 못 누른다 */
+#flag-wipe{ position:fixed; inset:0; z-index:9580; pointer-events:auto; touch-action:none; overflow:hidden; }
+#flag-wipe canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+#flag-wipe .fw-card-host{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:12px; pointer-events:none; }
+#flag-wipe .fw-card-host > *{ pointer-events:auto; }
+
+/* ② 광고 카드 */
+.c9-adcard{ --gold:#e2bd62; --gold-hi:#fff0b8; --gold-lo:#9c7429; --navy:#0b1830; --navy-2:#071022;
+  position:relative; box-sizing:border-box; width:min(360px, calc(100vw - 24px)); padding:26px 22px 22px; text-align:center; color:#f6ead0;
+  background:radial-gradient(120% 70% at 50% 0%, #17305a 0%, var(--navy) 52%, var(--navy-2) 100%);
+  border:3px solid var(--gold); border-radius:10px;
+  box-shadow:inset 0 0 0 3px var(--navy-2), inset 0 0 0 5px rgba(226,189,98,.55), 0 18px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.6);
+  transform-origin:50% 50%; }
+.c9-adcard .c9-ad-corner{ position:absolute; width:16px; height:16px; border:3px solid var(--gold); background:var(--navy-2); box-sizing:border-box; }
+.c9-adcard .c9-ad-corner::after{ content:""; position:absolute; inset:3px; background:var(--gold-hi); transform:rotate(45deg) scale(.62); }
+.c9-adcard .c9-ad-corner.tl{ left:-9px; top:-9px; } .c9-adcard .c9-ad-corner.tr{ right:-9px; top:-9px; }
+.c9-adcard .c9-ad-corner.bl{ left:-9px; bottom:-9px; } .c9-adcard .c9-ad-corner.br{ right:-9px; bottom:-9px; }
+.c9-adcard .c9-ad-crest{ position:relative; height:28px; margin:0 6px 10px; }
+.c9-adcard .c9-ad-crest::before{ content:""; position:absolute; left:0; right:0; top:50%; height:2px; transform:translateY(-50%);
+  background:linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 40%, transparent 42%, transparent 58%, var(--gold) 60%, var(--gold) 82%, transparent); }
+.c9-ad-ball{ position:absolute; left:50%; top:50%; width:26px; height:26px; transform:translate(-50%, -50%); border-radius:50%;
+  background:radial-gradient(circle at 36% 32%, #ffffff 0 34%, #ebe6dc 70%, #cfc6b6 100%); box-shadow:0 0 0 2px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.45); overflow:hidden; }
+.c9-ad-ball::before, .c9-ad-ball::after{ content:""; position:absolute; top:-30%; width:70%; height:160%; border-radius:50%; border:2px dashed #d23a3a; box-sizing:border-box; }
+.c9-ad-ball::before{ left:-46%; } .c9-ad-ball::after{ right:-46%; }
+.c9-adcard .c9-ad-title{ margin:0 0 16px; font-family:var(--fo-display, 'CallupDisplay'), 'Noto Sans KR', sans-serif; font-weight:400; font-size:clamp(26px, 8.4vw, 36px); line-height:1.12; letter-spacing:.5px;
+  color:var(--gold-hi); background:linear-gradient(180deg, #fff6cf 0%, #f3d37c 46%, #d79a33 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #3a2508) drop-shadow(0 0 1px #3a2508); }
+.c9-adcard .c9-ad-slot{ position:relative; width:300px; max-width:100%; aspect-ratio:300 / 250; margin:0 auto; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg, #d9dce0, #c9cdd2); border:1px solid rgba(255,255,255,.35); border-radius:3px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12), 0 3px 10px rgba(0,0,0,.35); }
+.c9-adcard .c9-ad-size{ color:#7a828c; font:600 22px/1 'Noto Sans KR', system-ui, sans-serif; letter-spacing:.5px; }
+.c9-adcard .c9-ad-label{ margin:9px 0 16px; color:rgba(226,189,98,.75); font:700 10px/1 system-ui, sans-serif; letter-spacing:3px; }
+.c9-adcard .c9-ad-btn{ position:relative; display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:48px; padding:0 44px; border:0; border-radius:999px; cursor:pointer;
+  font:700 17px/1 'Noto Sans KR', system-ui, sans-serif; color:#3a2809; letter-spacing:.5px;
+  background:linear-gradient(180deg, #fff1bd 0%, #e9c977 45%, #c39542 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,248,214,.75), inset 0 -3px 0 rgba(120,80,20,.45), 0 0 0 2px #6d4d17, 0 4px 12px rgba(0,0,0,.45);
+  transition:filter .25s, transform .12s; }
+.c9-adcard .c9-ad-btn:disabled, .c9-adcard .c9-ad-btn.wait{ cursor:default; filter:saturate(.35) brightness(.78); }
+.c9-adcard .c9-ad-btn:not(:disabled):active{ transform:translateY(1px) scale(.99); }
+.c9-adcard .c9-ad-btn:focus-visible{ outline:3px solid #8fd0ff; outline-offset:3px; }
+.c9-adcard .c9-ad-bn{ min-width:1.1em; color:#5b3d0c; font-variant-numeric:tabular-nums; }
+.c9-adcard .c9-ad-bn:empty{ display:none; }
+.c9-adcard .c9-ad-bi{ position:absolute; top:50%; width:22px; height:22px; margin-top:-11px; border-radius:50%;
+  background:radial-gradient(circle at 36% 32%, #fff 0 34%, #e9e3d6 70%, #c8bea9 100%); box-shadow:0 0 0 2px #6d4d17; overflow:hidden; }
+.c9-adcard .c9-ad-bi::before, .c9-adcard .c9-ad-bi::after{ content:""; position:absolute; top:-30%; width:70%; height:160%; border-radius:50%; border:2px dashed #c43434; box-sizing:border-box; }
+.c9-adcard .c9-ad-bi::before{ left:-46%; } .c9-adcard .c9-ad-bi::after{ right:-46%; }
+.c9-adcard .c9-ad-bi.l{ left:12px; } .c9-adcard .c9-ad-bi.r{ right:12px; }
+.c9-adcard.ready .c9-ad-btn{ animation:c9AdReady 1.6s ease-in-out infinite; }
+@keyframes c9AdReady{ 0%,100%{ box-shadow:inset 0 0 0 2px rgba(255,248,214,.75), inset 0 -3px 0 rgba(120,80,20,.45), 0 0 0 2px #6d4d17, 0 4px 12px rgba(0,0,0,.45), 0 0 0 0 rgba(255,224,140,0); }
+  50%{ box-shadow:inset 0 0 0 2px rgba(255,248,214,.75), inset 0 -3px 0 rgba(120,80,20,.45), 0 0 0 2px #6d4d17, 0 4px 12px rgba(0,0,0,.45), 0 0 18px 4px rgba(255,224,140,.55); } }
+/* 깃발 위 카드 — 나타남 · 사라짐 */
+#flag-wipe .c9-adcard{ opacity:0; transform:scale(var(--fit, 1)) translateY(14px) scale(.94); transition:opacity .28s ease, transform .34s cubic-bezier(.2,1.2,.4,1); }
+#flag-wipe .c9-adcard.on{ opacity:1; transform:scale(var(--fit, 1)); }
+#flag-wipe .c9-adcard.out{ opacity:0; transform:scale(var(--fit, 1)) scale(.96); transition:opacity .2s ease, transform .2s ease; }
+
+/* ③ 광고 화면(#s-ad — 대전권 · 스카우트 · 클리닝 타임 · 주간 보상, 깃발이 없을 때의 매치) — 같은 카드를 청 · 적 사선 바탕 위에 */
+#s-ad{ background:linear-gradient(150deg, #0a2f78 0%, #1257c4 38%, #0b1830 49.6%, #0b1830 50.4%, #b4142b 51.5%, #e02c45 70%, #6e0a18 100%) !important; padding:12px !important; }
+#s-ad .ad-box.c9-adcard{ max-width:none; }
+#s-ad .ad-box.c9-adcard .ad-label{ display:none; }
+#s-ad .ad-box.c9-adcard .ad-content{ padding:0; margin:0; background:none; border-radius:0; }
+#s-ad .ad-box.c9-adcard .ad-icon{ display:none; }
+#s-ad .ad-box.c9-adcard .ad-title{ margin:0 0 4px; font-family:var(--fo-display, 'CallupDisplay'), 'Noto Sans KR', sans-serif; font-weight:400; font-size:clamp(22px, 7vw, 30px); line-height:1.15;
+  color:#f3d37c; background:linear-gradient(180deg, #fff6cf 0%, #f3d37c 46%, #d79a33 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #3a2508); }
+#s-ad .ad-box.c9-adcard .ad-desc{ margin:0 0 14px; color:#c9d4e8; font-size:.86em; }
+#s-ad .ad-box.c9-adcard .c9-ad-btn{ margin-top:2px; }
+#s-ad .ad-box.c9-adcard .ad-skip{ margin:0; color:#3a2809; font-size:1em; }
+#s-ad .ad-box.c9-adcard .ad-timer{ display:inline; margin:0; font-size:1em; font-weight:900; color:#5b3d0c; font-variant-numeric:tabular-nums; }
+#s-ad .ad-box.c9-adcard #ad-match-info{ border-top-color:rgba(226,189,98,.3) !important; }
+
+@media (prefers-reduced-motion: reduce){
+  #flag-wipe .c9-adcard, #flag-wipe .c9-adcard.on, #flag-wipe .c9-adcard.out{ transition:none; }
+  .c9-adcard.ready .c9-ad-btn{ animation:none; }
+}

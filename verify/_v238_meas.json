@@ -1,0 +1,158 @@
+{
+ "bytes": {
+  "empty": {
+   "all": 29990490,
+   "firstPlay": 22163878,
+   "tiles": 16427610,
+   "sourcePng": 37972358
+  },
+  "town": {
+   "all": 28787966,
+   "firstPlay": 11751718,
+   "tiles": 16058454,
+   "sourcePng": 37070751
+  },
+  "school": {
+   "all": 28379944,
+   "firstPlay": 17836204,
+   "tiles": 15121310,
+   "sourcePng": 37690823
+  },
+  "pro": {
+   "all": 27988936,
+   "firstPlay": 17412688,
+   "tiles": 15133954,
+   "sourcePng": 37445721
+  },
+  "retro": {
+   "all": 33967330,
+   "firstPlay": 22380222,
+   "tiles": 17891548,
+   "sourcePng": 44204217
+  },
+  "dome": {
+   "all": 30530666,
+   "firstPlay": 19429000,
+   "tiles": 16039522,
+   "sourcePng": 40136779
+  },
+  "paradise": {
+   "all": 34447012,
+   "firstPlay": 23578788,
+   "tiles": 16315744,
+   "sourcePng": 43573925
+  }
+ },
+ "base_bytes": {
+  "empty": 594250,
+  "town": 493686,
+  "school": 504620,
+  "pro": 791216,
+  "retro": 2685228,
+  "dome": 2754628,
+  "paradise": 2871070
+ },
+ "merged_bytes": 103824731,
+ "ab": {
+  "samples": 84,
+  "compared": 82,
+  "state_mismatch": [
+   [
+    390,
+    "empty",
+    1,
+    1620,
+    1614
+   ],
+   [
+    768,
+    "empty",
+    1,
+    1440,
+    1436
+   ]
+  ]
+ },
+ "levels": {
+  "max_diff": 2,
+  "maps": 7
+ },
+ "zoom_gain": [
+  [
+   390,
+   "empty",
+   1.43
+  ],
+  [
+   390,
+   "town",
+   3.69
+  ],
+  [
+   390,
+   "school",
+   2.4
+  ],
+  [
+   390,
+   "pro",
+   2.52
+  ],
+  [
+   390,
+   "retro",
+   2.03
+  ],
+  [
+   390,
+   "dome",
+   2.15
+  ],
+  [
+   390,
+   "paradise",
+   2.01
+  ],
+  [
+   768,
+   "school",
+   2.4
+  ],
+  [
+   768,
+   "dome",
+   2.15
+  ],
+  [
+   1280,
+   "empty",
+   1.43
+  ],
+  [
+   1280,
+   "paradise",
+   2.01
+  ],
+  [
+   1920,
+   "town",
+   3.69
+  ],
+  [
+   1920,
+   "retro",
+   2.03
+  ]
+ ],
+ "first_play_10mbps": {
+  "map": "school",
+  "view": "390x844@3",
+  "ready_ms": 26897,
+  "game_ms": 25094,
+  "frames_on_base": 3,
+  "requested": 19,
+  "bytes": 17836204,
+  "first_play_bytes": 17836204,
+  "extra_tiles": []
+ }
+}

@@ -1,0 +1,80 @@
+/* v248 — 투수 교체 패널 재디자인 · 전력투구 불꽃 · (전술창 위치와 중계창 펼침은 src/23-v248.js)
+   톤은 v245 HUD 카드와 같다: 남색 세로 그러데이션 + 하늘색 밑줄 + 사선 clip-path + 기울인 굵은 글씨. */
+
+/* ── 투수 교체 ───────────────────────────────────────────── */
+html body #sub-panel{position:fixed!important;inset:0!important;z-index:80!important;display:flex;align-items:flex-end!important;justify-content:center!important;
+  padding:0 10px calc(14px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;background:rgba(4,8,15,.58)!important;
+  animation:c9SubFade .18s ease-out both}
+html body #sub-panel > .tactic-box{position:relative!important;width:min(94vw,440px)!important;max-width:none!important;margin:0!important;padding:14px 16px 14px 20px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;box-shadow:0 10px 28px rgba(0,0,0,.45)!important;
+  background:linear-gradient(90deg,#3ad7ff,rgba(58,215,255,0) 55%) 0 100%/100% 2px no-repeat,linear-gradient(180deg,rgba(30,46,72,.97),rgba(9,15,27,.97))!important;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);animation:c9SubRise .26s cubic-bezier(.2,.9,.25,1.1) both}
+html body #sub-panel #sub-title{display:flex!important;align-items:center;gap:8px;margin:0 0 4px!important;color:#fff!important;font:900 italic 17px/1.1 Arial,'Noto Sans KR',sans-serif!important;text-align:left!important}
+html body #sub-panel #sub-title::before{content:'';width:4px;height:16px;background:#3ad7ff;transform:skewX(-14deg)}
+html body #sub-panel #sub-cur{margin:0 0 10px!important;color:#b0bac1!important;font:700 12px/1.3 Arial,'Noto Sans KR',sans-serif!important;text-align:left!important}
+html body #sub-panel #sub-btns{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:8px!important}
+html body #sub-panel #sub-btns .tactic-btn{position:relative!important;min-height:52px!important;margin:0!important;padding:8px 12px 8px 14px!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(180deg,#3b4b5e,#202d3d)!important;color:#fff!important;font:900 italic 14px/1.2 Arial,'Noto Sans KR',sans-serif!important;text-align:left!important;
+  clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);box-shadow:inset 0 -2px 0 #3ad7ff!important;
+  animation:c9SubCard .24s cubic-bezier(.2,.9,.25,1.1) both;transition:filter .12s,transform .12s}
+html body #sub-panel #sub-btns .tactic-btn span{font-style:normal!important;font-weight:700!important;color:#ffd76a!important}
+html body #sub-panel #sub-btns .tactic-btn:active{transform:scale(.96);filter:brightness(1.2)}
+html body #sub-panel #sub-btns .tactic-btn:last-child{background:linear-gradient(180deg,#323a44,#1c222a)!important;box-shadow:inset 0 -2px 0 #5b6775!important;color:#b0bac1!important;text-align:center!important}
+html body #sub-panel #sub-btns .tactic-btn:nth-child(2){animation-delay:.04s}
+html body #sub-panel #sub-btns .tactic-btn:nth-child(3){animation-delay:.08s}
+html body #sub-panel #sub-btns .tactic-btn:nth-child(4){animation-delay:.12s}
+html body #sub-panel #sub-btns .tactic-btn:nth-child(n+5){animation-delay:.16s}
+html body #sub-panel.c9-sub-out{animation:c9SubFade .16s ease-in reverse both}
+html body #sub-panel.c9-sub-out > .tactic-box{animation:c9SubDrop .16s ease-in both}
+@keyframes c9SubFade{from{opacity:0}to{opacity:1}}
+@keyframes c9SubRise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes c9SubDrop{to{opacity:0;transform:translateY(30px)}}
+@keyframes c9SubCard{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+/* ── 전력투구 ON (v251 — 사용자: '켤 때 불타며 바뀌는 모션 + 이후 안에서 열기가 감돌 것 · 테두리 강조는 어색 · 넘실대는 불꽃으로')
+   ① 켜는 순간(0.7s): 아래에서 불이 붙어 위로 확 솟았다가 가라앉고, 단추가 한 번 달아오른다.
+   ② 그 뒤: 단추 아래쪽 절반에서 불꽃 혀들이 서로 다른 박자로 넘실대고, 불씨가 위로 피어오른다. 테두리는 강조하지 않는다.
+   모두 단추 원 안(overflow:hidden) — 이웃 단추를 덮지 않는다. */
+html body #s-game.c9-ui.c9-ui[data-c9-mode] #tactic-panel #tactic-btns .ptpow.ptpow[style*="2px solid"]{overflow:hidden!important;isolation:isolate;
+  border-color:rgba(255,160,90,.32)!important;
+  background:radial-gradient(110% 80% at 50% 110%,#7a2a08 0%,#3a1610 50%,#211517 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,220,170,.12)!important;
+  animation:c9PowIgnite .7s cubic-bezier(.2,.8,.3,1) both}
+html body #s-game.c9-ui.c9-ui[data-c9-mode] #tactic-panel #tactic-btns .ptpow.ptpow[style*="2px solid"] > *{position:relative;z-index:3}
+html body #s-game.c9-ui.c9-ui[data-c9-mode] #tactic-panel #tactic-btns .ptpow.ptpow[style*="2px solid"]::before{content:'';position:absolute;left:-12%;right:-12%;bottom:-8%;height:78%;z-index:1;pointer-events:none;mix-blend-mode:screen;filter:blur(1.6px);
+  background:
+    radial-gradient(15% 58% at 20% 100%,#ffcf6a 0%,#ff7a1acc 45%,#ff4a0a00 75%),
+    radial-gradient(17% 78% at 38% 100%,#fff0a8 0%,#ff9a2acc 40%,#ff5a1000 75%),
+    radial-gradient(19% 92% at 54% 100%,#fff6c4 0%,#ffae3a 35%,#ff5a1000 75%),
+    radial-gradient(16% 72% at 70% 100%,#ffd77a 0%,#ff7a1acc 45%,#ff4a0a00 75%),
+    radial-gradient(14% 54% at 86% 100%,#ffc35a 0%,#ff6a14cc 45%,#ff4a0a00 75%),
+    radial-gradient(70% 38% at 50% 100%,#ff8a2a 0%,#c8340a99 55%,#00000000 80%);
+  -webkit-mask:linear-gradient(0deg,#000 45%,transparent 100%);mask:linear-gradient(0deg,#000 45%,transparent 100%);
+  transform-origin:50% 100%;
+  animation:c9PowRise .7s cubic-bezier(.2,.9,.3,1.15) both,c9PowLick 1.3s ease-in-out .7s infinite alternate,c9PowSway 2.1s ease-in-out .7s infinite}
+html body #s-game.c9-ui.c9-ui[data-c9-mode] #tactic-panel #tactic-btns .ptpow.ptpow[style*="2px solid"]::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;
+  background:
+    radial-gradient(2.2px 2.2px at 30% 50%,#ffe7a0,#ffe7a000 100%),
+    radial-gradient(1.8px 1.8px at 62% 50%,#ffd27a,#ffd27a00 100%),
+    radial-gradient(2px 2px at 46% 50%,#fff1c0,#fff1c000 100%),
+    radial-gradient(75% 65% at 50% 100%,rgba(255,130,40,.42),rgba(255,130,40,0) 100%);
+  background-repeat:no-repeat;background-size:100% 200%,100% 200%,100% 200%,100% 100%;
+  background-position:0 0,0 0,0 0,0 0;
+  animation:c9PowEmbers 1.8s linear .5s infinite,c9PowHeat 2.4s ease-in-out .7s infinite alternate}
+html body #s-game.c9-ui.c9-ui[data-c9-mode] #tactic-panel #tactic-btns .ptpow.ptpow[style*="2px solid"] *{color:#fff1de!important;text-shadow:0 1px 2px rgba(80,15,0,.8),0 0 6px rgba(255,130,40,.55)!important}
+@keyframes c9PowIgnite{0%{filter:brightness(1)}35%{filter:brightness(1.55) saturate(1.2)}100%{filter:brightness(1)}}
+@keyframes c9PowRise{0%{transform:translateY(70%) scaleY(.15);opacity:0}45%{transform:translateY(-6%) scaleY(1.35);opacity:1}100%{transform:none;opacity:1}}
+@keyframes c9PowLick{
+  0%{background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%}
+  33%{background-size:100% 118%,100% 90%,100% 108%,100% 124%,100% 92%,100% 104%}
+  66%{background-size:100% 92%,100% 120%,100% 96%,100% 100%,100% 116%,100% 98%}
+  100%{background-size:100% 112%,100% 104%,100% 124%,100% 90%,100% 106%,100% 106%}}
+@keyframes c9PowSway{0%,100%{transform:skewX(0deg)}30%{transform:skewX(-3deg)}70%{transform:skewX(3deg)}}
+@keyframes c9PowEmbers{
+  0%{background-position:0 -10%,0 25%,0 55%,0 0}
+  100%{background-position:-4px 110%,3px 135%,-2px 165%,0 0}}
+@keyframes c9PowHeat{from{opacity:.75}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  html body #sub-panel,html body #sub-panel *,html body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow,html body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow::before,html body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow::after{animation-duration:1ms!important;animation-iteration-count:1!important}
+}

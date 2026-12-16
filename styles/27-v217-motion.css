@@ -1,0 +1,56 @@
+/* ══ 27-v217-motion.css — 버튼 전반의 마우스 오버 / 클릭·터치 모션 ═══════════════════════
+   [사용자 지시 2026-10-06] "버튼은 마우스 오버 시 살짝 확대 및 애니메이션 효과. 클릭/터치 시에도 그에 따른 효과.
+                            버튼 전반적으로 마우스오버시의 모션, 클릭/터치 시의 모션을 다듬을 것."
+   [현황 실측] 02-main.css:893 의 전역 `button:not(:disabled):not(.lb-hero):not(.no-press):active{scale(.955)}`(특이도 0,4,1)가
+     클래스 전용 :active 규칙(.btn/.pt-btn/.shop-buy … translateY(1px))을 전부 가리고 있었고, :hover 는 13개 선택자에
+     흩어져 있으며 그중 4개만 (hover:hover) 로 보호됐다(.btn:hover 는 터치에서 붙박이). 포커스 링은 5곳뿐.
+   [방침] 한 토큰 세트로 **모든** 버튼의 오버/누름/포커스를 정한다. 경기 화면(#s-game)은 손대지 않는다(전술 버튼은 자기 규칙).
+     · 오버: (hover:hover) 에서만 — 밝기 +8%, 알약/탭 계열은 1px 들림, 아이콘 계열은 아이콘이 튀어오름.
+     · 누름: translateY(1px) scale(.96) + 밝기 +10%, .12s. 전역 규칙과 같은 특이도(0,4,1)로 뒤에 링크돼 이긴다.
+     · 포커스: 모든 button/[role=button] 에 3px #ffd572 링.
+     · 자기 filter 가 있는 버튼(.lb-cta drop-shadow)·위치 transform 이 있는 버튼(.lb-ev-slide)은 제외 — 26-v217 이 따로 다룬다.
+   ⚠ 이 파일은 로비 밖 버튼의 기본 box-shadow·opacity 를 바꾸지 않는다(verify_css_snapshot 기준선 영향 최소화). */
+:root{
+  --mo-press:.12s;                          /* 누름 */
+  --mo-hover:.18s;                          /* 오버 */
+  --mo-pop:.34s;                            /* 탭 팝(lbHeroPress·lbQkPop·navIconPop) */
+  --ease-out:cubic-bezier(.22,.9,.3,1);     /* 들어오고 가라앉음 */
+  --ease-pop:cubic-bezier(.34,1.56,.64,1);  /* 튀어오름 */
+}
+
+/* 누름 — 02-main.css:892-893 과 같은 특이도(0,4,1), 나중 파일이 이긴다 */
+button:not(:disabled):not(.lb-hero):not(.no-press){
+  transition:transform var(--mo-press) var(--ease-out), filter var(--mo-press) ease, box-shadow var(--mo-press) ease;
+}
+button:not(:disabled):not(.lb-hero):not(.no-press):active{ transform:translateY(1px) scale(.96); filter:brightness(1.1); }
+
+/* 오버 — 포인터가 있는 기기에서만 */
+@media (hover:hover){
+  :where(.scr:not(#s-game)) button:not(:disabled):not(.no-press):not(.no-hover):not(.lb-ev-slide):not(.lb-cta):not(.lb-qk):hover{ filter:brightness(1.08); }
+  :where(.scr:not(#s-game)) :is(.btn, .pt-btn, .shop-buy, .gdlg-btn, .ms-btn, .sb-tab, .deck-tab, .tr-card, .tcard, .rwm-ok, .post-rematch-btn, .rank-b, .tb-opt, .st-close, .lb-plus, .back-b):not(:disabled):hover{ transform:translateY(-1px); }
+  .btn:hover{ transform:translateY(-2px); }                      /* 02-main:27 의 들림은 유지 */
+  #global-nav button{ transition:filter var(--mo-hover) ease; }
+  #global-nav button .lb-i{ transition:transform var(--mo-hover) var(--ease-out); }
+  #global-nav button:not(.on):hover .lb-i{ transform:translateY(-2px); }
+  #global-nav button:hover{ filter:brightness(1.12); }
+  .shop-card:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+  .card[onclick]:hover{ transform:translateY(-2px); filter:brightness(1.05); }
+  #s-lobby .lb-ms:hover{ transform:translateY(-1px); }
+}
+@media (hover:none){ .btn:hover, .battle-b:hover, .mitem:hover{ transform:none; } }   /* 터치에서 붙박이 hover 제거 */
+
+/* 하단 네비 — 누른 버튼의 아이콘이 튄다(03-ui.js 위임 pointerdown → .pressed) */
+#global-nav button.pressed .lb-i{ animation:navIconPop .32s var(--ease-pop); }
+@keyframes navIconPop{ 0%{ transform:scale(1) } 35%{ transform:scale(.8) } 70%{ transform:scale(1.14) } 100%{ transform:scale(1) } }
+#s-lobby .lb-ms{ transition:transform var(--mo-press) var(--ease-out), filter var(--mo-hover) ease; }
+
+/* 키보드 포커스 — 모든 버튼에 보이는 링 */
+button:focus-visible, [role="button"]:focus-visible{ outline:3px solid #ffd572; outline-offset:2px; }
+
+/* 모션 최소화 */
+@media (prefers-reduced-motion: reduce){
+  button, .shop-card, .card[onclick], #global-nav button .lb-i, #s-lobby .lb-ms{ transition:none !important; }
+  button:not(:disabled):active{ transform:none !important; }
+  #global-nav button.pressed .lb-i{ animation:none !important; }
+  @media (hover:hover){ button:hover, .card[onclick]:hover, .shop-card:hover, #s-lobby .lb-ms:hover{ transform:none !important; } }
+}

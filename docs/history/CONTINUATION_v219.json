@@ -1,0 +1,465 @@
+{
+ "schema": "callup9.handoff/1",
+ "version": "v219",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "base": "v218",
+ "headline": "폴더명(workspace/release) · 미션 현황 와이드 재배치(칩 1열 종대 우측, 마름모 확대, 패널 크기 유지) · 홈인 보상 수령 연출 한 벌(도장·색종이·코인 비행·마름모 한 바퀴) · 키비주얼 6종(설정 썸네일 그리드) + kv_sets 검증기",
+ "entry_points": {
+  "handoff": "AGENT_HANDOFF.md",
+  "changelog": "CHANGELOG_v219.md",
+  "development": "game.html",
+  "standalone": "callup-nine-merged.html",
+  "qa_report": "QA_REPORT_v219.md",
+  "embed_preview": "embed/mlbpark-preview.html",
+  "mailbox": "docs/MAILBOX.md",
+  "season": "docs/SEASON.md",
+  "card_assets": "docs/CARD_ASSETS.md",
+  "backlog": "deferred_findings 참조",
+  "working_tree": "C:\\c9\\workspace",
+  "release_dir": "C:\\c9\\release"
+ },
+ "user_instructions_2026_10_06": [
+  {
+   "n": 1,
+   "text": "첨부 파일을 메인 키비주얼로 — 배경+캐릭터 합본, 캐릭터 라이브 애니메이션",
+   "fix": "#lb-kv 합본 레이어(1672:941 프레임 안에 배경·타자·콘페티). 타자 위치는 템플릿 매칭 실측(left 3.04% top 10.42% width 39.59%). 프레임 배치는 LB.placeKeyVisual()(영역 실측 → --kv-*). lbIdlePlayer 유지",
+   "where": "game.html #lb-kv · styles/26-v217-lobby.css · src/03-ui.js placeKeyVisual",
+   "verifier": "menu_layout L5(프레임 위치)·대조 18"
+  },
+  {
+   "n": 2,
+   "text": "반투명 레이어 제거 · 콘페티를 배경에 맞게",
+   "measured": "레이어의 정체 = .lb-hero-sun(mix-blend screen, .lb-main 에 잘린 사각형) + 퀵아이콘 유리 박스",
+   "fix": "둘 다 제거. 어두운 셰이드는 영역 아래에서만. 콘페티 2층·바람 오른쪽·팔랑임·프레임 비례",
+   "where": "styles/26-v217-lobby.css · src/03-ui.js startHeroAmbient",
+   "verifier": "K3(blend 0·sun 0)·K4(≥24 조각 애니메이션)·대조 21/24"
+  },
+  {
+   "n": 3,
+   "text": "히어로/게임시작 이동 제거 · 버튼 오버/클릭 모션 전반",
+   "fix": "TILT 전부 제거. 27-v217-motion.css 토큰(전역 누름 (0,4,1) 재정의, (hover:hover) 오버, 포커스 링, 네비 아이콘 팝). CTA 숨쉬기를 img 로 옮겨 transform 합성",
+   "where": "src/03-ui.js · src/02-state.js goScreen · styles/27-v217-motion.css · styles/26-v217-lobby.css"
+  },
+  {
+   "n": 4,
+   "text": "게임시작 버튼 가로 세로 2배",
+   "fix": ".lb-cta{width:min(100%,640px)} (320→640, 폰 전폭)",
+   "measured": "710: 326×83 → 640×163",
+   "verifier": "K1·대조 20"
+  },
+  {
+   "n": 5,
+   "text": "카드뽑기~리더보드 버튼 제거",
+   "fix": ".lb-grid 마크업·규칙 제거. placeWeekly orderKids 목록 갱신",
+   "verifier": "M8→배너, L3→퀵아이콘, v170 ⑥→퀵아이콘"
+  },
+  {
+   "n": 6,
+   "text": "퀵아이콘 카드뽑기·우편함·리더보드(박스 없이 60px) + 우편함 데이터 구조",
+   "fix": "ul.lb-quick 3종 data-go, 우편함 배지. src/14-mailbox.js(MailItem 모델·MAIL_FEED·G.mail·Api.fetchMail/claimMail·#s-mail)",
+   "where": "game.html · styles/26 · src/14-mailbox.js · api.js · docs/MAILBOX.md · docs/SERVER_CONTRACT.md §5",
+   "verifier": "L3·Q1·mail_season M1~M5"
+  },
+  {
+   "n": 7,
+   "text": "공지 배너 100px",
+   "fix": "--lb-ev-h:100px, 제목 확대, BETA 배지 아이콘(2번 슬라이드)",
+   "verifier": "E4 98~102·대조 25"
+  },
+  {
+   "n": 8,
+   "text": "미션 현황 모바일 현재 미션만 / PC 좌 현재미션·우 출루상황 · 정렬",
+   "fix": "단일 열 한 줄 가운데 정렬(66~82px) · 와이드 \"h h\" \"side route\" \"chips chips\"",
+   "verifier": "K5·K6·대조 22/23"
+  },
+  {
+   "n": 9,
+   "text": "시즌 보상 — 3개월 시즌 업적",
+   "fix": "src/13-season.js S1(2026-10-01~12-31) 19종, G.season, 집계 훅, [시즌] 탭, Api.claimSeason",
+   "where": "src/13-season.js · api.js · docs/SEASON.md",
+   "verifier": "mail_season S1~S4"
+  },
+  {
+   "n": 10,
+   "text": "도감 구단 엠블럼 30% 증대",
+   "fix": ".tcard-em 102→133 · .ti-crest 124→161(288px 원본, DPR2 업스케일 12% 문서화)",
+   "where": "styles/10-v102-final.css · src/03-ui.js"
+  },
+  {
+   "n": 11,
+   "text": "도감 3열 우선 · 2열이면 가운데 · 화면 크기 가변",
+   "fix": ":is(#s-col .col-grid, #s-gres .gres-grid) 공통 트랙 clamp(104px,(100%−2gap)/3,130px) + justify-content:center + 카드 width:100%",
+   "verifier": "gres_cards G1~G7·대조 1/2"
+  },
+  {
+   "n": 12,
+   "text": "카드를 첨부 에셋으로 · 육성선수 svg 생성",
+   "fix": "assets/cards 9등급(원본 4 + 팔레트 치환 5), cardHTML .cd-bg/.cd-frame 자식 레이어, cardBodyStyle 커스텀 속성",
+   "where": "assets/cards · styles/29-v217-cards.css · src/01-data.js TIER_ASSET · src/03-ui.js cardHTML · docs/CARD_ASSETS.md"
+  }
+ ],
+ "findings": [
+  {
+   "id": "g1",
+   "title": "구현 에이전트가 사용량 한도로 중단 — 디스크의 부분 작업을 스모크로 점검한 뒤 '이어서' 재개(처음부터 다시 하지 않음)",
+   "state": "fixed"
+  },
+  {
+   "id": "g2",
+   "title": "menu_layout 평시 L5 — ① 로비 진입 애니메이션(scrIn2 scale .996) 중 잰 프레임이 0.4% 작아 710 cover 가 708 로 ② 1874/1920 에서 cover 강제 시 타자 960px → 규칙을 채움∨cover(≤채움×1.25)+블러 백드롭으로, 340ms 뒤 재배치",
+   "state": "fixed"
+  },
+  {
+   "id": "g3",
+   "title": "블러 백드롭 img 가 02-main `#s-lobby img{max-width:100%}` 에 잘려 우측 13px 가 비었다(L5 실측) → max-width:none",
+   "state": "fixed"
+  },
+  {
+   "id": "g4",
+   "title": "710×800 에서 3번째 퀵아이콘 클릭이 '게임 시작' 그림(음수 마진으로 70px 위로 삐져나온 img)에 가로채임(Q1) → img pointer-events:none + 아이콘 열 축소(72px)",
+   "state": "fixed"
+  },
+  {
+   "id": "g5",
+   "title": "[검토] doTraining 이 saveGame() 뒤에 시즌 집계·스탯·재료 소모 → markSave 추가",
+   "state": "fixed"
+  },
+  {
+   "id": "g6",
+   "title": "[검토] 주석 속 `assets/cards/` 리터럴을 merge.py 가 인라인 대상으로 오인(빌드 실패) → 문구 변경, 빌드 leftover 0 확인",
+   "state": "fixed"
+  },
+  {
+   "id": "g7",
+   "title": "[검토] 우편 id 문자 미검증(인라인 onclick 깨짐)·보상 모달 innerHTML 비이스케이프·첨부 있는 비선물 우편 수령 불가 → 검증·이스케이프·hasGift=첨부 유무",
+   "state": "fixed"
+  },
+  {
+   "id": "g8",
+   "title": "[검토] menu_layout L5 의 '발 버튼 앞 ∨ 영역 아래 35%' 는 뒤 조건이 늘 참(죽은 검사) → AND(발 버튼 바닥 위 ∧ 이음새 버튼 범위 안)",
+   "state": "fixed"
+  },
+  {
+   "id": "g9",
+   "title": "[검토] 마스터 패널의 죽은 패럴랙스 진단(umTiltRefresh/umTiltForce, 'tiltStatus() 없음' 메시지) 제거",
+   "state": "fixed"
+  },
+  {
+   "id": "g10",
+   "title": "[에이전트 C] 엠블럼 161px 가 구단 모달 13자 구단명을 잘라 세로 머리글 분기 420→479px·가로 배치 이름 15px / 가챠 'n' 배지가 구단 캡슐 첫 글자를 덮던 것(v168 잠복) → 스킨 카드에서 캡슐을 배지 아래로",
+   "state": "fixed"
+  },
+  {
+   "id": "g11",
+   "title": "[에이전트 M] 두 번째 수령에서 ALREADY_CLAIMED 가 오면 버튼이 다시 살아나던 결함 / 검증기 S5 가 진입 애니메이션 중 44×.996 을 재던 측정 결함",
+   "state": "fixed"
+  },
+  {
+   "id": "g12",
+   "title": "verify_layout [m360] 게임 시작 img 숨쉬기(scale 1.025)가 버튼 상자를 3.1px 넘음 → 버튼 aspect-ratio 700/178.4 고정 + img absolute(top −42.8%)",
+   "state": "fixed"
+  },
+  {
+   "id": "g13",
+   "title": "verify_v167 [pc] 2열 와이드에서 .lb-route.sm 배지(9px)와 현재 미션 배지(10px) 규격 불일치 → :has(.lb-route.sm) 으로 동일 규격",
+   "state": "fixed"
+  },
+  {
+   "id": "g14",
+   "title": "v217e — 그러데이션/블러 백드롭 전면 제거, 합본 키비주얼 true cover(네비 위까지). 측정을 offset*(변환 무관)로 바꿔 진입 애니메이션 중 cover 부족 해소",
+   "state": "fixed"
+  },
+  {
+   "id": "g15",
+   "title": "320×568: 로비 세로 60px 넘침(미션 카드가 네비 뒤) → 비주얼 영역 하한 clamp(110,24vh,200)·높이<600 배너 80px. 이어서 퀵아이콘 열이 '게임 시작'·배너 위로 흘러내려 셋째 아이콘 클릭이 경기 시작으로 → fitQuick(44~72px, 안 되면 가로 한 줄). 미션 이름 '대…' 잘림 → 320 에서 배지 접음",
+   "state": "fixed"
+  },
+  {
+   "id": "g16",
+   "title": "[검토] 그림 위로 번지는 부드러운 그림자(HUD·네비·배너·미션 카드·CTA·퀵아이콘)와 반투명 판(HUD 80%·미션 90%·네비 97%+blur)이 그러데이션 띠로 읽힘 → 로비는 불투명 단색 + 번짐 0 하드 섀도. K3 가 센다(대조 32·33)",
+   "state": "fixed"
+  },
+  {
+   "id": "g17",
+   "title": "[검토] 홈인 보상 오버레이(.lb-home-ov)의 방사형 그러데이션 + blur(3px) → 단색 반투명. verify_v167 재조준",
+   "state": "fixed"
+  },
+  {
+   "id": "g18",
+   "title": "[검토] KV.HEAD 0.132 는 배트 끝 — 헬멧 0.256·턱 0.452 로 교정, y 규칙을 얼굴 가운데 맞춤으로(짧고 넓은 창에서 턱이 버튼 밑으로 들어가던 것)",
+   "state": "fixed"
+  },
+  {
+   "id": "g19",
+   "title": "[검토] 퀵아이콘 예산이 '게임 시작' 상자 14px 걸침을 써서 360×640·375×667 에서 셋째 라벨 클릭이 경기 시작 → hh−14",
+   "state": "fixed"
+  },
+  {
+   "id": "g20",
+   "title": "[검토] 짧은 와이드 창(1366×660·1280×540)에서 배너가 네비 뒤로(왼쪽 열 549px > 500px) — v217 1차 납품부터 잠복 → 하한 clamp·버튼 78vh. L1w·대조 34",
+   "state": "fixed"
+  },
+  {
+   "id": "g21",
+   "title": "[검토] 콘페티 56% 가 화면 밖(프레임 기준 배치) → 보이는 영역 기준 · 리사이즈 즉시 재배치",
+   "state": "fixed"
+  },
+  {
+   "id": "g22",
+   "title": "[검토] 검출기: L5 한 ck 묶음(cover 절 미증명)·K3 범위·대조 13 부분문자열 충돌·작은 폰 미측정 → L5a/b/c 분리, 대조 30~34, 작은 폰 3종",
+   "state": "fixed"
+  },
+  {
+   "id": "g23",
+   "title": "[v218] 보상 수령 연출 '소박' 의 정체 — 단일 열 로비에서 playClaimFx 대상 #lb-stage 가 display:none(v215 압축 카드 이후 잠복). 보이는 조상으로 올리고 터짐 추가",
+   "state": "fixed"
+  },
+  {
+   "id": "g24",
+   "title": "[v218] 덱 카드 바깥 사각 영역 = 02-main .card 의 3px 3px 0 오프셋 그림자(스킨 프레임 바깥) → 스킨 카드는 box-shadow 없음",
+   "state": "fixed"
+  },
+  {
+   "id": "g25",
+   "title": "[v218] 새 합본(정사각)은 스프라이트를 그대로 얹은 그림이 아님 — 전체 템플릿 매칭 실패(SSD 2만). 헬멧+얼굴 크롭 매칭(.725)으로 배치",
+   "state": "fixed"
+  },
+  {
+   "id": "g26",
+   "title": "[v218] 정사각 세트는 세로 화면에서 턱이 버튼 밑으로(320×568·710×800) → 바닥 고정 + H 확대 규칙, 얼굴 띠 경계(topMin/topMax) 추가",
+   "state": "fixed"
+  },
+  {
+   "id": "g27",
+   "title": "[v218] `window.LB` 는 늘 undefined(`const LB`) — menu_layout(세트별 비율 폴백·WRAP710 render·대조 10)과 src/00-layout-width.js(호스트 폭 즉시 재렌더)가 조용히 비활성이었다 → typeof LB",
+   "state": "fixed"
+  },
+  {
+   "id": "g28",
+   "title": "[v219] 키비주얼 자동 랜드마크(모자/턱 색 마스크)가 세트마다 흔들렸다(턱이 모자 안에, 소매와 모자 병합) — 배치는 매칭, 기준점은 눈금 스프라이트에서 직접 읽는 방식으로 확정",
+   "state": "fixed"
+  },
+  {
+   "id": "g29",
+   "title": "[v219] 정사각 세트 중 머리가 그림 위쪽(투수 와인드업)·아래쪽(오렌지 B)에 치우친 것은 세로 화면에서 각각 '위 고정 확대'·'바닥 고정 확대(캡 1.8)'가 필요 — placeKeyVisual 에 둘 다",
+   "state": "fixed"
+  }
+ ],
+ "deferred_findings": [
+  {
+   "id": "d1",
+   "title": "camIdlePoint 깊이 예산에 이름표 칩 높이가 없다 — 6.7% 축소로 가려졌을 뿐 폰에서 짧은 창이면 재발 가능",
+   "where": "src/06-render.js camIdlePoint headPx"
+  },
+  {
+   "id": "d2",
+   "title": "1안의 우측 세로 퀵아이콘(미션·출석·이벤트·패스)은 실제 목적지가 있는 것이 둘뿐이라 넣지 않았다 — 사용자 결정 사항",
+   "where": "styles/25-v216-keyvisual.css"
+  },
+  {
+   "id": "d3",
+   "title": "'160%' 의 확정 경로 미확인(휠 추정). 사용자가 휠·핀치 없이 봤다면 다른 경로",
+   "where": "src/06-render.js bindZoomGestures"
+  },
+  {
+   "id": "d4",
+   "title": "motion_contract 셀 체류 검사 미증명 · 돔 1루 4.34 m · 공터 lf/rf 1.68 m · effectiveViewZoom 상한 없음 (v215 이월)",
+   "where": "CHANGELOG_v215.md 남은 것"
+  },
+  {
+   "id": "d5",
+   "title": "배너 PNG 2장 4.7MB 가 병합본에 base64 로 +6.5MB — 손실 없는 webp 로 바꾸면 ≈1/3. 원본 무변경 원칙 때문에 보류(사용자 결정)",
+   "where": "assets/banner-*.png"
+  },
+  {
+   "id": "d6",
+   "title": "퀵아이콘 '보상' 은 미션 화면으로만 간다(주간 보상 탭 직행 API 없음)",
+   "where": "game.html .lb-quick"
+  },
+  {
+   "id": "d7",
+   "title": "[검토·미검증] 와이드 네비가 두 열 어디에도 정렬되지 않고 오른쪽 열 바닥이 47px 짧다 · 미션→네비 간격 6px(나머지 8px) · 반경 단계 혼재",
+   "where": "styles/02-main.css:639 · 24-v215-wide.css ③"
+  },
+  {
+   "id": "d8",
+   "title": "[검토·미검증] 퀵아이콘 두 개의 아이콘 스타일이 다르다(CSS 다이아몬드 vs 픽셀 PNG) — 미션용 픽셀 아이콘이 없다",
+   "where": "game.html .lb-quick"
+  },
+  {
+   "id": "d9",
+   "title": "[검토·미검증] 배너 탭이 '다음 장'일 뿐 공지 상세 화면이 없다(쉐브론이 '더 보기'를 암시)",
+   "where": "src/03-ui.js startLobbyEvents"
+  },
+  {
+   "id": "d10",
+   "title": "[검토·미검증] 로비 이탈 200ms 크로스페이드 · 와이드 타자 배치 — 반증 단계가 세션 한도로 끊겨 미확인",
+   "where": "wf_deec151f-40b journal"
+  },
+  {
+   "id": "d11",
+   "title": "play_feel 의 알려진 간헐 쌍 — F15 '홈 밟은 타자주자가 0.92~0.93초 뒤 4.5~4.7 m 걸어 나감' · F18 '포수 정지 자세 1.41초 9.2 m 글라이드(6.5 m/s)'. 오늘 11판 중 F15 3·F18 2. 서명이 매번 같아 결정적 경로다 — 전용 세션에서 A/B 로 고칠 것(단발로 고치지 말 것)",
+   "where": "verify/play_feel.py F15/F18 · src/06-render.js 홈인 소멸/포수 귀환 경로"
+  },
+  {
+   "id": "d12",
+   "title": "사구 리코일의 타석 복귀가 1 m(2.5·1.5 유닛)를 한 프레임에 '툭' 옮긴다 — 세 대입(1.61→0.63→0.99 m) 중 마지막. 사용자가 v213 에서 타석 입장에 '미끄러짐'보다 '즉시 배치'를 택했으므로 유지. 바꾼다면 STAND_MAX_MPS(화면 1.5 m/s) 아래의 짧은 걸음(≈0.7 s)으로 — 그때는 hbp_probe H3 창(0.9 s)과 F15류 '걸어 나감' 검출을 같이 손봐야 한다",
+   "where": "src/06-render.js hbpImpact · src/05-playback.js animateHBPPitch · verify/motion_contract.py one-frame placements"
+  },
+  {
+   "id": "d13",
+   "title": "덱 미완성 알림 점(#lb-deck-dot)은 메뉴 타일과 함께 사라졌다 — 하단 네비 '덱' 버튼에 점을 달 자리가 필요",
+   "where": "src/03-ui.js render dd · src/02-state.js commonNavMarkup"
+  },
+  {
+   "id": "d14",
+   "title": "BETA 배지(첨부)는 '베타 시즌 안내' 배너 아이콘으로 올렸다 — 사용자가 다른 자리를 원하면 이동",
+   "where": "game.html #lb-ev 2번 슬라이드 .lb-ev-ic"
+  },
+  {
+   "id": "d15",
+   "title": "우편함 피드는 빌드에 든 시드(MAIL_FEED)뿐 — 운영진 발송은 서버 GET /mail 이 붙어야 실제로 동작(Mailbox.ingest 준비됨)",
+   "where": "src/14-mailbox.js · docs/SERVER_CONTRACT.md §5"
+  },
+  {
+   "id": "d16",
+   "title": "시즌 통계는 클라 집계(G.season.stats) — 기기 시계·세이브 조작에 약함. 서버 재집계 전제",
+   "where": "src/13-season.js · docs/SEASON.md"
+  },
+  {
+   "id": "d17",
+   "title": "카드 스킨 프레임을 130px 카드에서 18px 로 줄여 쓴다(원본 24px) — 1원본px=.75px 라 픽셀 라인이 약간 뭉갬. 820↑ 는 24px 원본 비율",
+   "where": "styles/29-v217-cards.css --cd-fw"
+  },
+  {
+   "id": "d18",
+   "title": "[검토] mail_season.py 의 M1 pinned 우선·M2 배지 계산은 현재 시드(3통 전부 안 읽음·pinned 1)로는 사소하게 통과한다 — ingest 로 읽은 선물/비고정 항목을 섞어 재보강할 것",
+   "where": "verify/mail_season.py M1·M2"
+  },
+  {
+   "id": "d19",
+   "title": "전역 .back-b 뒤로가기 버튼이 32×32px(44px 미만) — 이전부터, 모든 화면 공통",
+   "where": "styles/02-main.css .back-b"
+  },
+  {
+   "id": "d20",
+   "title": "assets/cards 의 PNG 래스터 36장(2.2MB)은 CSS 가 SVG 만 써서 병합본에 들어가지 않는다 — zip 에만 포함. 지울지 결정",
+   "where": "assets/cards/*.png"
+  },
+  {
+   "id": "d21",
+   "title": "구단 모달 머리글 타협(세로 분기 479px·가로 이름 15px) — 다른 안: 이름 줄바꿈 허용(keep-all 해제)",
+   "where": "styles/10-v102-final.css 구단 모달"
+  },
+  {
+   "id": "d22",
+   "title": "full-bleed 의 대가 — 세로 폰에서 타자가 상반신 클로즈업이고 배트가 잘린다 / 710×800 에서 전광판이 화면 밖. 다른 구도를 원하면 ⓐ 세로용 키비주얼(세로 비율 원화) ⓑ 폰만 x 정렬 기준을 배트 쪽으로(얼굴이 아이콘 뒤) 중 선택",
+   "where": "src/03-ui.js placeKeyVisual · assets/lobby-kv-bg.webp(16:9)"
+  },
+  {
+   "id": "d23",
+   "title": "홈인 보상 오버레이는 v167 에서 '블러 레이어'로 설계됐던 것을 3차 지시('일체')에 따라 단색 반투명으로 바꿨다 — 그 상태(4/4 미수령)에서만 보인다. 블러를 되돌리길 원하면 26-v217-lobby.css 의 .lb-home-ov 한 줄과 verify_v167 검사를 함께",
+   "where": "styles/26-v217-lobby.css .lb-home-ov · verify/verify_v167.py"
+  },
+  {
+   "id": "d24",
+   "title": "로비 밖 화면(덱·도감·굿즈샵 등)의 하단 네비는 여전히 97% + blur(12px) + 위쪽 그림자 — 로비만 :has 로 평탄화했다. 전 화면 통일은 02-main/03-v76 의 원 규칙을 고치면 된다",
+   "where": "styles/02-main.css:1232 · styles/03-v76-overrides.css:18-20 · styles/24-v215-wide.css:42"
+  },
+  {
+   "id": "d26",
+   "title": "신규(정사각) 키비주얼은 16:9 PC 창에서 위아래 크롭이 크다(1874×845: 그림의 28~73% 띠) — 와이드용 원화가 있으면 세트에 wide 변형을 추가할 수 있다(KV_SETS 한 줄 + 에셋)",
+   "where": "src/03-ui.js KV_SETS"
+  },
+  {
+   "id": "d27",
+   "title": "카드 상세 팝업의 카드(150px)는 보유 수 배지를 그대로 보여 준다 — 덱 '사용중' 상태는 표시하지 않는다(상세는 도감/덱 공용)",
+   "where": "src/03-ui.js openCardDetail"
+  },
+  {
+   "id": "d28",
+   "title": "키비주얼 6종 모두 정사각(blue~pitchB) — 16:9 PC 창에서 위아래 크롭이 크다(d26 과 같음). 와이드 원화가 오면 세트에 AR 만 다르게 추가",
+   "where": "src/03-ui.js KV_SETS"
+  },
+  {
+   "id": "d29",
+   "title": "수령 연출의 코인 비행은 HUD(#lb-pts)가 보이는 로비에서만 — 미션/우편 화면에는 재화 표시가 없어 생략. 그 화면들에 작은 재화 바를 두면 같은 코드로 날릴 수 있다",
+   "where": "src/03-ui.js spawnRewardCoins"
+  },
+  {
+   "id": "d30",
+   "title": "가운데 선 구도의 세트(투수 와인드업·투구)는 와이드(PC) 로비에서 얼굴을 퀵아이콘 왼쪽으로 보내려고 1.16~1.8배 확대된다(다리 잘림). 대안: 와이드 전용 원화(캐릭터 왼쪽) 또는 퀵아이콘 열을 세트별로 왼쪽/오른쪽 선택",
+   "where": "src/03-ui.js placeKeyVisual needW"
+  }
+ ],
+ "user_instructions_2026_10_06_round3": [
+  {
+   "n": 1,
+   "text": "그라데이션/블러 백드롭 등이 일체 없는 메인을 원한다.",
+   "fix": "채움 레이어 전부 제거(블러 백드롭·그러데이션·셰이드·HUD backdrop-filter·판 그러데이션·타자 drop-shadow). 합본 프레임이 로비를 통째로 cover(네비 뒤 10px 까지). x=챙 끝을 퀵아이콘 열 왼쪽에(안 들어갈 때), y=머리 영역 위 3%",
+   "where": "game.html #lb-kv · styles/26-v217-lobby.css ① · src/03-ui.js placeKeyVisual/kvBox/fitQuick",
+   "verifier": "menu_layout L5(cover)·K3(그러데이션/블러 0)·L1s·L1q · 대조 18/26/27/28/29",
+   "tradeoff": "세로 폰은 타자 상반신 클로즈업(배트 크롭), 710×800 은 전광판 화면 밖 — 채움 없이 16:9 를 덮는 한 불가피"
+  }
+ ],
+ "user_instructions_2026_10_07": [
+  {
+   "n": 1,
+   "text": "v198 v197 폴더는 더 필요가 없다. 삭제.",
+   "done": "_v197_source 삭제. C:/c9/v198 은 현재 작업 트리라 보류(보고에서 확인 요청)"
+  },
+  {
+   "n": 2,
+   "text": "공지배너 좌우 버튼 클릭으로 이동하는 것이 필요",
+   "done": ".lb-ev-nav prev/next(30-v218.css ①, 03-ui.js startLobbyEvents)"
+  },
+  {
+   "n": 3,
+   "text": "덱구성에서 카드 바깥쪽에 영역처리로 그림자가 있다. 제거.",
+   "done": ".card[data-cskin]{box-shadow:none}(29-v217-cards.css) — 02-main 의 3px 3px 0 오프셋"
+  },
+  {
+   "n": 4,
+   "text": "도감 상세팝업의 디자인을 이번에 적용한 선수카드UI를 넣어 고도화",
+   "done": "openCardDetail 재구성(.cdm-*, 30-v218.css ⑤) — 기능 동일"
+  },
+  {
+   "n": 5,
+   "text": "베타 아이콘 제거",
+   "done": "img.lb-ev-ic·CSS·에셋 제거"
+  },
+  {
+   "n": 6,
+   "text": "보상 수령 시 이펙트가 지나치게 소박 — 재점검",
+   "done": "원인 = 단일 열에서 #lb-stage 가 display:none(보이지 않는 요소에 연출). claimFxTarget + .claim-burst(30-v218.css ②)"
+  },
+  {
+   "n": 7,
+   "text": "메인비주얼을 첨부한 파일로 추가 적용, 기존/추가 중 설정에서 선택",
+   "done": "KV_SETS classic/blue · setKeyVisual · 설정 세그먼트 · 검증기 --kvset=blue"
+  }
+ ],
+ "user_instructions_2026_10_07_round2": [
+  {
+   "n": 1,
+   "text": "v198은 작업이 이뤄지는 폴더임을 나타내는 이름으로 바꿀 것. deliverables도 완성품 제출용 명칭으로 변경",
+   "done": "workspace / release (마지막 단계에서 변경, 기억 저장소 사본·세션 폴더 이동)"
+  },
+  {
+   "n": 2,
+   "text": "미션 현황 하단 2x2 목록을 우측 1열 종대로. 필요 시 출루상황표 확대. 전체 칸 크기 유지",
+   "done": "26-v217-lobby.css ⑧ 템플릿 \"route side\"/\"route chips\", 마름모 146→167, 패널 높이 동일(실측)"
+  },
+  {
+   "n": 3,
+   "text": "홈인보상 수령 이펙트 개선 — 너무 밋밋함",
+   "done": "playRewardFx 한 벌(31-v219.css) — 네 수령 공용"
+  },
+  {
+   "n": 4,
+   "text": "메인 비주얼 추가 옵션 첨부",
+   "done": "KV_SETS 4종 추가(6종), 설정 썸네일 그리드, verify/kv_sets.py"
+  }
+ ]
+}

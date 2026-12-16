@@ -1,0 +1,68 @@
+/* ══════════════════════════════════════════════════════════════
+   03-v76-overrides.css
+   game.html 의 3번째 <style id="v76-overrides"> 블록을 그대로 옮긴 것.
+   ★ 파일 순서가 캐스케이드다. 이름 앞 번호를 바꾸지 말 것.
+   ★ 선택자 위치는 docs/CSS_INDEX.md 참조.
+   ══════════════════════════════════════════════════════════════ */
+/* ═══════════ v76 NAV / REWARD / RECORDS / DECK SORT ═══════════ */
+:root{--common-nav-h:70px}
+.app-bottom-nav,
+#s-lobby .lb-nav.app-bottom-nav{
+  box-sizing:border-box!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  height:var(--common-nav-h)!important;
+  min-height:var(--common-nav-h)!important;
+  max-height:var(--common-nav-h)!important;
+  padding:6px 7px calc(7px + env(safe-area-inset-bottom))!important;
+  gap:4px!important;
+  background:rgba(4,17,37,.97)!important;
+  border-top:1px solid rgba(255,255,255,.09)!important;
+  box-shadow:0 -12px 26px rgba(0,11,30,.22)!important;
+}
+#s-lobby .lb-nav.app-bottom-nav{margin:0 -8px!important;flex:0 0 var(--common-nav-h)!important}
+.app-bottom-nav button,
+#s-lobby .lb-nav.app-bottom-nav button{
+  min-width:0!important;height:100%!important;padding:4px 2px!important;border-radius:12px!important;
+  font-size:10px!important;line-height:1.05!important;gap:4px!important;white-space:nowrap!important;word-break:keep-all!important;
+}
+.app-bottom-nav .lb-i,#s-lobby .lb-nav.app-bottom-nav .lb-i{width:21px!important;height:21px!important}
+.app-bottom-nav button.on::after{left:28%!important;right:28%!important;bottom:2px!important}
+/*  v215d: @media (min-width:720px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+:where([data-bp~="720"]){--common-nav-h:76px}
+/* Reward: button beside copy instead of stuck to card bottom */
+#s-lobby .lb-rw{
+  grid-template-columns:68px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-content:center!important;align-items:center!important;
+  column-gap:8px!important;row-gap:5px!important;
+  padding:9px 10px!important;
+}
+#s-lobby .lb-rw img{align-self:center!important}
+#s-lobby .lb-rw>div{min-width:0!important}
+#s-lobby .lb-rw button{
+  grid-column:2!important;grid-row:2!important;width:auto!important;min-width:78px!important;
+  justify-self:start!important;align-self:start!important;margin:0!important;padding:7px 10px!important;
+  white-space:nowrap!important;word-break:keep-all!important;
+}
+#s-lobby .lb-rw.t1 small{display:block!important}
+#s-lobby .lb-rw.t2{padding:7px 8px!important}
+#s-lobby .lb-rw.t2 button{padding:6px 8px!important}
+/* Mission completion badges always horizontal */
+#s-lobby .lb-node b{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:34px!important;width:auto!important;max-width:none!important;
+  white-space:nowrap!important;word-break:keep-all!important;writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;line-height:1!important;
+}
+#s-lobby .lb-stage.xs .lb-node.on b{display:inline-flex!important;font-size:7px!important;padding:2px 5px!important}
+/* Shared bottom menu content clearance */
+#s-lobby .lb{padding-bottom:0!important}
+/* Deck pool sort */
+#s-deck .pool-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.08)}
+#s-deck .pool-title{min-width:0;color:#c9d9ef;font-size:11px;font-weight:900;white-space:nowrap}
+#s-deck .pool-title small{margin-left:7px;color:#7895bc;font-size:9px;font-weight:800}
+#s-deck .pool-sort-label{display:flex;align-items:center;gap:6px;color:#8fa9ca;font-size:9px;font-weight:900;white-space:nowrap}
+#s-deck #pool-sort{appearance:none;min-width:92px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#0a2149;color:#fff;padding:7px 25px 7px 9px;font-size:10px;font-weight:900;background-image:linear-gradient(45deg,transparent 50%,#79bfff 50%),linear-gradient(135deg,#79bfff 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+#s-deck #pool-sort:focus{outline:2px solid rgba(46,164,255,.45);outline-offset:1px}
+/* Wider stat tables for added HR/SB/R columns */

@@ -1,0 +1,196 @@
+/* ═══ 자동 생성 — tools/gen_userstatus_css.py. 손으로 고치지 않는다 ═══
+   로비 유저 스테이터스(header.lb-top)의 규칙을 메뉴 5화면 범위로 옮겨 적은 것.
+   [사용자 지시 2026-10-13] "메뉴들 상단에 메인 상단부에 있는 유저 스테이터스를 넣을 것."
+   범위: #s-lobby → :is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) (특이도 동일). 원본 위치는 규칙마다 주석으로.
+   로비 쪽 규칙을 고쳤으면 이 도구를 다시 돌린다(게이트의 --check 가 어긋남을 잡는다).
+   메뉴 상단 배경 안에서의 자리(여백·겹침)는 styles/35-v223.css ⑤. */
+/* ← 02-main.css:571 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) :where(.lb-top.us-top) *{ box-sizing:border-box }
+/* ← 02-main.css:572 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) :where(.lb-top.us-top) button{ font:inherit;cursor:pointer }
+/* ← 02-main.css:573 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) :where(.lb-top.us-top) img{ display:block;max-width:100% }
+/* ← 02-main.css:575 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-top{ flex:0 0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center; padding:9px 11px;border-radius:18px;color:#fff; background:linear-gradient(180deg,#0b234d,#081a3c);border:1px solid rgba(255,255,255,.09); box-shadow:0 12px 26px rgba(0,15,40,.28) }
+/* ← 02-main.css:579 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-av{ width:clamp(38px,5.2vh,46px);height:clamp(38px,5.2vh,46px);flex:none;border-radius:14px;display:grid;place-items:center; background:linear-gradient(145deg,#1588ff,#0b3f93);border:2px solid rgba(255,255,255,.94); box-shadow:0 6px 14px rgba(10,68,149,.28);font-size:19px;font-weight:900;color:#fff }
+/* ← 02-main.css:582 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-prof{ min-width:0;display:flex;flex-direction:column;gap:4px }
+/* ← 02-main.css:583 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-nm{ display:flex;align-items:center;gap:6px;min-width:0 }
+/* ← 02-main.css:584 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-nm b{ font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em }
+/* ← 02-main.css:585 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier{ font-size:10px;font-weight:900;color:#22160a;padding:2px 8px;border-radius:999px; background:linear-gradient(180deg,#ffd45e,#f6a90f);box-shadow:inset 0 1px 0 rgba(255,255,255,.5) }
+/* ← 02-main.css:587 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-xpw{ display:flex;align-items:center;gap:6px }
+/* ← 02-main.css:588 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-xp{ flex:1;min-width:0;height:8px;border-radius:999px;background:rgba(0,0,0,.34);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6) }
+/* ← 02-main.css:589 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-xp>i{ display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#17be67,#18a6ff);transition:width .35s ease }
+/* ← 02-main.css:590 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-xpw small{ flex:none;font-size:9px;color:#a8c2e6 }
+/* ← 02-main.css:594 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-res{ display:grid;grid-auto-rows:auto;gap:5px;justify-self:end;justify-items:end }
+/* ← 02-main.css:595 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip{ display:flex;align-items:center;gap:6px;height:clamp(28px,3.8vh,34px);min-width:132px;width:auto;padding:0 5px 0 8px; border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10) }
+/* ← 02-main.css:597 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip img{ width:17px;height:17px;object-fit:contain;flex:none }
+/* ← 02-main.css:598 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-cl{ font-size:9px;color:#b8cbe9;font-weight:900;white-space:nowrap;flex:none }
+/* ← 02-main.css:599 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip b{ flex:1 0 auto;text-align:right;font-size:14px;color:#fff;letter-spacing:-.02em;white-space:nowrap }
+/* ← 02-main.css:601 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip .lb-tixt{ flex:none;font-size:11px;font-weight:900;color:#7fd7ff;font-variant-numeric:tabular-nums; letter-spacing:.02em;white-space:nowrap;padding:2px 6px;margin-left:2px;border-radius:7px; background:rgba(50,191,255,.13);border:1px solid rgba(50,191,255,.26) }
+/* ← 02-main.css:604 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip .lb-tixt:empty{ display:none }
+/* ← 02-main.css:606 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip .lb-plus{ margin-left:6px }
+/* ← 02-main.css:621 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-plus{ flex:none;border:0;color:#fff;font-size:15px; background:linear-gradient(135deg,#1787ff,#0b60e6);box-shadow:0 5px 12px rgba(15,96,230,.3) }
+/* ← 10-v102-final.css:110 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.tier-iron{ background:linear-gradient(180deg,#b9c2cc,#7d8894);color:#161b21 }
+/* ← 10-v102-final.css:111 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.tier-bronze{ background:linear-gradient(180deg,#e0a271,#a9662f);color:#241004 }
+/* ← 10-v102-final.css:112 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.tier-silver{ background:linear-gradient(180deg,#eef3f8,#a9b7c6);color:#1b232c }
+/* ← 10-v102-final.css:113 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.tier-gold{ background:linear-gradient(180deg,#ffd45e,#f6a90f);color:#22160a }
+/* ← 10-v102-final.css:114 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.tier-plat{ background:linear-gradient(180deg,#8ff0e0,#22b9a6);color:#04231f }
+/* ← 10-v102-final.css:115 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.tier-dia{ background:linear-gradient(180deg,#9fdcff,#3a9ef0);color:#04203a }
+/* ← 10-v102-final.css:116 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.tier-chal{ background:linear-gradient(135deg,#ff8ae0,#a06bff 45%,#54c8ff);color:#180a2a }
+/* ← 10-v102-final.css:117 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier[class*="tier-"]{ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.3) }
+/* ← 10-v102-final.css:215 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-empty{ animation:tixEmpty 1.5s ease-in-out infinite }
+/* ← 10-v102-final.css:216 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-empty b{ color:#ff8c8c!important }
+/* ← 10-v102-final.css:217 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-alarm{ animation:tixAlarm .6s ease-in-out }
+@media (prefers-reduced-motion: reduce){
+/* ← 10-v102-final.css:219 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-empty,
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-alarm{ animation:none!important }
+}
+/* ← 10-v102-final.css:255 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-av{ transition:transform .13s ease, filter .13s ease }
+/* ← 10-v102-final.css:257 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-av:active{ transform:scale(.94);filter:brightness(1.15) }
+/* ← 10-v102-final.css:426 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier{ display:inline-flex;align-items:center;gap:3px }
+/* ← 10-v102-final.css:427 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier .lb-tier-ic{ width:14px;height:14px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)) }
+/* ← 10-v102-final.css:1027 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-plus{ border-radius:10px!important }
+/* ← 10-v102-final.css:1191 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-avwrap{ display:flex;align-items:center;gap:7px;min-width:0 }
+@media(max-width:380px){
+/* ← 10-v102-final.css:1194 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-avwrap{ gap:5px }
+}
+/* ← 10-v102-final.css:1200 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-nm{ flex-wrap:nowrap;overflow:hidden }
+/* ← 10-v102-final.css:1201 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-nm>b{ min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+/* ← 10-v102-final.css:1202 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier{ flex:0 0 auto;white-space:nowrap;max-width:100% }
+@media(max-width:400px){
+/* ← 10-v102-final.css:1204 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier{ font-size:9.5px;padding-left:5px;padding-right:5px }
+}
+@media(max-width:400px){
+/* ← 10-v102-final.css:1205 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier .lb-tier-ic{ width:12px;height:12px }
+}
+/* ← 10-v102-final.css:1208 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-plus{ width:30px;height:30px;min-width:30px;min-height:30px; display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1 }
+@media(max-width:420px){
+/* ← 10-v102-final.css:1215 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip .lb-cl{ display:none }
+}
+@media(max-width:420px){
+/* ← 10-v102-final.css:1216 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip{ gap:5px;padding-left:8px;padding-right:6px }
+}
+@media(max-width:420px){
+/* ← 10-v102-final.css:1217 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-prof{ min-width:92px }
+}
+@media(max-width:360px){
+/* ← 10-v102-final.css:1220 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-avwrap{ gap:4px }
+}
+@media(max-width:360px){
+/* ← 10-v102-final.css:1221 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-prof{ min-width:84px }
+}
+@media(max-width:380px){
+/* ← 10-v102-final.css:1236 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier{ font-size:0!important;padding:3px 5px!important;gap:0!important }
+}
+@media(max-width:380px){
+/* ← 10-v102-final.css:1237 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier .lb-tier-ic{ width:15px;height:15px }
+}
+/* ← 11-v167.css:197 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.lb-title{ background:color-mix(in srgb, var(--tc) 22%, transparent); border-color:color-mix(in srgb, var(--tc) 55%, transparent); color:var(--tc); text-shadow:0 0 8px color-mix(in srgb, var(--tc) 45%, transparent); }
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+/* ← 11-v167.css:204 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.lb-title{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.24); color:var(--tc); }
+}
+/* ← 11-v167.css:206 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-av img{ width:100%; height:100%; object-fit:cover; border-radius:inherit; image-rendering:pixelated; display:block; }
+/* ← 13-v170.css:16 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.clickable{ cursor:pointer; }
+@media (hover:hover){
+/* ← 13-v170.css:17 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.clickable:hover{ filter:brightness(1.12); }
+}
+/* ← 13-v170.css:18 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier.clickable:active{ transform:translateY(1px); }
+/* ← 13-v170.css:19 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier-rk[hidden]{ display:none; }
+/* ← 13-v170.css:232 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-nm{ flex-wrap:wrap; row-gap:3px; }
+/* ← 13-v170.css:235 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-nm > b{ flex:0 1 auto; min-width:0; }
+/* ← 13-v170.css:238 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier{ flex:0 0 auto; overflow:visible; max-width:none; padding:2px 5px; gap:2px; }
+/* ← 13-v170.css:246 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier-rk{ margin-left:2px; padding:0 3px; border-radius:999px; background:rgba(0,0,0,.34); color:#fff; font-size:.82em; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+/* ← 13-v170.css:253 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-nm{ gap:5px; }
+@media (max-width:430px){
+/* ← 13-v170.css:259 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier .lb-tier-ic{ display:none; }
+}
+@media (max-width:380px){
+/* ← 13-v170.css:266 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier{ font-size:9px !important; padding:2px 4px !important; gap:2px !important; }
+}
+@media (max-width:380px){
+/* ← 13-v170.css:268 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-tier-rk{ margin-left:2px; padding:0 3px; }
+}
+@media (max-width:380px){
+/* ← 13-v170.css:269 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-nm{ gap:4px; }
+}
+/* ← 24-v215-wide.css:115 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-xpw{ max-width:420px; }
+/* ← 25-v216-keyvisual.css:46 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-top{ background:linear-gradient(180deg, rgba(10,30,70,.78), rgba(6,20,48,.70)); border:1px solid var(--lb-glass-line); box-shadow:0 10px 26px rgba(0,10,30,.35), inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+/* ← 25-v216-keyvisual.css:52 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.14); }
+/* ← 25-v216-keyvisual.css:55 */
+:where([data-bp~="600"]) :is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-res{ grid-auto-flow:column; grid-auto-columns:max-content; column-gap:8px; align-items:center; }
+/* ← 25-v216-keyvisual.css:56 */
+:where([data-bp~="600"]) :is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-xpw{ max-width:220px; }
+/* ← 25-v216-keyvisual.css:58 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-xpw small,
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-cl{ font-size:11px; }
+/* ← 26-v217-lobby.css:54 */
+:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-top{ background:#0a2150; backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 rgba(2,10,30,.55); }

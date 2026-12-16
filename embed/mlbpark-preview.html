@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>콜업나인 · 엠팍 임베드 미리보기 (개발용 목업)</title>
+<!--
+  ══════════════════════════════════════════════════════════════════════════
+  이 파일은 **개발용 목업**이다. 엠팍 임베드는 **iframe 전용**이다 — 마크업을 그대로 심으면 100dvh·고정 네비가 뷰포트를 본다. 엠엘비파크 실제 페이지가 아니다.
+
+  목적: 콜업나인이 엠팍 PC 페이지의 게시판 리스트 영역(.left_cont, 710px)에
+        들어갔을 때의 그림을 확인한다. GNB 에 '콜업나인' 메뉴가 새로 생기고
+        그것을 선택한 상태를 가정했다.
+
+  치수는 엠팍 PC 스타일시트(main_pc.css) 실측값을 그대로 옮겼다:
+    · .index #container               width:1030px; margin:0 auto
+    · .contents .left_cont            float:left; width:710px      ← 게임이 여기 들어간다
+    · #right_cont                     float:right; width:300px
+    · .index #PCHeader .bg            background:#5181e3
+    · .gnb                            width:1030px; height:32px; font-size:12px
+    · .main_top_menu                  width:1030px; flex; space-between
+    · .top_menu li a                  height:62px; padding:0 10px
+    · .top_menu li a.on:after         높이 3px 밑줄, #3C73E2
+    · .top_menu li a span             16px / 500 / -0.5px, 선택 시 #3C73E2 / 700
+
+  ⚠ 엠팍의 로고·배너·게시글 등 실제 콘텐츠는 **싣지 않았다.** 광고 자리는
+    회색 플레이스홀더로 두었다. 실제 적용 시 그 자리에 기존 스크립트가 들어간다.
+
+  ⚠ 게임은 **iframe** 으로 넣는다(iframe 전용). 레이아웃 분기는 v216 부터 컨테이너 폭으로
+    판정하지만, 100dvh·고정 네비·스크롤 잠금은 **뷰포트**를 보므로 마크업을 그대로 심으면
+    엠팍 페이지 전체를 기준으로 동작한다 — 그래서 iframe 이 전제다(CONTINUATION r5).
+    iframe 안의 뷰포트가 710 이라 게임은 단일 열 레이아웃으로 뜬다(실측 확인).
+
+  v246(38차): 띄울 판을 고른다 — 위 띠의 '버전'(이 파일과 같은 폴더의 callup-nine-vNNN.html 목록,
+    tools/preview_versions.py 가 아래 c9-versions 블록에 굽는다) · '파일'(다른 곳의 HTML 직접 열기).
+    고르는 순서: 주소의 ?v=245 · #v=245 > 지난번 고른 판(localStorage) > 목록의 기본 판.
+    판을 바꾸면 iframe 을 새로 만든다(이전 판의 소리 · 타이머가 남지 않게).
+  ══════════════════════════════════════════════════════════════════════════
+-->
+<style>
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:#f1f1f1;
+    font-family:Pretendard,'Malgun Gothic','맑은 고딕',AppleSDGothicNeo-Regular,sans-serif;
+    color:#212121;
+    -webkit-text-size-adjust:100%;
+  }
+  a{ text-decoration:none; color:inherit; }
+
+  /* ── 개발용 배지 (실제 페이지에는 없다) ───────────────────────────── */
+  .mock-bar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:7px 14px; background:#1b2434; color:#cfe0ff; font-size:12px;
+  }
+  .mock-bar b{ color:#ffd572; letter-spacing:-.2px; }
+  .mock-bar label{ display:flex; align-items:center; gap:5px; color:#9fb6da; }
+  .mock-bar select,.mock-bar input{
+    background:#2a3650; color:#eaf1ff; border:1px solid #3d4d6e;
+    border-radius:4px; padding:2px 6px; font:inherit;
+  }
+  .mock-bar .note{ color:#8aa0c4; }
+  /* v246: 판 선택 */
+  .mock-bar select#mv{ min-width:220px; }
+  .mock-bar input[type=file]{ max-width:190px; padding:1px 4px; }
+  .mock-bar .vnote{ color:#ffd572; }
+  .mock-bar .vnote.warn{ color:#ff9b8a; }
+  .game_head .vtag{ margin-left:6px; padding:1px 7px; border-radius:9px; background:#eef3fd; color:#3C73E2; font-size:12px; letter-spacing:0; vertical-align:1px; }
+
+  /* ── 헤더 / GNB (main_pc.css 실측) ─────────────────────────────────── */
+  #PCHeader{ margin-bottom:5px; border-bottom:1px solid #d2d2d2; background:#fff; }
+  #PCHeader .bg{ overflow:hidden; background-color:#5181e3; }
+  .gnb{ width:1030px; height:32px; line-height:32px; margin:0 auto; font-size:12px; }
+  .gnb .left_menu{ float:left; }
+  .gnb .left_menu a{ color:#fff; }
+  .gnb .left_menu a.login{ margin-right:20px; font-weight:bold; }
+  .gnb .right_menu{ float:right; color:#8eaded; }
+  .gnb .right_menu a{ color:#cad9f6; }
+
+  .main_top_menu{
+    position:relative; width:1030px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .main_top_menu .logo{ margin:0; font-size:21px; font-weight:800; letter-spacing:-1px; color:#17417f; }
+  .main_top_menu .logo small{ display:block; font-size:9px; font-weight:600; color:#9aa6b8; letter-spacing:0; }
+  .main_top_menu .top_menu{ display:flex; align-items:center; margin:0; padding:0; list-style:none; }
+  .main_top_menu .top_menu li{ position:relative; }
+  .main_top_menu .top_menu li a{
+    position:relative; display:flex; height:62px; padding:0 10px; align-items:center;
+  }
+  .main_top_menu .top_menu li a span{
+    color:#212121; font-size:16px; font-weight:500; line-height:150%; letter-spacing:-0.5px;
+    white-space:nowrap;
+  }
+  .main_top_menu .top_menu li a.on:after{
+    content:''; position:absolute; left:0; bottom:0; width:100%; height:3px; background:#3C73E2;
+  }
+  .main_top_menu .top_menu li a.on span{ color:#3C73E2; font-weight:700; }
+  /*  새로 생길 메뉴임을 눈에 띄게 — 실제 적용 시에는 지운다. */
+  .main_top_menu .top_menu li a.new span:after{
+    content:'N'; display:inline-block; margin-left:4px; width:13px; height:13px;
+    border-radius:50%; background:#e2453c; color:#fff;
+    font-size:9px; font-weight:800; line-height:13px; text-align:center; vertical-align:2px;
+  }
+  .main_top_menu .btn_box{ display:flex; align-items:center; gap:16px; }
+  .main_top_menu .btn_box span{
+    display:inline-block; padding:5px 12px; border:1px solid #cfd4dd; border-radius:3px;
+    font-size:12px; color:#555; background:#fafbfc;
+  }
+
+  /* ── 본문 컨테이너 ────────────────────────────────────────────────── */
+  #container{ position:relative; margin:0 auto; width:1030px; }
+  #container .top_ad{ margin:0 0 10px; }
+  .contents{ overflow:hidden; }
+  .contents .left_cont{
+    position:relative; float:left; margin-bottom:17px;
+    width:710px;                      /* ← main_pc.css:225 실측값 */
+  }
+  .contents .left_cont:after{ clear:both; display:block; content:''; }
+  #right_cont{ float:right; width:300px; background:#fff; }
+
+  /* ── 광고 자리 ────────────────────────────────────────────────────── */
+  .adbox{
+    display:flex; align-items:center; justify-content:center;
+    background:
+      repeating-linear-gradient(135deg,#e7e9ee 0 10px,#e2e5ea 10px 20px);
+    border:1px solid #d7dae0; color:#9aa2b1;
+    font-size:11px; letter-spacing:.04em;
+  }
+  .wing{
+    position:fixed; top:140px; width:160px; height:600px; z-index:1;
+  }
+  .wing.l{ left:calc(50% - 515px - 176px); }
+  .wing.r{ right:calc(50% - 515px - 176px); }
+  @media (max-width:1420px){ .wing{ display:none; } }
+
+  /* ── 게임이 들어가는 자리 ─────────────────────────────────────────── */
+  .game_slot{
+    /*  v216d [검토] border 가 안쪽 폭을 2px 먹어 iframe 뷰포트가 708 이었다. 테두리는 레이아웃 밖(box-shadow)으로. */
+    border:0; box-shadow:0 0 0 1px #ced0d7; background:#0b1222;
+    line-height:0;                     /* iframe 아래 공백 제거 */
+  }
+  .game_slot iframe{
+    display:block; width:100%; height:800px; border:0;
+  }
+  .game_head{
+    border:1px solid #ced0d7; border-bottom:0; background:#fff;
+    padding:14px 20px; font-size:14px; font-weight:bold; color:#333; letter-spacing:-1px;
+  }
+  .game_head em{ font-style:normal; color:#3C73E2; }
+  .game_foot{
+    border:1px solid #ced0d7; border-top:0; background:#fafbfc;
+    padding:9px 20px; font-size:12px; color:#8a90a0;
+  }
+  .rc_box{ border:1px solid #dbdbdb; background:#fff; margin-bottom:10px; }
+  .rc_box h3{ margin:0; padding:9px 12px; border-bottom:1px solid #eceef2; font-size:13px; color:#333; }
+  .rc_box ul{ margin:0; padding:8px 12px 12px; list-style:none; }
+  .rc_box li{ font-size:12px; color:#9aa2b1; padding:4px 0; border-bottom:1px dashed #eef0f4; }
+  .rc_box li:last-child{ border-bottom:0; }
+  .footer{ clear:both; padding:26px 0 40px; text-align:center; font-size:11px; color:#9aa2b1; }
+</style>
+</head>
+<body>
+
+<div class="mock-bar">
+  <b>개발용 목업</b>
+  <span class="note">엠엘비파크 실제 페이지가 아니다. 레이아웃 치수만 main_pc.css 실측값으로 재현했다.</span>
+  <label>게임 영역 폭
+    <select id="mw">
+      <option value="710" selected>710px (.left_cont 실측)</option>
+      <option value="680">680px</option>
+      <option value="640">640px</option>
+      <option value="760">760px</option>
+    </select>
+  </label>
+  <label>높이
+    <select id="mh">
+      <option value="900">900px</option>
+      <option value="820">820px</option>
+      <option value="800" selected>800px (PC 목표)</option>
+      <option value="760">760px</option>
+      <option value="1000">1000px</option>
+    </select>
+  </label>
+  <label>버전
+    <select id="mv" aria-label="띄울 판"></select>
+  </label>
+  <label>파일
+    <input type="file" id="mf" accept=".html,.htm,text/html" aria-label="다른 HTML 파일 열기">
+  </label>
+  <span class="note vnote" id="vnote" role="status"></span>
+  <span class="note" id="readout"></span>
+</div>
+
+<div class="wing l adbox">좌측 날개 광고</div>
+<div class="wing r adbox">우측 날개 광고</div>
+
+<div id="wrap" class="index">
+
+  <div class="header" id="PCHeader">
+    <div class="bg">
+      <div class="gnb">
+        <div class="left_menu"><a href="#" class="login">로그아웃 (담당자)</a><a href="#" class="member">마이페이지</a></div>
+        <div class="right_menu"><a href="#"><b>스포츠동아</b></a></div>
+      </div>
+    </div>
+    <div class="main_top_menu">
+      <h1 class="logo">엠엘비파크<small>MLBPARK</small></h1>
+      <ul class="top_menu">
+        <li><a href="#" class="top01"><span>MLB타운</span></a></li>
+        <li><a href="#" class="top02"><span>한국야구타운</span></a></li>
+        <li><a href="#" class="top03"><span>BULLPEN</span></a></li>
+        <li><a href="#" class="top04"><span>크보기록실</span></a></li>
+        <!-- ▼ 새로 생길 메뉴. 지금 이 메뉴를 선택한 상태를 가정했다. -->
+        <li><a href="#" class="top11 on new"><span>콜업나인</span></a></li>
+        <li><a href="#" class="top07"><span>라커룸</span></a></li>
+        <li><a href="#" class="top05"><span>명문관</span></a></li>
+        <li><a href="#" class="top06"><span>건의사항</span></a></li>
+        <li><a href="#" class="top08"><span>폰판기</span></a></li>
+      </ul>
+      <div class="btn_box"><span>글쓰기</span><span>검색</span></div>
+    </div>
+  </div>
+
+  <div id="container">
+
+    <div class="top_ad adbox" style="width:970px;height:250px;margin:0 auto 10px">
+      상단 배너 970 × 250
+    </div>
+
+    <div class="contents">
+
+      <!-- ══ 게시판 리스트 영역 — 여기에 콜업나인이 들어간다 (710px) ══ -->
+      <div class="left_cont">
+        <div class="game_head">콜업나인 <em>· 엠팍 콜업나인</em><span class="vtag" id="vtag"></span></div>
+        <div class="game_slot">
+          <!--  ⚠ iframe 전용 — 안의 뷰포트가 710 이 되므로 게임이 단일 열로 뜬다.
+                마크업을 그대로 심는 방식은 지원하지 않는다(100dvh·고정 네비가 페이지 뷰포트를 본다). -->
+          <iframe id="game" src="callup-nine-v246.html" title="콜업나인"
+                  scrolling="no" allow="autoplay"></iframe>
+        </div>
+        <div class="game_foot">게임 영역 <b id="dim">710 × 800</b> · 실제 적용 시 기존 게시판 리스트 자리에 그대로 들어간다.</div>
+      </div>
+
+      <div id="right_cont">
+        <div class="adbox" style="width:300px;height:600px;margin-bottom:10px">우측 배너 300 × 600</div>
+        <div class="rc_box">
+          <h3>실시간 인기글</h3>
+          <ul><li>(목업 — 실제 콘텐츠 없음)</li><li>(목업)</li><li>(목업)</li><li>(목업)</li></ul>
+        </div>
+        <div class="adbox" style="width:300px;height:250px">우측 배너 300 × 250</div>
+      </div>
+
+    </div>
+
+    <div class="footer">개발용 목업 · 콜업나인 임베드 미리보기</div>
+  </div>
+</div>
+
+<!-- v246: 판 목록 — tools/preview_versions.py bake 가 납품 폴더(이 파일과 같은 폴더)를 훑어 채운다. 손으로 고치지 않는다. -->
+<script type="application/json" id="c9-versions">
+{"schema": "callup9.preview-versions/1", "default": "v246", "min": 239, "versions": [
+ {"v": "v246", "file": "callup-nine-v246.html", "note": "38차 · HUD 4차(연출 · 작전창 · 사기 판)"},
+ {"v": "v245", "file": "callup-nine-v245.html", "note": "37차 · HUD 3차(중계 화면 점수판)"},
+ {"v": "v244", "file": "callup-nine-v244.html", "note": "2차 + 번트 · 귀루"},
+ {"v": "v243", "file": "callup-nine-v243.html", "note": "1차 · 인계 패키지"},
+ {"v": "v242", "file": "callup-nine-v242.html", "note": "12/09 AI 시안 3단계"},
+ {"v": "v241", "file": "callup-nine-v241.html", "note": "신규 맵 확정"},
+ {"v": "v240", "file": "callup-nine-v240.html", "note": "눌린 네 맵 원본 비율"},
+ {"v": "v239", "file": "callup-nine-v239.html", "note": "랭크"}
+]}
+</script>
+<script>
+  /*  게임 영역의 폭·높이를 바꿔 가며 확인한다.
+      .left_cont 를 직접 줄이므로 iframe 안의 뷰포트가 그만큼 바뀐다 —
+      게임이 컨테이너 폭에 어떻게 반응하는지 그대로 보인다. */
+  (function(){
+    var lc = document.querySelector('.left_cont');
+    var mw = document.getElementById('mw');
+    var mh = document.getElementById('mh');
+    var dim = document.getElementById('dim');
+    var ro = document.getElementById('readout');
+    function sync(){
+      var w = +mw.value, h = +mh.value;
+      lc.style.width = w + 'px';
+      var fr = document.getElementById('game');   /* v246: 판을 바꾸면 iframe 이 새로 만들어진다 — 매번 찾는다 */
+      fr.style.height = h + 'px';
+      dim.textContent = w + ' × ' + h;
+      var iw = fr.clientWidth || w;
+      ro.textContent = '현재 ' + w + '×' + h + ' — 게임 안에서는 뷰포트 폭이 ' + iw + 'px 로 보인다(실측)';
+    }
+    mw.addEventListener('change', sync);
+    mh.addEventListener('change', sync);
+    sync();
+    window.__c9PreviewSync = sync;
+  })();
+
+  /*  v246 [사용자 지시 38차]: 띄울 판 고르기.
+      목록 = 위 c9-versions 블록(같은 폴더의 납품 판 · 저장 형식 하한 이상). 고르는 순서: ?v= · #v= > 지난번 고른 판(그때와 기본 판이 같을 때만) > 기본 판.
+      판을 바꾸면 iframe 을 같은 속성으로 새로 만든다(이전 게임의 소리 · 타이머 · 메모리를 버린다) · 주소를 #v= 로 맞춘다(새로고침 · 공유 링크 = 보이는 판).
+      옛 판도 같은 저장 공간(localStorage)을 쓴다 — 가장 새 판이 아니면 경고한다. */
+  (function(){
+    var KEY = 'c9preview.ver';
+    var mv = document.getElementById('mv'), mf = document.getElementById('mf');
+    var vnote = document.getElementById('vnote'), vtag = document.getElementById('vtag');
+    var data = { default: '', versions: [] };
+    try { data = JSON.parse(document.getElementById('c9-versions').textContent); } catch (e) {}
+    var list = data.versions || [];
+    var blobUrl = null, gen = 0;               /* gen: 늦게 끝난 파일 읽기가 그 뒤에 고른 판을 덮지 않게 */
+    function norm(v){ v = String(v || '').trim().toLowerCase(); if (!v) return ''; if (v.charAt(0) !== 'v') v = 'v' + v; return /^v[1-9]\d*$/.test(v) ? v : ''; }
+    function dec(s){ try { return decodeURIComponent(s); } catch (e) { return s; } }   /* 해독 못 하면 날 글자 그대로(꼴 오류 경고에 보이게) */
+    function hashV(){ var h = /(?:^|[#&])v=([^&]*)/.exec(location.hash); return h ? dec(h[1]) : null; }
+    function find(v){ for (var i = 0; i < list.length; i++) if (list[i].v === v) return list[i]; return null; }
+    function store(v){ try { localStorage.setItem(KEY, JSON.stringify({ v: v, d: data.default })); } catch (e) {} }
+    function setUrl(v){ try { history.replaceState(null, '', location.pathname + '#v=' + v); } catch (e) {} }
+    function note(msg, warn){ vnote.textContent = msg || ''; vnote.className = 'note vnote' + (warn ? ' warn' : ''); }
+    /* 판 안내(지금 도는 판 · 옛 판 · 같은 저장 공간 경고)는 base 에 두고, 주소 · 해시 · 파일 거부 오류는 그 앞에 붙인다 — 덮으면 그 경고가 사라진다(감사 · 최종 검토) */
+    var base = { msg: '', warn: false };
+    function setBase(msg, warn){ base = { msg: msg || '', warn: !!warn }; note(base.msg, base.warn); }
+    function fail(msg){ note(msg + (base.msg ? ' · ' + base.msg : ''), true); }
+    function load(src, label){
+      var old = document.getElementById('game');
+      vtag.textContent = label;
+      document.title = document.title.replace(/ — v\d+.*$| — 파일.*$/, '') + ' — ' + label;   /* 첫 판(마크업 기본 src)도 탭 제목에 판을 붙인다 */
+      if (old.getAttribute('src') === src) return;
+      var fr = old.cloneNode(false);           /* 같은 id · title · scrolling · allow · 높이 */
+      fr.setAttribute('src', src);
+      old.parentNode.replaceChild(fr, old);
+      if (window.__c9PreviewSync) window.__c9PreviewSync();
+    }
+    function pick(v, why){
+      var e = find(v);
+      if (!e) return false;
+      gen++;
+      if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+      mv.value = e.v;
+      load(e.file, e.v);
+      var msg = e.v + (e.note ? ' · ' + e.note : '') + (why ? ' (' + why + ')' : ''), warn = false;
+      if (list.length && e.v !== list[0].v) { msg += ' — 옛 판도 같은 저장 공간을 쓴다: 여기서 저장하면 진행 기록이 옛 형식으로 덮일 수 있다'; warn = true; }
+      if (location.protocol === 'content:') { msg += ' — 휴대폰 파일 앱(content://)에서는 같은 폴더의 다른 판을 못 열 수 있다: 파일 앱 대신 브라우저로 열거나 \'파일\'로 직접 고른다'; warn = true; }
+      setBase(msg, warn);
+      return true;
+    }
+    list.forEach(function(e){
+      var o = document.createElement('option');
+      o.value = e.v; o.textContent = e.v + (e.note ? ' — ' + e.note : '') + (e.v === data.default ? ' (기본)' : '');
+      mv.appendChild(o);
+    });
+    var raw = null;
+    try { raw = new URLSearchParams(location.search).get('v'); } catch (e) {}
+    if (raw == null || raw === '') raw = hashV();
+    var q = norm(raw);
+    var saved = ''; try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && sv.d === data.default) saved = norm(sv.v); else if (sv) localStorage.removeItem(KEY); } catch (e) {}   /* 기본 판이 바뀌면 지난 선택을 지운다(기본 판이 되돌아와도 되살리지 않는다) */
+    var dflt = norm(data.default), okd = false;
+    if (!(q && pick(q, '주소에서')) && !(saved && pick(saved, '지난번 고른 판'))) {
+      okd = pick(dflt, '기본');
+      if (!okd && list.length) { pick(list[0].v, '기본 판 ' + (data.default || '(없음)') + ' 이(가) 목록에 없어 가장 새 판'); setBase(base.msg, true); }
+      else if (!okd) setBase('판 목록이 비었다 — tools/preview_versions.py bake 로 굽는다', true);
+    }
+    /* 주소 오류는 판 안내(옛 판 · 같은 저장 공간 경고) 앞에 붙인다 — 덮으면 그 경고가 사라진다 */
+    if (raw && !q) fail('주소의 판 ' + JSON.stringify(String(raw)) + ' 의 꼴이 잘못돼 ' + (mv.value || '기본') + ' 을(를) 띄웠다(예: ?v=v245)');
+    else if (q && !find(q)) fail('주소의 판 ' + q + ' 이(가) 목록에 없어 ' + (mv.value || '기본') + ' 을(를) 띄웠다');
+    mv.addEventListener('change', function(){ if (pick(mv.value, '')) { store(mv.value); setUrl(mv.value); } });
+    /* '파일': 앞 512KB 의 <title>콜업나인 vNNN</title> 로 판을 읽는다(굽기 도구와 같은 기준). 저장 형식 하한(data.min)보다 옛 판은 열지 않는다 —
+       목록에서 뺀 까닭(같은 저장 공간에 옛 형식으로 덮어 새 판 기록을 지운다)이 파일로 열어도 똑같다 */
+    mf.addEventListener('change', function(){
+      var f = mf.files && mf.files[0];
+      mf.value = '';
+      if (!f) return;
+      var my = ++gen, min = parseInt(data.min, 10) || 239;
+      var go = function(head){
+        if (my !== gen) return;                /* 읽는 사이에 다른 판을 골랐다 */
+        var m = /<title>콜업나인 v([1-9]\d*)<\/title>/.exec(head || ''), n = m ? parseInt(m[1], 10) : 0;
+        if (n && n < min) { fail('파일 ' + f.name + ' 은(는) v' + n + ' — 저장 형식 하한 v' + min + ' 보다 옛 판이라 열지 않는다(같은 저장 공간의 진행 기록을 옛 형식으로 덮어 지운다)'); return; }
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        blobUrl = URL.createObjectURL(f);
+        load(blobUrl, '파일: ' + f.name);
+        mv.selectedIndex = -1;                 /* 목록의 어느 판을 골라도 change 가 나게 — 드롭다운과 표시가 다른 판을 가리키지 않게 */
+        var top = list.length ? parseInt(list[0].v.slice(1), 10) : 0, old = !n || n < top;
+        setBase('파일 ' + f.name + ' (' + (n ? 'v' + n : '판을 알 수 없음') + ' · ' + (f.size / 1048576).toFixed(1) + 'MB) — 같은 폴더의 maps/ 를 못 읽어 문서 안 기본 그림으로 뜬다'
+          + (old ? ' · 같은 저장 공간을 쓴다: ' + (n ? '옛 판이라 ' : '판을 몰라 ') + '여기서 저장하면 진행 기록이 옛 형식으로 덮일 수 있다' : ''), old);
+      };
+      try { f.slice(0, 524288).text().then(go, function(){ go(''); }); } catch (e) { go(''); }
+    });
+    /* 해시를 바꿔 고른 판은 기억하고 주소를 #v= 로 맞춘다(남은 ?v= 를 지워 새로고침 · 공유 링크 = 보이는 판) · 오류는 지금 판 안내 앞에(쌓이지 않는다 — base 는 오류를 안 담는다) */
+    window.addEventListener('hashchange', function(){ var r = hashV(); if (r == null) return; var v = norm(r); if (pick(v, '주소에서')) { store(v); setUrl(v); return; }
+      fail('주소의 판 ' + JSON.stringify(String(r)) + ' 이(가) 목록에 없거나 꼴이 잘못돼 ' + (mv.value || '지금 판') + ' 을(를) 그대로 둔다'); });
+  })();
+</script>
+</body>
+</html>

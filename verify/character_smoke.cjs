@@ -1,0 +1,26 @@
+const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');
+const {chromium}=require(process.env.CALLUP_PLAYWRIGHT || 'playwright');
+const root=path.resolve(__dirname,'..');
+(async()=>{
+ const checks=[],errors=[],blocked=[];const ck=(name,pass)=>checks.push({name,pass:!!pass});
+ const b=await chromium.launch({...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{channel:'chrome'}),headless:true,args:['--disable-background-networking','--disable-component-update','--no-first-run']});
+ const p=await b.newPage({viewport:{width:430,height:868},deviceScaleFactor:2});p.on('pageerror',e=>errors.push(String(e)));
+ await p.route('**/*',r=>{if(/^https?:/.test(r.request().url())){blocked.push(r.request().url());return r.abort();}return r.continue();});
+ await p.goto(pathToFileURL(path.join(root,'callup-nine-merged.html')).href);
+ await p.evaluate(()=>{window.TapGate?.disable();goScreen('game');initCanvas();showGameHud(true);G.player.stadium='retro';applyStadiumConfig('retro');layoutGame();});await p.waitForTimeout(900);
+ await p.waitForFunction(()=>Object.values(CHARACTER_IMAGES).every(i=>i.complete&&i.naturalWidth));
+ ck('final standalone file loads all 12 textures',await p.evaluate(()=>Object.keys(CHARACTER_IMAGES).length===12));
+ ck('final default label 150%',await p.locator('#zoom-lv').textContent()==='150%');
+ await p.locator('button[onclick="zoomIn()"]').click();await p.waitForTimeout(700);
+ ck('plus button changes actual scale and label',await p.evaluate(()=>userZoom>1.24&&$('zoom-lv').textContent==='188%'));
+ await p.locator('#zoom-reset').click();await p.waitForTimeout(700);
+ ck('reset button restores scale and pan',await p.evaluate(()=>Math.abs(userZoom-1)<.001&&userPanX===0&&userPanY===0&&$('zoom-lv').textContent==='150%'));
+ await p.locator('button[onclick="zoomOut()"]').click();await p.waitForTimeout(700);
+ ck('minus button changes actual scale',await p.evaluate(()=>userZoom<.81));
+ const cards=await p.evaluate(()=>{const ok=buildPosSprites();const c=document.createElement('canvas');c.width=240;c.height=180;const g=c.getContext('2d');const f=SPRITE_FR.c_run[2];mgDrawFrame(g,SPRITES,f,120,160,1,true,0);return {ok,p:POS_SPRITE['투수']?.startsWith('data:image/png'),b:POS_SPRITE['타자']?.startsWith('data:image/png'),gear:f.texture,painted:[...g.getImageData(0,0,240,180).data].some((v,i)=>i%4===3&&v>0)};});
+ ck('card previews use new pack',cards.ok&&cards.p&&cards.b);
+ ck('minigame catcher keeps protective gear',cards.gear==='anchors/03_catcher_anchor_8way.png'&&cards.painted);
+ ck('final source and merged both include 150 initial markup',fs.readFileSync(path.join(root,'game.html'),'utf8').includes('<span id="zoom-lv">150%</span>')&&fs.readFileSync(path.join(root,'callup-nine-merged.html'),'utf8').includes('<span id="zoom-lv">150%</span>'));
+ ck('no runtime errors',errors.length===0);ck('no external requests',blocked.length===0);await b.close();
+ const report={checks,errors,blocked,passed:checks.filter(c=>c.pass).length,failed:checks.filter(c=>!c.pass).length};fs.writeFileSync(path.join(__dirname,'character-camera-results/final-smoke.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));process.exitCode=report.failed?1:0;
+})().catch(e=>{console.error(e);process.exitCode=1});

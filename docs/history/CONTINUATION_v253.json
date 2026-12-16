@@ -1,0 +1,9 @@
+{
+  "version": "v253",
+  "base": "v252",
+  "summary": "머리카락 팩(HAIR_80) · 공터맵 R7 자연형 강변 · 검사 최소",
+  "docs": [
+    "CHANGELOG_v253.md",
+    "QA_REPORT_v253.md"
+  ]
+}

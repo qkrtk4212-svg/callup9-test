@@ -1,0 +1,200 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   35-v223.css — v223 (2026-10-13)
+
+   [사용자 지시]
+     · 공지배너 좌우 이동버튼은 원형이 아니라 그냥 < > 표시(+그림자효과)만 있을 것.                       → 30-v218.css ① (그 자리에서 고쳤다)
+     · 메뉴상단배경은 박스 안에 있는 게 아니라 상단부에 배경으로 존재할 것(이미지 하단부에 배경색으로 그라데이션처리)  → ①
+     · 메뉴 상단 배경 위에 별도 GNB를 두지 말 것.                                                      → ① (.hd 를 화면에서 뺐다 — game.html)
+     · 좋은 선수가 위대한 팀을 만든다 등의 문구 제거. CALLUPNINE 노란 텍스트도제거.                       → ① (.mh-k · .mh-s 없음)
+     · 덱구성은 이전에 첨부한 레퍼런스와 같은 구성. 경기장은 잘리지 말고 전체가 나와야하며,
+       그 위 실제 선수 위치에 선수 카드 아이콘이 나오는 식.                                            → ②
+     · 기록실은 상단배경화가 이뤄지지 않음.                                                           → ① (data-mh="records")
+     · 전반적으로 메뉴의 구성을 이전에 첨부했던 레퍼런스를 참고할 것.                                    → ① 수집 현황 칩 · ③ 카드뽑기 3타일 · ⑤ 유저 스테이터스(4차 지시)
+     · 유저캐 전용 포트레이트와 배경                                                                 → ④
+     · (4차) 메뉴들 상단에 메인 상단부에 있는 유저 스테이터스를 넣을 것.                                 → ⑤ (+ 36-v223-userstatus.css · src/03-ui.js usSync)
+     · (5차) 스테이터스 창은 하나의 영역으로 묶지 않아도 된다. 레퍼런스처럼 각 요소를 대배경 없이 떨어뜨려도 된다. → ⑤ (큰 판 없음 — 요소가 각자)
+
+   ⚠ 여기의 그러데이션(마스크)은 메뉴 화면(굿즈샵·도감·덱·기록실·카드뽑기) 것이다. 로비 메인에는 여전히 두지 않는다(v217 3차 지시).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 메뉴 상단 배경(.mh) — 화면 맨 위에서 끝에서 끝까지, 아래로 갈수록 배경에 녹는다 ─────────────────────
+   스크롤 컨테이너(.col-m · .deck-m · .records-m · .gacha-m)의 첫 자식. 컨테이너의 위 패딩을 0 으로 하고 좌우 패딩(10px)만큼
+   음수 마진으로 끝까지 민다. 이미지는 첨부 원본을 바이트 그대로(object-fit:cover) — 아래 42% 를 mask 로 흘려 **실제 배경**에 녹인다(스테이터스가 위를 덮어 48% → 58% 부터)
+   (단색 그러데이션을 덮으면 화면 배경의 세로 그러데이션과 색이 어긋난다). 제목과 칩은 이미지 위에 직접 얹는다(판 없음).
+   높이: 내용이 정한다 = 유저 스테이터스(⑤, 흐름 안) + 제목 자리(--mh-open). 하한은 예전 식(화면 폭의 2/5, 상한 min(300px, 30vh)).
+   ⚠ aspect-ratio 를 쓰지 않는다 — 높이 상·하한이 비율을 타고 폭 상·하한으로 옮겨지는 함정(710 에서 폭 600px)을 피하고, 내용(스테이터스)이 높이를 밀 수 있게. */
+#s-col .col-m, #s-shop .col-m, #s-records .records-m, #s-gacha .gacha-m{ padding-top:0; }
+#s-deck .deck-m{ padding-top:0 !important; }   /* 06-v78 의 !important(10px · 낮은 화면 7px)를 같은 특이도·뒤 파일로 */
+.mh{
+  position:relative; flex:0 0 auto; align-self:stretch; isolation:isolate; container-type:inline-size;
+  display:flex; flex-direction:column;
+  --mh-open:clamp(100px, 30vw, 150px);      /* 스테이터스 아래로 그림이 보이는 자리(제목·칩이 앉는다) */
+  width:auto; margin:0 -10px 4px; padding:0 0 var(--mh-open); border:0; border-radius:0; background:none; overflow:visible;
+  min-height:120px; min-height:max(120px, min(40vw, 300px, 30vh));
+  min-width:calc(100% + 20px);
+}
+.mh>.mh-img{
+  position:absolute; inset:0; width:100%; height:100%; max-width:none; display:block; z-index:0;
+  object-fit:cover; object-position:center 40%;
+  -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 58%, transparent 100%);
+          mask-image:linear-gradient(to bottom, #000 0, #000 58%, transparent 100%);
+}
+/* 본문 기둥(880 · 기록실 1100)보다 화면이 넓으면 좌우 끝이 잘린 상자처럼 보인다 → 좌우도 배경에 녹인다 */
+/* 켜는 지점 = 기둥 상한(880 · 1100) **아래의** 눈금(820 · 1040) — 881~899px 처럼 기둥보다 살짝 넓은 화면에 딱딱한 옆 끝이 남지 않게 [검토].
+   820~880(기둥 = 화면)에서는 화면 양 끝이 살짝 어두워질 뿐이다. */
+:where([data-bp~="820"]) :is(#s-col, #s-shop, #s-deck, #s-gacha) .mh>.mh-img,
+:where([data-bp~="1040"]) #s-records .mh>.mh-img{
+  -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 58%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+          mask-image:linear-gradient(to bottom, #000 0, #000 58%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite:source-in; mask-composite:intersect;
+}
+#s-records .mh>.mh-img{ object-position:center 30%; }   /* 로비 구장 그림(1672×941)의 전광판이 보이게 */
+/* 제목 — 판 없이 이미지 위에 직접. 킥커·설명 문구는 두지 않는다(사용자 지시) */
+.mh>.mh-t{ position:absolute; left:16px; bottom:14%; z-index:2; margin:0; padding:0; background:none; border:0; box-shadow:none; max-width:64%; display:block; }
+.mh .mh-h, #s-gacha .gacha-banner.mh h2.mh-h{
+  display:block; margin:0; font-family:var(--ui-display, inherit); font-weight:900; line-height:1.05; color:#fff; letter-spacing:-.01em;
+  font-size:26px; font-size:clamp(22px, 7.4cqw, 46px);
+  text-shadow:0 3px 0 rgba(3,12,32,.92), 0 0 14px rgba(3,12,32,.6);
+}
+/* 칩 — 레퍼런스의 '수집 현황 134 / 320' 자리(우하단). 기록실은 랭킹 버튼. 굿즈샵의 포인트 칩은 뺐다 — ⑤ 유저 스테이터스가 포인트를 보여 준다(레퍼런스 스토어와 같다) */
+.mh>.mh-chip{
+  position:absolute; right:14px; bottom:14%; z-index:2; display:inline-flex; align-items:center; gap:6px; margin:0;
+  min-height:32px; padding:0 12px; border-radius:12px; border:1px solid rgba(255,255,255,.2);
+  background:rgba(6,20,48,.86); color:#dbeaff; font-size:12px; font-weight:800; white-space:nowrap; line-height:1;
+  box-shadow:0 2px 0 rgba(0,0,0,.45);
+}
+.mh>.mh-chip b{ color:#fff; font-size:15px; font-weight:900; }
+.mh>.mh-chip i{ font-style:normal; color:#8fa9cc; }
+.mh>.mh-chip img{ width:16px; height:16px; object-fit:contain; image-rendering:pixelated; }
+#s-records .mh>.rank-b.mh-chip{   /* 12-v169 의 금색 버튼 모양은 유지, 위치만 칩 자리로 */
+  margin:0; min-height:36px; border:0; cursor:pointer;
+  background:linear-gradient(135deg,#ffd75e,#ffab21); color:#4a3200; font-size:12px; font-weight:900; box-shadow:0 3px 0 #a86c00;
+}
+/* 카드뽑기: .gacha-banner(02-main 보라 배너) 가 곧 상단 배경 — v196 ① 계약(배너 존재 · 그 아래 확률 영역) 유지 */
+#s-gacha .gacha-banner.mh{ padding:0 0 var(--mh-open); background:none; border:0; border-radius:0; max-width:none; text-align:left; box-shadow:none; overflow:visible; }
+#s-gacha .gacha-banner.mh::before{ content:none; }
+
+/* ── ② 덱 — 라인업 보드: 구장 전체 + 실제 수비 위치의 카드 ─────────────────────────────────────────
+   .df-head(제목 · 저장, sticky) + .deck-field > .df-pitch(구장). 구장은 첨부 1122×1402 를 **잘리지 않게** 100%×100%(상자 비율 = 그림 비율).
+   슬롯 7칸은 .deck-slots(display:contents) 아래 그대로 두고 id 별 좌표(--x/--y, 구장 % )로 놓는다:
+     외야수(중견) 50/13 · 내야수(유격) 30/38 · 선발(마운드) 50/57 · 포수(홈) 50/84 · 지명타자(대기 타석) 80/84 · 불펜 1·2(3루·1루 베이스 **바깥** 파울 지역) 11/61 · 89/61
+   채워진 칸 = 키트 카드(cardHTML, 이름은 카드 아래 한 줄) · 빈 칸 = 점선 카드 + '＋'. 역할 칩은 카드 왼쪽 위. */
+/* 보드 폭(--df-w): 상한 460px, 그리고 **높이로도** 줄인다 — 머리(50) + 간격(8+8) + 구장이 하단 내비 위에 한 화면으로 들어오게
+   (구장 높이 = 폭 × 1402/1122). 높이 상한이 없으면 낮은 화면(1366×660 · 1280×540)에서는 어디로 스크롤해도 구장 전체를 한 번에 못 본다 [검토].
+   하한 260px(카드 48px) — 그보다 낮은 화면(가로로 눕힌 폰)은 스크롤로 본다. 머리 줄의 안쪽 여백도 이 값으로 보드 기둥에 맞춘다. */
+#s-deck .deck-m{ --df-w:min(460px, max(260px, calc((100dvh - var(--common-nav-h, 70px) - 66px) * 1122 / 1402))); }
+#s-deck .deck-field{
+  position:relative; flex:0 0 auto; width:100%; max-width:var(--df-w, 460px); margin:0 auto; padding:0; border:0; border-radius:0; overflow:visible; background:none;
+}
+/* 보드 머리(제목 · 저장) — .deck-m 의 직속 자식, sticky: 스크롤해 내려가도 저장 버튼이 화면 맨 위에 남는다 [검토 — 예전엔 고정 상단 바에 있었다].
+   상단 배경이 지나간 뒤에만 붙는 본문 안의 줄이다(상단 배경 위의 GNB 가 아니다).
+   · 판은 컨테이너 **끝에서 끝**(좌우 패딩 10px 만큼 음수 마진) — 가운데만 덮으면 넓은 화면에서 아래로 지나가는 보유 카드 제목이 양옆으로 샌다.
+     글자·버튼은 보드 기둥에 맞춘다: 안쪽 여백 = (컨테이너 내용 폭 − 보드 폭) ÷ 2 + 10 + 4 = 50% − --df-w/2 + 14px, 좁은 화면은 14px.
+   · 붙기 전에는 **투명**(띠가 없다), 붙으면(.is-stuck — src/03-ui.js deckHeadWatch) 화면 배경의 윗색으로 **불투명**.
+     background-attachment:fixed 로 배경을 흉내 내지 않는다 — 조상 transform(Firefox)·iOS 에서 띠가 보인다 [검토]. */
+#s-deck .deck-m > .df-head{
+  position:sticky; top:0; z-index:12; flex:0 0 auto; align-self:stretch; box-sizing:border-box;
+  margin:0 -10px; padding:8px max(14px, calc(50% - var(--df-w, 460px) / 2 + 14px));
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  background:transparent;
+}
+#s-deck .deck-m > .df-head.is-stuck{ background:var(--ui-bg1, #081b3b); }
+#s-deck .df-title{ font-family:var(--ui-display, inherit); font-size:15px; font-weight:900; color:#fff; }
+#s-deck .df-save{ padding:7px 14px; font-size:12px; min-height:34px; }
+#s-deck .df-pitch{
+  position:relative; width:100%; aspect-ratio:1122 / 1402; border-radius:12px;
+  background:#0d3a1c url("../assets/menu/field-deck.webp") center / 100% 100% no-repeat;
+}
+#s-deck .df-pitch .deck-slots{ display:contents; }
+#s-deck .df-pitch .dslot{
+  position:absolute; left:var(--x, 50%); top:var(--y, 50%); width:18.5%; transform:translate(-50%, -50%);
+  min-height:0 !important; height:auto; margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none;
+  display:block; text-align:center; cursor:pointer; container-type:normal;
+}
+#s-deck .df-pitch .dslot:hover, #s-deck .df-pitch .dslot.filled, #s-deck .df-pitch .dslot.active{ border:0; background:none; box-shadow:none; }
+#s-deck #ds-b2{ --x:50%; --y:13%; }      /* 외야수 — 중견 */
+#s-deck #ds-b1{ --x:30%; --y:38%; }      /* 내야수 — 유격(내야 흙 뒤쪽 끝) */
+#s-deck #ds-pitcher{ --x:50%; --y:57%; } /* 선발 — 마운드 */
+#s-deck #ds-b0{ --x:50%; --y:84%; }      /* 포수 — 홈 */
+#s-deck #ds-b3{ --x:80%; --y:84%; }      /* 지명타자 — 대기 타석 */
+#s-deck #ds-bp0{ --x:11%; --y:61%; }     /* 불펜 1 — 3루 베이스(23.5/59) 바깥 파울 지역 */
+#s-deck #ds-bp1{ --x:89%; --y:61%; }     /* 불펜 2 — 1루 베이스(76.5/59) 바깥 파울 지역 */
+/* 채워진 칸: 키트 카드(이름은 아래 줄에) */
+#s-deck .df-pitch .dslot > .card[data-cskin]{ width:100%; min-width:0; max-width:none; cursor:pointer; --card-inset:7cqw; --logo-size:26cqw; box-shadow:0 2px 0 rgba(0,0,0,.5); }
+#s-deck .df-pitch .dslot > .card[data-cskin] > .nm{ display:none; }
+/* 빈 칸: 카드 자리 표시 */
+#s-deck .df-pitch .dslot-empty{
+  display:grid; place-items:center; width:100%; aspect-ratio:4 / 5; margin:0; border-radius:6px;
+  border:2px dashed rgba(255,255,255,.7); background:rgba(6,14,30,.5); color:#fff; font-size:20px; font-weight:900; line-height:1;
+}
+#s-deck .df-pitch .dslot.active > .dslot-empty, #s-deck .df-pitch .dslot.active > .card{ outline:2px solid #5fd0ff; outline-offset:1px; }
+/* 역할 칩 · 이름 */
+#s-deck .df-pitch .dslot-l{
+  position:absolute; left:-5px; top:-7px; z-index:9; margin:0; padding:2px 5px; border-radius:6px; letter-spacing:0;
+  background:#0a1c42; border:1px solid rgba(255,255,255,.45); color:#fff; font-size:9px; font-weight:900; line-height:1.2; white-space:nowrap;
+}
+#s-deck .df-pitch .dslot-n{
+  position:absolute; left:50%; top:100%; transform:translateX(-50%); width:130%; margin:2px 0 0; padding:0;   /* 이웃 카드·보드 밖으로 안 나가는 폭(B4) */
+  font-size:10px; font-weight:900; line-height:1.25; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center;
+  text-shadow:0 1px 0 #000, 0 0 4px rgba(0,0,0,.9);
+}
+#s-deck .df-pitch .dslot-hint{ color:#cfe0ff; font-weight:700; }
+/* 보드 끝(불펜)과 선발 바로 왼쪽(내야수)은 이름표를 칸 폭 가까이로 — 길면 말줄임 */
+#s-deck #ds-bp0 .dslot-n, #s-deck #ds-bp1 .dslot-n, #s-deck #ds-b1 .dslot-n{ width:112%; }
+@media (max-width:480px){   /* 33-v222 ④ 의 ≤480 flex 가운데 정렬은 좌표 배치로 대체됐다 */
+  #s-deck .df-pitch .deck-slots{ display:contents; }
+  #s-deck .df-pitch .deck-slots > .dslot{ flex:none; }
+}
+
+/* ── ③ 카드뽑기 — 레퍼런스의 세 타일(1회 · 10회 · 광고) ─────────────────────────────────────────── */
+#s-gacha .gacha-opts{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+#s-gacha .gacha-opt{
+  display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; gap:10px; text-align:center;
+  padding:14px 8px 10px; border-radius:16px; border:1px solid rgba(255,255,255,.22); box-shadow:0 3px 0 rgba(0,0,0,.4);
+}
+#s-gacha .gacha-opt:nth-child(1){ background:linear-gradient(180deg,#2a7cf6,#1553c8); }
+#s-gacha .gacha-opt:nth-child(2){ background:linear-gradient(180deg,#ffd45c,#f0a51c); }
+#s-gacha .gacha-opt:nth-child(3){ background:linear-gradient(180deg,#9a63f5,#6a35d1); }
+#s-gacha .gacha-opt .go-info{ font-size:inherit; }
+#s-gacha .gacha-opt .go-info strong{ display:block; margin:0 0 6px; font-family:var(--ui-display, inherit); font-size:17px; font-weight:900; color:#fff; white-space:nowrap; text-shadow:0 2px 0 rgba(0,0,0,.35); }
+#s-gacha .gacha-opt .go-info span{ display:block; font-size:10.5px; line-height:1.35; color:#eaf2ff; word-break:keep-all; }
+#s-gacha .gacha-opt:nth-child(2) .go-info strong{ color:#3a2400; text-shadow:none; }
+#s-gacha .gacha-opt:nth-child(2) .go-info span{ color:#4a3200; }
+#s-gacha .gacha-opt .btn{ width:100%; min-height:40px; padding:8px 4px; font-size:13px; }
+/* 타일 안 버튼은 레퍼런스의 남색 칩 — 10-v102 의 `.btn.b-gold/.b-purple{…!important}` 를 같은 !important · 더 높은 특이도로 */
+#s-gacha .gacha-opt .btn.b-gold, #s-gacha .gacha-opt .btn.b-purple{ background:#0a1c42 !important; color:#fff !important; border:1px solid rgba(255,255,255,.3); box-shadow:0 2px 0 rgba(0,0,0,.45); }
+#s-gacha .gacha-opt:nth-child(2) .btn.b-gold{ background:#3a2400 !important; color:#ffe9a8 !important; border:1px solid rgba(0,0,0,.25); }
+
+/* ── ④ 유저캐릭터 — 전용 배경 · 전용 포트레이트(투수/타자 중 능력이 높은 쪽; 01-portraits.js ucRole) ───────────
+   첨부 1122×1402 webp 를 바이트 그대로(파생 없음). 구단이 없어 아이콘은 없다. */
+.card[data-ctype="userchar"][data-cskin]{ --cd-bg:url("../assets/userchar/uc-bg.webp"); }
+
+/* ── ⑤ 유저 스테이터스 — 로비 상단의 것(header.lb-top)을 메뉴 상단 배경 위에 ─────────────────────────────
+   [사용자 지시 4차] "메뉴들 상단에 메인 상단부에 있는 유저 스테이터스를 넣을 것." (레퍼런스의 스토어·덱 화면: 상단 배경 위에 얹힌 프로필 · 대전권 · 포인트)
+   [사용자 지시 5차] "스테이터스 창의 경우 반드시 하나의 영역으로 묶지 않아도 된다. 레퍼런스처럼 각 요소를 대배경 없이 떨어뜨려도 된다."
+   · 요소의 **모양·크기**는 로비와 같은 클래스 + 36-v223-userstatus.css(로비 규칙을 범위만 바꿔 옮겨 적은 자동 생성 파일).
+     여기서는 **자리**와, 메뉴에서만 다른 것(큰 판을 뺀다)만 정한다. 옮겨 적은 규칙(id 1 + class 1~2)보다 높은 특이도라 파일 순서와 무관하게 이긴다.
+   · 상단 배경(.mh)의 첫 자식, 흐름 안 — 스테이터스 높이가 상단 배경의 높이를 민다(폰 2줄 · 600 이상 1줄).
+     별도의 바가 아니다: 상단 배경 그림 **위에** 요소들이 떠 있고, 그림은 그 뒤와 아래로 --mh-open 만큼 이어진다.
+   · **큰 판 없음**(5차): 뿌리는 투명 — 배경·테두리·그림자 없음, 안쪽 여백은 판이 없으니 줄인다(9px 11px → 4px 6px).
+     요소는 각자 읽힌다: 아바타는 제 판(그림자만 하드 섀도로) · 이름 줄과 XP 글자는 그림 위에 직접(어두운 그림자) · 칭호 캡슐은 남색 바탕 ·
+     XP 바 홈은 진한 남색 · 대전권/포인트 칩은 각자 남색 알약(상단 배경의 '수집 현황' 칩 .mh-chip 과 같은 판).
+     ⚠ 로비의 스테이터스는 그대로 불투명 판이다(로비 메인은 v217 지시로 따로 관리) — 여기 규칙은 .mh 안의 것에만 닿는다.
+   · 내용은 src/03-ui.js usSync 가 로비 것을 비춘다. 비기 전(스크립트 전)에는 자리를 차지하지 않는다.
+   · text-align:start — 카드뽑기 배너의 text-align:left(위 ①)가 상속돼 로비(start)와 계산값이 갈리지 않게. */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top{
+  position:relative; z-index:3; flex:0 0 auto; align-self:stretch; min-width:0; margin:8px 8px 0;   /* 로비의 .lb{padding:8px 8px 0}(02-main:570)와 같은 자리 — 같은 폭이면 같은 줄바꿈 */
+  padding:4px 6px; background:none; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; text-align:start;
+}
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top:empty{ display:none; }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-av{ box-shadow:0 2px 0 rgba(2,10,30,.55); }
+/* 이름: 글자 그림자를 이름(b)에 직접 주면 이름 자신의 overflow:hidden(말줄임)에 잘려 번짐이 네모로 끊긴다 → 이름 줄(.lb-nm)에 drop-shadow(필터는 제 자름 뒤에 그려진다) [검토] */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-nm{ filter:drop-shadow(0 2px 0 rgba(3,12,32,.92)) drop-shadow(0 0 5px rgba(3,12,32,.75)); }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-xpw small{ text-shadow:0 2px 0 rgba(3,12,32,.92), 0 0 8px rgba(3,12,32,.8); }
+/* 칭호 캡슐: 로비에서는 남색 판 위의 반투명(색조 22%)이다 — 판이 없는 여기서는 그림이 비쳐 안 읽힌다 → 남색 바탕에 같은 색조 [검토] */
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-tier.lb-title{ background:rgba(6,20,48,.9); background:color-mix(in srgb, var(--tc) 22%, rgb(6,20,48)); }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-xpw small{ color:#eaf2ff; }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-xp{ background:rgba(4,14,36,.8); }
+:is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top .lb-chip{
+  background:rgba(6,20,48,.86); border-color:rgba(255,255,255,.2); box-shadow:0 2px 0 rgba(0,0,0,.45);
+}

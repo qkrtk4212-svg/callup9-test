@@ -1,0 +1,39 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v221",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v221.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v220",
+ "scope": "사용자 지시 7건(2026-10-12 2차): 투수 세트 스프라이트 이동(--pl-l 와인드업 모바일 +3 · 투구 16.08/19.08) · 상세 팝업 모바일 이름 겹침 수정 · 뽑기 초록 링 제거 · 모바일 도감 2열 · 선수 포트레이트 80종(224px WebP 파생본) 도감·뽑기·덱 · 보상 연출(박스 발광·팝 + 후광·광선·별, 도넛 링 삭제)",
+ "measured": {
+  "투수 세트": "--pl-l 와인드업 8.11(모바일)/5.11(PC) · 투구 16.08/19.08 — kv_sets K7 5세트×5뷰, 얼굴 C3 전부 통과",
+  "상세 팝업": "360px 카드 150×287, 내용 바닥 334 < 이름 top 372",
+  "도감": "320 2열 가운데 · 360 165px 2열 · 430 176px 2열 · 710 5열 130 · 1248 와이드 유동",
+  "포트레이트": "80/80 id 일치 · 병합본 49.9 → 52.2MB · G9 5뷰",
+  "보상 연출": "박스 1 · 후광 2 · 광선 12 · 별 8 · 조각 26 · 링 0 · 플래시 · 모달"
+ },
+ "deliverables": {
+  "standalone": "C:\\c9\\release\\callup-nine-v221.html (폴더명 변경 뒤 C:\\CALLUP9\\release)",
+  "embed_preview": "C:\\c9\\release\\mlbpark-preview.html (710×800 기본, iframe → callup-nine-v221.html)"
+ },
+ "gate": "57개 스크립트 호출(게이트 체인 전 단계) · 실패 0 · GATE_EXIT=0 — v221 2026-10-12 1차 통과(알려진 간헐 F15/F18 없음: play feel 24 PASS/0 FAIL/2 SKIP · motion contract 14/0 · sprite registration 2/0 · 시나리오 PASS). 로그 scratch gate_v221.log",
+ "user_instructions_2026_10_12": [
+  "c9 폴더를 CALLUP9 로 변경",
+  "보상 이펙트 너무 촌스러움. 롤백할 것.",
+  "마스터에 시즌 보상 수령 관련 메뉴",
+  "키비주얼 캐릭터 왼쪽(상단) 배치·세트별 조정·블루 B 삭제·오렌지 B 줌"
+ ],
+ "user_instructions_2026_10_12_round2": [
+  "투수와인드업 모바일 캐릭터 살짝만 더 오른쪽으로 이동. --pl-l 기준 +3%",
+  "투수 투구는 캐릭터 오른쪽으로 이동. --pl-l 기준 모바일 16.08%, PC 19.08%",
+  "도감에서 선수 선택 시 모바일에서 카드 위에 선수 이름이 겹치는 오류",
+  "카드뽑기에서 카드에 초록색 테두리 제거",
+  "모바일에서 도감은 2열로",
+  "선수별 포트레이트키트 추가 — 도감·뽑기·덱구성에 적용",
+  "보상 수령 이펙트 도넛형 레이어 완성도 — 보상박스가 빛나며 터지는 연출"
+ ],
+ "standalone_bytes": 52204989,
+ "standalone_sha256": "45778cbaf425942a39a7b227c1d4ea0f3d6f3c4c4ad4b953bbb418f8b6b30c71"
+}

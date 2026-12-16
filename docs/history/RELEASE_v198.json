@@ -1,0 +1,30 @@
+{
+  "schema": "callup9.release/1",
+  "version": "v198",
+  "package_version": "1.9.8",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "archive": "callup-nine-full-v198.zip",
+  "standalone": "callup-nine-merged.html",
+  "scope": "motion speed model, playback contract, runner slide, stable stadium camera, larger characters, full cel coverage",
+  "checks": {
+    "verify_v198": "50/50",
+    "cell_coverage": "277/277",
+    "motion_contract": "10/10",
+    "wiring": "pass",
+    "js_syntax": "14 files"
+  },
+  "frame_ids": 277,
+  "cels_reachable_at_runtime": 277,
+  "runtime_textures": 12,
+  "stadiums": 7,
+  "viewports": 6,
+  "clipped_sprite_states": 0,
+  "network_requests_during_qa": 0,
+  "image_generation_requests": 0,
+  "physical_device_tested": false,
+  "full_legacy_npm_test_completed": false,
+  "handoff": "AGENT_HANDOFF.md",
+  "continuation_state": "CONTINUATION_v198.json",
+  "qa_report": "verify/character-camera-results/QA_REPORT_v198.md",
+  "standalone_sha256": "3e95afa0709ac364aa4d67affd799f204a367d15f8320387b6a18f06c3ff9f37"
+}

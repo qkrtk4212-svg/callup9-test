@@ -1,0 +1,31 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v232",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v232.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v231",
+ "measured": {
+  "병합본": "92,187,091 B (v231 88,401,711)",
+  "크기(대 · 중 · 소)": "대 = v231 px 그대로 · 중 0.80 · 소 0.66 (v231 0.72 · 0.53)",
+  "보이는 몫": "실제 원화 80장 최악 조합 ≥ 0.598(검출기 하한 0.58)",
+  "폰 레드 무리": "퍼짐 0.83 → 0.64 · 길쭉함 3.40 → 1.46"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v232.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본 — iframe → callup-nine-v232.html)"
+ },
+ "gate": "58개 npm 스크립트 · 파이썬 검증기 55회 호출 · 실패 0 · **GATE_EXIT=0** — v232 2026-10-19 13:51:11 시작 · **56분 40초**. play feel 19 PASS/0 FAIL/7 SKIP · menu_hero 446항목 · gres_cards 198항목 · 로그 scratch gate232.log.",
+ "scope": "사용자 지시(2026-10-19 23차): 대전 준비 테마 교체(레이어 스테이지 05) · 대 둘 고정 · 중/소 키워 크기 차이 줄이기 · 폰 레드 한 무리 · 시선(블루 오른쪽 · 레드 왼쪽)",
+ "user_instructions_2026_10_19_round23": [
+  "변경. 이 테마로 바꿔보자. (첨부 callup-nine-layer-stage-05.zip)",
+  "블루팀 선수 크기 괜찮은데, 가장 큰 사이즈의 선수는 둘(선발, 지명타자)로 고정.",
+  "작은 선수의 사이즈는 너무 작음.",
+  "큰 선수의 사이즈는 그대로 두되 선수간 사이즈 크기 차이를 줄일 것.",
+  "모바일에서 레드팀이 너무 가로 일자로 있음. PC처럼 더 무리 같은 느낌으로 모을 것.",
+  "(작업 중 추가) 다시 말하지만 블루팀은 오른쪽을, 레드팀은 왼쪽을 봐야한다"
+ ],
+ "standalone_bytes": 92187091,
+ "standalone_sha256": "51efdfcda269714a732de657c1c336148c55e3762661fa4e8d969abdaa87ef53"
+}

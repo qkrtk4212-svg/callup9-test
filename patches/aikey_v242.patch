@@ -1,0 +1,85 @@
+--- a/src/01-data.js
++++ b/src/01-data.js
+@@ -136,6 +136,22 @@
+   return `<div class="opp-head"><span class="opp-role">상대 타자</span><span class="opp-name" style="${tierTextStyle(b.tier)}">${b.name}</span></div>`
+     + `<div class="opp-stats"><span>공격력 <b>${b.atk}</b></span><span>주력 <b>${b.spd}</b></span></div>`;
+ }
++/* v242 [AI 수싸움 이력 키] 맞대결 기록(G._pitcherLog · G._batterLog)의 키는 여기서만 만든다.
++   v241 까지 쓰는 쪽(playHalfLive → playAtBatLive · countBuildup · playEvent)은 복합키
++   ('이름#P'+uid · '이름#타순')로 쓰고, AI 가 읽는 두 곳 — aiTactic(투수 성향 읽기) · pickPitch(타자 노림 회피) —
++   은 생이름으로 읽어 늘 빈 값이었다(실측: 한 경기 aiTactic 32회 · pickPitch 305회 모두 undefined).
++   uid 는 카드 '객체'마다 하나다. 경기 시작 때 두 팀 덱을 따로 복제하므로(05-playback cloneCard),
++   두 팀에 같은 카드가 들어 이름·타순이 같아도(동명 선수) 키가 갈린다. 옛 키의 '#P0' 은 _uid 를 어디서도
++   넣지 않아 생긴 값이라 두 팀 같은 투수의 기록이 한 키에 섞였다. 투수를 바꾸면 새 객체라 새 키(이번 등판 기록). */
++const _mlogUidMap = new WeakMap(); let _mlogUidSeq = 0;
++function mlogUid(o){
++  if(!o || typeof o!=='object') return 0;
++  let u = _mlogUidMap.get(o);
++  if(u==null){ u = ++_mlogUidSeq; _mlogUidMap.set(o, u); }
++  return u;
++}
++function pitcherLogKey(p){ return p ? (p.name||'') + '#P' + mlogUid(p) : ''; }
++function batterLogKey(b, slot){ return b ? (b.name||'') + '#' + slot + 'u' + mlogUid(b) : ''; }
+ // 현재 타석(맞대결) 선택 기록 HTML — 공격 시 상대 투수 코스 기록, 수비 시 상대 타자 노림 기록.
+ // 지금 등판 중인 투수 / 지금 타석에 선 타자의 기록만 표시한다.
+ // who: 호출 측에서 현재 선수명을 직접 넘기면 전역 변수 갱신 타이밍과 무관하게 정확히 그 선수 기록만 표시.
+@@ -823,7 +839,8 @@
+ };
+ 
+ // AI/자동 구종+코스 선택 — 상황(주자·타자)·볼배합(직전 회피) 반영
+-function pickPitch(pitcher, batter, bases){
++// bLogKey: 이 타자의 노림 기록 키(batterLogKey). 라이브 타석(playAtBatLive)이 넘긴다.
++function pickPitch(pitcher, batter, bases, bLogKey){
+   ensureRepertoire(pitcher);
+   const reps = pitcher.pitches, lastRaw = pitcher.recent[pitcher.recent.length-1];
+   const lastArch = lastRaw ? String(lastRaw).split('|')[0] : null;
+@@ -854,7 +871,11 @@
+   // ── 전술싸움: 상대 타자가 자주 노린 코스를 읽고 회피한다(사람과의 수싸움). ──
+   //   타자 노림 기록(G._batterLog)이 충분히 쌓이면, 가장 많이 노린 코스를 피해 다른 코스로 던진다.
+   try {
+-    const blog = (typeof G!=='undefined' && G._batterLog) ? G._batterLog[batter.name] : null;
++    //   v242: 생이름(batter.name)으로 읽어 늘 null 이었다 — 쓰는 쪽과 같은 키로 읽는다.
++    //   키를 못 받은 호출(pitchPlan)은 지금 타석의 키가 이 타자 것일 때만 그것을 쓴다.
++    let _bk = bLogKey || '';
++    if(!_bk && typeof G!=='undefined' && G._curBatterName && batter && String(G._curBatterName).indexOf((batter.name||'')+'#')===0) _bk = G._curBatterName;
++    const blog = (typeof G!=='undefined' && G._batterLog && _bk) ? G._batterLog[_bk] : null;
+     if(blog && blog.length >= 3){
+       const cnt = {몸쪽:0, 한가운데:0, 바깥쪽:0};
+       blog.forEach(c=>{ if(cnt[c]!=null) cnt[c]++; });
+--- a/src/04-engine.js
++++ b/src/04-engine.js
+@@ -1035,7 +1035,8 @@
+       let guess = '한가운데';
+       const cnt={몸쪽:0,한가운데:0,바깥쪽:0};
+       // 1순위: 경기 전체 누적 기록(G._pitcherLog) — 더 신뢰도 높은 성향. 2순위: 최근 투구(recent).
+-      const plog = (typeof G!=='undefined' && G._pitcherLog && pitcher) ? G._pitcherLog[pitcher.name] : null;
++      //   v242: 생이름(pitcher.name)으로 읽어 늘 null 이었다 — 쓰는 쪽(playHalfLive _pn)과 같은 pitcherLogKey 로 읽는다.
++      const plog = (typeof G!=='undefined' && G._pitcherLog && pitcher) ? G._pitcherLog[pitcherLogKey(pitcher)] : null;
+       if(plog && plog.length>=3){
+         plog.forEach(p=>{ if(cnt[p.course]!=null)cnt[p.course]++; });
+         guess = courses.reduce((a,b)=> cnt[b]>cnt[a]?b:a, '한가운데');
+@@ -2533,7 +2534,7 @@
+       const pp = pitcher.pitches && pitcher.pitches.find(p=>p.type===pitchType);
+       if(pp){ ace=!!pp.ace; arch=pp.arch; mastery=pp.mastery; }
+     } else {
+-      const ai = pickPitch(pitcher, batter, bases);
++      const ai = pickPitch(pitcher, batter, bases, logBN);   // v242: 이 타자의 노림 기록 키를 넘긴다
+       course=ai.course; pitchType=ai.pitch.type; ace=!!ai.pitch.ace; arch=ai.pitch.arch; mastery=ai.pitch.mastery;
+       power=(tactic==='전력투구');
+     }
+@@ -2795,11 +2796,12 @@
+     const battery = (def.pitcher && typeof def.pitcher.def==='number') ? def.pitcher.def : 55;
+     // 현재 맞대결 기록 — 투수별/타자별로 분리 누적(타석이 바뀌어도 유지, 경기 단위).
+     //   투수 코스: 그 투수가 등판 중 던진 모든 코스 / 타자 노림: 그 타자가 노린 모든 코스.
+-    //   키는 '이름#슬롯'으로 동명이인(같은 이름의 다른 타순)을 구분한다. 표시는 칩만 보이므로 키 형태 무관.
++    //   키는 pitcherLogKey · batterLogKey(01-data) 하나로 만든다 — AI 가 읽는 aiTactic · pickPitch 도 같은 함수를 쓴다.
++    //   카드 객체마다 uid 가 붙어 두 팀의 같은 카드(동명 선수)도 갈린다. 표시는 칩만 보이므로 키 형태 무관.
+     if(!G._pitcherLog) G._pitcherLog = {};
+     if(!G._batterLog)  G._batterLog  = {};
+-    const _pn = (def.pitcher.name||'') + '#P' + (def.pitcher._uid!=null?def.pitcher._uid:'0');
+-    const _bn = (batter.name||'') + '#' + _batSlot;
++    const _pn = pitcherLogKey(def.pitcher);
++    const _bn = batterLogKey(batter, _batSlot);
+     if(!G._pitcherLog[_pn]) G._pitcherLog[_pn] = [];
+     if(!G._batterLog[_bn])  G._batterLog[_bn]  = [];
+     // 현재 표시용 참조 설정(전술창에서 읽음)

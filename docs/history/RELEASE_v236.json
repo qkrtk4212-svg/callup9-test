@@ -1,0 +1,32 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v236",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v236.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v235",
+ "measured": {
+  "병합본": "107,221,343 B (v235 107,216,369)",
+  "첫 판 등장 ~ PLAY BALL 최대 프레임(실제 GPU)": "폰 390×844×3 17.0ms · 1280×800 16.9ms · 합본 1920×1080×1.5 16.9ms — 60fps(v235 95~147ms 멈춤)",
+  "빛줄기 띠": "청 219~430 · 적 229~432(2000×667 · 그림을 읽은 값과 같음)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v236.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본 — iframe → callup-nine-v236.html)",
+  "mobile_artifact": "https://claude.ai/artifact/1RGYRHVzKKqyyroviPt1m5 (바뀐 파일만 다시 게시: game.html · src/17-faceoff-fx.js)",
+  "layout_editor": "https://claude.ai/artifact/MmtoKAaCRHM2ipm5cNYmfq",
+  "playball_proto": "https://claude.ai/artifact/FB5kVBKpYcFMEZdkuUebtN"
+ },
+ "gate": "전체 게이트 생략(사용자 지시 27차 — 변경점과 관련 없는 테스트 생략). 돌린 것: verify_v236 11/11 + 대조 4/4 · verify_v235 28/28(2회차 · 1회차 V1 흔들림 1건 — QA 보고) + 대조 streamfail · merged_smoke ALL PASS · verify_wiring · check_js · 실제 GPU 측정 3화면 × 2판.",
+ "scope": "사용자 지시(2026-10-22 27차): PLAY BALL 등장 슬로우 · 최초 실행 로딩 지연 → 미리 받기/준비 · 관련 검사만",
+ "standalone_bytes": 107221343,
+ "standalone_sha256": "cbaa42d9c56bc67699f336a6377980ee2f4ae1e16ea38de67099183990b8e109",
+ "user_instructions_2026_10_22_round27": [
+  "플레이볼 등장씬에 슬로우가 걸림.",
+  "최초 실행 시 로딩 지연으로 게임 퀄리티 저하.",
+  "사전에 로딩하여 지연이 없도록 할 것이며,",
+  "버전 변경점에 관련없는 테스트는 생략하여 요청 수행 시간을 절감할 것."
+ ],
+ "built_with": "src/06-render.js = v235 원본(작업 트리의 d98 변경 미포함 — 납품 HTML 안에서 대조) · 그 밖의 src · styles · assets = 작업 트리"
+}

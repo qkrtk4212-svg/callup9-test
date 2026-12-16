@@ -1,0 +1,26 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v229",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v229.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v228",
+ "measured": {
+  "병합본": "88,393,371 B (v228 92,447,046)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v229.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본, iframe → callup-nine-v229.html)"
+ },
+ "gate": "58개 npm 스크립트 · 파이썬 검증기 55회 호출 · 실패 0 · **GATE_EXIT=0** — v229 2026-10-16 07:51:10 시작 · **52분 56초**. play feel 21 PASS/0 FAIL/5 SKIP · menu_hero 446항목 · gres_cards 198항목 · 로그 scratch gate229.log.",
+ "scope": "사용자 지시(2026-10-16 20차): 덱 빈 칸 가로 목록 · 대전 준비 화면 재구성(배경 레이어 팩 · 한 무리 · 사선 · 시선 · 닉네임 자리)",
+ "user_instructions_2026_10_16_round20": [
+  "덱에 아무 카드도 없을 때, 포지션은 선택되어 있지만 가로 스크롤리스트가 없음.",
+  "게임 시작 전은 전달한 것을 토대로 화면 새로 구성. (배경 레이어 팩 callup-nine-background-layers-02.zip + 첨부 두 장)",
+  "여기 캐릭터들을 얹어보자. 말했듯 포트레이트는 기본적으로 전신을 사용하되, 상호간 얼굴을 가리면 안 됨. 캐릭터들이 모여 한 무리가 되어야 함. 캐릭터들은 반드시 혼자 따로 떨어지는 일이 없어야함. 선발투수, 불펜투수1/2, 지정타자1,포수1,내야수1,외야수1로 총 7명. 각 캐릭터 무리들은 블루팀은 오른쪽 레드팀은 왼쪽을 보고 있어야함. 그리고 유저닉네임을 좌상단우하단 닉네임자리에 얹어볼 것. 가급적 폰트는 스포티한 무료폰트로.",
+  "선수 무리에서 원하는 그림은 첨부한 바와 같음."
+ ],
+ "standalone_bytes": 88393371,
+ "standalone_sha256": "4725347a4f05f8c74306f435bc76862f531562139fb82c3a37609b8bd783f6cd"
+}

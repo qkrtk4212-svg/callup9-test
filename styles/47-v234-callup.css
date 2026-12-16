@@ -1,0 +1,301 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   47-v234-callup.css — v234(25차, 2026-10-21) 콜업 연출(#callup-fx) · 게임 안 선택창(.osh-*)
+
+   [사용자 지시 25차]
+     · "훈련 콜업 시 훈련에서 등급 설정 때 브라우저 선택창이 아니라 게임 내 선택창으로 변경"
+     · "콜업 이펙트 스킵 불가 버그 있음. 변경. 추가로 콜업 이펙트를 좀 더 시중게임에 맞도록 바꿔볼 것."
+   [그리는 쪽] src/03-ui.js — playCallupFx(①) · openOptionSheet 와 훈련 모달의 #train-tier-trigger(②). 검출기 verify/verify_v234_callup.py.
+
+   ① #callup-fx — 단계 클래스 cux-on-<in|charge|burst|banner|stats|final> 이 차례로 쌓이고(최종 = 전부) 세기 클래스 cux-lo | cux-mid | cux-top 이 붙는다.
+      · 최종 그림은 애니메이션의 fill 에 기대지 않는다 — 단계마다 '보이는 값'(opacity · visibility)이 기본 선언이고 애니메이션은 등장만 맡는다.
+        그래서 건너뛰기(cux-settled — 남은 일회성 애니메이션을 끊는다)와 동작 줄이기(reduce — 애니메이션 전부 끔)에서도 최종 상태가 그대로 보인다.
+      · 건너뛰기 뒤에도 숨 쉬는 것(새 등급 빛 · 오라 · 빛 알갱이 · 빛 쓸기 · '탭하여 계속')은 남긴다 — 결과 화면이 멈춘 그림이 되지 않게.
+      · 건너뛰기 규칙은 이 파일 끝 쪽에 #callup-fx.cux-settled.cux-on-final(1,3,0)로 둔다 — 세기별 규칙(#callup-fx.cux-top.cux-on-burst … 1,3,0)과 특이도가 같아 뒤에 와야 이긴다.
+      · 색: --cu-from / --cu-to = 옛 / 새 등급 빛(tierGlow 의 r,g,b — rgba(var(--cu-to),a) 로 쓴다) · --cu-to-bg = 새 등급 글자 배경(tierRawBg — 올스타 · 레전드는 그라데이션).
+        --cux-charge = 충전 길이(터짐 − 충전 시작, JS 의 CALLUP_FX_TL).
+      · z 9540(≤ 9560 — #tier-up-fx · .conf 9560 아래, 옛 컷신의 9999 는 .mtip 과 같았다).
+      · 카드 면은 cardHTML 그대로(33-v222 · 34-v222 키트) — 폭만 무대에 맞추고 누르기 · 전환은 끈다(무대 전체가 탭 자리).
+   ② .osh-* — 덱 정렬 시트(06-v78 .deck-sort-*)와 같은 꼴의 아래 시트. document.body 에 붙는다 · z 9500(훈련 모달 9100 위).
+      닫히는 판(.osh-closing)은 300ms 동안 투명하게 남아 둘째 클릭을 삼킨다(JS). 등급 단추(.osh-trigger)는 옛 <select> 자리 · 같은 크기 감.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 콜업 연출 ─────────────────────────────────────────────────────────────── */
+@keyframes cuxBgIn{ from{opacity:0} to{opacity:1} }
+#callup-fx{
+  --cu-from:212,220,232; --cu-to:255,214,94; --cu-to-bg:#ffd65e; --cux-charge:960ms;
+  position:fixed; inset:0; z-index:9540; box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(8px, 2.2vh, 18px);
+  padding:calc(54px + env(safe-area-inset-top)) 16px calc(56px + env(safe-area-inset-bottom));
+  overflow:hidden; color:#fff; text-align:center; cursor:pointer; outline:none;
+  -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; touch-action:manipulation;
+  background:radial-gradient(ellipse 80% 62% at 50% 40%, rgba(16,28,56,.965), rgba(2,5,14,.99) 74%);
+  animation:cuxBgIn .22s ease-out both;
+}
+/* 터진 뒤 판 전체에 새 등급색이 은은하게 번진다 */
+#callup-fx::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:0;
+  background:radial-gradient(ellipse 70% 52% at 50% 38%, rgba(var(--cu-to),.24), rgba(var(--cu-to),0) 70%);
+}
+#callup-fx.cux-on-burst::before{ opacity:1; animation:cuxBgIn .6s ease-out both; }
+
+/* 무대(카드 + 빛) — 카드 4:5. 폭 = min(216px, 폰 56vw, 키 28vh — 568 · 540 처럼 낮은 창에서도 띠 · 능력치 · 안내가 한 화면에 든다) */
+#callup-fx .cux-stage{ position:relative; z-index:2; flex:0 0 auto; width:min(216px, 56vw, 28vh); aspect-ratio:4 / 5; pointer-events:none; }
+:where([data-bp~="720"]) #callup-fx .cux-stage{ width:min(240px, 30vh); }
+#callup-fx .cux-card{ position:absolute; inset:0; z-index:4; }
+#callup-fx .cux-face{ position:absolute; inset:0; transform-origin:50% 50%; }
+#callup-fx .cux-face > .card{
+  width:100% !important; min-width:0 !important; max-width:none !important; margin:0 !important;
+  cursor:inherit; pointer-events:none; transition:none; box-shadow:0 14px 34px rgba(0,0,0,.55);
+}
+
+/* 충전 — 지금 카드(옛 등급 면)가 떨리며 밝아진다 · 뒤의 빛이 옛 등급색 → 새 등급색으로 바뀐다 */
+@keyframes cuxCharge{
+  0%  { transform:scale(1); filter:brightness(1) }
+  30% { transform:translate(-1px,0) rotate(-.6deg) scale(1.01); filter:brightness(1.1) }
+  45% { transform:translate(1px,0) rotate(.7deg) scale(1.015) }
+  60% { transform:translate(-2px,1px) rotate(-1.2deg) scale(1.02); filter:brightness(1.25) }
+  72% { transform:translate(2px,-1px) rotate(1.4deg) scale(1.03) }
+  82% { transform:translate(-3px,0) rotate(-2deg) scale(1.04); filter:brightness(1.45) }
+  91% { transform:translate(3px,1px) rotate(2.2deg) scale(1.05) }
+  100%{ transform:scale(1.04); filter:brightness(1.8) }
+}
+#callup-fx.cux-on-charge:not(.cux-on-burst) .cux-old{ animation:cuxCharge var(--cux-charge) cubic-bezier(.5,0,.9,.6) both; }
+#callup-fx .cux-glow{ position:absolute; left:50%; top:50%; z-index:1; width:190%; aspect-ratio:1; border-radius:50%; pointer-events:none; opacity:0; transform:translate(-50%,-50%); }
+#callup-fx .cux-glow-from{ background:radial-gradient(circle, rgba(var(--cu-from),.55), rgba(var(--cu-from),0) 62%); }
+#callup-fx .cux-glow-to{ background:radial-gradient(circle, rgba(var(--cu-to),.6), rgba(var(--cu-to),0) 64%); }
+@keyframes cuxGlowFrom{ 0%{opacity:0; transform:translate(-50%,-50%) scale(.55)} 45%{opacity:.85} 100%{opacity:0; transform:translate(-50%,-50%) scale(.9)} }
+@keyframes cuxGlowTo{ 0%,40%{opacity:0; transform:translate(-50%,-50%) scale(.6)} 100%{opacity:1; transform:translate(-50%,-50%) scale(.95)} }
+#callup-fx.cux-on-charge:not(.cux-on-burst) .cux-glow-from{ animation:cuxGlowFrom var(--cux-charge) ease-in both; }
+#callup-fx.cux-on-charge:not(.cux-on-burst) .cux-glow-to{ animation:cuxGlowTo var(--cux-charge) ease-in both; }
+/* 터진 뒤: 새 등급 빛이 카드 뒤에 남아 숨 쉰다(최종 상태 포함) */
+@keyframes cuxHalo{ 0%,100%{opacity:.6; transform:translate(-50%,-50%) scale(.82)} 50%{opacity:.9; transform:translate(-50%,-50%) scale(.92)} }
+#callup-fx.cux-on-burst .cux-glow-to{ opacity:.75; animation:cuxHalo 2.4s ease-in-out infinite; }
+
+/* 터짐 → 뒤집기: 옛 면이 옆으로 접히고(90°) 새 등급 면이 반대쪽에서 펴진다(뽑기 공개 gvFlip 과 같은 원근) */
+@keyframes cuxOldOut{
+  0%  { opacity:1; transform:perspective(700px) rotateY(0) scale(1.04); filter:brightness(1.8) }
+  99% { opacity:1; transform:perspective(700px) rotateY(88deg) scale(1.06); filter:brightness(2.4) }
+  100%{ opacity:0; transform:perspective(700px) rotateY(90deg) scale(1.06) }
+}
+@keyframes cuxNewIn{
+  0%  { opacity:0; transform:perspective(700px) rotateY(-90deg) scale(1.06); filter:brightness(2.6) }
+  1%  { opacity:1 }
+  60% { opacity:1; transform:perspective(700px) rotateY(10deg) scale(1.08); filter:brightness(1.5) }
+  100%{ opacity:1; transform:none; filter:none }
+}
+#callup-fx .cux-new{ opacity:0; overflow:hidden; }
+#callup-fx.cux-on-burst .cux-old{ opacity:0; animation:cuxOldOut .2s ease-in both; }
+#callup-fx.cux-on-burst .cux-new{ opacity:1; animation:cuxNewIn .5s cubic-bezier(.2,.9,.3,1) .16s both; }
+/* 빛 터짐(모든 세기) — 카드 앞에서 하얗게 터져 새 면을 드러낸다 */
+@keyframes cuxBurst{ 0%{opacity:0; transform:translate(-50%,-50%) scale(.2)} 22%{opacity:1} 100%{opacity:0; transform:translate(-50%,-50%) scale(2.4)} }
+#callup-fx .cux-burst{
+  position:absolute; left:50%; top:50%; z-index:5; width:150%; aspect-ratio:1; border-radius:50%; pointer-events:none; opacity:0; transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(255,255,255,.95), rgba(var(--cu-to),.75) 30%, rgba(var(--cu-to),0) 66%);
+}
+#callup-fx.cux-on-burst .cux-burst{ animation:cuxBurst .62s ease-out both; }
+/* 링(mid 2 · top 3) */
+@keyframes cuxRing{ 0%{opacity:.95; transform:translate(-50%,-50%) scale(.3)} 100%{opacity:0; transform:translate(-50%,-50%) scale(4.2)} }
+#callup-fx .cux-ring{
+  position:absolute; left:50%; top:50%; z-index:3; width:46%; aspect-ratio:1; box-sizing:border-box; border-radius:50%; pointer-events:none; opacity:0;
+  transform:translate(-50%,-50%); border:3px solid rgba(var(--cu-to),.95); box-shadow:0 0 16px rgba(var(--cu-to),.7);
+}
+#callup-fx .cux-ring.r2{ border-width:2px; border-color:rgba(255,255,255,.85); }
+#callup-fx.cux-on-burst .cux-ring{ animation:cuxRing .8s cubic-bezier(.15,.7,.3,1) both; }
+#callup-fx.cux-on-burst .cux-ring.r2{ animation-delay:.09s; }
+#callup-fx.cux-on-burst .cux-ring.r3{ animation-delay:.18s; animation-duration:.95s; }
+/* 불꽃(mid 14 · top 22) — 카드 앞으로 사방에 흩어진다 */
+@keyframes cuxSpark{
+  0%  { opacity:0; transform:rotate(var(--a,0deg)) translateX(14px) scale(.5) }
+  16% { opacity:1 }
+  100%{ opacity:0; transform:rotate(var(--a,0deg)) translateX(var(--r,170px)) scale(.15) }
+}
+#callup-fx .cux-sp{
+  position:absolute; left:50%; top:50%; z-index:6; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; pointer-events:none; opacity:0;
+  background:radial-gradient(circle, #fff, rgb(var(--cu-to)) 58%, rgba(var(--cu-to),0));
+}
+#callup-fx.cux-on-burst .cux-sp{ animation:cuxSpark .9s cubic-bezier(.1,.8,.3,1) var(--d,0ms) both; }
+/* 화면 섬광(mid · top) */
+@keyframes cuxFlash{ 0%{opacity:0} 14%{opacity:.85} 100%{opacity:0} }
+#callup-fx .cux-flash{
+  position:absolute; inset:0; z-index:30; pointer-events:none; opacity:0;
+  background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.92), rgba(var(--cu-to),.45) 38%, rgba(var(--cu-to),0) 72%);
+}
+#callup-fx.cux-mid.cux-on-burst .cux-flash, #callup-fx.cux-top.cux-on-burst .cux-flash{ animation:cuxFlash .6s ease-out both; }
+
+/* top 만: 위에서 내려오는 광선(충전 내내 모였다가 터짐 뒤 걷힌다) · 흔들림 · 카드 위 빛 쓸기 · 남는 오라와 떠오르는 빛 알갱이 */
+#callup-fx .cux-beams{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+#callup-fx .cux-beams::before, #callup-fx .cux-beams::after{
+  content:""; position:absolute; top:-30%; left:50%; width:44vmin; height:150%; opacity:0; transform-origin:50% 0;
+  background:linear-gradient(180deg, rgba(var(--cu-to),.38), rgba(var(--cu-to),.12) 45%, transparent 78%); filter:blur(9px);
+}
+@keyframes cuxBeamL{ 0%{opacity:0; transform:translateX(-50%) rotate(-34deg)} 25%{opacity:.85} 70%{opacity:.95; transform:translateX(-50%) rotate(-6deg)} 100%{opacity:0; transform:translateX(-50%) rotate(-2deg)} }
+@keyframes cuxBeamR{ 0%{opacity:0; transform:translateX(-50%) rotate(34deg)} 25%{opacity:.85} 70%{opacity:.95; transform:translateX(-50%) rotate(6deg)} 100%{opacity:0; transform:translateX(-50%) rotate(2deg)} }
+#callup-fx.cux-on-charge .cux-beams::before{ animation:cuxBeamL calc(var(--cux-charge) + 900ms) cubic-bezier(.3,.6,.4,1) both; }
+#callup-fx.cux-on-charge .cux-beams::after{ animation:cuxBeamR calc(var(--cux-charge) + 900ms) cubic-bezier(.3,.6,.4,1) both; }
+@keyframes cuxShake{ 0%,100%{transform:none} 15%{transform:translate(-5px,2px)} 30%{transform:translate(5px,-2px)} 45%{transform:translate(-4px,1px)} 60%{transform:translate(3px,-1px)} 80%{transform:translate(-1px,0)} }
+#callup-fx.cux-top.cux-on-burst .cux-stage{ animation:cuxShake .42s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes cuxSweep{ 0%{transform:translateX(-130%) skewX(-18deg)} 100%{transform:translateX(330%) skewX(-18deg)} }
+@keyframes cuxSweepIdle{ 0%{transform:translateX(-130%) skewX(-18deg)} 28%,100%{transform:translateX(330%) skewX(-18deg)} }
+#callup-fx .cux-sweep{
+  position:absolute; top:0; bottom:0; left:0; z-index:9; width:42%; pointer-events:none; opacity:0;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); transform:translateX(-130%) skewX(-18deg);
+}
+#callup-fx.cux-top.cux-on-burst .cux-sweep{ opacity:1; animation:cuxSweep .9s ease-out .62s both, cuxSweepIdle 3.4s ease-in-out 2.4s infinite; }
+@keyframes cuxAuraIn{ from{opacity:0; transform:translate(-50%,-50%) scale(.6)} to{opacity:1; transform:translate(-50%,-50%) scale(1)} }
+@keyframes cuxAuraBreath{ 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.07)} }
+#callup-fx .cux-aura{
+  position:absolute; left:50%; top:50%; z-index:0; width:230%; aspect-ratio:1; border-radius:50%; pointer-events:none; opacity:0; transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(var(--cu-to),.30), rgba(var(--cu-to),.10) 38%, rgba(var(--cu-to),0) 62%);
+}
+#callup-fx.cux-on-burst .cux-aura{ opacity:1; animation:cuxAuraIn .7s ease-out both, cuxAuraBreath 3.2s ease-in-out .7s infinite; }
+@keyframes cuxMote{ 0%{opacity:0; transform:translateY(0) scale(.6)} 15%{opacity:.9} 100%{opacity:0; transform:translateY(-120px) scale(1)} }
+#callup-fx .cux-mote{
+  position:absolute; left:var(--mx,50%); bottom:24%; width:5px; height:5px; border-radius:50%; opacity:0;
+  background:radial-gradient(circle, #fff, rgba(var(--cu-to),.9) 55%, rgba(var(--cu-to),0));
+}
+#callup-fx.cux-on-burst .cux-mote{ animation:cuxMote var(--mt,3s) linear var(--md,0s) infinite; }
+
+/* 띠 — 'CALL UP' 킥커 · 이름 · from ▸ to (새 등급 글자는 등급 배경을 글자로 자른다 — 올스타 · 레전드는 그라데이션) */
+@keyframes cuxBanIn{ 0%{opacity:0; transform:translateY(12px) scale(.94)} 100%{opacity:1; transform:none} }
+@keyframes cuxKick{ from{opacity:0; letter-spacing:1.1em} to{opacity:1; letter-spacing:.5em} }
+@keyframes cuxToIn{ 0%{opacity:0; transform:scale(1.7)} 60%{opacity:1; transform:scale(.95)} 100%{opacity:1; transform:none} }
+#callup-fx .cux-banner{ position:relative; z-index:8; display:flex; flex-direction:column; align-items:center; gap:3px; visibility:hidden; opacity:0; pointer-events:none; }
+#callup-fx.cux-on-banner .cux-banner{ visibility:visible; opacity:1; animation:cuxBanIn .42s cubic-bezier(.2,1.3,.35,1) both; }
+#callup-fx .cux-kicker{
+  padding-left:.5em; font-size:12px; font-weight:900; letter-spacing:.5em; color:rgb(var(--cu-to));
+  text-shadow:0 0 14px rgba(var(--cu-to),.75), 0 2px 4px #000;
+}
+#callup-fx.cux-on-banner .cux-kicker{ animation:cuxKick .5s ease-out both; }
+#callup-fx .cux-name{
+  max-width:88vw; font-size:clamp(17px, 4.6vw, 22px); font-weight:900; line-height:1.2; color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,.85); word-break:keep-all; overflow-wrap:anywhere;
+}
+#callup-fx .cux-flow{ display:flex; align-items:center; justify-content:center; gap:10px; margin-top:2px; }
+#callup-fx .cux-from{ font-size:14px; font-weight:800; color:#8fa6c8; }
+#callup-fx .cux-arrow{ font-size:15px; color:rgb(var(--cu-to)); }
+#callup-fx .cux-to{
+  font-size:clamp(24px, 6.4vw, 30px); font-weight:900; line-height:1.15;
+  background:var(--cu-to-bg); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  filter:drop-shadow(0 0 12px rgba(var(--cu-to),.7)) drop-shadow(0 2px 2px rgba(0,0,0,.6));
+}
+#callup-fx.cux-on-banner .cux-to{ animation:cuxToIn .6s cubic-bezier(.2,1.4,.35,1) .1s both; }
+#callup-fx .cux-note{ margin-top:4px; font-size:11.5px; font-weight:800; color:#ffd65e; text-shadow:0 1px 2px #000; }
+
+/* 능력치 — 첫 줄 '능력치 상한'(옛 상한 → 새 상한) · 아래 칩(이번 훈련으로 오른 값). 숫자는 JS 가 세어 올린다(cux-v data-from → data-to). */
+@keyframes cuxRowIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+#callup-fx .cux-stats{
+  position:relative; z-index:8; display:flex; flex-wrap:wrap; justify-content:center; gap:6px 8px; max-width:min(92vw, 380px);
+  visibility:hidden; pointer-events:none;
+}
+#callup-fx.cux-on-stats .cux-stats{ visibility:visible; }
+#callup-fx .cux-row{
+  display:inline-flex; align-items:baseline; gap:6px; padding:4px 11px; border-radius:999px; opacity:0;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); font-size:12px; font-weight:800; color:#cfe0f5;
+}
+#callup-fx.cux-on-stats .cux-row{ opacity:1; animation:cuxRowIn .32s cubic-bezier(.2,1.2,.4,1) both; }
+#callup-fx.cux-on-stats .cux-row:nth-child(2){ animation-delay:.05s; }
+#callup-fx.cux-on-stats .cux-row:nth-child(3){ animation-delay:.1s; }
+#callup-fx.cux-on-stats .cux-row:nth-child(n+4){ animation-delay:.15s; }
+#callup-fx .cux-cap{ flex-basis:100%; justify-content:center; padding:0 0 2px; border:0; border-radius:0; background:none; color:#fff; }
+#callup-fx .cux-v{ min-width:2ch; font-size:15px; font-weight:900; color:#fff; font-variant-numeric:tabular-nums; }
+#callup-fx .cux-cap .cux-v{ font-size:18px; color:rgb(var(--cu-to)); text-shadow:0 0 10px rgba(var(--cu-to),.6); }
+#callup-fx .cux-d{ font-size:11px; font-weight:900; color:#5ee08f; }
+
+/* '탭하여 계속'(최종 상태 — 숨 쉬듯 깜빡임) · 우상단 SKIP(최종 상태에서는 '닫기') */
+@keyframes cuxNextIn{ from{opacity:0; transform:translateY(6px)} to{opacity:.95; transform:none} }
+@keyframes cuxNextPulse{ 0%,100%{opacity:.95} 50%{opacity:.4} }
+#callup-fx .cux-next{
+  position:absolute; left:0; right:0; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:8; pointer-events:none; opacity:0;
+  font-size:13px; font-weight:900; letter-spacing:.08em; color:rgb(var(--cu-to)); text-shadow:0 0 10px rgba(var(--cu-to),.55), 0 1px 2px #000;
+}
+#callup-fx.cux-on-final .cux-next{ opacity:.95; animation:cuxNextIn .3s ease-out both, cuxNextPulse 1.6s ease-in-out .3s infinite; }
+#callup-fx .cux-skip{
+  position:absolute; top:calc(12px + env(safe-area-inset-top)); right:12px; z-index:40; min-width:66px; min-height:34px; padding:7px 14px;
+  border:1px solid #2c4a6b; border-radius:999px; background:rgba(10,20,40,.82); color:#cfe3ff;
+  font-family:inherit; font-size:12px; font-weight:900; letter-spacing:.1em; cursor:pointer;
+}
+#callup-fx .cux-skip::after{ content:" ▸▸"; letter-spacing:-.12em; }
+#callup-fx.cux-on-final .cux-skip::after{ content:none; }
+
+/* 건너뛰기(cux-settled): 남은 일회성 애니메이션을 끊고 최종 그림으로 고정 — 위 세기별 규칙(1,3,0)과 특이도가 같아 여기(뒤)에 둔다 */
+#callup-fx.cux-settled.cux-on-final,
+#callup-fx.cux-settled.cux-on-final::before,
+#callup-fx.cux-settled.cux-on-final .cux-stage,
+#callup-fx.cux-settled.cux-on-final .cux-old,
+#callup-fx.cux-settled.cux-on-final .cux-new,
+#callup-fx.cux-settled.cux-on-final .cux-glow-from,
+#callup-fx.cux-settled.cux-on-final .cux-burst,
+#callup-fx.cux-settled.cux-on-final .cux-ring,
+#callup-fx.cux-settled.cux-on-final .cux-sp,
+#callup-fx.cux-settled.cux-on-final .cux-flash,
+#callup-fx.cux-settled.cux-on-final .cux-beams::before,
+#callup-fx.cux-settled.cux-on-final .cux-beams::after,
+#callup-fx.cux-settled.cux-on-final .cux-banner,
+#callup-fx.cux-settled.cux-on-final .cux-kicker,
+#callup-fx.cux-settled.cux-on-final .cux-to,
+#callup-fx.cux-settled.cux-on-final .cux-row{ animation:none; }
+#callup-fx.cux-settled.cux-on-final .cux-old,
+#callup-fx.cux-settled.cux-on-final .cux-glow-from,
+#callup-fx.cux-settled.cux-on-final .cux-burst,
+#callup-fx.cux-settled.cux-on-final .cux-ring,
+#callup-fx.cux-settled.cux-on-final .cux-sp,
+#callup-fx.cux-settled.cux-on-final .cux-flash,
+#callup-fx.cux-settled.cux-on-final .cux-beams::before,
+#callup-fx.cux-settled.cux-on-final .cux-beams::after{ opacity:0; }
+#callup-fx.cux-settled.cux-on-final .cux-aura{ animation:cuxAuraBreath 3.2s ease-in-out infinite; }
+#callup-fx.cux-settled.cux-on-final .cux-sweep{ animation:cuxSweepIdle 3.4s ease-in-out .5s infinite; }
+#callup-fx.cux-settled.cux-on-final .cux-next{ animation:cuxNextPulse 1.6s ease-in-out infinite; }
+
+/* ── ② 게임 안 선택창(openOptionSheet) · 훈련 모달의 등급 단추 ───────────────────────── */
+.osh-trigger{
+  display:inline-flex; align-items:center; gap:6px; min-height:30px; padding:4px 9px 4px 8px; box-sizing:border-box;
+  border:1px solid #34507a; border-radius:8px; background:#0e1f38; color:#cfe0f5;
+  font-family:inherit; font-size:.72em; font-weight:800; white-space:nowrap; cursor:pointer;
+}
+.osh-trigger .osh-tv{ color:#fff; }
+.osh-trigger .osh-caret{ width:0; height:0; margin-left:1px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid #79bfff; }
+.osh-trigger[aria-expanded="true"] .osh-caret{ transform:rotate(180deg); }
+.osh-chip{
+  flex:none; width:11px; height:11px; border-radius:3px; background:var(--osh-c, #9fb0c4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), 0 0 6px rgba(0,0,0,.4);
+}
+.osh-chip.osh-chip-all{ background:linear-gradient(135deg, #e8eef5, #3f9bff 35%, #2ec46b 55%, #ffd23c 75%, #8b5cf6); }
+@keyframes oshBgIn{ from{opacity:0} to{opacity:1} }
+@keyframes oshBgOut{ from{background-color:rgba(1,8,22,.78)} to{background-color:rgba(1,8,22,0)} }
+@keyframes oshUp{ from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none} }
+@keyframes oshDown{ from{opacity:1; transform:none} to{opacity:0; transform:translateY(24px)} }
+.osh-overlay{
+  position:fixed; inset:0; z-index:9500; display:flex; align-items:flex-end; justify-content:center; box-sizing:border-box;
+  padding:14px 12px calc(14px + env(safe-area-inset-bottom)); background-color:rgba(1,8,22,.78);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); animation:oshBgIn .16s ease both;
+}
+.osh-overlay.osh-closing{ -webkit-backdrop-filter:none; backdrop-filter:none; animation:oshBgOut .16s ease forwards; }
+.osh-sheet{
+  display:flex; flex-direction:column; width:min(420px, 100%); max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px); box-sizing:border-box;
+  padding:14px; border:1px solid rgba(255,255,255,.14); border-radius:20px; background:linear-gradient(180deg,#123568,#0a224b);
+  box-shadow:0 24px 54px rgba(0,0,0,.4); color:#fff; animation:oshUp .2s cubic-bezier(.2,.9,.3,1) both;
+}
+.osh-overlay.osh-closing .osh-sheet{ pointer-events:none; animation:oshDown .16s ease-in both; }
+.osh-head{ flex:none; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.osh-head strong{ font-size:15px; color:#fff; }
+.osh-close{ width:32px; height:32px; border:0; border-radius:10px; background:rgba(255,255,255,.08); color:#dceaff; font-family:inherit; font-size:18px; cursor:pointer; }
+.osh-list{ display:grid; grid-auto-rows:max-content; gap:7px; min-height:0; padding:2px; overflow-y:auto; overscroll-behavior:contain; }
+.osh-opt{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:44px; box-sizing:border-box; padding:10px 13px;
+  border:1px solid rgba(255,255,255,.09); border-radius:13px; background:#0c2857; color:#c7d9f0;
+  font-family:inherit; font-size:13px; font-weight:900; text-align:left; cursor:pointer;
+}
+.osh-opt .osh-chip{ width:14px; height:14px; border-radius:4px; }
+.osh-opt .osh-lbl{ flex:1; min-width:0; }
+.osh-opt .osh-cnt{ font-size:11px; font-weight:800; color:#8fa9ca; }
+.osh-opt.on{ border-color:#32bfff; background:linear-gradient(135deg,#187fe8,#0c5dc8); color:#fff; }
+.osh-opt.on .osh-cnt{ color:#d6ecff; }
+.osh-opt.on::after{ content:'✓'; margin-left:2px; font-size:14px; }
+
+/* ── 동작 줄이기 — 콜업 연출은 JS 가 처음부터 최종 상태(cux-settled)로 그린다 · 여기서는 움직임을 전부 끈다 ── */
+@media (prefers-reduced-motion: reduce){
+  #callup-fx, #callup-fx::before, #callup-fx *, #callup-fx *::before, #callup-fx *::after{ animation:none !important; transition:none !important; }
+  .osh-overlay, .osh-overlay.osh-closing, .osh-sheet, .osh-overlay.osh-closing .osh-sheet{ animation:none !important; }
+  .osh-overlay.osh-closing{ background-color:transparent; }
+  .osh-overlay.osh-closing .osh-sheet{ opacity:0; }
+}

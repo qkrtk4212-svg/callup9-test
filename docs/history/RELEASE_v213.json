@@ -1,0 +1,123 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v213",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v213.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v212",
+ "scope": "사용자 지시 6건 + 하단패널 레이아웃 오류를 고치고, v212 가 미룬 23건을 전부 소진했다",
+ "user_instructions_2026_09_23c": [
+  "타자가 등판 시 느리게 미끄러져 등장하는데, 그냥 제자리에 바로 나타날 것",
+  "플라이아웃 시 플라이아웃이 위아래 2개 번갈아 깜빡임. 하나로 통일",
+  "진루 시 베이스를 밟고 더 나아갔다가 다시 돌아오는 모션이 보임. 각 루의 베이스에서 바로 멈출 것",
+  "볼넷 출루 시 주자가 너무 느리게 나아감. 2배는 빠르게",
+  "포수가 루수나 수비수들에게서 공을 받았을 때 다시 투수에게 공을 주지 말 것",
+  "주자들이 진루를 마칠 때까지 수비수들이 공을 들고 가만히 서 있음 — 바운드된 공을 못 잡는다든가, 송구 미스로 빠진 공을 주우러 달려간다든가 하는 모습으로 연출을 채울 것"
+ ],
+ "user_report_2026_09_28": "마저 진행하고, 하단패널 레이아웃 오류 수정 필요",
+ "backlog": {
+  "from": "CONTINUATION_v212.json deferred_findings",
+  "count": 23,
+  "resolved_this_round": 23,
+  "remaining": 0
+ },
+ "measured": {
+  "bottom_panel_m360x800": {
+   "before": {"field_w": 643, "cw_wrap": 157, "cw": [666, 757], "tactic_panel": [650, 800],
+              "overlapping_log_rows": 2,
+              "note": "문자중계가 통째로 전술창 뒤에 깔렸다. .tactic-box 가 rgba(10,18,40,.97) 이라 3% 만 새어 나와 '깨진 글씨' 로 읽혔다"},
+   "after": {"field_w": 534, "cw_wrap": 266, "cw": [557, 650], "tactic_panel": [650, 800],
+             "overlapping_log_rows": 0},
+   "column_sum_before": "643 + 22 + 91 + 150 = 906 > 800 (화면을 106px 초과)",
+   "root_cause": "v202 가 필드 쪽 예약을 고정 44 로 못 박았다",
+   "border_trap": "cw-wrap 의 border-top 1px 을 빼지 않으면 밑단이 정확히 1px 겹친다(cw bot 651 vs 패널 top 650)"
+  },
+  "batter_entry": {"before_ms": [1100, 1400], "after_ms": 0,
+                   "why": "타자 걷기 원화가 없어 정지 그림 한 장이 미끄러지는 연출이었다"},
+  "walk_to_first": {"before_design_mps": 3.4, "after_design_mps": 6.8,
+                    "band_before": [2.0, 4.5], "band_after": [5.0, 10.0],
+                    "measured_p50": [6.4, 6.5]},
+  "pitch_variety": {"course_units": {"몸쪽": 4, "한가운데": 0, "바깥쪽": -4},
+                    "arc_by_arch": {"파워": 9, "브레이킹": 20, "무브먼트": 14},
+                    "travelMs_floor": {"before": 180, "after": 120},
+                    "catcher_receive": "지연이 아니라 클립 배율(actK)로 맞춘다 — 지연은 음수가 될 수 없다"},
+  "ball_teleports_fixed": [
+   {"where": "followHeldBall", "m": 12.0, "dt_ms": 17, "screen_mps": 705,
+    "why": "이음새 호가 **달리는 야수의 옛 자리**로 날아간 뒤 소유권을 넘겼다"},
+   {"where": "장타 포구 이음새", "m": 7.5, "dt_ms": 18, "screen_mps": 415,
+    "why": "고정 110 ms 호 + 뒤따르는 좌표 대입"},
+   {"where": "포구미스 회수 · 악송구 백업 ×2", "why": "runActor 가 stopTweens 로 조기 해제되어 야수가 목적지에 못 미친 채 좌표 대입에 닿았다"}
+  ],
+  "steal_pop_time": {"before": "주자와 공이 같은 순간 출발 — 송구가 405~633 ms 먼저 닿고 '세이프!'",
+                     "after": "_pop = max(0, 주자시간 − 송구시간 + 120) — 주자가 먼저 닿는다",
+                     "note": "실패 연출(animateStealCaught·animateStrikeThrowOut)은 그대로 — 그쪽은 송구가 먼저 닿는 것이 아웃의 그림이다"},
+  "lead_flag_token": {"symptom": "runner 밴드 중앙값이 판마다 4.0~6.5 로 널뜀",
+                      "cause": "겹치는 클로저가 서로의 _lead 를 내렸다(LEADOFF_MPS 4.2 가 base running 표본에 섞임)",
+                      "after_p50": [6.0, 6.3, 6.5, 6.6, 6.8]},
+  "ball_population_split": {"before_p50": 23.1, "mixed_p50": [18.1, 18.4, 18.8],
+                            "after_ball_p50": [20.6, 22.7, 26.0, 26.5],
+                            "after_seam_p50": [8.3, 12.7, 13.3, 13.8],
+                            "bands": {"ball": [20.0, 48.0], "ball-seam": [5.0, 18.0]}}
+ },
+ "checks": {
+  "verify_v213": "332 / 332",
+  "play_feel": "300초 × 3회 연속 0 FAIL (23·23·21 PASS) — 라운드 중 한 판은 24 PASS / 0 FAIL / 0 SKIP",
+  "play_feel_samples_last3": {
+   "F13": [20, 22, 28], "F14": [5, 7, 4], "F15": [3, 6, 10], "F16": [3, 6, 11],
+   "F17": [0, 0, 0], "F18": [0, 2, 2], "F19": [157, 147, 142], "F20": [409, 694, 716],
+   "F21": [18, 26, 18], "F22": [236, 236, 222], "F23": [31, 31, 32], "F2b": [0, 2, 2]},
+  "motion_contract": "14 PASS / 0 FAIL",
+  "panel_layout": "36 PASS / 0 FAIL (R1~R6 × 5 뷰포트)",
+  "cell_coverage": "277 / 277 PASS",
+  "sprite_registration": "2 PASS / 0 FAIL",
+  "scenario_probe": "PASS (300초 강제 실책·악송구)",
+  "catcher_probe": "PASS (번트 48회 — 이동 에피소드 8~10건 실표본)",
+  "verify_layout": "6개 뷰포트 문제 0건",
+  "audio_runtime": "PASS",
+  "verify_wiring": "PASS",
+  "check_js": "14 files OK"
+ },
+ "new_invariants": {
+  "panel_layout_R1": "전술창이 떠 있을 때 .cw 밑단이 전술창 윗단을 넘지 않는다",
+  "panel_layout_R3": "field-w + cw-wrap ≤ #s-game (컬럼 합)",
+  "panel_layout_R4": ".tactic-box 배경 알파 = 1",
+  "panel_layout_R6": "자동진행에서 빈 띠가 남지 않는다",
+  "ball_seam_band": "집어 들기·구르기는 5.0~18.0 설계 m/s — **상한**이 v211 의 단위 함정을 막는다",
+  "held_ball_step_cap": "쥔 공은 한 프레임에 사람 한 걸음(1.6 m)만 움직인다",
+  "lead_token": "리드오프 플래그는 토큰으로 지킨다(겹치는 클로저가 서로의 것을 내리지 못한다)",
+  "F20_blindness_reason": "표본 0 이면 **왜** 볼 것이 없었는지 적는다",
+  "catcher_speed_ceiling": "번트 프로브도 지속시간만이 아니라 화면 속도(12.0 m/s)를 본다"
+ },
+ "detector_defects_found": [
+  "motion_contract 가 **우익수(rf)** 를 주자로 셌다 — 주자 슬롯 판정이 첫 글자만 봤다(248프레임 p50 1.6)",
+  "F14 의 4000 ms 창이 다음 투구를 삼켰다. 1차 수정(카운트 중계 시각)도 틀렸다 — 그 중계는 미트에 꽂힌 뒤 찍힌다",
+  "F14 가 '이미 포수 손에 있던 공' 까지 셌다",
+  "F20 의 반경 2.2 m 가 v213 #40 의 커버 위치(3.9 m) 바로 아래라 표본이 163·0·54 로 널뛰었다",
+  "F20 이 '주우러 달려오는 공'(u6 fumbleBeat)을 위반으로 찍었다 — 그 박자는 중계 문구를 남기지 않는다",
+  "F21 이 런다운('협살 — 귀루 실패')을 아웃 선언으로 몰랐다",
+  "F21 의 실책 유예 3000 ms 가 v213 의 복구(3~5초)를 못 덮었다",
+  "F13 이 기록이 끊긴 플레이를 판정했다 — 창은 다음 투구까지 늘어날 수 있다",
+  "catcher_probe 가 좌표 대입(snapFieldersHome)을 이동으로 셌다(684 ms / 11.2 m = 화면 16.4 m/s)",
+  "catcher_probe 에 속도 판정이 아예 없었다 — 지속시간만 보면 멀수록 빨라지는 것을 놓친다",
+  "scenario_probe 의 '빈 베이스' 판정이 v211·v212 의 세 차례 교정을 따라오지 않았다"
+ ],
+ "corrections_to_v212": [
+  "v212 가 넣은 1루 오버런(22유닛)·병살 오버런(26유닛)은 화면에서 군더더기로 읽혔다 — 사용자 지시 ③ 으로 제거",
+  "v212 가 넣은 볼넷 주루 3.4 m/s 는 너무 느렸다 — 6.8 로 올리고 밴드도 함께 올렸다",
+  "v212 가 v211 의 포수 토스를 '진짜 송구' 로 고친 것은 단위 함정만 고쳤다 — 연출 자체가 불필요했다(지시 ⑤)",
+  "v213 개발 중 actMs 하한 함정에 **또** 빠졌다 — actK 와 함께 CATCH_CLIP_MS 를 넘겨 배율을 무효화했다"
+ ],
+ "corrections_to_v202": [
+  "v202 의 '필드 예약 고정 44' 는 컬럼 합을 화면보다 106px 크게 만들어 문자중계를 전술창 뒤로 밀어 넣었다. v202 가 실제로 고쳐야 했던 것은 '줄어든 필드가 돌아오지 않는 것' 이었고, 그 복귀 조건(자동진행)만 명시하면 충분했다"
+ ],
+ "runtime_textures": 12,
+ "frame_ids": 277,
+ "new_pngs": 0,
+ "new_derived_clips": 0,
+ "network_requests_during_qa": 0,
+ "image_generation_requests": 0,
+ "handoff": "CONTINUATION_v213.json",
+ "changelog": "CHANGELOG_v213.md",
+ "qa_report": "QA_REPORT_v213.md"
+}

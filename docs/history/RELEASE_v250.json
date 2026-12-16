@@ -1,0 +1,21 @@
+{
+ "version": "v250",
+ "base": "v249",
+ "summary": "캐릭터 렌더링 개선 패치 적용(+팀 텍스처 캐시 키) · 검사 최소",
+ "docs": [
+  "CHANGELOG_v250.md",
+  "QA_REPORT_v250.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 123975206,
+ "standalone_sha256": "98b36e74d4b378df8c84da1967b4868991d108f4f12d2f4f2e23286ddc80b5ff",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

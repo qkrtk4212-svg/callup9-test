@@ -1,0 +1,21 @@
+{
+ "version": "v251",
+ "base": "v250",
+ "summary": "전력투구 넘실대는 불꽃 · 3아웃 뒤 주자 재표시 제거 · 검사 최소",
+ "docs": [
+  "CHANGELOG_v251.md",
+  "QA_REPORT_v251.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 123977280,
+ "standalone_sha256": "8a189544baa2bdecfb2447e14ce8489fe073b82bf01128acca1a4081829ba77d",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

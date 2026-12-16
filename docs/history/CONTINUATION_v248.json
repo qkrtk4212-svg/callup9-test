@@ -1,0 +1,9 @@
+{
+  "version": "v248",
+  "base": "v247",
+  "summary": "타자 원색 · 전술창 가운데 · 귀구 정리 · 줌아웃 하한 · 투수 교체 UI · 중계창/전력투구 연출 · 검사 최소",
+  "docs": [
+    "CHANGELOG_v248.md",
+    "QA_REPORT_v248.md"
+  ]
+}

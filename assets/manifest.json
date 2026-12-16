@@ -1,0 +1,474 @@
+[
+ {
+  "file": "NotoSansCJK-OFL-License.txt",
+  "purpose": "폰트 라이선스(SIL OFL 1.1)",
+  "mime": "text/plain",
+  "bytes": 14712,
+  "sha256": "849f4ea9c214fa4a"
+ },
+ {
+  "file": "fx-cycle.png",
+  "purpose": "이펙트: 사이클링히트",
+  "mime": "image/png",
+  "bytes": 496475,
+  "sha256": "07511f87a9cc56b9",
+  "size": [
+   512,
+   512
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "fx-fullcount.png",
+  "purpose": "이펙트: 풀카운트 점멸",
+  "mime": "image/png",
+  "bytes": 383754,
+  "sha256": "9baf62d120855b22",
+  "size": [
+   640,
+   549
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "fx-grandslam.png",
+  "purpose": "이펙트: 만루홈런",
+  "mime": "image/png",
+  "bytes": 456398,
+  "sha256": "9d9d98b931ed2ed0",
+  "size": [
+   512,
+   512
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "fx-homerun.png",
+  "purpose": "이펙트: 홈런",
+  "mime": "image/png",
+  "bytes": 272103,
+  "sha256": "33968b1329e1bf2e",
+  "size": [
+   430,
+   408
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "fx-walkoff.png",
+  "purpose": "이펙트: 끝내기",
+  "mime": "image/png",
+  "bytes": 460321,
+  "sha256": "85422d1e3be43576",
+  "size": [
+   512,
+   512
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "game-ball.png",
+  "purpose": "경기 중 야구공",
+  "mime": "image/png",
+  "bytes": 18698,
+  "sha256": "ed7c33ef31211127",
+  "size": [
+   110,
+   112
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "game-sprites.png",
+  "purpose": "선수 스프라이트 시트",
+  "mime": "image/png",
+  "bytes": 500729,
+  "sha256": "b159b071fdf687fc",
+  "size": [
+   1280,
+   1159
+  ],
+  "mode": "P"
+ },
+ {
+  "file": "icon-points.png",
+  "purpose": "재화 아이콘: 포인트",
+  "mime": "image/png",
+  "bytes": 3129,
+  "sha256": "a6258562e6179a0f",
+  "size": [
+   64,
+   43
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "icon-reward.png",
+  "purpose": "홈인 보상 아이콘",
+  "mime": "image/png",
+  "bytes": 16360,
+  "sha256": "e7ffa45fdf65785d",
+  "size": [
+   94,
+   94
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "icon-ticket.png",
+  "purpose": "재화 아이콘: 대전권",
+  "mime": "image/png",
+  "bytes": 6910,
+  "sha256": "32bf0b27e81c9528",
+  "size": [
+   100,
+   68
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "lobby-hero-bg.jpg",
+  "purpose": "로비 히어로 배경",
+  "mime": "image/jpeg",
+  "bytes": 201687,
+  "sha256": "29504c588df95bb2",
+  "size": [
+   1000,
+   609
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "lobby-hero-player.png",
+  "purpose": "로비 히어로 선수",
+  "mime": "image/png",
+  "bytes": 184357,
+  "sha256": "9cffc4183be5c686",
+  "size": [
+   520,
+   510
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "lobby-hero-title.png",
+  "purpose": "로비 히어로 \"게임 시작\" 타이틀",
+  "mime": "image/png",
+  "bytes": 149951,
+  "sha256": "405f45bd3b56fa01",
+  "size": [
+   700,
+   331
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "lobby-tile-deck.png",
+  "purpose": "로비 타일: 덱 구성",
+  "mime": "image/png",
+  "bytes": 112525,
+  "sha256": "88f668bfd3203563",
+  "size": [
+   360,
+   253
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "lobby-tile-gacha.png",
+  "purpose": "로비 타일: 카드 뽑기",
+  "mime": "image/png",
+  "bytes": 135752,
+  "sha256": "584e0a24d69bc093",
+  "size": [
+   334,
+   340
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "lobby-tile-records.png",
+  "purpose": "로비 타일: 기록실",
+  "mime": "image/png",
+  "bytes": 112935,
+  "sha256": "b2decd6391c1f4cd",
+  "size": [
+   340,
+   266
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "lobby-tile-shop.png",
+  "purpose": "로비 타일: 굿즈샵",
+  "mime": "image/png",
+  "bytes": 128300,
+  "sha256": "86cd83c474a3b2c2",
+  "size": [
+   294,
+   340
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "notokr-black.woff2",
+  "purpose": "본문/제목 폰트 800/900",
+  "mime": "font/woff2",
+  "bytes": 532668,
+  "sha256": "778f749f4249e0fd"
+ },
+ {
+  "file": "notokr-bold.woff2",
+  "purpose": "본문 폰트 600/700",
+  "mime": "font/woff2",
+  "bytes": 579720,
+  "sha256": "6f3d7dbfe09ee1b2"
+ },
+ {
+  "file": "notokr-regular.woff2",
+  "purpose": "본문 폰트 400/500",
+  "mime": "font/woff2",
+  "bytes": 558484,
+  "sha256": "a556d597ec0b6e77"
+ },
+ {
+  "file": "opening-bg-tall-day.webp",
+  "purpose": "오프닝 배경 세로 주간",
+  "mime": "image/webp",
+  "bytes": 143072,
+  "sha256": "6deb9c415837c37d",
+  "size": [
+   941,
+   1672
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-bg-tall-dusk.webp",
+  "purpose": "오프닝 배경 세로 황혼",
+  "mime": "image/webp",
+  "bytes": 95208,
+  "sha256": "9595bb65cc28b7cc",
+  "size": [
+   941,
+   1672
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-bg-wide-day.webp",
+  "purpose": "오프닝 배경 가로 주간",
+  "mime": "image/webp",
+  "bytes": 206630,
+  "sha256": "b7b0c2243d44ffe5",
+  "size": [
+   1672,
+   941
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-bg-wide-dusk.webp",
+  "purpose": "오프닝 배경 가로 황혼",
+  "mime": "image/webp",
+  "bytes": 155666,
+  "sha256": "05c9ac25559b6bff",
+  "size": [
+   1672,
+   941
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-card-back.webp",
+  "purpose": "오프닝 카드 뒷면",
+  "mime": "image/webp",
+  "bytes": 87378,
+  "sha256": "007180cac68dc0ec",
+  "size": [
+   1060,
+   1484
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-closeup-1.webp",
+  "purpose": "오프닝 선수 클로즈업 1/5",
+  "mime": "image/webp",
+  "bytes": 79670,
+  "sha256": "d36e9cac4fa68b61",
+  "size": [
+   1672,
+   941
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-closeup-2.webp",
+  "purpose": "오프닝 선수 클로즈업 2/5",
+  "mime": "image/webp",
+  "bytes": 79130,
+  "sha256": "681d1b94071689cd",
+  "size": [
+   1672,
+   941
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-closeup-3.webp",
+  "purpose": "오프닝 선수 클로즈업 3/5",
+  "mime": "image/webp",
+  "bytes": 77694,
+  "sha256": "f9d29ccd3a528e95",
+  "size": [
+   1672,
+   941
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-closeup-4.webp",
+  "purpose": "오프닝 선수 클로즈업 4/5",
+  "mime": "image/webp",
+  "bytes": 81708,
+  "sha256": "5b35dde2b67d5ef5",
+  "size": [
+   1672,
+   941
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "opening-closeup-5.webp",
+  "purpose": "오프닝 선수 클로즈업 5/5",
+  "mime": "image/webp",
+  "bytes": 89242,
+  "sha256": "b622dc9bb8e06381",
+  "size": [
+   1672,
+   941
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "stadium-1-empty.jpg",
+  "purpose": "구장 1단계 공터",
+  "mime": "image/jpeg",
+  "bytes": 328268,
+  "sha256": "21f528dbc75b558f",
+  "size": [
+   1000,
+   1000
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "stadium-2-town.jpg",
+  "purpose": "구장 2단계 동네야구장",
+  "mime": "image/jpeg",
+  "bytes": 358568,
+  "sha256": "172f5a881201f096",
+  "size": [
+   1000,
+   1000
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "stadium-3-school.jpg",
+  "purpose": "구장 3단계 학교야구장",
+  "mime": "image/jpeg",
+  "bytes": 419203,
+  "sha256": "e8550bba6ded7015",
+  "size": [
+   1000,
+   1000
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "stadium-4-pro.jpg",
+  "purpose": "구장 4단계 프로경기장",
+  "mime": "image/jpeg",
+  "bytes": 561987,
+  "sha256": "cc1013feed4af1c3",
+  "size": [
+   1254,
+   1254
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "stadium-5-retro.png",
+  "purpose": "구장 5단계 복고풍",
+  "mime": "image/png",
+  "bytes": 4551796,
+  "sha256": "0a21e16ebbca14db",
+  "size": [
+   2508,
+   2508
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "stadium-6-dome.png",
+  "purpose": "구장 6단계 돔",
+  "mime": "image/png",
+  "bytes": 4619764,
+  "sha256": "52a444f0ab3f336c",
+  "size": [
+   2508,
+   2508
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "stadium-7-paradise.jpg",
+  "purpose": "구장 7단계 베이스볼 파라다이스",
+  "mime": "image/jpeg",
+  "bytes": 2458729,
+  "sha256": "84ac1248129ac5a7",
+  "size": [
+   2508,
+   2508
+  ],
+  "mode": "RGB"
+ },
+ {
+  "file": "ui-bg-field.png",
+  "purpose": "화면 배경 필드 텍스처(CSS --bg-field)",
+  "mime": "image/png",
+  "bytes": 697738,
+  "sha256": "1114791c95f77930",
+  "size": [
+   1923,
+   818
+  ],
+  "mode": "P"
+ },
+ {
+  "file": "ui-frame9.png",
+  "purpose": "9슬라이스 UI 프레임(CSS --frame9)",
+  "mime": "image/png",
+  "bytes": 138627,
+  "sha256": "74bba332f0dee8d0",
+  "size": [
+   512,
+   512
+  ],
+  "mode": "RGBA"
+ },
+ {
+  "file": "ui-logo.png",
+  "purpose": "콜업나인 로고 / 카드 shine 마스크",
+  "mime": "image/png",
+  "bytes": 1662507,
+  "sha256": "6283d3bda2384a3f",
+  "size": [
+   1351,
+   1001
+  ],
+  "mode": "RGBA"
+ }
+]

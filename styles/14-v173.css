@@ -1,0 +1,140 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   14-v173.css — 리더보드 구단 탭 · 누적 부문 표시
+   ★ 캐스케이드 마지막(13-v170.css 다음)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ════════════ 1. 응원 구단 선택 버튼 — 구단명 2줄 허용 ════════════
+   [문제] `white-space:nowrap; text-overflow:ellipsis` 라서 긴 구단명이 잘렸다.
+          '낙엽동환경미화단'·'바른청년열정인생보약야구단' 등 8구단 중 절반이 해당된다.
+   [조치] 글자를 소폭 줄이고 2줄까지 허용하되, **버튼 높이는 기존과 동일**하게
+          min-height 로 고정한다. 2줄이 되어도 격자가 들쭉날쭉해지지 않는다. */
+#s-leaderboard .lbd-picks{
+  /* 칸을 조금 넓혀 2줄 안에 들어갈 여유를 준다 */
+  grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+  align-items:stretch;
+}
+#s-leaderboard .lbd-pick{
+  min-height:44px;                    /* 1줄·2줄 모두 같은 높이 */
+  align-items:center; gap:7px;
+  padding:6px 8px;
+  white-space:normal;                 /* ← 줄바꿈 허용 */
+  overflow:visible; text-overflow:clip;
+  line-height:1.25;
+  font-size:9.5px;
+  /* ⚠ word-break:keep-all 을 쓰면 안 된다. 구단명은 '낙엽동환경미화단'처럼
+     공백이 없는 한 덩어리라, keep-all 이면 **어디서도 줄바꿈이 일어나지 않아**
+     한 줄로 흘러넘친다(실측: 폭 68px 칸에 114px 텍스트). 글자 단위 줄바꿈을 허용한다. */
+  word-break:normal;
+  overflow-wrap:anywhere;
+}
+/* 이름 영역만 2줄로 제한하고 넘치면 말줄임 */
+#s-leaderboard .lbd-pick em{
+  font-style:normal; min-width:0; flex:1 1 auto;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  overflow:hidden;
+  word-break:normal; overflow-wrap:anywhere;
+}
+/* 가장 긴 구단명(13자)까지 2줄에 들어가도록 아주 좁은 칸에서는 한 단계 더 줄인다 */
+@media (max-width:340px){
+  #s-leaderboard .lbd-pick em{ font-size:8.5px; }
+}
+#s-leaderboard .lbd-pick span{ flex:0 0 auto; }
+@media (max-width:400px){
+  #s-leaderboard .lbd-picks{ grid-template-columns:repeat(auto-fit,minmax(106px,1fr)); }
+  #s-leaderboard .lbd-pick{ font-size:9px; padding:5px 6px; gap:5px; }
+}
+
+/* ════════════ 2. 구단 순위 리스트 — 배지 대신 구단 로고 ════════════
+   리스트는 한 줄을 통째로 쓰므로 로고가 훨씬 빨리 식별된다.
+   로고를 넣으면서 항목 높이를 44 → 56px 로 올렸다. */
+/* v174: 로고가 40px 로는 문양이 식별되지 않아 64px(1.6배)로 키우고
+   행 높이도 56 → 84px 로 올렸다. 엠블럼 원본이 288×288 이라 확대 여유는 충분하다. */
+#s-leaderboard .lbd-row.club{
+  grid-template-columns:28px 64px 1fr auto;
+  min-height:84px; padding:10px 12px; gap:11px;
+}
+#s-leaderboard .lbd-em{
+  display:grid; place-items:center; width:64px; height:64px;
+  border-radius:13px; overflow:hidden;
+  background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px var(--v170-line, #1c3a63);
+}
+#s-leaderboard .lbd-em img{
+  width:100%; height:100%; object-fit:contain; image-rendering:auto; display:block;
+}
+#s-leaderboard .lbd-row.club .lbd-n{ font-size:13.5px; }
+#s-leaderboard .lbd-row.club .lbd-n small{ margin-top:3px; font-size:10.5px; }
+#s-leaderboard .lbd-row.club .lbd-v{ font-size:15px; }
+@media (max-width:400px){
+  #s-leaderboard .lbd-row.club{ grid-template-columns:24px 56px 1fr auto; min-height:74px; gap:9px; }
+  #s-leaderboard .lbd-em{ width:56px; height:56px; border-radius:12px; }
+}
+
+/* ════════════ 3. 누적 부문 강조 ════════════
+   비율 부문(타율·평균자책)은 극단값이 1위를 먹는 구조적 한계가 있어,
+   운에 덜 흔들리는 누적 부문을 시각적으로 먼저 읽히게 한다. */
+#s-leaderboard .lbd-seg button[data-cum="1"].on{
+  background:linear-gradient(180deg,#1f7a4a,#0f5a34);
+  box-shadow:inset 0 0 0 1px rgba(126,255,190,.32);
+}
+#s-leaderboard .lbd-seg button[data-cum="1"] i{ filter:saturate(1.15); }
+
+/* ════════════ 4. 조정 지표 설명 (v174) ════════════
+   조정타율·조정 ERA 는 '왜 내 숫자가 실제와 다른가'가 즉시 안 읽힌다.
+   단위 옆 인포 버튼을 눌러 요약 카드 **바로 아래**에 인라인으로 펼친다.
+   모달이 아니라 인라인이라 설명을 보면서 내 기록을 계속 볼 수 있다. */
+#s-leaderboard .lbd-i{
+  display:inline-grid; place-items:center; vertical-align:1px;
+  width:16px; height:16px; margin-left:5px; padding:0; cursor:pointer;
+  border-radius:50%; border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.13); color:#cfe3ff;
+  font-size:10px; font-weight:900; line-height:1;
+  transition:background .16s, color .16s, border-color .16s;
+}
+@media (hover:hover){ #s-leaderboard .lbd-i:hover{ background:rgba(255,255,255,.24); } }
+#s-leaderboard .lbd-i.on{
+  background:#ffd700; border-color:#ffd700; color:#20160a;
+}
+#s-leaderboard .lbd-i:focus-visible{ outline:2px solid #ffd700; outline-offset:2px; }
+
+#s-leaderboard .lbd-info{
+  margin-top:9px; padding:12px 13px; border-radius:11px;
+  background:var(--v169-panel2, #0a1526); border:1px solid var(--v170-line, #1c3a63);
+  animation:v174InfoIn .22s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes v174InfoIn{
+  from{ opacity:0; transform:translateY(-6px); }
+  to  { opacity:1; transform:none; }
+}
+#s-leaderboard .lbd-info-h{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;
+}
+#s-leaderboard .lbd-info-h b{ font-size:12px; font-weight:900; color:#ffd700; }
+#s-leaderboard .lbd-info-x{ cursor:pointer; color:#8fa6c8; font-size:12px; padding:0 3px; }
+/* 산출식 — 좁은 화면에서 잘리지 않도록 줄바꿈을 허용한다(가로 스크롤 금지) */
+#s-leaderboard .lbd-f{
+  padding:9px 11px; margin-bottom:9px; border-radius:8px;
+  background:rgba(0,0,0,.35); border:1px solid #223a5f;
+  font-family:ui-monospace,'DejaVu Sans Mono',monospace;
+  font-size:10.5px; line-height:1.65; color:#7be0ff;
+  white-space:normal; overflow-wrap:anywhere; word-break:normal;
+}
+#s-leaderboard .lbd-info p{
+  margin:0 0 7px; font-size:10.5px; line-height:1.65; color:#cfe3ff;
+}
+#s-leaderboard .lbd-info p:last-of-type{ margin-bottom:0; }
+#s-leaderboard .lbd-info b{ color:#ffd700; }
+#s-leaderboard .lbd-facts{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:6px; margin-top:10px;
+}
+#s-leaderboard .lbd-facts span{
+  padding:7px 8px; border-radius:8px; text-align:center;
+  background:rgba(0,0,0,.3); border:1px solid #223a5f;
+}
+#s-leaderboard .lbd-facts small{ display:block; font-size:9px; color:#8fa6c8; line-height:1.3; }
+#s-leaderboard .lbd-facts b{
+  display:block; margin-top:3px; font-size:12px; font-weight:900; color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+@media (prefers-reduced-motion: reduce){
+  #s-leaderboard .lbd-info{ animation:none !important; }
+}

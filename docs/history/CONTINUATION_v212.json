@@ -1,0 +1,176 @@
+{
+  "schema": "callup9.handoff/1",
+  "version": "v212",
+  "package_version": "2.1.0",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "base": "v211 (2026-09-23 영상검토 11건)",
+  "headline": "공이 스스로 움직이지 않게 하고, 타석에 아이들링을 주고, 자체 탐색으로 찾은 47건 중 21건을 고쳤다",
+  "entry_points": {
+    "handoff": "AGENT_HANDOFF.md",
+    "changelog": "CHANGELOG_v212.md",
+    "development": "game.html",
+    "standalone": "callup-nine-merged.html",
+    "qa_report": "QA_REPORT_v212.md",
+    "backlog": "CONTINUATION_v212.json 의 deferred_findings"
+  },
+  "user_report_2026_09_23b": [
+    "외야에 떨어진 공이 아무도 안 주웠는데 스스로 수비수에게 오는 오류 발견",
+    "타자 타석에서 대기 시 약한 아이들링 모션을 줄 것",
+    "이외 부자연스러운 부분, 개선 필요한 부분 있는지 찾아내어 수정할 것"
+  ],
+  "findings": [
+    {
+      "n": 1,
+      "report": "외야에 떨어진 공이 아무도 안 주웠는데 스스로 수비수에게 온다",
+      "root_cause": "귀구는 throwFrom 으로 시작하는데, 그 v207 이음새가 공이 어디에 있든 90 ms 짜리 호로 던지는 사람 손에 끌어다 놓는다. 그 이음새는 '포구한 야수가 1~2 m 옆의 공을 집어 던진다' 를 매끄럽게 하려던 것이라 짧은 거리를 전제한다. 안타·플라이 타구가 외야에 떨어진 채 아무도 줍지 않으면 거리가 10~25 m 가 되고, 0.09초에 건너오니 공이 스스로 날아오는 그림이 된다. 검출기 F12 의 문턱(360 화면 m/s) 아래라 조용히 통과했다(15 m / 90 ms = 167 m/s).",
+      "fix": "fetchBallIfLoose() — 공이 아무의 손에도 없고 3 m 넘게 떨어져 있으면, 던지기 전에 **주우러 간다**. 이음새 자체도 travelMs 로 거리에 비례하게 바꿨다.",
+      "detector": "play_feel F22 (공이 스스로 야수에게 옴)"
+    },
+    {
+      "n": 2,
+      "report": "타자 타석에서 대기 시 약한 아이들링 모션을 줄 것",
+      "root_cause": "batter.ready 는 **셀 한 장짜리 루프**였다(batter_swing_back.00 을 1000 ms 유지). 투구를 기다리는 내내 타자가 완전히 정지한 화상이라, 다른 선수가 움직이는 화면에서 혼자 정지 이미지처럼 보였다.",
+      "fix": "승인 셀만으로 파생 클립 batter.idle 을 만들었다 — 00(ready) ↔ 01(takeback) 을 760/420/720 ms 로 오간다(한 주기 1.9초). 두 셀은 몸 중심이 (0.3, 1.1) px 차이뿐이라 배트 웨글·호흡으로 읽힌다. 02 이후는 다리가 들려 스윙 시작처럼 보이므로 쓰지 않는다.",
+      "detector": "play_feel F23 (타석 대기 중 그려진 셀이 2종류 이상인가)"
+    },
+    {
+      "n": 3,
+      "report": "자체 탐색 — 주루",
+      "root_cause": "① 타자주자가 매 단타마다 1루에 슬라이딩(1루는 뛰어서 통과하는 베이스다). 볼넷 밀어내기·땅볼 포스 진루도 송구가 없는 루에 슬라이딩했다. ② 태그업·귀루가 좌표 확정 뒤 playAct('slide') 만 틀어, 변위 0 인 채로 달리기 셀이 520 ms 얼어붙었다. ③ 뜬공 리드가 난수로만 정해져(28~62%), 희생플라이에서 3루주자가 포구 순간 이미 홈까지 3분의 2를 와 있었다 — 리터치 없이 먼저 출발한 주자다. ④ 병살 포스 주자가 2루 5.5 m 앞에서 멈춰 서서 아웃을 기다렸다. ⑤ '태그업 아웃!' 이 송구 도착보다 0.4초 먼저, 주로 한복판에서 선언됐다. ⑥ 1루수가 1루주자 위에 겹쳐 섰다. ⑦ 볼넷 타자가 1루까지 전력질주했다. ⑧ 도루 주자가 tempRunner 슬롯에 남아 있던 앞사람 등급으로 달렸다.",
+      "fix": "슬라이딩은 '그 베이스에 플레이가 있을 때만', 1루에는 절대 하지 않는다(대신 오버런 후 귀루). 태그업 진루는 slideIntoBase 로 실제로 미끄러진다. 리드 폭을 결과로 나누고 진루 전에 리터치한다. 포스 주자는 베이스까지 달리고 stopTweens 가 잡는다. 아웃 선언은 송구 도착을 기다린다. applyFielderRunnerShift 를 플레이 꼬리에도 건다. 볼넷은 걸어 나간다(_deadBall 표식). getTempRunner 가 등급을 받는다.",
+      "detector": "F21 · motion_contract 의 walk-to-first 밴드"
+    },
+    {
+      "n": 4,
+      "report": "자체 탐색 — 투구·타석",
+      "root_cause": "① 새 타자가 앞 타자의 카운트를 입장 연출 내내 + 첫 투구가 끝날 때까지 ≈2.3초 달고 서 있었다(라이브 경로에 updateCount(0,0) 리셋이 없었다). ② 포수 포구 클립이 지연 10 ms 로 떠서, receive 셀이 공이 사라진 뒤 0.2~0.4초에 나왔다 — 없는 공을 잡는 시늉. ③ 삼진 결정구에서는 포수가 아예 포구하지 않았다(holdAtPlate 가 '공을 남긴다' 와 '포구하지 않는다' 를 같은 플래그로 묶었다). ④ 라이브 경로에 포구 소리가 없었다(같은 소리가 countBuildup 에 있지만 그 경로는 죽은 코드다). ⑤ 반이닝마다 타석에 배트 없는 주자 자세가 투수 반대쪽을 보고 0.7초 서 있었다(경기당 18회).",
+      "fix": "타석 시작에 updateCount(0,0). CATCH_RECEIVE_MS 를 팩에서 뽑아 receive 셀이 도착 프레임과 겹치게 미리 튼다. inPlay 인자를 새로 두어 holdAtPlate 와 분리 — 삼진에서도 포수가 받는다. 도착 프레임에 mitt 소리. setFieldDefense 의 타자 리셋을 resetFieldVisual 과 같은 정규 리셋으로.",
+      "detector": "정적 검사 + F23"
+    },
+    {
+      "n": 5,
+      "report": "자체 탐색 — 수비·송구",
+      "root_cause": "① 송구 방향이 '마지막으로 뛴 방향' 으로 굳었다(faceActor 의 a.act 가드). 유격수가 좌익수 쪽을 본 채 1루로 던졌다. ② 받는 야수가 공보다 0.67초 먼저 포구 시늉을 하고, 정작 공이 올 때는 빈손으로 서 있었다. ③ 얕은 안타가 내야수 바로 옆에 떨어지는데 아무도 반응하지 않았다. ④ 외야수가 타구보다 12 유닛 안쪽에 갇혀 공보다 4~6 m 앞에서 멈췄다(액터 margin 40 vs 공 28). ⑤ 다이빙이 공을 한 몸 길이 지나쳤고 잡은 공이 등 뒤에 남았다. ⑥ 야수 선택이 Math.hypot 이라 축 비율이 다른 필드에서 엉뚱한 사람을 골랐다.",
+      "fix": "throwFrom 이 직접 dir 을 잡는다. 포구 포즈는 도착 프레임에 튼다. 가장 가까운 내야수가 닿지 않는 반응을 한다. 타구 낙구점을 액터와 같은 봉투로 클램프한다. 다이빙은 런지 거리만큼 앞에서 시작하고 holdBall 로 공을 손에 쥔다. 거리는 fieldMetres 로 잰다.",
+      "detector": "F12 · F20 · F22"
+    },
+    {
+      "n": 6,
+      "report": "자체 탐색 — 카메라·연출",
+      "root_cause": "① HOME RUN 이미지가 화면 한가운데에 불투명하게 깔려 담장을 넘는 타구를 가렸다(v209 가 카메라·궤적까지 고쳐 보이게 만든 바로 그 장면). ② 실책 클로즈업(228%)이 공이 손을 떠난 뒤에도 야수에게 붙들려, 빠진 공도 쫓아가는 백업도 화면 밖에서 움직였다. ③ 실책 중 타자가 타석에 가만히 서 있는 동안 '살아나갔다!' 중계가 떴다. ④ 끝내기에서 무효 처리된 득점이 화면에서는 그대로 홈인했다 — 폭죽 두 번 + 중계 두 줄인데 점수판은 1점.",
+      "fix": "fxForSpecial 에 opt 를 열어 홈런 이미지를 cyFrac 0.20 으로 올린다(v164 가 병살에 쓴 처리). 공이 떠나는 순간 camFollowBall 로 놓아준다. 실책 주루를 타구 순간에 시작한다. _creditedScorers 로 무효 득점 주자는 조용히 물러난다.",
+      "detector": "F7 · 정적 검사"
+    }
+  ],
+  "deferred_findings": [
+    {"id": 17, "visibility": "high", "title": "모든 투구가 화면상 완전히 동일하다 — 코스·구종·구속이 하나도 그려지지 않는다",
+     "why_deferred": "가장 값어치 있는 남은 항목이지만 투구 파이프라인(animatePackPitch 시그니처·엔진 4개 호출부)을 건드려 F8/F12/템포에 동시에 영향을 준다. 별도 판으로 다루는 편이 안전하다.",
+     "sketch": "animatePackPitch 에 opt(course, arch) 를 더해 ⓐ 도착점을 코스로 ±4 유닛 흔들고(볼은 존 밖) ⓑ 호(h)를 구종으로 바꾸고(파워 9/브레이킹 20/무브먼트 14) ⓒ travelMs 하한 180→120 으로 내려 pitchMps 범위가 실제로 화면에 나오게 한다. 새 원화 불필요."},
+    {"id": 19, "visibility": "high", "title": "파울이 헛스윙과 화면·소리 모두 똑같다 — 전용 파울 효과음 bat_foul 은 죽은 코드다",
+     "sketch": "animatePackPitch 에 mode='foul' — 포수 포구를 예약하지 않고, 낙구 프레임에 bat_foul 을 울린 뒤 백네트 쪽으로 높게 한 번 더 튀겨 화면 밖으로 보낸다."},
+    {"id": 13, "visibility": "medium", "title": "도루 중계가 주자가 뛰기 전에 결과를 먼저 찍는다"},
+    {"id": 14, "visibility": "medium", "title": "뜬공 병살에 DOUBLE PLAY 이미지·효과음이 안 난다"},
+    {"id": 15, "visibility": "low", "title": "FULL COUNT 오버레이가 무음 — 소리가 죽은 replay 경로에 갇혀 있다"},
+    {"id": 21, "visibility": "medium", "title": "방망이 바람 소리가 접촉보다 0.74초 먼저 난다"},
+    {"id": 22, "visibility": "medium", "title": "타구 직후 루상 주자가 먼저 베이스로 되돌아간다"},
+    {"id": 23, "visibility": "medium", "title": "루상 주자가 리드를 한 번 걸러 한 번씩만 잡는다"},
+    {"id": 24, "visibility": "medium", "title": "사구 슬로모션에서 공이 두 개로 보이고 타자가 달리기 모션으로 뒤로 미끄러진다"},
+    {"id": 28, "visibility": "medium", "title": "2아웃 히트앤런에서 이닝이 끝난 뒤 4번째 아웃이 연출된다"},
+    {"id": 29, "visibility": "medium", "title": "이닝 스킵 직후 수비가 엉뚱한 자리에 0.8초 얼어붙었다가 전원 순간이동"},
+    {"id": 30, "visibility": "medium", "title": "2점 이상 나는 플레이에서 점수판이 첫 주자 홈인 때 한꺼번에 오른다"},
+    {"id": 31, "visibility": "medium", "title": "이닝이 끝나면 루상에 남은 주자가 그 자리에서 그냥 사라진다"},
+    {"id": 32, "visibility": "medium", "title": "반이닝 경계에서 귀구가 회수되지 않아 공이 옛 포수 미트에 남는다"},
+    {"id": 33, "visibility": "low", "title": "끝내기 승리 순간 HUD 가 '3아웃·주자 없음' 으로 뒤집힌다"},
+    {"id": 34, "visibility": "low", "title": "이닝 종료 효과음이 초 공격 뒤에만 난다"},
+    {"id": 40, "visibility": "medium", "title": "베이스 커버가 bp.x+4 에 서서 들어오는 주자와 겹친다"},
+    {"id": 41, "visibility": "medium", "title": "평범한 땅볼에서 내야수가 공을 잡는 장면이 잘려 보이지 않는다"},
+    {"id": 42, "visibility": "medium", "title": "땅볼 아웃 뒤 공이 1루 뒤 흙바닥에 남았다가 깜빡 사라진다"},
+    {"id": 43, "visibility": "medium", "title": "실책 때 야수가 홈에서 **멀어지며** 타구를 맞으러 가고 그 자세로 전 구간을 처리한다"},
+    {"id": 44, "visibility": "medium", "title": "약송구 실책에서 공이 1루수가 도착하기 전에 뒤로 끌려 들어간다"},
+    {"id": 46, "visibility": "low", "title": "악송구 때 2루 커버가 도착해 아무것도 없는 곳을 쳐다본다"},
+    {"id": 47, "visibility": "low", "title": "삼중살에서 3루 타구인데 2루수가 아니라 유격수가 2루를 커버한다"}
+  ],
+  "detector_defects_found_this_round": [
+    "F2b 는 v201 의 '속도만' 계약을 그대로 들고 있어, v211 이 시간 상한을 넣은 뒤로 제품과 어긋났다. 1차로 지속시간 계약(소요시간 >= min(1100, 거리/3.0))을 그대로 재려 했으나 **그 계약은 moveActor 호출 단위로 성립**하고 프레임 로그로는 호출 경계를 볼 수 없다(awaitCatcherHome 이 트윈을 재조준하면 한 연속 변위가 두 호출로 나뉜다). 결국 사람이 인지하는 것 = 속도 천장(12 m/s)으로 두고, 지속시간은 F18 이 맡는다.",
+    "F2b 가 좌표 대입(snapFieldersHome 의 마무리 스냅)을 이동으로 셌다 — 240초 동안 포수의 moveActor 호출이 전부 d=0 이었는데도 5.6 m / 681 ms 위반이 떴다. 한 프레임에 TELEPORT_M 를 넘는 변화는 이동이 아니라 대입이고, 그건 F5 의 소관이다.",
+    "F12 가 rAF 타임스탬프 지터에 걸렸다. 브라우저가 가끔 두 프레임을 4~8 ms 간격으로 몰아 주는데, 그 dt 로 나누면 정상 송구(화면 138 m/s)가 585 m/s 로 뻥튀기돼 13건씩 잡혔다. dt 하한 8 ms.",
+    "F20 의 4.0 m 문턱은 **게임 자체의 기하 안쪽**이었다 — 1·3루수 정위치가 자기 베이스에서 3.4 m 다. 사용자가 지적한 것은 2루(2루수·유격수 각 7.8 m)이므로 4.5 로 올려 둘을 가른다.",
+    "F20·F21 이 **실책 구간**을 위반으로 찍었다. 실책이란 곧 '공이 베이스에 갔는데 아무도 처리하지 못했다' 는 뜻이라 두 검사의 전제가 성립하지 않는다. 아웃 선언을 이미 예외로 두고 있던 것과 같은 이유로 실책도 예외다.",
+    "motion_contract 의 batter 밴드(설계 5~10 m/s)가 **볼넷으로 걸어 나가는 구간**을 삼켜 중앙값을 3.3 으로 끌어내렸다. 리드오프·타석 입장을 따로 뺀 것과 같은 이유로 walk-to-first 밴드를 분리했다."
+  ],
+  "qa_principle": {
+    "contract": "납품 전 QA 전체 통과 (2026-09-22 사용자 지시, 상시)",
+    "rule_1": "화면에 나타나는 것으로 판정한다 — 좌표·플래그·배율이 아니라.",
+    "rule_2": "검출기가 실패하면 **먼저 검출기가 맞는지** 본다.",
+    "rule_3": "표본 0 으로 PASS 를 찍는 검출기는 눈이 먼 것이다. 표본 수를 세고 SKIP 으로 적는다.",
+    "rule_4": "표본이 0 일 수밖에 없는 경로는 **강제로 돌리는 프로브**를 따로 둔다.",
+    "rule_5": "정적 검사는 '그렇게 썼는가' 만 증명한다 — 효과가 있어야 하는 값은 런타임 측정과 쌍으로 둔다.",
+    "rule_6": "검증기의 report/exit 블록은 **파일의 마지막에 하나만** 둔다.",
+    "rule_7": "v212 추가 — 검출기의 문턱이 **게임 자체의 기하 안쪽**에 있지 않은지 확인한다(F20 의 4.0 m 가 코너 야수의 정상 스탠스 3.4 m 를 오탐했다).",
+    "rule_8": "v212 추가 — 제품 계약이 **함수 호출 단위**로 성립하면, 프레임 로그로는 그 계약을 검증할 수 없다. 사람이 인지하는 양으로 바꿔 재거나, 그 호출을 직접 후킹한다."
+  },
+  "open_decisions": [
+    {"id": "pitch-variety",
+     "issue": "코스·구종·구속이 화면에 전혀 반영되지 않는다(deferred #17). 유저가 매 구 고르는 선택이 그림으로 돌아오지 않는다",
+     "current": "이번 판에서는 손대지 않았다 — 투구 파이프라인 변경이라 F8/F12/템포에 동시에 영향을 준다",
+     "needs": "별도 판. 위 sketch 대로면 새 원화 없이 가능하다"},
+    {"id": "error-rate",
+     "issue": "실책률 6% 는 MLB(약 1.2건/경기)보다 높다 — 양 팀 합계 약 2.9건 + 악송구 0.7건",
+     "current": "v211 에서 사용자 요구로 채택. 유지",
+     "needs": "과하다는 피드백이 오면 ERROR_RATE 한 상수만 내리면 된다(세 경로가 공유한다)"},
+    {"id": "bunt-spread",
+     "issue": "번트 낙구 분포가 홈플레이트 ±15 유닛뿐이라 3루수·1루수는 번트를 처리하지 않는다(투수 92% · 포수 8%)",
+     "current": "가장 가까운 야수가 처리하는 규칙은 맞다 — 분포가 좁을 뿐이다",
+     "needs": "라인 쪽 번트를 넣으려면 낙구 분포부터 넓혀야 한다"},
+    {"id": "unreproduced-reports",
+     "issue": "'1루 주자가 멈춰있음'과 '플라이아웃 뒤 1루까지 감'은 v210 이후 재현되지 않았다",
+     "current": "F11 과 F4 로 검출을 계속 걸어 두었다",
+     "needs": "재현 표본 또는 사용자 영상의 해당 구간"}
+  ],
+  "preserved_contracts": {
+    "offline_first": "승인 없이 이미지 생성·다운로드 금지",
+    "approved_pngs": "리사이즈·미러·리컬러 금지",
+    "derived_clips_ok": "v212 확인 — 승인 셀을 조합한 **파생 클립**(PACK_TIMELINE)은 자산을 늘리지 않으므로 허용된다(runner.slide·fielder.field·batter.idle)",
+    "runners_barehanded": "주자에게 글러브 원화(fielder.*)를 쓰지 않는다",
+    "one_scale_per_clip_family": "타격 클립군은 프레임별 보정 없이 한 배율",
+    "pack_registration": "시트 등록 오차는 원화를 고치지 않고 PACK_REG_X(클립군당 상수 하나)로 그리는 지점만 되돌린다",
+    "play_time_scale": "템포는 PLAY_TIME_SCALE 하나로 — travelMs 에 넣는 값은 **설계 속도**다",
+    "screen_caps_bypass_travelMs": "화면 기준 상한은 travelMs 를 거치지 않고 계산한다",
+    "no_fixed_ms_for_distance": "v212 강조 — 거리를 **고정 ms** 로 옮기면 거리가 길어질수록 속도가 올라간다. v211 이 이 함정에 두 번 빠졌다(이음새 90 ms, 포수 토스 120 ms). 이동 시간은 반드시 travelMs 로 잰다",
+    "ball_in_a_hand": "잡은 사람이 공을 쥔다(holdBall). 공이 베이스에 홀로 남지 않는다",
+    "ball_never_teleports": "v212 추가 — 공을 좌표 **대입**으로 옮기지 않는다. holdBall 이 거리를 보고 이어 붙인다. 소유자가 순간이동하면 소유권을 놓는다",
+    "cover_before_throw": "베이스로 던지기 전에 coverBase() 로 받을 사람을 보낸다",
+    "one_call_text_per_lane": "판정 텍스트는 한 통로에 하나(|Δx|<30 그리고 |Δy|<40)",
+    "slide_only_with_a_play": "v212 추가 — 슬라이딩은 그 베이스에 송구가 올 때만. 1루에는 하지 않는다(뛰어서 통과)",
+    "stopTweens": "stopTweens(obj) 는 그 객체의 트윈에 걸린 await 를 즉시 해제한다(v52)",
+    "snapFieldersHome": "타석 경계에서 정위치를 확정한다(v61)",
+    "returnFielders_not_awaited": "정위치 복귀를 기다리지 않는다(v199)",
+    "no_cel_skipping": "속도를 내려고 셀을 건너뛰지 않는다 — 클립 시간축(actK)으로 줄이고 HARD_CEL_MS 하한을 지킨다",
+    "actMs_is_a_floor": "actMs 는 하한이다. 클립을 짧게 만드는 유일한 손잡이는 actK",
+    "score_on_home_touch": "점수판은 주자가 홈을 밟는 같은 프레임에(v210)",
+    "lineup_size": "batters-4 (현행 유지, 2026-09-22)",
+    "stepIntoBox_token": "verify_v198~v212 가 소스의 `stepIntoBox();` 토큰을 정적으로 요구한다"
+  },
+  "verification": {
+    "static_contract": "verify/verify_v212.py",
+    "cel_coverage": "verify/cell_coverage.py",
+    "measured_motion": "verify/motion_contract.py",
+    "play_feel": "verify/play_feel.py (F1~F23)",
+    "sprite_registration": "verify/sprite_registration.py (브라우저 불필요)",
+    "forced_scenarios": "verify/scenario_probe.py (실책 3종·악송구·번트)",
+    "catcher_path": "verify/catcher_probe.py (번트 연출을 직접 반복 호출)",
+    "browser": "Python Playwright + 실제 Chrome (CHROME_BIN)",
+    "test_server": "verify/_game_harness.py serve() 는 ThreadingTCPServer 여야 한다",
+    "one_at_a_time": "브라우저 검증기는 한 번에 하나만 — 정리 단계의 taskkill 이 다른 실행의 Chrome 을 죽인다",
+    "physical_device_tested": false,
+    "full_legacy_npm_test_completed": false
+  },
+  "known_asset_gaps": [
+    "포수 달리기 원화가 없다 — 이동 중에도 catcher.anchor 로 그려진다. 이동 **지속시간**을 상한으로 막는다(CATCHER_MAX_MOVE_MS).",
+    "주자 슬라이딩 전용 원화가 없다 — runner_run.02 한 장 + 흙먼지 + 실제 전진으로 읽게 한다. 그래서 **좌표 트윈 없이 포즈만 틀면 안 된다**(v212에서 고친 결함).",
+    "수비 포구 전용 원화가 없다 — catch/field/charge 가 모두 fielder.field.<dir> 로 매핑된다. '언제 트느냐' 가 곧 '무엇으로 읽히느냐' 다.",
+    "타자 걷기 원화가 없다 — 타석 입장은 batter.anchor 정지 자세를 걸음 속도 상한 아래에서만 쓴다.",
+    "타자 대기 전용 원화가 없다 — v212 는 swing_back 00/01 을 파생 클립으로 묶어 아이들링을 만들었다."
+  ],
+  "network_policy": "offline-first; do not download or generate images unless the user explicitly authorizes it"
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "callup9.release/1",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "(이번 회차는 zip 을 만들지 않았다 — 요청 시 release_package.py --zip · maps/ 는 zip 에 넣지 않는다)",
+ "standalone": "callup-nine-merged.html",
+ "version": "v243",
+ "base": "v241",
+ "base_sha256": "83fd845b83ef44f2d30f8e501b390548c14d511c9ab23109b52211f4c6086235",
+ "changes": {
+  "hud": "경기 화면 HUD = 인계 패키지(hud_patch.css 바이트 그대로 + hud_patch.js 보정 F01~F21)",
+  "data": "실제 데이터만 — 엔진 키 · G._pitcherLog/_batterLog · 박스스코어 ab/h · 덱 투수 def/stamina · #commentary",
+  "camera": "짧은 가로 폰 넓은 카메라(wide_camera_patch.js 바이트 그대로 + F20 · F23) · 태블릿/PC 160%(패키지 의도 — d133)",
+  "layout_fixes": "F17 공수 교대 배율 고정(v198) · F18 교체 버튼 · F19 메뉴 줌 측정 · F22 3루 베이스 · F23 1루 베이스 · F24 좁은 폭 부채꼴 · F25 좁은 폭 작전 선택창"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v243.html",
+  "maps": "C:\\CALLUP9\\release\\maps\\1.0.0\\ (같은 폴더에 둔다 — 없으면 문서 안 전체보기)",
+  "ui_code_and_captures": "C:\\CALLUP9\\release\\v243_ui\\ (UI 코드 5개 · 패키지 대비 diff · 실제 캡처 · 안내)",
+  "mobile_artifact": "https://claude.ai/artifact/1RGYRHVzKKqyyroviPt1m5 (v237 그대로 — 12/07 보류 지시)"
+ },
+ "gate": "변경점 관련 검사만(27차) — verify_v243 전체 + 음성 대조 · 관련 기존 검증기. QA_REPORT_v243.",
+ "scope": "사용자 지시(2026-12-10 33차)",
+ "built_with": "작업 트리(v241 + 33차)",
+ "sibling": "v242 = 12/09 AI 시안 3단계 구현(34차) — 같은 v241 바탕의 다른 경기 화면 안. 어느 쪽을 본선으로 이어 갈지는 사용자 결정.",
+ "standalone_bytes": 119269511,
+ "standalone_sha256": "6aac943f0086c92e1d2cb2e95196513f6a5c0a01db9951854cbf63d8d9b16d8e",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

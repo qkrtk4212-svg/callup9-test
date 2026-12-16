@@ -1,0 +1,104 @@
+/* v243 [사용자 지시 33차] 인계 패키지 HUD(50-v243-hud.css · 바이트 그대로) 위에 얹는 보정.
+   실제 브라우저 실측(390×844 · 844×390 · 1280×800)과 독립 감사에서 드러난 겹침·가림·잘림만 고친다.
+   ① 가로 폰 수비: 투구 상자(폭 310)가 홈플레이트·타자·포수를 덮었다(카메라 패치가 홈을 화면 폭 62% 에 둔다).
+      → 가로 투구 상자를 홈 오른쪽에 들어가게 좁힌다. 홈 자리는 19-v243-camera.js 의 fit() 그대로.
+   ② 세로 폰: 대결 선수 상자의 높이(F03 의 성적 줄)와 이력 높이가 바뀌어도 서로 겹치지 않게, 이력 윗변 바로 위에 둔다.
+      (패키지는 이력 칸 수마다 bottom 을 고정값으로 두어, 이력이 비었을 때 '지난 투구 · 누적' 제목을 12px 덮었다.)
+   ③ 세로 폰 수비: 이력 줄이 투구 상자 윗부분과 겹쳤다(투구 상자 높이는 거르기·교체 버튼 유무로 바뀐다).
+      → src/20-v243-hud-fix.js 가 투구 상자 윗변 · 이력 윗변(화면 아래에서 잰 거리)을 변수로 주고 차례로 쌓는다.
+   ④ 이력 제목·빈 안내문이 배경 없이 경기장 위에 떠 읽기 어려웠다 → 대결 선수 상자와 같은 작은 바탕.
+      제목 줄 전체가 아니라 글자 조각(제목 · 개수)에만 깐다 — 세로 수비에서 줄 전체 띠가 포수 발치를 가렸다.
+   ⑤ F03 성적 줄(타순 · 당일 타수·안타 / 방어력 · 체력) 글자.
+   ⑥ F06 펼친 문자중계가 한 줄 말줄임이라 실제 문장 끝이 잘렸고, 원본 중요도 색(득점 · 아웃 · 이닝 · 실책 · 홈런)이 사라졌다.
+      → 펼친 상태에서만 줄바꿈 + 원본 색(02-main.css 259-265). 접힌 두 줄은 패키지 그대로.
+   ⑦ F12 100구가 넘으면 번호(3자리)가 14px 칸을 넘쳤다.
+   ⑧ F16 메뉴 안으로 옮긴 판 번호 배지(누르면 마스터 패널).
+   ⑨ F08 사기 배지(엔진이 화면 위 가운데에 고정)가 좁은 화면에서 새 스코어 HUD 를 덮었다 → HUD 바로 아래로.
+   ⑩ F17 패키지가 투구 선택(수비) 때만 .gctrl 높이를 바꿨다(세로 250 → 324 · 넓은 화면 102 → 90).
+      엔진 syncSize 는 '버퍼 높이 − .gctrl' 을 배율 기준으로 쓰므로 공수가 바뀔 때마다 구장 · 선수 크기가 바뀌었다
+      (390×844 실측: 공격 타자 발 y 483 → 수비 413). v198 에서 사용자가 보고해 고친 '투수 차례가 되면 줌 비율이 바뀐다' 의 재발.
+      → 모드와 무관한 한 값(세로 324 · 넓은 화면 102 = 두 모드 중 큰 쪽 — 투구 상자가 홈을 덮지 않는 쪽)으로 고정한다.
+   ⑪ F18 원본 20-v183.css 의 '#s-game #tactic-panel.docked #tactic-sub-btn{left:12px!important}' 가
+      패키지의 투수 교체 버튼(position:relative · float:right)을 12px 오른쪽으로 밀어 작전창 밖으로 나갔다.
+   ⑫ F22 세로 수비에서 대결 선수 상자가 3루 베이스를 덮었다(아래 ② · ③ 묶음 안).
+   ⑬ F24 폭 390 미만 세로 화면(360×780 실측)의 공격 노림: 부채꼴(오른쪽 12px · 폭 210px)의 '몸쪽' 조각이 이력 칸 오른쪽(코스 글자)을
+      덮었다(패키지는 390 폭에서만 확인). 이력 · 대결 선수 상자 폭을 부채꼴 왼끝 6px 앞까지로 줄인다(390 이상은 패키지 폭 그대로).
+   ⑭ F25 같은 폭에서 공격 작전 선택창(data-c9-mode=tactic)도 이력 칸을 덮었다(360 폭 19px · 375 폭 4px — v185~v196 분류 검토에서 발견).
+      F24 와 같은 폭 규칙을 작전 선택창에도 건다. */
+
+/* ⑩ 카메라 예약 높이 — 모드와 무관한 상수(특이도 1,3,1 — 패키지의 모드별 규칙 1,3,0 보다 높다) */
+html #s-game.c9-ui[class] .gctrl{height:324px!important}
+@media (min-width:700px) and (min-aspect-ratio:6/5){
+ html #s-game.c9-ui[class] .gctrl{height:102px!important}
+}
+/* ⑪ 투수 교체 버튼 — 원본의 left:12px!important 를 되돌린다 */
+html #s-game.c9-ui #tactic-panel.docked #tactic-sub-btn,html #s-game.c9-ui #tactic-panel #tactic-sub-btn{left:auto!important}
+
+/* ① 가로 폰 수비 — 투구 상자를 홈 오른쪽으로 */
+@media (min-width:700px) and (min-aspect-ratio:6/5) and (max-height:540px){
+ #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel{width:258px!important;padding:8px!important}
+ #s-game.c9-ui[data-c9-mode="pitch"] #tactic-btns button{min-height:38px!important;font-size:13px!important}
+ #s-game.c9-ui[data-c9-mode="pitch"] #cw-wrap{right:282px!important}
+}
+
+/* ② · ③ 세로 폰 — 투구 상자(수비) → 이력 → 대결 선수 순서로 아래에서 쌓는다 */
+@media (max-width:699px), (max-aspect-ratio:6/5){
+ #s-game.c9-ui[data-c9-mode="pitch"] #c9-history{bottom:calc(var(--c9-tp-top, 342px) + 8px)!important}
+ /* html 접두 = 패키지의 투구 모드 고정값(#s-game.c9-ui[data-c9-mode="pitch"] #c9-context{bottom:395px!important})보다 한 단계 높은 명시도 */
+ html #s-game.c9-ui[data-c9-mode] #c9-context{bottom:calc(var(--c9-hist-top, 190px) + 6px)!important}
+ /* 성적 줄이 늘린 높이를 줄 간격으로 일부 되찾는다(21px → 18px) — 세로 수비에서 3루수 자리까지 올라가지 않게 */
+ #s-game.c9-ui #c9-matchup .c9-player-row,#s-game.c9-ui #c9-matchup .c9-player-role,#s-game.c9-ui #c9-matchup .c9-player-name{min-height:18px;line-height:18px}
+ #s-game.c9-ui #c9-matchup span.c9-player-stat{line-height:13px;margin-bottom:1px}
+ /* ⑫ F22 세로 수비(투구 선택): 성적 줄로 커진 대결 선수 상자가 이력 위에 쌓이면서 3루 베이스(390×844 실측 112,365)를
+    덮었다(상자 위끝 339) — 명세 7절 '점유된 베이스가 가려지지 않아야'. 이 모드에서만 줄 사이 · 안쪽 여백 · 쌓기 간격을 좁혀
+    상자를 약 36px 내린다(글자 크기는 그대로). */
+ #s-game.c9-ui[data-c9-mode="pitch"] #c9-history{bottom:calc(var(--c9-tp-top, 342px) + 5px)!important}
+ html #s-game.c9-ui[data-c9-mode="pitch"] #c9-context{bottom:calc(var(--c9-hist-top, 190px) + 4px)!important;padding:2px 3px!important}
+ html #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup .c9-player-row{row-gap:0!important}
+ html #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup .c9-player-row,html #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup .c9-player-role,html #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup .c9-player-name{min-height:17px;line-height:17px}
+ html #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup span.c9-player-stat{line-height:12px}
+ html #s-game.c9-ui[data-c9-mode="pitch"] .c9-history-head{margin-bottom:3px}
+ /* F22 짧은 세로 화면: 쌓은 자리가 홈 · 베이스 · 투수 · 포수 · 타자를 덮으면(20-v243-hud-fix.js 가 판단) 메뉴 버튼 아래로 */
+ /* ⑬ F24 좁은 세로 화면 공격 노림 — 이력 · 대결 선수 상자 폭을 부채꼴 왼끝(100vw − 222px) 6px 앞까지 */
+ html #s-game.c9-ui[data-c9-mode="fan"] #c9-history{width:min(145px, calc(100vw - 240px))!important}
+ html #s-game.c9-ui[data-c9-mode="fan"] #c9-context{width:min(150px, calc(100vw - 240px))!important}
+ html #s-game.c9-ui[data-c9-mode="fan"] #c9-matchup{max-width:100%}
+ /* ⑭ F25 같은 좁은 폭의 공격 작전 선택창(강공 · 번트 · 히트앤런 · 도루 — 작전창도 오른쪽 12px · 폭 210px)도 같은 폭으로(360 폭 19px · 375 폭 4px 겹침 — 34차 분류 검토) */
+ html #s-game.c9-ui[data-c9-mode="tactic"] #c9-history{width:min(145px, calc(100vw - 240px))!important}
+ html #s-game.c9-ui[data-c9-mode="tactic"] #c9-context{width:min(150px, calc(100vw - 240px))!important}
+ html #s-game.c9-ui[data-c9-mode="tactic"] #c9-matchup{max-width:100%}
+ html #s-game.c9-ui.c9-ctx-dock[data-c9-mode] #c9-context{top:calc(var(--c9-hud-bottom, 78px) + 6px)!important;bottom:auto!important;left:auto!important;right:12px!important}
+}
+
+/* ④ 이력 제목·빈 안내문 바탕 */
+#s-game.c9-ui #c9-history-title,#s-game.c9-ui #c9-history-count,#s-game.c9-ui .c9-history-empty{background:rgba(15,23,29,.78);border-radius:5px;padding:2px 6px;box-sizing:border-box}
+#s-game.c9-ui .c9-history-empty{padding:6px 6px;width:max-content;max-width:100%}
+#s-game.c9-ui #c9-history-count:empty{display:none}
+
+/* ⑤ 성적 줄 — 좁은 상자(세로 폰)에서는 이름 아래 한 줄, 넓은 화면에서는 이름 옆 */
+#s-game.c9-ui #c9-matchup .c9-player-row{flex-wrap:wrap}
+#s-game.c9-ui #c9-matchup span.c9-player-stat{flex:0 0 100%;margin:0 0 2px;font-size:10.5px;line-height:14px;color:#c4cecb;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:700px) and (min-aspect-ratio:6/5){
+ #s-game.c9-ui #c9-matchup .c9-player-row{flex-wrap:nowrap}
+ #s-game.c9-ui #c9-matchup span.c9-player-stat{flex:0 1 auto;margin:0 0 0 2px;font-size:12px;line-height:21px}
+}
+
+/* ⑥ 펼친 문자중계 — 줄바꿈 · 원본 중요도 색 */
+#s-game.c9-ui.c9-commentary-open #commentary .cl{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important}
+#s-game.c9-ui.c9-commentary-open #commentary .cl.c-sc{color:#22c55e!important;font-weight:700!important}
+#s-game.c9-ui.c9-commentary-open #commentary .cl.c-ou{color:#ef5350!important}
+#s-game.c9-ui.c9-commentary-open #commentary .cl.c-inn{color:#ffd700!important;font-weight:700!important}
+#s-game.c9-ui.c9-commentary-open #commentary .cl.c-err{color:#f97316!important;font-weight:700!important}
+#s-game.c9-ui.c9-commentary-open #commentary .cl.c-hr{color:#ec4899!important;font-weight:900!important}
+
+/* ⑦ 이력 번호 칸 */
+#s-game.c9-ui .c9-history-number{width:auto!important;min-width:14px;font-variant-numeric:tabular-nums}
+
+/* ⑧ 메뉴 안 판 번호 배지 */
+#s-game.c9-ui #c9-tools #build-ver{display:block!important;position:static!important;margin:2px auto 0!important;width:max-content;opacity:.8}
+
+/* ⑨ 사기 배지 — 가운데 배지가 HUD(오른쪽 끝 약 346px)와 겹치는 폭에서만 HUD 아래로 */
+@media (max-width:859px){
+ html:has(#s-game.c9-ui.on) #morale-badge{top:calc(var(--c9-hud-bottom, 78px) + 6px)!important;left:var(--c9-hud-left, 12px)!important;transform:none!important}
+ html:has(#s-game.c9-ui.on) #morale-tip{top:calc(var(--c9-hud-bottom, 78px) + 34px)!important;left:var(--c9-hud-left, 12px)!important;transform:none!important}
+}

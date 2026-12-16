@@ -1,0 +1,26 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v231",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v231.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v230",
+ "measured": {
+  "병합본": "88,401,711 B (v230 88,397,429)",
+  "보이는 몫 · 걸침": "실제 원화 80장의 최악 조합(행렬곱 전수 · 탐욕)으로도 보이는 몫 ≥ 0.705 · 외톨이 없음(최악 접촉 비 ≥ 1.74) — 검출기 덱 6종(최악 덱 포함) 실측 최소: 폰 0.705 · PC 정방 0.756 · PC 와이드 0.768 (기준 0.70) · 가장자리 걸침 최대 22~24%(기준 25%)",
+  "크기(대)": "phone 32 · pcs 27 · pcw 33 (v230 27 · 24 · 29)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v231.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본 — iframe → callup-nine-v231.html)"
+ },
+ "gate": "58개 npm 스크립트 · 파이썬 검증기 55회 호출 · 실패 0 · **GATE_EXIT=0** — v231 2026-10-18 21:06:52 시작 · **55분 5초**. play feel 23 PASS/0 FAIL/3 SKIP · menu_hero 446항목 · gres_cards 198항목 · 로그 scratch gate231.log.",
+ "scope": "사용자 지시(2026-10-18 22차): 대전 준비 포트레이트 크게 — 무리 느낌 · 거리감 유지",
+ "user_instructions_2026_10_18_round22": [
+  "블루팀의 무리같은 느낌과 거리감 좋음.",
+  "전반적으로 포트레이트 크기를 훨씬 키워볼 것"
+ ],
+ "standalone_bytes": 88401711,
+ "standalone_sha256": "b345ff5484b1c4696f59637166014c6960a913c3bdbaeaa774968cf5e8bd575e"
+}

@@ -1,0 +1,9 @@
+{
+  "version": "v250",
+  "base": "v249",
+  "summary": "캐릭터 렌더링 개선 패치 적용(+팀 텍스처 캐시 키) · 검사 최소",
+  "docs": [
+    "CHANGELOG_v250.md",
+    "QA_REPORT_v250.md"
+  ]
+}

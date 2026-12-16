@@ -1,0 +1,89 @@
+{
+  "version": "v217",
+  "frame": {
+    "size": 96,
+    "slice": 24,
+    "center": "transparent"
+  },
+  "background": {
+    "size": [
+      240,
+      336
+    ],
+    "fit": "cover"
+  },
+  "tiers": [
+    {
+      "key": "catchballer",
+      "color": "#e8eef5",
+      "dark": "#69788c",
+      "deep": "#151e2c",
+      "light": "#ffffff",
+      "source": "given"
+    },
+    {
+      "key": "neighborhood",
+      "color": "#3f9bff",
+      "dark": "#14528f",
+      "deep": "#0b1b36",
+      "light": "#b8e2ff",
+      "source": "given"
+    },
+    {
+      "key": "amateur",
+      "color": "#2ec46b",
+      "dark": "#12633d",
+      "deep": "#0a261f",
+      "light": "#b0f5bf",
+      "source": "given"
+    },
+    {
+      "key": "former_pro",
+      "color": "#ffd23c",
+      "dark": "#956021",
+      "deep": "#2b2110",
+      "light": "#fff4bb",
+      "source": "given"
+    },
+    {
+      "key": "trainee",
+      "color": "#c8743c",
+      "dark": "#8c491d",
+      "deep": "#2e1c0f",
+      "light": "#f8d6bf",
+      "source": "generated"
+    },
+    {
+      "key": "futures",
+      "color": "#8b5cf6",
+      "dark": "#3b1e80",
+      "deep": "#160d2b",
+      "light": "#cebafc",
+      "source": "generated"
+    },
+    {
+      "key": "first",
+      "color": "#e23b3b",
+      "dark": "#851919",
+      "deep": "#2a0e0e",
+      "light": "#fdb9b9",
+      "source": "generated"
+    },
+    {
+      "key": "allstar",
+      "color": "#f6f9fc",
+      "dark": "#8196b1",
+      "deep": "#1a2432",
+      "light": "#ffffff",
+      "source": "generated"
+    },
+    {
+      "key": "legend",
+      "color": "#67e8f9",
+      "dark": "#117688",
+      "deep": "#0c2a32",
+      "light": "#bef8fd",
+      "source": "generated"
+    }
+  ]
+}

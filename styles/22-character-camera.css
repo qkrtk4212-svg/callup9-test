@@ -1,0 +1,9 @@
+/* Keep a portrait-shaped playing area on wide displays. The right column is
+   application UI, not fabricated stadium background or letterboxing in-map. */
+#s-game.wide-game.on{flex-direction:row;align-items:stretch;justify-content:center;}
+#s-game.wide-game .field-w{height:100% !important;max-width:60%;}
+#s-game.wide-game #cw-wrap{height:100% !important;max-width:600px;flex:1 1 auto;border-left:1px solid #26324a;}
+#s-game.wide-game .cw-handle{display:none;}
+#s-game.wide-game #field-canvas{height:100% !important;}
+#s-game.wide-game #tactic-panel{width:auto;}
+#s-game.wide-game .gctrl{gap:3px;padding-left:4px;padding-right:4px;}

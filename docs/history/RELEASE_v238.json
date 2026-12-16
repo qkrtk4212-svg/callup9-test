@@ -1,0 +1,45 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v238",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "(이번 회차는 zip 을 만들지 않았다 — 요청 시 release_package.py --zip · maps/ 는 zip 에 넣지 않는다)",
+ "standalone": "callup-nine-merged.html",
+ "base": "v237",
+ "base_sha256": "7561495b674afd3b240e221858dd22aab9f9fcc77904a0b837d50f83b9fbccf4",
+ "asset_pack": {
+  "name": "CALLUP9_Map_AssetPack_v1.0.0",
+  "path": "C:\\CALLUP9_CHARACTER\\deliverables\\CALLUP9_Map_AssetPack_v1.0.0",
+  "source_png": 20,
+  "flags_unchanged": "productionIntegrated=false · exactGeometryCertified=false(에셋팩 쪽 기록 — 건드리지 않았다)"
+ },
+ "measured": {
+  "병합본": "103,824,731 B (v237 107,258,974)",
+  "맵 파생본": "285 파일 · 214.1 MB(원본 PNG 278.1 MB) · 구장당 첫 경기 몫 empty 22.2 · town 11.8 · school 17.8 · pro 17.4 · retro 22.4 · dome 19.4 · paradise 23.6 MB",
+  "첫 경기(폰 390×844@3 · 10 Mbps · 새 캐시 · 학교)": "맵 준비 26897 ms · 경기 화면 25094 ms · 요청 19개 · 17.8 MB · 기본 그림으로 그린 경기 프레임 3",
+  "최대 축소(옛 하한 대비)": "1.43~3.69배 넓게"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v238.html",
+  "maps": "C:\\CALLUP9\\release\\maps\\1.0.0\\ (단독본과 같은 폴더에 둔다 — 없으면 문서 안 기본 그림으로 경기)",
+  "compare": "C:\\CALLUP9\\workspace\\verify\\v238-compare\\index.html (v237 ↔ v238 · FHD/QHD × 5시점 × 7맵 = 70쌍 + 외곽 탐색 · 폰)",
+  "mobile_artifact": "https://claude.ai/artifact/1RGYRHVzKKqyyroviPt1m5 (v237 그대로 — 맵 폴더가 한도를 넘어 이번에는 올리지 않았다 · d113)"
+ },
+ "gate": "27차 지시대로 관련 검사만 — QA_REPORT_v238 표.",
+ "scope": "사용자 지시(2026-12-04 29차): 신규맵 통합(에셋팩 v1.0.0 · v237 기준)",
+ "built_with": "작업 트리 그대로(v237 + 29차)",
+ "user_instructions_2026_12_04_round29": [
+  "콜업나인 신규맵 통합. v237 기준으로 진행하며, START_HERE_AGENT.txt부터 읽고, 상세 통합 지침과 웹 로딩 권장안을 참고하여 현재 최신 게임 버전에 맵을 통합할 것. (에셋팩 CALLUP9_Map_AssetPack_v1.0.0 경로 접근 허용)"
+ ],
+ "standalone_bytes": 103824731,
+ "standalone_sha256": "c1b0c7e7822bf8d746df683b9e968d23b5701a097444e85d736fab76d3c0fba3",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214141592,
+  "manifests": {
+   "1.0.0": "a11bc329a0590e68639d818dbff2ece896ba1d61e5afb0606ca70a1900d1798d"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

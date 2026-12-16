@@ -1,0 +1,167 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v214",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v214.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v213",
+ "scope": "사구에 타격 임팩트를 주고, 장타 대기 시간을 다섯 박자로 채우고, 마무리 송구를 실제 야구 규칙(투수에게)으로 되돌렸다",
+ "user_instructions_2026_09_29": [
+  "사구 시 선수 몸에 맞는 타격 같은 느낌이 있었으면 좋겠음",
+  "아직도 2-3루타 발생 시 공을 들고 가만히 서 있는 모습이 관찰됨. 바운드 볼 캐치 미스, 오버 송구, 잡았다가 놓침 등 여러 상황을 만들고 멀뚱히 서있지 말 것",
+  "주자가 달리는 동안 야수가 공을 줍고 포수에게 송구했다가 포수가 다시 유격수에게 송구해서 2루로 태그하는 바람에 2루타가 되는 모습이 보이는데, 실책이라기엔 너무 말이 안 됨",
+  "공을 주운 뒤 마무리로 포수에게 송구하는 모습이 자주 보이는데, 실제 야구 룰과 플레이를 검토하여 반드시 포수에게 송구해야 할 상황이 아니라면 필요한 인원에게 송구하는 정도에서 마무리 할 것"
+ ],
+ "measured": {
+  "hbp_before": {
+   "what": "일반 사구(벤치클리어링 아님)에는 임팩트가 아예 없었다",
+   "code": "await animatePitchLight(false,false,false,{isBall:true}); floatText('사구')",
+   "picture": "평범한 볼 하나가 포수 미트에 꽂히고 그 위에 글자만 떴다 — 공이 몸을 스치지도 않았다",
+   "why": "슬로모션 연출(animateHBPPitch)은 v63 이후 벤치클리어링에만 걸려 있었다"
+  },
+  "hbp_after": {
+   "layers": [
+    "히트스톱 120 ms",
+    "카메라 펀치 1.14배",
+    "burstSparks 섬광",
+    "전용 합성음 hbp"
+   ],
+   "contact_px": 0.0,
+   "recoil_m": 1.1,
+   "probe": "H1~H6 전부 통과 — 접촉 15/15 · 히트스톱 15/15 · 카메라 15/15 · 회수 15/15",
+   "new_assets": 0
+  },
+  "recoil_unit_trap": {
+   "before_units": 10,
+   "before_m": 2.8,
+   "after_units": 4,
+   "after_m": 1.1,
+   "why": "FIELD_UX 는 3.6 유닛/m 다 — 사람이 사구에 2.8 m 밀려나지 않는다"
+  },
+  "idle_with_ball": {
+   "v213_behaviour": "박자를 한 번만, 60% 확률로",
+   "reproduced": {
+    "ms": 1040,
+    "who": "ss",
+    "play": "3루타"
+   },
+   "v214_beats": 5,
+   "beats": [
+    "fumbleBeat",
+    "shortHopBeat",
+    "overThrowBeat",
+    "juggleBeat",
+    "setFeetBeat(중립)"
+   ],
+   "band": {
+    "detector": "F24",
+    "cap_ms": 900,
+    "measured_max_ms": [
+     213,
+     228,
+     403
+    ]
+   }
+  },
+  "ball_return": {
+   "before": "언제나 포수 — v204 사용자 지시",
+   "after": "투수. 포수는 ⓐ투구 ⓑ홈 승부 ⓒ직접 처리(번트·낫아웃·폭투) 에만 쥔다",
+   "revises": "v204 규칙 (사용자가 2026-09-29 에 개정)",
+   "side_effect": "다음 투구가 마운드에서 시작 — v211 이 막으려던 29.7 m 순간이동의 근원이 사라졌다",
+   "detector": "F13 목적지를 '배터리(투수/포수)' 로 옮겼다"
+  },
+  "v214_regressions_caught": [
+   {
+    "what": "도루 연출이 공을 마운드→홈 순간이동",
+    "m": 16.2,
+    "dt_ms": 18,
+    "screen_mps": 898,
+    "by": "F12",
+    "fix": "placeBallAtPlate() — 보이지 않게 한 뒤 옮긴다"
+   },
+   {
+    "what": "사구로 튄 공이 타자 발치에 남는다",
+    "rate": "12회 중 4회",
+    "by": "hbp_probe H6",
+    "cause": "fetchBallIfLoose 는 3 m 안이면 '그냥 반환' 한다 — 주웠다는 뜻이 아니다"
+   },
+   {
+    "what": "희생번트 아웃 뒤 공이 홈플레이트 앞에 누워 있었다",
+    "at_ms": 3453,
+    "ball_to_catcher_m": 2.7,
+    "by": "F14",
+    "cause": "animateGroundOut 만 귀구를 부르지 않았다 — v210 의 '포수에게 보낼 필요 없음' 을 '아무 데도 보내지 않는다' 로 구현했다",
+    "fix": "startBallHome() — v214 부터 목적지는 투수다"
+   },
+   {
+    "what": "중계 송구에서 컷오프맨이 굳는다",
+    "ms": 1148,
+    "by": "F24",
+    "cause": "playAct(cut,'relay',240) 이 대기보다 짧아 마지막 셀로 굳었다",
+    "fix": "클립 길이를 대기 + 140 ms 로 맞추고, 받는 쪽에도 field 동작을 준다"
+   }
+  ]
+ },
+ "checks": {
+  "verify_v214": "352 / 352",
+  "verify_v213": "332 / 332",
+  "verify_v212": "270 / 270",
+  "verify_v211": "233 / 233",
+  "verify_v210": "178 / 178",
+  "play_feel": "300초 × 3회 0 FAIL — F24 최장 정지 212·230·214 ms / 상한 900",
+  "hbp_probe": "ALL PASS (표본 15)",
+  "motion_contract": "14 PASS / 0 FAIL",
+  "panel_layout": "36 PASS / 0 FAIL",
+  "cell_coverage": "277 / 277",
+  "sprite_registration": "2 PASS / 0 FAIL",
+  "scenario_probe": "PASS",
+  "catcher_probe": "PASS",
+  "verify_layout": "6개 뷰포트 문제 0건",
+  "audio_runtime": "PASS",
+  "verify_wiring": "PASS",
+  "check_js": "14 files OK",
+  "legacy_v167_v196": "29개 중 17 PASS / 12 FAIL — 전부 later 버전이 의도적으로 폐기한 계약이다(v214 무관, 전수 확인). 은퇴 처리는 별도 판"
+ },
+ "new_invariants": {
+  "F24_fielder_idle_with_ball": "주자가 뛰는데 공을 쥔 야수가 이동도 셀 변화도 없이 서 있음 — 상한 900 ms",
+  "hbp_H1": "공이 **그려진 몸**에 닿는다(화면 픽셀로 잰다)",
+  "hbp_H4": "접촉 순간 히트스톱이 있다 — 타격감의 핵심",
+  "ball_ends_with_the_pitcher": "플레이가 끝나면 공은 투수 손에서 끝난다",
+  "recoil_in_metres": "밀리는 폭은 유닛이 아니라 미터로 따진다",
+  "one_predicate_one_place": "재사용 술어는 한 곳에 둔다(is_runner_slot)"
+ },
+ "new_qa_rules": {
+  "rule_11": "새 검출기는 **고치기 전 코드에서 실제로 울리는지** 확인한다. F24 는 v213 코드에 걸어 3루타 1.04초 정지를 재현한 뒤에야 계약이 됐다",
+  "rule_12": "납품 QA 는 **체인 전체**를 돌린다 — 개별 실행만 하면 상속 검증기가 조용히 썩는다(v213 에서 실제로 그랬다)",
+  "rule_13": "같은 계약을 여러 파일이 각자 복사해 두면 반드시 어긋난다"
+ },
+ "detector_defects_found": [
+  "play_feel 이 **우익수(rf)** 를 주자로 세고 있었다 — 11곳. F4 는 주자로 오인했고, F20·F21·F24 는 반대로 '받을 사람' 후보에서 빼고 있었다",
+  "hbp_probe H1 을 논리 유닛으로 재 3.6 m 가 나왔다 — 스프라이트는 앵커 위로 그려지므로 **화면**으로 재야 한다",
+  "hbp_probe H3 을 '창 끝' 으로 재, 사구 뒤 1루로 걸어 나가는 것을 리코일로 셌다",
+  "hbp_probe H5 가 F8 과 계약이 겹쳤다 — 복귀는 F8 이 본다",
+  "hbp_probe H6 의 창이 짧아 슬로모션 회수를 오탐했다",
+  "상속 검증기 v210~v213 이 v213 이후 깨진 채였다 — 체인을 돌리지 않아 놓쳤다",
+  "상속 검증기 v167~v196 이 이 기계에서 **한 번도 돌지 못하고 있었다**(경로 하드코딩·cp949·단일 스레드 서버)"
+ ],
+ "corrections_to_v213": [
+  "v213 의 fillUntilRunners 는 박자를 한 번만, 60% 확률로 넣어 3루타의 대기 시간을 채우지 못했다(사용자 재보고).",
+  "v213 납품 QA 에서 체인 전체를 돌리지 않아 v210~v212 가 깨진 것을 놓쳤다."
+ ],
+ "corrections_to_v204": [
+  "v204 의 '최종적으로 포수에게 송구 후 마무리' 는 사용자 지시였지만 실제 야구와 달랐다. 2026-09-29 지시로 투수에게 돌리도록 개정했다."
+ ],
+ "runtime_textures": 12,
+ "frame_ids": 277,
+ "new_pngs": 0,
+ "new_audio_files": 0,
+ "new_derived_clips": 0,
+ "network_requests_during_qa": 0,
+ "image_generation_requests": 0,
+ "handoff": "CONTINUATION_v214.json",
+ "changelog": "CHANGELOG_v214.md",
+ "qa_report": "QA_REPORT_v214.md",
+ "standalone_bytes": 38732886,
+ "standalone_sha256": "499b4e57c83aa9993cfbb59617ba50ec92ede32e294c2a509d3bc8bdaed9aa1e"
+}

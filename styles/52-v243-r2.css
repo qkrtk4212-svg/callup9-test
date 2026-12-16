@@ -1,0 +1,167 @@
+/* v243 2차 [사용자 지시 35차 · 12/10] — 패키지(50 · 19)와 1차 보정(51 · 18 · 20) 위에 얹는다. 패키지 원본 파일은 그대로 둔다.
+   ① 상단 점수판: 첨부(중계 화면 점수판)처럼 — 팀 색 띠(위 빨강 · 아래 파랑) · 로고(유저 프사 / AI 는 공) · 흰 점수 칸 ·
+      오른쪽 어두운 칸에 '회' 와 'B2 S1 O1'(숫자) · 맨 오른쪽 베이스 마름모. 66px → 52px.
+      B · S · O 숫자는 엔진이 켜는 점(.hud-dot.on)을 21 JS 가 세어 글자로 쓴다(엔진 갱신 함수는 그대로 · 점은 숨김).
+   ② 지난 투구 / 노림 이력: 30px 줄 → v241 의 작은 칩(번호 · 코스 색 · 구종). 접힌 상태는 2줄까지만 보인다.
+   ③ '🎯 노림 (이 투구)' 제목을 없앤다(투구 반원의 '⚾ 투구 선택' 제목도 같이 — 두 반원 모두 제목 없음).
+   ④ 문자중계 제목 줄('• 문자중계 · 전체 보기 ↗')을 없애고, 펼치기는 상자 오른쪽 위 작은 화살표 단추로. 상자 80 → 58px,
+      그만큼 반원 · 이력 · 대결 선수 상자를 아래로 내린다.
+   ⑤ 투수 차례: 화면 폭 전체를 덮던 투구 상자(390×844 에서 366×약 300px) → 타자 부채꼴과 같은 반원(코스 3조각 · 같은 기하)
+      + 위 구종 알약 줄 + 가운데 전력투구 + 아래 두 구석 거르기 · 투수 교체. 왼쪽 이력 · 대결 선수 상자도 타자 차례와 같은 자리.
+   (기본 배율 · PC 카메라 · PC 이름표 · 로고 · 칩 색 · 단추 글자 나누기는 src/21-v243-r2.js)
+   [2차 검토 고침 — 같은 날] 이력 칩 = v241 처럼 한 줄 띠(가로로 밀어 보기 · 넘치면 '전체 이력') · 폭 600 이상 세로(710 · 800)는 이력 · 대결 상자를 넓힘 ·
+   펼친 이력은 패키지 폭(50 CSS) 그대로 · 구종 3개는 글자를 줄이고 4개는 2줄 · 잠긴 동안 교체 단추도 흐리게 · 투수 차례 대결 상자 줄간격 = 타자 차례 ·
+   PC 메뉴 높이 = 점수판(1.12배) · PC 대결 상자 폭 = 이력 칸 · ⓘ 바탕 · 펼치기 화살표 누르는 자리 44px · PC 이름표 층은 아래 어둡게 하는 층 위 */
+
+/* ══ ① 점수판 ══ */
+html #s-game.c9-ui #game-hud,html #s-game.c9-ui #game-hud.on{display:grid!important;grid-template-columns:auto auto auto!important;grid-template-rows:21px 21px!important;row-gap:2px!important;column-gap:0!important;align-items:center!important;width:auto!important;max-width:calc(100% - 80px)!important;height:auto!important;min-height:0!important;max-height:none!important;padding:3px 3px 3px 0!important;box-sizing:border-box!important;border:1px solid rgba(226,233,237,.16)!important;border-radius:7px!important;background:rgba(13,19,29,.95)!important;box-shadow:0 4px 12px #0005!important;overflow:visible!important}
+html #s-game.c9-ui #game-hud .hud-score,html #s-game.c9-ui #game-hud .hud-status{display:contents!important}
+html #s-game.c9-ui #game-hud .hud-row{grid-column:1!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;height:21px!important;min-width:0!important;margin:0 0 0 15px!important;padding:0 0 0 2px!important;gap:0!important;border:0!important;border-radius:3px!important;background:#a8262f!important;overflow:visible!important}
+html #s-game.c9-ui #game-hud .hud-row:first-child{grid-row:1!important}
+html #s-game.c9-ui #game-hud .hud-row:nth-child(2){grid-row:2!important;background:#1d4f9e!important}
+html #s-game.c9-ui #game-hud .hud-row::before{content:'▶'!important;position:absolute!important;left:-12px!important;top:50%!important;transform:translateY(-50%)!important;font:700 9px/1 Arial,sans-serif!important;color:#fff!important;opacity:0}
+html #s-game.c9-ui #game-hud .hud-row.atk::before{opacity:1}
+html #s-game.c9-ui #game-hud .hud-row .hud-tn::before{content:none!important}
+html #s-game.c9-ui #game-hud .c9-av{flex:none;position:relative;width:17px;height:17px;margin:0 5px 0 0;border-radius:3px;overflow:hidden;background:#f4f1ea;display:grid;place-items:center;font:900 8.5px/1 Arial,sans-serif;font-style:normal;color:#1a2230}
+html #s-game.c9-ui #game-hud .c9-av img{width:100%;height:100%;object-fit:cover;display:block}
+html #s-game.c9-ui #game-hud .c9-av.ball{border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+html #s-game.c9-ui #game-hud .c9-av.ball::before,html #s-game.c9-ui #game-hud .c9-av.ball::after{content:'';position:absolute;top:10%;bottom:10%;width:62%;border:1.4px solid #c0392b;border-radius:50%}
+html #s-game.c9-ui #game-hud .c9-av.ball::before{left:-24%;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+html #s-game.c9-ui #game-hud .c9-av.ball::after{right:-24%;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+html #s-game.c9-ui #game-hud .hud-tn{flex:1 1 auto!important;min-width:0!important;max-width:112px!important;padding:0 8px 0 0!important;font:800 13px/21px Arial,'Noto Sans KR',sans-serif!important;color:#fff!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html #s-game.c9-ui #game-hud .hud-rn{flex:none!important;width:24px!important;min-width:24px!important;height:19px!important;margin:0 1px 0 auto!important;padding:0!important;display:grid!important;place-items:center!important;border:0!important;border-radius:2px!important;background:#f3f1ea!important;color:#10151c!important;font:900 14px/1 Arial,sans-serif!important;text-align:center!important}
+html #s-game.c9-ui #game-hud .hud-inn{grid-column:2!important;grid-row:1!important;align-self:stretch!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;margin:0!important;padding:0 8px 0 9px!important;border:0!important;border-radius:0!important;background:none!important;font:800 12px/1 Arial,'Noto Sans KR',sans-serif!important;color:#fff!important;white-space:nowrap!important}
+html #s-game.c9-ui #game-hud .hud-cnt{grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;margin:0!important;padding:0 8px 0 9px!important}
+html #s-game.c9-ui #game-hud .hud-cnt-row{position:relative!important;display:flex!important;align-items:center!important;height:auto!important;gap:0!important}
+html #s-game.c9-ui #game-hud .hud-lbl{width:auto!important;margin:0!important;font:800 11.5px/1 Arial,sans-serif!important;color:#fff!important}
+html #s-game.c9-ui #game-hud .hud-dot{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;font-size:1px!important;pointer-events:none!important}
+html #s-game.c9-ui #game-hud .c9-cnt-n{margin-left:1px;font:800 11.5px/1 Arial,sans-serif;color:#fff}
+html #s-game.c9-ui #game-hud .hud-bases{grid-column:3!important;grid-row:1 / 3!important;align-self:center!important;width:32px!important;height:32px!important;margin:0 3px 0 1px!important;flex:none!important}
+html #s-game.c9-ui #game-hud .hud-bases rect{fill:transparent;stroke:#d9dee3;stroke-width:1.6px}
+html #s-game.c9-ui #game-hud .hud-bases rect[fill="#ffd700"]{fill:#fff;stroke:#fff}
+html #s-game.c9-ui #c9-menu-toggle{height:52px!important;width:44px!important;padding:4px 0!important;gap:2px!important;border-radius:7px!important}
+html #s-game.c9-ui #c9-menu-toggle .c9-menu-speed{font-size:15px!important}
+html #s-game.c9-ui #c9-menu-toggle .c9-menu-mode{font-size:11px!important}
+html #s-game.c9-ui #c9-tools{top:calc(max(12px, env(safe-area-inset-top)) + 58px)!important}
+
+/* ══ ② 이력 칩(v241 .mlog-chip 과 같은 모양 · 코스 색은 02-main.css matchupLogHTML 의 색) ══ */
+html #s-game.c9-ui .c9-history-head{min-height:0!important;margin-bottom:4px!important}
+html #s-game.c9-ui #c9-history-title,html #s-game.c9-ui #c9-history-count{font-size:11px!important;line-height:14px!important}
+html #s-game.c9-ui #c9-history-list{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-content:flex-start!important;gap:3px!important;max-height:20px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;overscroll-behavior-x:contain}
+html #s-game.c9-ui #c9-history-list::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html #s-game.c9-ui #c9-history-list:has(>.c9-history-empty){max-height:none!important;overflow:visible!important}
+html #s-game.c9-ui #c9-history-list.c9-ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+html #s-game.c9-ui .c9-history-item{flex:none!important;width:auto!important;max-width:100%!important;height:20px!important;min-height:20px!important;box-sizing:border-box!important;display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:3px!important;padding:0 6px 0 5px!important;border:1px solid #aebbb323!important;border-radius:4px!important;background:rgba(15,23,29,.84)!important;font-size:11px!important;line-height:18px!important}
+html #s-game.c9-ui .c9-history-item:first-child{border-color:#d5dfd566!important;background:rgba(38,49,54,.94)!important}
+html #s-game.c9-ui .c9-history-number{order:0!important;width:auto!important;min-width:0!important;font:600 9.5px/18px Arial,sans-serif!important;color:#8e9ba0!important}
+html #s-game.c9-ui .c9-history-course{order:1!important;flex:none!important;width:auto!important;padding:0!important;font:800 11px/18px Arial,'Noto Sans KR',sans-serif!important;letter-spacing:-.2px!important;color:#ffe27a!important;white-space:nowrap!important}
+html #s-game.c9-ui .c9-history-item[data-c="몸쪽"] .c9-history-course{color:#ff8a8a!important}
+html #s-game.c9-ui .c9-history-item[data-c="바깥쪽"] .c9-history-course{color:#8ad0ff!important}
+html #s-game.c9-ui .c9-history-type{order:2!important;flex:none!important;min-width:0!important;font:600 10px/18px Arial,'Noto Sans KR',sans-serif!important;color:#cbd5e1!important;opacity:.9;white-space:nowrap!important}
+html #s-game.c9-ui .c9-history-empty{font-size:11px!important;line-height:15px!important;padding:3px 6px!important;word-break:keep-all!important;overflow-wrap:normal!important}
+html #s-game.c9-ui #c9-history-more{font-size:11px!important;line-height:12px!important;margin-top:3px!important}
+html #s-game.c9-ui.c9-history-open #c9-history-list{flex-direction:row!important;flex-wrap:wrap!important;max-height:none!important;overflow:visible!important;gap:4px!important;-webkit-mask-image:none!important;mask-image:none!important}
+html #s-game.c9-ui.c9-history-open .c9-history-item{width:auto!important;min-height:20px!important;flex:none!important}
+
+/* ══ ③ 반원 제목 없음 ══ */
+html #s-game.c9-ui[data-c9-mode="fan"] #tactic-head,html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-head{display:none!important}
+
+/* ══ ④ 문자중계 — 제목 줄 없음 · 펼치기 화살표 ══ */
+html #s-game.c9-ui #cw-wrap{height:58px!important;padding:8px 34px 8px 10px!important}
+html #s-game.c9-ui.c9-commentary-open #cw-wrap{height:218px!important}
+html #s-game.c9-ui #c9-live-label>span{display:none!important}
+html #s-game.c9-ui #c9-live-label{position:absolute!important;top:3px!important;right:3px!important;height:auto!important;margin:0!important;z-index:3}
+html #s-game.c9-ui #c9-live-label button{position:relative!important;display:block!important;width:28px!important;height:26px!important;padding:0!important;border:0!important;border-radius:5px!important;background:none!important;font-size:0!important;color:transparent!important;cursor:pointer}
+html #s-game.c9-ui #c9-live-label button:hover{background:rgba(255,255,255,.07)!important}
+html #s-game.c9-ui #c9-live-label button::after{content:'';position:absolute;inset:-3px -3px -15px -13px}   /* 44 × 44 — #cw-wrap(overflow:hidden) 안쪽 여백 상자 안에 둔다(v244) */
+html #s-game.c9-ui #c9-live-label button::before{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;border:solid #c3ccd0;border-width:2px 2px 0 0;transform:translate(-50%,-22%) rotate(-45deg)}
+html #s-game.c9-ui.c9-commentary-open #c9-live-label button::before{transform:translate(-50%,-78%) rotate(135deg)}
+
+/* ══ 자리 — 세로(기본) ══ */
+html body #s-game.c9-ui[data-c9-mode="fan"] #tactic-panel,html body #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel,html body #s-game.c9-ui[data-c9-mode="tactic"] #tactic-panel{left:auto!important;right:12px!important;top:auto!important;bottom:76px!important;width:210px!important}
+html body #s-game.c9-ui[data-c9-mode] #c9-history{left:12px!important;right:auto!important;bottom:76px!important}
+html body #s-game.c9-ui[data-c9-mode]:not(.c9-ctx-dock) #c9-context{bottom:calc(var(--c9-hist-top, 120px) + 6px)!important}
+html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-context{padding:6px 3px!important}
+@media (min-width:700px){html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-context{padding:6px 9px!important}}   /* 타자 차례(50 CSS min-width:700 의 6px 9px)와 같은 안쪽 여백 */
+html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-history-more{display:block!important}
+html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-history-more[hidden]{display:none!important}
+html body #s-game.c9-ui[data-c9-mode="pitch"] .c9-history-head{margin-bottom:4px!important}
+@media (max-width:699px),(max-aspect-ratio:6/5){
+ /* 접힌 이력 칸 145(v244: 미디어 밖에 두면 :not 한 칸만큼 명시도가 올라 넓은 화면의 350 · 414 를 이겼다 — 가로 폰 · PC 회귀) */
+ html body #s-game.c9-ui[data-c9-mode]:not(.c9-history-open) #c9-history{width:min(145px, calc(100vw - 240px))!important}
+ html body #s-game.c9-ui[data-c9-mode] #c9-context{width:min(150px, calc(100vw - 240px))!important}
+ /* 투수 차례 대결 상자 = 타자 차례(51 ⑫ F22 의 투수 차례 압축은 화면 폭 투구 상자 때문이었다 — 반원이 된 2차에선 풀어 둔다) */
+ html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup .c9-player-row,html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup .c9-player-role,html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup .c9-player-name{min-height:18px;line-height:18px}
+ html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup .c9-player-row{row-gap:5px!important}
+ html body #s-game.c9-ui[data-c9-mode="pitch"] #c9-matchup span.c9-player-stat{line-height:14px}
+ html body #s-game.c9-ui[data-c9-mode] #c9-matchup{max-width:100%!important}
+ /* 펼친 이력 = 패키지 폭(50 CSS 237 — 51 의 좁은 폭 F24 · F25 가 펼친 상태까지 눌렀다) */
+ html body #s-game.c9-ui.c9-history-open[data-c9-mode] #c9-history{width:min(290px, calc(100vw - 24px))!important}
+}
+/* 폭 600 이상 세로(710 · 800 임베드): 반원 왼쪽이 비어 있다 — 이력 · 대결 상자를 넓혀 칩을 한 줄에 더 보인다
+   v244(최종 실행 · 검토 6차): 320 → 342 — 가장 긴 칩(한가운데 + 4글자 구종 = 106px) 3개 + 간격이 324px 라 셋째 칩이 잘렸다.
+   번호는 투수 누적 투구 수라 100구부터 세 자리(칩 111px · 3개 340px) — AI 선발은 6~8회면 넘는다 */
+@media (min-width:600px) and (max-aspect-ratio:6/5){
+ html body #s-game.c9-ui[data-c9-mode]:not(.c9-history-open) #c9-history{width:min(342px, calc(100vw - 250px))!important}
+ html body #s-game.c9-ui[data-c9-mode] #c9-context{width:min(342px, calc(100vw - 250px))!important;max-width:min(342px, calc(100vw - 250px))!important}
+ html body #s-game.c9-ui.c9-history-open[data-c9-mode] #c9-history{width:min(342px, calc(100vw - 24px))!important}
+}
+
+/* ══ ⑤ 투구 반원 — 타자 부채꼴(50 CSS 190~199)과 같은 조각 · 36px 아래 ══ */
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel{padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-box{position:relative!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns>div{position:relative!important;display:block!important;width:210px!important;height:210px!important;margin:0!important;padding:0!important;filter:drop-shadow(0 4px 4px #0007)}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns>div>div{display:contents!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns>div>div:nth-child(1)>span:not(.mlog-info),html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns>div>div:nth-child(3){display:none!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns>div>div:nth-child(2){position:absolute!important;left:0!important;top:0!important;width:184px!important;height:28px!important;display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(max-content,1fr)!important;gap:4px!important;margin:0!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns>div>div:nth-child(2):has(>.ptk:nth-child(3)) .ptk{font-size:11.5px!important;letter-spacing:-.45px!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns>div>div:nth-child(2):has(>.ptk:nth-child(4)){top:-32px!important;height:60px!important;grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:28px!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns>div>div:nth-child(2):has(>.ptk:nth-child(4)) .ptk{font-size:12.5px!important;letter-spacing:-.3px!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk{flex:1 1 0!important;min-width:0!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0 3px!important;border-radius:14px!important;font:800 12.5px/26px Arial,'Noto Sans KR',sans-serif!important;letter-spacing:-.3px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .btn-sub{display:none!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .mlog-info{position:absolute!important;right:0!important;top:3px!important;width:22px!important;height:22px!important;margin:0!important;display:grid!important;place-items:center!important;font-size:15px!important;line-height:1!important;border-radius:50%!important;background:rgba(13,19,29,.85)!important;box-shadow:0 1px 3px #0008}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc{position:absolute!important;left:0!important;top:36px!important;right:auto!important;bottom:auto!important;width:210px!important;height:132px!important;min-height:0!important;margin:0!important;padding:0!important;flex:none!important;display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(180deg,#3b4b55,#25343e)!important;font:800 14px/1 Arial,'Noto Sans KR',sans-serif!important;white-space:nowrap!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc[data-c="몸쪽"]{clip-path:path('M 0 128 A 105 105 0 0 1 51 37 L 79.5 87.5 A 47 47 0 0 0 58 128 Z')!important;padding:94px 0 0 13px!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc[data-c="한가운데"]{clip-path:path('M 54 35.5 A 105 105 0 0 1 156 35.5 L 127.9 87 A 47 47 0 0 0 82.1 87 Z')!important;justify-content:center!important;padding:56px 0 0 0!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc[data-c="바깥쪽"]{clip-path:path('M 159 37 A 105 105 0 0 1 210 128 L 152 128 A 47 47 0 0 0 130.5 87.5 Z')!important;padding:94px 0 0 153px!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptc:active{background:#617369!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptpow{position:absolute!important;left:63px!important;top:122px!important;width:84px!important;height:84px!important;min-height:0!important;margin:0!important;padding:0 4px!important;flex:none!important;z-index:3;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;border-radius:50%!important;border:1px solid #b5bfb582!important;background:linear-gradient(145deg,#4b5b60,#2b3a43)!important;font:800 12.5px/1.15 Arial,'Noto Sans KR',sans-serif!important;white-space:normal!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptpow[style*="2px solid"]{background:linear-gradient(145deg,#7a4a22,#4a2c16)!important;border-color:#ffb066!important;box-shadow:inset 0 0 0 1px #ffb06680!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptpow .c9-ic{display:block;font-size:16px;line-height:1}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptpow .c9-t{display:block}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptpow .c9-s{display:block;font-size:10.5px;font-weight:700;color:#d6dedb}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptibb,html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-sub-btn{position:absolute!important;top:auto!important;bottom:2px!important;width:58px!important;height:38px!important;min-height:0!important;margin:0!important;padding:0!important;float:none!important;flex:none!important;z-index:4;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;border-radius:10px!important;border:1px solid #7b8b934f!important;background:linear-gradient(145deg,#34444f,#1c2933)!important;color:#e9e9df!important;font:800 11.5px/1.1 Arial,'Noto Sans KR',sans-serif!important;box-shadow:0 4px 8px #0003!important;white-space:nowrap!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptibb{left:0!important;right:auto!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-sub-btn{right:0!important;left:auto!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-sub-btn[style*="none"]{display:none!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel.locked #tactic-sub-btn{opacity:.48!important}
+html #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel .c9-ic{display:block;font-size:13px;line-height:1}
+
+/* ══ 자리 — 넓은 화면(가로 폰 · PC) ══ */
+@media (min-width:700px) and (min-aspect-ratio:6/5){
+ html body #s-game.c9-ui[data-c9-mode="fan"] #tactic-panel,html body #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel,html body #s-game.c9-ui[data-c9-mode="tactic"] #tactic-panel{right:18px!important;bottom:14px!important}
+ html body #s-game.c9-ui[data-c9-mode] #cw-wrap{right:254px!important}
+ html body #s-game.c9-ui[data-c9-mode] #c9-history{left:14px!important;bottom:76px!important;width:350px!important}
+ html body #s-game.c9-ui[data-c9-mode] #c9-context{max-width:350px!important;width:auto!important}
+}
+@media (min-width:1100px) and (min-height:650px){
+ html #s-game.c9-ui #cw-wrap{height:56px!important;padding:9px 36px 9px 12px!important}
+ html #s-game.c9-ui.c9-commentary-open #cw-wrap{height:218px!important}
+ html body #s-game.c9-ui[data-c9-mode="fan"] #tactic-panel,html body #s-game.c9-ui[data-c9-mode="pitch"] #tactic-panel,html body #s-game.c9-ui[data-c9-mode="tactic"] #tactic-panel{right:36px!important;bottom:32px!important;transform:scale(1.24)!important;transform-origin:bottom right!important}
+ html body #s-game.c9-ui[data-c9-mode] #cw-wrap{right:340px!important}
+ html body #s-game.c9-ui[data-c9-mode] #c9-history{left:26px!important;bottom:88px!important;width:414px!important}
+ html body #s-game.c9-ui[data-c9-mode] #c9-context{left:28px!important;max-width:420px!important;width:414px!important}
+ html #s-game.c9-ui #c9-menu-toggle{height:58px!important}
+ html #s-game.c9-ui .c9-history-item{height:22px!important;min-height:22px!important;font-size:12px!important}
+ html #s-game.c9-ui .c9-history-course{font-size:12px!important;line-height:20px!important}
+ html #s-game.c9-ui .c9-history-type{font-size:11px!important;line-height:20px!important}
+ html #s-game.c9-ui .c9-history-number{font-size:10px!important;line-height:20px!important}
+ html #s-game.c9-ui #c9-history-list{max-height:22px!important}
+ html #s-game.c9-ui #c9-history-title,html #s-game.c9-ui #c9-history-count{font-size:12px!important}
+ /* 정사각 PC(비율 ≤ 6:5 · 600↑ 세로 규칙과 함께 걸림)에서도 이력 칸 = 대결 상자 414 */
+ html body #s-game.c9-ui[data-c9-mode]:not(.c9-history-open) #c9-history,html body #s-game.c9-ui.c9-history-open[data-c9-mode] #c9-history{width:414px!important}
+ html #s-game.c9-ui #c9-tools{top:86px!important}
+}
+
+/* PC 이름표 겹 캔버스(src/21-v243-r2.js) — 구장 캔버스 바로 위 · 조작은 통과 */
+#s-game #c9-lbl-canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:16;image-rendering:auto}

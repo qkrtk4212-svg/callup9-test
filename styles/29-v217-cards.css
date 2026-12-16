@@ -1,0 +1,113 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   29-v217-cards.css — 선수 카드 스킨(첨부 에셋 프레임·배경) · 도감 3열 · 엠블럼 확대 (v217)
+
+   [사용자 지시]
+     · "도감/덱구성에서 선수 카드를 첨부한 에셋으로 변경. 다만 지금 육성선수가 없는데 그건 svg 태그
+        기반으로 컬러코드에 맞게 고쳐서 알아서 쓸 것. 필요하면 그 상태로 png 이미지화해서 자체 에셋 생성."
+     · "도감에서 선수카드가 가급적 3열로 나오도록 조치. 화면 크기 상 2열로 나오게 될 경우, 가운데 정렬할것.
+        덱구성에서처럼 선수카드가 화면 크기에 따라 가변되게 할 것."
+     · "도감에서 구단의 엠블럼 이미지 크기 30% 증대" (→ 10-v102-final.css 의 .tcard-em/.ti-crest 값 자체를 올렸다)
+
+   [에셋] 에셋 폴더 cards/<key>_frame.svg(96×96, 9분할 24, 가운데 투명) · <key>_bg.svg(240×336, cover)
+     key = TIER_ASSET(01-data.js): catchballer 캐치볼러 · neighborhood 동네야구 · amateur 사회인리거 · former_pro 선출(첨부 원본 4종)
+           trainee 육성선수 · futures 퓨처스 · first 1군 · allstar 올스타 · legend 레전드(같은 SVG 구조 + 팔레트 치환 생성)
+     팔레트·출처는 docs/CARD_ASSETS.md.
+
+   [구조] cardHTML(03-ui.js) 이 만드는 DOM:
+       .card[data-cskin=key] > i.cd-bg(배경 z0) · .em/.nm/.pos/.stats(내용 z2) · .cd-club/.tier-b/.cd-count(배지 z7) · i.cd-frame(프레임 z5)
+     패키지 CSS 는 ::before(배경)/::after(프레임)를 쓰지만 .card 는 이미 의사요소를 다른 상태에 쓴다
+     (.dim::after '사용중', #s-gres .gv-hi::before/::after 광선) → **실제 자식 레이어**로 올렸다.
+     등급색 인라인(background/border-color)은 cardBodyStyle 이 더 이상 내지 않는다(커스텀 속성 --tier-bg/--tier-bd 만) —
+     에셋이 못 뜨는 경우의 폴백 그라데이션으로만 쓴다.
+
+   [프레임 산수] 원본 96×96, 9분할 24. border-image-width(--cd-fw) 가 24→18px 이면 1원본px = .75px.
+     불투명 링 = 원본 0~12 → 0~9px, 구멍 가장자리 2px 선 → 8.25~9.75px. 그래서
+       · 내용 패딩(--cd-pad) = 링 + 3px(카드 자체 테두리 3px 을 빼면 9px) → 내용은 바깥에서 12px 안쪽부터
+       · 배지 오프셋(--cd-in) = 패딩 박스 기준 8px → 바깥에서 11px(선 바깥쪽 9.75 를 넘긴다)
+       · 배경 inset = --cd-fw/3 (패키지 24px:8px 비율) — 모서리 노치 안쪽까지 링이 덮어 배경이 새지 않는다.
+     카드 폭별: ≤399px 뷰포트(카드 104~120) 16px · 기본(130) 18px · 820↑ 도감/결과(196~205)·단일 결과(.large) 24px.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 카드 본체 ─────────────────────────────────────────────────────────────── */
+.card[data-cskin]{
+  position:relative; overflow:visible;
+  background:transparent; border-color:transparent;   /* .card.b/.card.p(02-main) 의 단색도 끈다 */
+  --cd-fw:18px; --cd-pad:7px; --cd-in:6px;   /* v217b: slice 43 으로 링이 얇아져 안쪽 여백도 줄인다 */
+  padding:var(--cd-pad);
+  /* v218 [사용자 지시] "덱구성에서 카드 바깥쪽에 영역처리로 그림자가 있다. 제거." — 02-main .card 의 3px 3px 0 단색 오프셋 그림자가
+     프레임 링 바깥(투명 테두리 3px 너머)에 사각 '영역'으로 보였다(실측: 링 끝 +3px 뒤 ink 색 3px). 프레임 에셋이 자체 베벨을 가지므로 끈다. */
+  box-shadow:none;
+}
+/* 등급 → 배경 폴백(9종). 프레임(--cd-frame)은 v222 부터 34-v222-kitmap.css 의 키트 PNG — 옛 SVG 프레임 선언은 지웠다(병합본의 죽은 바이트). */
+.card[data-cskin="catchballer"]{ --cd-bg:url("../assets/cards/catchballer_bg.svg"); }
+.card[data-cskin="neighborhood"]{ --cd-bg:url("../assets/cards/neighborhood_bg.svg"); }
+.card[data-cskin="amateur"]{ --cd-bg:url("../assets/cards/amateur_bg.svg"); }
+.card[data-cskin="former_pro"]{ --cd-bg:url("../assets/cards/former_pro_bg.svg"); }
+.card[data-cskin="trainee"]{ --cd-bg:url("../assets/cards/trainee_bg.svg"); }
+.card[data-cskin="futures"]{ --cd-bg:url("../assets/cards/futures_bg.svg"); }
+.card[data-cskin="first"]{ --cd-bg:url("../assets/cards/first_bg.svg"); }
+.card[data-cskin="allstar"]{ --cd-bg:url("../assets/cards/allstar_bg.svg"); }
+.card[data-cskin="legend"]{ --cd-bg:url("../assets/cards/legend_bg.svg"); }
+
+/* ── ② 레이어 ──────────────────────────────────────────────────────────────── */
+.card[data-cskin]>.cd-bg{
+  position:absolute; inset:calc(var(--cd-fw) * .2); z-index:0; pointer-events:none;   /* v217b: 얇은 링(≈.28fw) 안쪽부터 */
+  border-radius:calc(var(--cd-fw) / 3);
+  /* 에셋 배경 위주, 그 아래 등급 그라데이션(폴백) */
+  background:var(--cd-bg) center / cover no-repeat, var(--tier-bg, linear-gradient(157deg,#28303d,#141a24));
+}
+.card[data-cskin]>.cd-frame{
+  position:absolute; inset:0; z-index:5; pointer-events:none; box-sizing:border-box;
+  border:var(--cd-fw) solid transparent;
+  border-image-source:var(--cd-frame);
+  border-image-slice:43;   /* v217b [사용자 지시] "카드 테두리가 너무 굵음. border-image-slice를 42-44 정도로" — 링 12→≈5px(18px 폭 기준) */
+  border-image-width:var(--cd-fw);
+  border-image-repeat:stretch;
+}
+/* 내용은 배경 위·프레임 아래 */
+.card[data-cskin]>:is(.em,.nm,.pos,.stats){ position:relative; z-index:2; }
+/* 초상(도트 스프라이트 128×128)은 카드 폭에 따라 — 130px 카드에서 지금과 같은 54px, 와이드에선 .large 수준 74px.
+   .dslot .cspr(덱 슬롯 38px)는 .card 밖이라 건드리지 않는다. */
+.card[data-cskin]>.em{ align-self:stretch; display:flex; justify-content:center; align-items:center; }
+/* (v222) .card[data-cskin] .cspr 크기 규칙은 33-v222-cards.css ② 로 — 포트레이트 상자 좌 5%·하 9%·90%×84% */
+/* 배지는 링 안쪽, 프레임 위 */
+.card[data-cskin]>.cd-club{ top:var(--cd-in); left:var(--cd-in); z-index:7; }
+/* 결과창 신규 'n' 배지(10-v102 .new-badge, 패딩 박스 5px·16px 원, z20)가 같은 좌상단에 있다 — 겹치면 구단 캡슐 첫 글자가 가린다.
+   그 카드에서만 캡슐을 배지 아래로 내린다(5+16 = 21 → --cd-in+16 이면 배지 밑 2px 이상 뜬다). 오른쪽으로 밀면 104px 카드에서
+   긴 등급 배지(사회인리거)와 부딪히므로 아래로. */
+.card[data-cskin].is-new>.cd-club{ top:calc(var(--cd-in) + 16px); }
+.card[data-cskin]>.tier-b{ top:var(--cd-in); right:var(--cd-in); z-index:7; }
+.card[data-cskin]>.cd-count{
+  position:absolute; bottom:var(--cd-in); left:var(--cd-in); z-index:7;
+  background:rgba(0,0,0,.8); padding:1px 6px; border-radius:8px;
+  font-size:.65em; color:#ffd700; font-weight:700; line-height:1.4;
+}
+/* 선택 강조 — border-color 는 프레임에 가려지므로 바깥 링(box-shadow)으로. '사용중' 라벨은 프레임보다 위. */
+.card[data-cskin].sel{ box-shadow:0 0 0 3px var(--gold); }   /* v218: 오프셋 그림자 없이 금색 링만 */
+.card[data-cskin].dim::after{ z-index:8; }
+
+/* ── ③ 카드 폭별 프레임 두께 ─────────────────────────────────────────────────── */
+@media (max-width:399px){
+  .card[data-cskin]{ --cd-fw:16px; --cd-pad:6px; --cd-in:5px; }
+}
+:where([data-bp~="820"]) :is(#s-col .col-grid, #s-gres .gres-grid) > .card[data-cskin],
+.card[data-cskin].large{ --cd-fw:24px; --cd-pad:10px; --cd-in:8px; }
+
+/* ── ④ 도감·결과창 그리드 (820 미만) ────────────────────────────────────────────
+   [전] .col-grid 는 minmax(130px,1fr)(680↑ 150px) — 360 에서 2열 165px 칸에 130px 카드가 왼쪽으로 붙어
+        오른쪽에 35px 씩 비었다("정렬이 너무 이상함"). 결과창은 130 고정 칸 가운데 정렬.
+   [후] 칸 폭 = clamp(104px, (그리드 폭 − 간격 2개) / 3, 130px) 를 auto-fill + 가운데 정렬.
+        · 3열이 104px 이상으로 들어가면 언제나 3열(360: 106.67 · 430: 130 · 710: 130 ×5열)
+        · 못 들어가면(320: 93 → 104) 2열이 되고 justify-content:center 로 가운데
+        카드는 칸을 100% 채운다(덱 풀과 같은 유동 폭). 도감·결과창이 같은 규칙을 보므로 폭이 같다(G1).
+   820↑ 는 24-v215-wide.css 의 규칙(196px minmax 유동)을 그대로 둔다 — 호스트에 data-bp 820 토큰이 없을 때만 적용.
+   02-main.css:364 의 뷰포트 미디어 규칙(680↑ minmax 150px)은 특이도(0,1,0)로 여기(1,1,0)에 밀린다. */
+:where(:not([data-bp~="820"])) > #s-col .col-grid,
+:where(:not([data-bp~="820"])) > #s-gres .gres-grid{
+  --card-w: clamp(104px, calc((100% - 2 * var(--card-gap)) / 3), 130px);
+  grid-template-columns:repeat(auto-fill, var(--card-w));
+  justify-content:center;
+  gap:var(--card-gap);
+}
+:where(:not([data-bp~="820"])) > #s-col .col-grid > .card,
+:where(:not([data-bp~="820"])) > #s-gres .gres-grid > .card{ width:100%; min-width:0; max-width:none; }

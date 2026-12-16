@@ -1,0 +1,84 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   17-v177.css — 덱 효과 패널 (v178 확정: 수치줄 + 칩줄)
+   ★ 캐스케이드 마지막(16-v176.css 다음)
+   A/B/C 비교 끝에 **B+C 합본**으로 확정. 평가용 스위치와 미채택 모드는 제거했다.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ════════════ 1줄 — 적용 중인 수치 (팀별로 끊어 표기) ════════════
+   ★ 세트 보정은 **그 구단 카드에만** 붙는다(v178 실측: 왕조 +2 / 타팀 +0).
+     여러 팀 보정을 하나로 합치면 덱 전체에 걸린 것처럼 읽히므로,
+     반드시 [팀 n장] 접두를 달고 팀 단위로 끊는다. 구장만 '전체' 로 표기. */
+#s-deck .fx-strip{
+  display:flex; align-items:center; gap:9px;
+  padding:8px 11px; border-radius:10px;
+  background:rgba(255,255,255,.04); border:1px solid #1c3a63;
+  font-size:10.5px; color:#cfe3ff;
+  overflow-x:auto; white-space:nowrap; scrollbar-width:none;
+}
+#s-deck .fx-strip::-webkit-scrollbar{ display:none; }
+#s-deck .fx-strip > *{ flex:0 0 auto; }
+#s-deck .fx-strip-t{ font-weight:900; color:#8fa6c8; }
+#s-deck .fx-strip .none{ color:#8fa6c8; }
+#s-deck .fx-g{ display:inline-flex; align-items:center; gap:5px; }
+#s-deck .fx-g + .fx-g{ margin-left:2px; padding-left:9px; border-left:1px solid #24406b; }
+/* 팀 접두 — 이 뒤의 수치가 '이 팀 카드에만' 걸린다는 표시 */
+#s-deck .fx-gt{
+  font-style:normal; flex:0 0 auto;
+  padding:2px 7px; border-radius:999px;
+  background:color-mix(in srgb, var(--tc,#2b4670) 26%, transparent);
+  border:1px solid color-mix(in srgb, var(--tc,#2b4670) 58%, transparent);
+  color:#fff; font-size:9.5px; font-weight:900;
+}
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+  #s-deck .fx-gt{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.28); }
+}
+#s-deck .fx-gt.park{ background:rgba(123,224,255,.14); border-color:rgba(123,224,255,.5); color:#7be0ff; }
+#s-deck .fx-strip b{ color:#2fe07a; font-weight:900; font-variant-numeric:tabular-nums; }
+#s-deck .fx-strip em{ font-style:normal; color:#9fc0ea; }
+
+/* ════════════ 2줄 — 칩 + 전체 펼치기 ════════════ */
+/* v179: margin-top 은 .fx-line 이 담당한다. 여기 남기면 0fr 로 접어도 6px 이 남는다(실측) */
+#s-deck .fx-chips{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+#s-deck .fx-chip{
+  display:inline-flex; align-items:center; gap:5px;
+  padding:7px 11px; border-radius:999px; cursor:pointer;
+  background:#0a1526; border:1px solid #1c3a63; color:#8fa6c8;
+  font-size:10.5px; font-weight:800; white-space:nowrap;
+  transition:border-color .16s, color .16s, background .16s;
+}
+#s-deck .fx-chip small{ font-size:9px; opacity:.85; font-weight:900; }
+#s-deck .fx-chip.on{ border-color:var(--tc,#22c55e); color:#fff; background:rgba(255,255,255,.06); }
+#s-deck .fx-chip.park.on{ border-color:rgba(123,224,255,.55); color:#7be0ff; }
+#s-deck .fx-chip.ad.on{ border-color:rgba(255,159,26,.55); color:#ffb861; }
+#s-deck .fx-chip.sel{ box-shadow:0 0 0 2px rgba(255,215,0,.35); color:#fff; }
+#s-deck .fx-chip:active{ transform:translateY(1px); }
+/* 전체 펼치기 — 오른쪽 끝 */
+#s-deck .fx-all{
+  margin-left:auto; display:inline-flex; align-items:center; gap:3px;
+  padding:7px 11px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  background:rgba(255,215,0,.10); border:1px solid rgba(255,215,0,.4); color:#ffd700;
+  font-size:10.5px; font-weight:900;
+}
+#s-deck .fx-all i{ font-style:normal; font-size:11px; transition:transform .22s; }
+#s-deck .fx-all.on{ background:#ffd700; border-color:#ffd700; color:#20160a; }
+#s-deck .fx-all.on i{ transform:rotate(180deg); }
+#s-deck .fx-all:active{ transform:translateY(1px); }
+
+/* ════════════ 펼침 래퍼 ════════════ */
+#s-deck .fx-wrap{
+  display:grid; grid-template-rows:0fr; opacity:0; margin-top:0;
+  transition:grid-template-rows .26s cubic-bezier(.22,.9,.3,1), opacity .18s, margin-top .26s;
+}
+#s-deck .fx-wrap.open{ grid-template-rows:1fr; opacity:1; margin-top:8px; }
+#s-deck .fx-in{ min-height:0; overflow:hidden; }
+
+/* 펼침 내용의 범위 안내 — '어디에 걸리는가' 를 한 줄로 못 박는다 */
+#s-deck .tset-scope{
+  margin-top:5px; padding-top:5px; border-top:1px dashed #24406b;
+  font-size:9.5px; color:#8fa6c8; line-height:1.5;
+}
+#s-deck .tset-scope b{ color:#cfe3ff; }
+
+@media (prefers-reduced-motion: reduce){
+  #s-deck .fx-wrap, #s-deck .fx-all i, #s-deck .fx-chip{ transition:none !important; }
+}

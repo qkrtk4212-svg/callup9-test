@@ -1,0 +1,543 @@
+{
+ "seed": 42,
+ "geo": {
+  "PLATE": {
+   "x": 274,
+   "y": 332
+  },
+  "MOUND": {
+   "x": 274,
+   "y": 294
+  },
+  "B": {
+   "1": {
+    "x": 322,
+    "y": 288
+   },
+   "2": {
+    "x": 274,
+    "y": 249
+   },
+   "3": {
+    "x": 226,
+    "y": 288
+   },
+   "home": {
+    "x": 274,
+    "y": 332
+   }
+  },
+  "FENCE_RC": 189.74,
+  "SHIFT": 0
+ },
+ "targeted": [
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     {
+      "name": "돈방망이"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false
+   },
+   "dur": 1600,
+   "errs": [],
+   "case": "안타_1루",
+   "appliedBases": [
+    "돈방망이",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "advances": [
+     {
+      "name": "리어카 4번타자",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "규격 외 인간",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false
+   },
+   "dur": 2809,
+   "errs": [
+    {
+     "type": "teleport",
+     "who": "temp0",
+     "t": 1587,
+     "from": [
+      274,
+      249
+     ],
+     "to": [
+      321.9,
+      287.9
+     ],
+     "d": 61.7
+    }
+   ],
+   "case": "땅볼_1루_0아웃",
+   "appliedBases": [
+    "리어카 4번타자",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "도면대로"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": true,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "doublePlay",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": true,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false
+   },
+   "dur": 3558,
+   "errs": [],
+   "case": "병살_1루_0아웃",
+   "appliedBases": [
+    "도면대로",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  }
+ ],
+ "passive_flagged": [
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "삼진",
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "가을의 사나이",
+    "finalB": 0,
+    "finalS": 2,
+    "iw": false,
+    "bench": false
+   },
+   "dur": 1666,
+   "errs": [
+    {
+     "type": "fx_missing",
+     "fx": "out sfx"
+    }
+   ]
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "삼진",
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false
+   },
+   "dur": 1723,
+   "errs": [
+    {
+     "type": "fx_missing",
+     "fx": "out sfx"
+    }
+   ]
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "out",
+    "outType": "삼진",
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "돈방망이"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "은행나무 원수",
+    "finalB": 1,
+    "finalS": 0,
+    "iw": false,
+    "bench": false
+   },
+   "dur": 1646,
+   "errs": [
+    {
+     "type": "endpoint_missing",
+     "bases": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "fx_missing",
+     "fx": "out sfx"
+    }
+   ]
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "삼진",
+    "bases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "도면대로",
+    "finalB": 3,
+    "finalS": 2,
+    "iw": false,
+    "bench": false
+   },
+   "dur": 1671,
+   "errs": [
+    {
+     "type": "fx_missing",
+     "fx": "out sfx"
+    },
+    {
+     "type": "fx_missing",
+     "fx": "fullcount"
+    }
+   ]
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "out",
+    "outType": "삼진",
+    "bases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "oneTwoThree",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "왕년 타격왕",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false
+   },
+   "dur": 1688,
+   "errs": [
+    {
+     "type": "endpoint_missing",
+     "bases": [
+      2
+     ]
+    },
+    {
+     "type": "fx_missing",
+     "fx": "out sfx"
+    }
+   ]
+  }
+ ],
+ "passive_total": 5,
+ "unreached": [],
+ "pageErrors": [],
+ "elapsed": 31.0
+}

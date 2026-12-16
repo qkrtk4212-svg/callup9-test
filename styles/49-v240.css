@@ -1,0 +1,22 @@
+/* ═══ v240 [사용자 지시 31차] 구장 썸네일 · 우편함 배지 ═══════════════════════════════════════════════════════════════════
+   검출기 verify/verify_v240.py(T · B). */
+
+/* ① 상점 · 도감의 구장 썸네일 — "썸네일이 너무 우글거린다 · 이미지가 깨지지 않는 구장용 썸네일을 따로"
+   예전에는 구장 기본 그림(1000~2508 px)을 84×64 상자의 배경으로 넣어 브라우저가 12~30배 줄였다(도트가 섞여 우글거린다).
+   이제 전용 썸네일(자산 폴더의 stadium-thumb-<구장>-{1,2,3}x.webp — tools/build_maps.py 가 LANCZOS 로 한 번에 줄인 84×64 의 1 · 2 · 3배)을
+   화면 밀도에 맞춰 고른다(03-ui.js stadThumbSrc). 상자 전체(테두리 포함 84×64)에 1:1 로 놓아 브라우저가 다시 줄이지 않게 한다. */
+.shop-thumb.stad-thumb{ background-origin:border-box; background-size:100% 100%; background-position:0 0; image-rendering:auto; }
+
+/* ② 로비 우편함의 새 메시지 숫자 — "숫자와 동그라미 정렬이 맞지 않음"
+   배지가 <i> 라 숫자가 기울어진 글꼴(합성 이탤릭)로 그려져 오른쪽으로 쏠렸고, 줄 높이(18px)로만 세로를 맞춰 글꼴의 위아래 여백 차이만큼
+   아래로 처졌다(실측: 오른쪽 0.5~2.5px · 아래 0.25~1px). 글꼴을 바로 세우고 상자 한가운데에 놓는다.
+   숫자 크기 11 → 12px: 줄 상자는 CSS 픽셀 정수 자리에만 놓인다 — 18px 상자에 11px 줄은 3.5px 가 남아 늘 0.5px 위나 아래로 쏠렸다
+   (안쪽 여백으로 옮겨 봐도 +0.5 ↔ −0.5 를 오갈 뿐). 12px 줄은 3px 씩 남는다(실측: 밀도 2 · 3 에서 가로 · 세로 0.33px 이내 ·
+   밀도 1 에서는 숫자 높이 9px 가 홀수라 0.5px = 물리 픽셀 한계). 숫자 크기를 바꾸면 '상자 − 줄' 이 짝수인지 다시 본다. */
+#s-lobby .lb-qk .lb-qk-dot{
+  box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+  font-style:normal; font-variant-numeric:tabular-nums lining-nums; font-feature-settings:"tnum" 1, "lnum" 1;
+  line-height:1; letter-spacing:0; text-indent:0; white-space:nowrap;
+  padding:0 5px; font-size:12px;
+}
+#s-lobby .lb-qk .lb-qk-dot[hidden]{ display:none; }

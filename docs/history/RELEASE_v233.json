@@ -1,0 +1,28 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v233",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v233.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v232",
+ "measured": {
+  "병합본": "92,190,887 B (v232 92,187,091)",
+  "옮긴 거리 합(틀 단위)": "phone 블루 27.9 · phone 레드 52.6 · pcp 블루 6.0 · pcp 레드 31.9 · pcw 블루 4.5 · pcw 레드 32.1",
+  "보이는 몫(검출기 실측 최소)": "phone 0.482 · pcp 0.396 · pcw 0.553 (하한 0.46 · 0.37 · 0.53)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v233.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본 — iframe → callup-nine-v233.html)",
+  "layout_editor": "https://claude.ai/artifact/MmtoKAaCRHM2ipm5cNYmfq"
+ },
+ "gate": "58개 npm 스크립트 · 파이썬 검증기 55회 호출 · 실패 0 · **GATE_EXIT=0** — v233 2026-10-21 10:49:59 시작 · **58분 53초**. play feel 24 PASS/0 FAIL/2 SKIP · menu_hero 446항목 · gres_cards 198항목 · 로그 scratch gate233.log.",
+ "scope": "사용자 지시(2026-10-20 24차): 편집기로 보낸 배치 적용 · 같은 모드에서 화면이 넓어지면 블루 무리는 왼끝 · 레드 무리는 오른끝에 붙은 채로 커진다",
+ "user_instructions_2026_10_20_round24": [
+  "(배치 편집기로 배치를 보낸 뒤) 보냈다.",
+  "다만 mo, pcp, pcw 각각에서 화면 크기가 커질 수록 선수 무리는 가운데 남겨지고 화면만 좌우로 넒어지는 느낌이다.",
+  "같은 묶음 안에서 화면 크기가 커질 경우, 선수 무리는 블루팀은 좌측으로, 레드팀은 우측으로 끝단에 붙은 채로 커질 것."
+ ],
+ "standalone_bytes": 92190887,
+ "standalone_sha256": "3706ccbac1705851fab6794b109f5af316f977382d90f5d49462f2407f5f310d"
+}

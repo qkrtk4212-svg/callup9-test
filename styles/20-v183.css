@@ -1,0 +1,150 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   20-v183.css — 경기 화면 레이아웃 안정화 · 덱 효과 패널 간격/방향
+   ★ 캐스케이드 마지막(19-v181.css 다음)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ════════════ 1. 전술창 자리 예약을 .cw-wrap 이 흡수한다 ════════════
+   [v182 의 잘못] .cw 에 padding-bottom 을 줬다. .cw 는 고정 높이 컬럼(#s-game,100dvh)
+     안의 flex 항목이라 패딩만큼 **바깥 크기가 커진다.** 패널이 펼쳐지면 여백이 300px 를
+     넘어 래퍼가 화면을 넘치고, 경기장이 밀려 나가며 아래에 빈 공간이 생겼다.
+   [조치] 예약은 부모(.cw-wrap)의 padding-bottom 이 맡고, .cw 는 양보한다.
+     · #tactic-panel 은 .cw-wrap 의 자식(absolute; bottom:0)이라 예약 영역에 정확히 앉는다
+     · .cw 의 min-height 를 0 으로 낮춰야 래퍼가 커지지 않고 중계 영역만 줄어든다 */
+#s-game #cw-wrap{ box-sizing:border-box; }
+#s-game .cw{ min-height:0 !important; }
+/* ⚠ v191: 핸들은 **압착 금지**. 래퍼가 줄면 flex 압착으로 핸들 rect 가 1px 씩 줄고,
+   layoutGameColumn 이 그 줄어든 hh 로 needField 를 다시 키워 필드가 또 커지는
+   **양성 피드백 크리프**가 생긴다(PC 최대올림 진단 훅 실측: hh 17→10, field 817→825…).
+   래퍼 축소분은 설계대로 .cw(중계)만 양보한다. */
+#s-game .cw-handle{ flex:0 0 auto; min-height:22px; }
+
+/* ════════════ 2. 전술창이 화면을 지배하지 못하게 상한 ════════════
+   풀 단계에서 내용이 길면 패널이 화면 절반을 넘어 중계가 사라진다.
+   본문에 최대 높이를 두고 넘치면 패널 안에서 스크롤한다(.tactic-body 는 이미 overflow:auto). */
+/* ⚠ 선택자 특이도 주의.
+   `#s-game #tactic-panel.docked .tactic-body`(ID 2개)는
+   접기 규칙 `#tactic-panel.docked .tactic-box.folded .tactic-body`(ID 1개)를 **이긴다.**
+   그대로 두면 접기가 무력화돼 fold 가 mini 보다 커진다(실측: fold 242px > mini 149px).
+   → 상한은 '접히지 않은' 상자에만 걸고, 접힘 규칙은 같은 특이도로 다시 명시한다. */
+/* ⚠ v188: CSS 상한(38dvh)을 제거한다. 높이 관리는 layoutGameColumn() 이 전담한다.
+   CSS 상한이 남아 있으면 자리가 충분한데도 5px 남짓 잘려 스크롤이 생긴다
+   (실측: 본문 자연 높이 359px vs 38dvh=354px). */
+#s-game #tactic-panel.docked .tactic-box:not(.folded) .tactic-body{ max-height:none; }
+#s-game #tactic-panel.docked .tactic-box.folded .tactic-body{
+  max-height:0 !important; padding-top:0; padding-bottom:0; overflow:hidden;
+}
+/* 좁은 화면에서도 상한은 JS 가 정한다(필드 하한에 걸릴 때만 적용). */
+
+/* ════════════ 3. 덱 효과 패널 — 칩 재등장 방향 · 전체 목록 간격 ════════════ */
+/* [전체]를 접을 때 칩줄이 **아래에서 위로** 올라오게 한다(기존: 위에서 아래). */
+#s-deck .fx-line:not(.all) .fx-chips{ animation:v183ChipsUp .24s cubic-bezier(.22,.9,.3,1) both; }
+@keyframes v183ChipsUp{
+  from{ opacity:0; transform:translateY(10px); }
+  to  { opacity:1; transform:none; }
+}
+/* 새로 생긴 칩·수치줄 항목도 같은 방향(아래 → 위)으로 통일 */
+#s-deck .fx-chips > .kl-in,
+#s-deck .fx-groups > .kl-in{ animation:v183ItemUp .26s cubic-bezier(.22,.9,.3,1) both; }
+@keyframes v183ItemUp{
+  from{ opacity:0; transform:translateY(10px) scale(.92); }
+  60% { opacity:1; }
+  to  { opacity:1; transform:none; }
+}
+
+/* 펼친 전체 목록('팀 세트 효과'부터)의 위 간격을
+   '적용 중' 수치줄 ↔ 칩줄 간격과 같게 맞춘다. */
+#s-deck .fx-line{ margin-top:6px; }
+#s-deck .fx-wrap.open{ margin-top:6px; }
+#s-deck .fx-in > .tset-sec:first-child{ margin-top:0; }
+
+@media (prefers-reduced-motion: reduce){
+  #s-deck .fx-line:not(.all) .fx-chips,
+  #s-deck .fx-chips > .kl-in,
+  #s-deck .fx-groups > .kl-in{ animation:none !important; }
+}
+
+/* ════════════ 4. v68 잔재 제거 — .cw 의 이중 자리 예약 (v184) ════════════
+   `#s-game.panel-open .cw{padding-bottom:174px}` (02-main.css:433) 는
+   전술창 자리를 .cw 의 패딩으로 잡던 v68 방식의 잔재다.
+   v183 에서 예약을 .cw-wrap 으로 옮겼으므로 **이중 예약**이 된다.
+   더 나쁜 것은 .cw 가 content-box 라 이 패딩이 max-height 위에 더해진다는 점이다.
+   → clampCommentary() 가 max-height:64px 을 걸어도 실제 높이가 64+174=238…
+     실측 180px 이 되어 슬롯을 넘고, 그 넘침이 전술창을 화면 밖으로 밀어냈다.
+   패딩을 제거하고 box-sizing 을 border-box 로 고정해 상한이 그대로 먹게 한다. */
+#s-game.panel-open .cw,
+#s-game .cw{
+  padding-bottom:6px !important;
+  box-sizing:border-box;
+}
+
+/* ════════════ 5. v185 — 중계 래퍼가 기준, 필드가 나머지를 흡수 ════════════
+   예전엔 필드가 기준(화면 72%)이고 중계가 나머지를 흡수했다.
+   그래서 전술창이 커지면 갈 곳이 없어 잘렸다. 관계를 뒤집는다.
+   높이는 layoutGameColumn() 이 인라인으로 넣으므로, 여기서는 **간섭만 제거**한다. */
+#s-game .field-w{ flex:0 0 auto; }
+#s-game #cw-wrap{ flex:0 0 auto; min-height:0; box-sizing:border-box; }
+#s-game .cw{
+  flex:0 0 auto !important;      /* 높이를 JS 가 확정한다 */
+  min-height:0 !important;
+  box-sizing:border-box;
+  padding-bottom:6px !important; /* v68 잔재(174px) 무력화 — v184 참조 */
+}
+
+/* ════════════ 6. HUD 불투명화 (v185) ════════════
+   .hud-score / .hud-status 는 rgba(2,6,18,.86) 이라 **캔버스에 그려진 선수 이름표가 비쳐 보였다.**
+   drawLabel 의 클램프(라벨을 HUD 아래로 밀기)는 정상 동작하지만,
+   클램프 대상이 아닌 순간(이동 중·주자 라벨)에는 뒤로 지나가며 겹쳐 읽힌다.
+   HUD 는 상시 표시되는 상태창이므로 불투명한 편이 가독성에 유리하다. */
+#s-game .hud-score,
+#s-game .hud-status{ background:#040a16; }
+
+/* ════════════ 7. 전술창 헤더 버튼 충돌 (v185) ════════════
+   [증상] '⚾ 투구 선택' 제목 위로 ▾▴ 버튼이 겹쳐 제목이 읽히지 않는다(실측: 제목 174~256 / 버튼 248~304).
+   [원인] .tactic-vw 는 `position:absolute; right:12px` 인데, 같은 우측을 쓰는
+          #tactic-sub-btn(🔄 투수 교체)과 자리를 다투다 안쪽으로 밀렸다.
+   [조치] 좌우로 갈라 놓는다 — 보기 전환(▾▴)은 오른쪽, 투수 교체는 왼쪽.
+          제목은 헤더 가운데를 그대로 쓰고, 양쪽 버튼 폭만큼 안전 여백을 준다. */
+#s-game .tactic-head{ padding-left:104px; padding-right:70px; }
+#s-game #tactic-title{
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#s-game .tactic-vw{
+  position:absolute !important; right:12px !important; left:auto !important;
+  top:50%; transform:translateY(-50%);
+}
+#s-game #tactic-panel.docked #tactic-sub-btn{
+  left:12px !important; right:auto !important;
+}
+
+/* ════════════ 8. 전술창 본문 전이 (v191, v194 속도 재조정) ════════════
+   `cubic-bezier(.4,0,.2,1)` 는 중간 기울기가 가팔라 프레임당 최대 70px 이 움직인다(실측).
+   구간을 늘리고 곡선을 완만히 해 프레임당 이동량을 낮춘다. */
+/* v191: max-height → **height** 전이로 전환.
+   내용이 상한 안에서 커지는 경우까지 전이가 덮으려면 height 를 직접 다뤄야 한다. */
+/* v191: max-height → **height** 전이로 전환.
+   내용이 상한 안에서 커지는 경우까지 덮으려면 height 를 직접 다뤄야 한다.
+   (max-height 로는 '상한 안에서 내용이 커지는 변화'가 전이를 거치지 않는다) */
+#s-game #tactic-panel .tactic-body{
+  /* padding 도 함께 전이한다 — 접힘에서 상하 패딩(10px)이 스냅으로 사라지던 것 완화 */
+  transition: height .30s cubic-bezier(.22,.72,.25,1),
+              padding .22s ease-out, opacity .16s ease-out !important;
+  overflow-y: auto;
+  box-sizing: border-box;
+  max-height: none !important;
+}
+#s-game #tactic-panel.docked .tactic-box.folded .tactic-body{
+  max-height: none !important;   /* height 로 제어하므로 max-height 는 쓰지 않는다 */
+}
+
+/* ════════════ 9. (철회) 박스 명시 높이 전이 — v191
+   .tactic-box 에 height 를 직접 주고 전이시키려 했으나,
+   max-height 와 어긋나 본문이 스크롤되고 값이 진동했다.
+   높이 전이는 본문 max-height 전이(8번)와 JS 보간이 담당한다. */
+
+/* ════════════ 10. v195 — 첫 페인트/최대 축소 가시영역 계약 ════════════
+   · field-w의 옛 #2b481d 녹색 fallback은 경기 진입 첫 페인트에서 캔버스가 아직
+     그려지기 전 한 프레임 노출될 수 있었다. 중립색으로 바꿔 '녹색 로딩 화면'을 제거한다.
+   · .gctrl은 최대 줌아웃 계산에서 '맵이 실제로 보이지 않는 하단 영역'으로 제외한다.
+     이를 수학적으로 안전하게 하려면 완전 불투명이어야 하므로 rgba(.86) → solid로 고정한다. */
+#s-game .field-w{ background:#08101c; }
+#s-game .gctrl{ background:#080e1c; }

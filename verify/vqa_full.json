@@ -1,0 +1,2877 @@
+{
+ "seed": 42,
+ "geo": {
+  "PLATE": {
+   "x": 274,
+   "y": 332
+  },
+  "MOUND": {
+   "x": 274,
+   "y": 294
+  },
+  "B": {
+   "1": {
+    "x": 322,
+    "y": 288
+   },
+   "2": {
+    "x": 274,
+    "y": 249
+   },
+   "3": {
+    "x": 226,
+    "y": 288
+   },
+   "home": {
+    "x": 274,
+    "y": 332
+   }
+  },
+  "FENCE_RC": 189.74,
+  "SHIFT": 0
+ },
+ "targeted": [
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1642,
+   "errs": [],
+   "case": "안타_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     {
+      "name": "가을의 사나이"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "가을의 사나이"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "가을의 사나이"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1680,
+   "errs": [],
+   "case": "안타_1루",
+   "appliedBases": [
+    "가을의 사나이",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     null,
+     null,
+     {
+      "name": "가을의 사나이"
+     }
+    ],
+    "finalBases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "가을의 사나이"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1857,
+   "errs": [],
+   "case": "안타_3루",
+   "appliedBases": [
+    0,
+    0,
+    "가을의 사나이"
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "왕년 타격왕"
+     },
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "finalBases": [
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "basesAfterHit": [
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1861,
+   "errs": [],
+   "case": "안타_만루",
+   "appliedBases": [
+    "리어카 4번타자",
+    "왕년 타격왕",
+    "은행나무 원수"
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "2루타",
+    "outType": null,
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "규격 외 인간"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "규격 외 인간"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "규격 외 인간",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 2743,
+   "errs": [],
+   "case": "2루타_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "2루타",
+    "outType": null,
+    "bases": [
+     {
+      "name": "은행나무 원수"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "왕년 타격왕"
+     },
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "왕년 타격왕"
+     },
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "왕년 타격왕",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 2748,
+   "errs": [],
+   "case": "2루타_1루",
+   "appliedBases": [
+    "은행나무 원수",
+    0,
+    0
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "2루타",
+    "outType": null,
+    "bases": [
+     {
+      "name": "돈방망이"
+     },
+     {
+      "name": "도면대로"
+     },
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "규격 외 인간"
+     },
+     {
+      "name": "돈방망이"
+     }
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "규격 외 인간"
+     },
+     {
+      "name": "돈방망이"
+     }
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "왕년 타격왕"
+     },
+     {
+      "name": "도면대로"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "규격 외 인간",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 3120,
+   "errs": [],
+   "case": "2루타_만루",
+   "appliedBases": [
+    "돈방망이",
+    "도면대로",
+    "왕년 타격왕"
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "3루타",
+    "outType": null,
+    "bases": [
+     {
+      "name": "도면대로"
+     },
+     {
+      "name": "규격 외 인간"
+     },
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "규격 외 인간"
+     },
+     {
+      "name": "도면대로"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "왕년 타격왕",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 3172,
+   "errs": [],
+   "case": "3루타_12루",
+   "appliedBases": [
+    "도면대로",
+    "규격 외 인간",
+    0
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "홈런",
+    "outType": null,
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "homerun",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 5072,
+   "errs": [],
+   "case": "홈런_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "홈런",
+    "outType": null,
+    "bases": [
+     {
+      "name": "가을의 사나이"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "가을의 사나이"
+     },
+     {
+      "name": "만년 유망주"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "homerun",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 5269,
+   "errs": [],
+   "case": "홈런_1루",
+   "appliedBases": [
+    "가을의 사나이",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "홈런",
+    "outType": null,
+    "bases": [
+     {
+      "name": "은행나무 원수"
+     },
+     {
+      "name": "가을의 사나이"
+     },
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "은행나무 원수"
+     },
+     {
+      "name": "가을의 사나이"
+     },
+     {
+      "name": "왕년 타격왕"
+     },
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "grandslam",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 5784,
+   "errs": [],
+   "case": "만루홈런",
+   "appliedBases": [
+    "은행나무 원수",
+    "가을의 사나이",
+    "왕년 타격왕"
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "삼진",
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 1,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 1691,
+   "errs": [],
+   "case": "삼진_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "삼진",
+    "bases": [
+     {
+      "name": "왕년 타격왕"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "왕년 타격왕"
+     },
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "왕년 타격왕"
+     },
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "규격 외 인간",
+    "finalB": 1,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 1678,
+   "errs": [],
+   "case": "삼진_1루",
+   "appliedBases": [
+    "왕년 타격왕",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "oneTwoThree",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "왕년 타격왕",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2740,
+   "errs": [],
+   "case": "땅볼_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "advances": [
+     {
+      "name": "리어카 4번타자",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2562,
+   "errs": [],
+   "case": "땅볼_1루_0아웃",
+   "appliedBases": [
+    "리어카 4번타자",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     null,
+     null,
+     {
+      "name": "돈방망이"
+     }
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "돈방망이"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": true,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "규격 외 인간",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2817,
+   "errs": [],
+   "case": "땅볼_3루_1아웃",
+   "appliedBases": [
+    0,
+    0,
+    "돈방망이"
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "만년 유망주"
+     },
+     null,
+     {
+      "name": "규격 외 인간"
+     }
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "만년 유망주"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "만년 유망주"
+     },
+     null
+    ],
+    "advances": [
+     {
+      "name": "만년 유망주",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "runsScored": [
+     {
+      "name": "규격 외 인간"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": true,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2843,
+   "errs": [],
+   "case": "땅볼_13루_1아웃",
+   "appliedBases": [
+    "만년 유망주",
+    0,
+    "규격 외 인간"
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "돈방망이"
+     },
+     {
+      "name": "규격 외 인간"
+     },
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "돈방망이"
+     },
+     {
+      "name": "규격 외 인간"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "돈방망이"
+     },
+     {
+      "name": "규격 외 인간"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "oneTwoThree",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "도면대로",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2742,
+   "errs": [],
+   "case": "땅볼_12루_2아웃",
+   "appliedBases": [
+    "돈방망이",
+    "규격 외 인간",
+    0
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "플라이볼",
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2547,
+   "errs": [],
+   "case": "플라이_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "플라이볼",
+    "bases": [
+     null,
+     null,
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": true,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 3297,
+   "errs": [],
+   "case": "플라이_3루_1아웃",
+   "appliedBases": [
+    0,
+    0,
+    "은행나무 원수"
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "플라이볼",
+    "bases": [
+     null,
+     {
+      "name": "은행나무 원수"
+     },
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "은행나무 원수"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "은행나무 원수"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "왕년 타격왕",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2641,
+   "errs": [],
+   "case": "플라이_2루_0아웃",
+   "appliedBases": [
+    0,
+    "은행나무 원수",
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "플라이볼",
+    "bases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "도면대로"
+     }
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "도면대로"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": true,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2790,
+   "errs": [],
+   "case": "플라이_23루_0아웃",
+   "appliedBases": [
+    0,
+    "리어카 4번타자",
+    "도면대로"
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "out",
+    "outType": "플라이볼",
+    "bases": [
+     null,
+     null,
+     {
+      "name": "만년 유망주"
+     }
+    ],
+    "finalBases": [
+     null,
+     null,
+     {
+      "name": "만년 유망주"
+     }
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     {
+      "name": "만년 유망주"
+     }
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "oneTwoThree",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 2976,
+   "errs": [],
+   "case": "플라이_3루_2아웃",
+   "appliedBases": [
+    0,
+    0,
+    "만년 유망주"
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "도면대로"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": true,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "doublePlay",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": true,
+    "extraOut2": false,
+    "batter": "단골 몰이꾼",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 3643,
+   "errs": [],
+   "case": "병살_1루_0아웃",
+   "appliedBases": [
+    "도면대로",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "만년 유망주"
+     },
+     null,
+     {
+      "name": "규격 외 인간"
+     }
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "규격 외 인간"
+     }
+    ],
+    "dp": true,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "doublePlay",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": true,
+    "extraOut2": false,
+    "batter": "은행나무 원수",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 3854,
+   "errs": [],
+   "case": "병살_13루_0아웃",
+   "appliedBases": [
+    "만년 유망주",
+    0,
+    "규격 외 인간"
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "돈방망이"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": true,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "doublePlay",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": true,
+    "extraOut2": false,
+    "batter": "규격 외 인간",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 3581,
+   "errs": [],
+   "case": "병살_1루_1아웃",
+   "appliedBases": [
+    "돈방망이",
+    0,
+    0
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "규격 외 인간"
+     },
+     {
+      "name": "가을의 사나이"
+     },
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "가을의 사나이"
+     },
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "가을의 사나이"
+     },
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": true,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "doublePlay",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": true,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 3595,
+   "errs": [],
+   "case": "병살_만루_1아웃",
+   "appliedBases": [
+    "규격 외 인간",
+    "가을의 사나이",
+    "왕년 타격왕"
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "가을의 사나이"
+     },
+     {
+      "name": "왕년 타격왕"
+     },
+     null
+    ],
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": true,
+    "tp": true,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "triplePlay",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": true,
+    "extraOut2": true,
+    "batter": "은행나무 원수",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 4622,
+   "errs": [],
+   "case": "삼중살_12루",
+   "appliedBases": [
+    "가을의 사나이",
+    "왕년 타격왕",
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "왕년 타격왕"
+     },
+     {
+      "name": "은행나무 원수"
+     },
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "finalBases": [
+     null,
+     null,
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": true,
+    "tp": true,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": "triplePlay",
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": true,
+    "extraOut2": true,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": true
+   },
+   "dur": 4897,
+   "errs": [],
+   "case": "삼중살_만루",
+   "appliedBases": [
+    "왕년 타격왕",
+    "은행나무 원수",
+    "리어카 4번타자"
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "볼넷",
+    "outType": null,
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "규격 외 인간"
+     },
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "규격 외 인간"
+     },
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "규격 외 인간",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1228,
+   "errs": [],
+   "case": "볼넷_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "볼넷",
+    "outType": null,
+    "bases": [
+     {
+      "name": "단골 몰이꾼"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "각서 12장"
+     },
+     {
+      "name": "단골 몰이꾼"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "각서 12장"
+     },
+     {
+      "name": "단골 몰이꾼"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "각서 12장",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1267,
+   "errs": [],
+   "case": "볼넷_1루",
+   "appliedBases": [
+    "단골 몰이꾼",
+    0,
+    0
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "볼넷",
+    "outType": null,
+    "bases": [
+     {
+      "name": "각서 12장"
+     },
+     {
+      "name": "단골 몰이꾼"
+     },
+     {
+      "name": "돈방망이"
+     }
+    ],
+    "finalBases": [
+     {
+      "name": "규격 외 인간"
+     },
+     {
+      "name": "각서 12장"
+     },
+     {
+      "name": "단골 몰이꾼"
+     }
+    ],
+    "basesAfterHit": [
+     {
+      "name": "규격 외 인간"
+     },
+     {
+      "name": "각서 12장"
+     },
+     {
+      "name": "단골 몰이꾼"
+     }
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "돈방망이"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "규격 외 인간",
+    "finalB": 0,
+    "finalS": 1,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1674,
+   "errs": [],
+   "case": "볼넷_만루",
+   "appliedBases": [
+    "각서 12장",
+    "단골 몰이꾼",
+    "돈방망이"
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "볼넷",
+    "outType": null,
+    "bases": [
+     {
+      "name": "만년 유망주"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "각서 12장"
+     },
+     {
+      "name": "만년 유망주"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "각서 12장"
+     },
+     {
+      "name": "만년 유망주"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "각서 12장",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1251,
+   "errs": [],
+   "case": "사구_1루",
+   "appliedBases": [
+    "만년 유망주",
+    0,
+    0
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "실책",
+    "outType": "내야땅볼",
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 2610,
+   "errs": [],
+   "case": "실책_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "실책",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "가을의 사나이"
+     },
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "가을의 사나이"
+     }
+    ],
+    "basesAfterHit": [
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "가을의 사나이"
+     }
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 2703,
+   "errs": [],
+   "case": "실책_12루",
+   "appliedBases": [
+    "리어카 4번타자",
+    "가을의 사나이",
+    0
+   ],
+   "appliedOuts": 1
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": true,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 3747,
+   "errs": [],
+   "case": "악송구_무주자",
+   "appliedBases": [
+    0,
+    0,
+    0
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     null,
+     {
+      "name": "은행나무 원수"
+     },
+     null
+    ],
+    "finalBases": [
+     null,
+     {
+      "name": "만년 유망주"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     null,
+     {
+      "name": "만년 유망주"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": true,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 3924,
+   "errs": [],
+   "case": "악송구_2루",
+   "appliedBases": [
+    0,
+    "은행나무 원수",
+    0
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "steal",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "steal",
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "steal": {
+     "att": true,
+     "ok": false,
+     "from": 1,
+     "home": false,
+     "name": "은행나무 원수",
+     "picked": true
+    },
+    "isOut": true
+   },
+   "dur": 2659,
+   "errs": [],
+   "case": "도루_1루_A",
+   "appliedBases": [
+    "은행나무 원수",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "steal",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "steal",
+    "finalBases": [
+     null,
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "steal": {
+     "att": true,
+     "ok": true,
+     "from": 1,
+     "home": false,
+     "name": "리어카 4번타자",
+     "picked": false
+    },
+    "isOut": false
+   },
+   "dur": 1079,
+   "errs": [],
+   "case": "도루_1루_B",
+   "appliedBases": [
+    "리어카 4번타자",
+    0,
+    0
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "steal",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "steal",
+    "finalBases": [
+     null,
+     null,
+     {
+      "name": "FA 싹쓸이"
+     }
+    ],
+    "steal": {
+     "att": true,
+     "ok": true,
+     "from": 2,
+     "home": false,
+     "name": "FA 싹쓸이",
+     "picked": false
+    },
+    "isOut": false
+   },
+   "dur": 1001,
+   "errs": [],
+   "case": "도루_2루",
+   "appliedBases": [
+    0,
+    "FA 싹쓸이",
+    0
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "steal",
+   "side": "ai",
+   "outsBefore": 2,
+   "ev": {
+    "outcome": "steal",
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "steal": {
+     "att": true,
+     "ok": true,
+     "from": 3,
+     "home": true,
+     "name": "FA 싹쓸이",
+     "picked": false
+    },
+    "isOut": false
+   },
+   "dur": 1453,
+   "errs": [],
+   "case": "홈스틸_A",
+   "appliedBases": [
+    0,
+    0,
+    "FA 싹쓸이"
+   ],
+   "appliedOuts": 2
+  },
+  {
+   "kind": "steal",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "steal",
+    "finalBases": [
+     null,
+     null,
+     null
+    ],
+    "steal": {
+     "att": true,
+     "ok": false,
+     "from": 3,
+     "home": true,
+     "name": "가을의 사나이",
+     "picked": true
+    },
+    "isOut": true
+   },
+   "dur": 1844,
+   "errs": [],
+   "case": "홈스틸_B",
+   "appliedBases": [
+    0,
+    0,
+    "가을의 사나이"
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "번트실패",
+    "bases": [
+     {
+      "name": "규격 외 인간"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "규격 외 인간"
+     },
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "규격 외 인간"
+     },
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "에어캡 수집가",
+    "finalB": 0,
+    "finalS": 1,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": false
+   },
+   "dur": 3868,
+   "errs": [],
+   "case": "번트_1루_0아웃",
+   "appliedBases": [
+    "규격 외 인간",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "out",
+    "outType": "번트",
+    "bases": [
+     null,
+     {
+      "name": "왕년 타격왕"
+     },
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "finalBases": [
+     null,
+     null,
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "basesAfterHit": [
+     null,
+     null,
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "은행나무 원수"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 1,
+    "iw": false,
+    "bench": false,
+    "isOut": true,
+    "liveB": false
+   },
+   "dur": 4311,
+   "errs": [],
+   "case": "번트_23루_0아웃",
+   "appliedBases": [
+    0,
+    "왕년 타격왕",
+    "은행나무 원수"
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     {
+      "name": "왕년 타격왕"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "에어캡 수집가"
+     },
+     {
+      "name": "왕년 타격왕"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "에어캡 수집가"
+     },
+     {
+      "name": "왕년 타격왕"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "에어캡 수집가",
+    "finalB": 3,
+    "finalS": 2,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1705,
+   "errs": [],
+   "case": "히트앤런_1루_A",
+   "appliedBases": [
+    "왕년 타격왕",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     {
+      "name": "에어캡 수집가"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "FA 싹쓸이"
+     },
+     {
+      "name": "에어캡 수집가"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "FA 싹쓸이"
+     },
+     {
+      "name": "에어캡 수집가"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "FA 싹쓸이",
+    "finalB": 0,
+    "finalS": 2,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1704,
+   "errs": [],
+   "case": "히트앤런_1루_B",
+   "appliedBases": [
+    "에어캡 수집가",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "ai",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "볼넷",
+    "outType": null,
+    "bases": [
+     null,
+     {
+      "name": "FA 싹쓸이"
+     },
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "FA 싹쓸이"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "FA 싹쓸이"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "정량의 사나이",
+    "finalB": null,
+    "finalS": null,
+    "iw": true,
+    "bench": false,
+    "isOut": false,
+    "liveB": false
+   },
+   "dur": 1788,
+   "errs": [],
+   "case": "고의사구_2루",
+   "appliedBases": [
+    0,
+    "FA 싹쓸이",
+    0
+   ],
+   "appliedOuts": 0
+  }
+ ],
+ "passive_flagged": [
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "1루타",
+    "outType": null,
+    "bases": [
+     null,
+     null,
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "finalBases": [
+     {
+      "name": "은행나무 원수"
+     },
+     null,
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "은행나무 원수"
+     },
+     null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
+     {
+      "name": "왕년 타격왕"
+     }
+    ],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "은행나무 원수",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 2081,
+   "errs": [
+    {
+     "type": "teleport",
+     "who": "batter",
+     "t": 500,
+     "from": [
+      305.7,
+      311.7
+     ],
+     "to": [
+      321.6,
+      288.6
+     ],
+     "d": 28.0
+    }
+   ]
+  }
+ ],
+ "passive_total": 62,
+ "unreached": [],
+ "pageErrors": [],
+ "elapsed": 462.6
+}

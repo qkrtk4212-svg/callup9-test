@@ -1,0 +1,49 @@
+{
+  "_comment": "데모/신규 유저 초기값 픽스처. 서버 전환 시 이 파일은 서버의 신규 계정 생성 기본값으로 옮긴다. 게임 코드에는 어떤 초기값도 하드코딩하지 않는다.",
+  "v": 111,
+  "profile": {
+    "newUserCards": [
+      "p105",
+      "b107",
+      "b108",
+      "b109",
+      "b101"
+    ],
+    "demo": {
+      "enabled": true,
+      "_comment": "enabled:false 로 두면 아래 데모 지급이 적용되지 않는다(실서비스 기본값). v113: 카드 마스터 80종 기준 id. 낙엽동환경미화단 7장 = 3세트+5세트 발동 시연용.",
+      "cards": [
+        "p105",
+        "p106",
+        "p107",
+        "b108",
+        "b110",
+        "b111",
+        "b112"
+      ],
+      "deck": {
+        "pitcher": "p107",
+        "batters": [
+          "b110",
+          "b111",
+          "b112",
+          "b108"
+        ],
+        "bullpen": [
+          "p105",
+          "p106"
+        ]
+      },
+      "stadiums": [
+        "empty",
+        "town",
+        "school",
+        "pro",
+        "retro"
+      ],
+      "equippedStadium": "retro"
+    },
+    "startingPoints": 20000,
+    "startingTickets": 3
+  }
+}

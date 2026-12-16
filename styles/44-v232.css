@@ -1,0 +1,117 @@
+/* ══ v232 — 사용자 지시 23차 (2026-10-19) ═══════════════════════════════════════════════════════════════════════════════════════
+   "변경. 이 테마로 바꿔보자." (callup-nine-layer-stage-05.zip) · "블루팀 선수 크기 괜찮은데, 가장 큰 사이즈의 선수는 둘(선발, 지명타자)로 고정.
+    작은 선수의 사이즈는 너무 작음. 큰 선수의 사이즈는 그대로 두되 선수간 사이즈 크기 차이를 줄일 것. 모바일에서 레드팀이 너무 가로 일자로 있음. PC처럼 더 무리 같은 느낌으로 모을 것."
+   이 파일: ① 대전 준비(#s-faceoff) 전부 — 42-v230.css ① 과 43-v231.css ① 을 옮겨 와 새 테마(레이어 스테이지 05)로 다시 썼다(두 파일은 머리 주석만 남는다). */
+
+/* ── ① 대전 준비(#s-faceoff) ────────────────────────────────────────────────────────────────────────────────────────────────────
+   · 테마(팩 stage-05 의 층 순서 그대로): 0 구장(세로 화면 = stadium-mobile · 가로 화면 = stadium-pc, cover) · 10 청/적 효과(선수 뒤) · 20 선수 · 30 청/적 효과(선수 앞) ·
+     40 청/적 대치선 · 45 VS · 50 글자. 효과 넷은 팩 견본처럼 무대에 채워(fill) 진영의 사선 마스크로 자른다. 투명도는 팩 layers.json(0.88 · 0.94 · 0.8 · 0.8 · 1 · 1).
+   · 무대 = 화면 전체(세 모드 모두). 선수 틀(#fo-c1 · #fo-c2) = 화면 안에 contain 한 가운데 상자 — 가로세로비 --A0:
+       phone — 기본(폭 < 600 또는 가로세로비 < 0.8): 상자 1 : 2(틀 100 × 200).
+       pcp   — 폭 600↑ · 0.8 ≤ 가로세로비 < 1(세로 PC — 엠팍 임베드 710×800): 상자 0.9 : 1(틀 90 × 100).
+       pcw   — 폭 600↑ · 가로세로비 1↑(가로 PC): 상자 1.6 : 1(틀 160 × 100).
+   · 사선 = 팩 규칙(세로 화면: 왼쪽 76% → 오른쪽 32% · 가로 화면: 94% → 16%)을 **상자**에 건다(팩은 화면에 건다 — 화면 = 상자일 때 같다).
+     상자 밖으로는 같은 직선을 늘인다. 모드 안에서 상자 비율이 고정이라 각도도 고정: phone −41.35° · pcp −26.05° · pcw −25.99°.
+       무대 왼끝(x = 0)의 사선 높이 y0 = by + hb·yl − (yr − yl)·(100cqw − A0·hb) / (2·A0) · 오른끝 yW = by + hb·yl + (yr − yl)·(100cqw + A0·hb) / (2·A0)  (by = 상자 위끝)
+   · 글자 · 판 · 버튼은 단위 --q: phone = 상자 폭의 1% · PC = 상자 높이의 0.7%. 글꼴 Black Han Sans(팩 동봉 OFL — 에셋 폴더의 TTF · 라이선스 BlackHanSans-OFL-License.txt).
+   · 이름표(네임택) 없음 · 원화는 통째로(contain · 아래 가운데) · 레드는 화면에서만 거울(.fo3-flip). */
+@font-face{ font-family:'CallupDisplay'; src:url("../assets/BlackHanSans-Regular.ttf") format("truetype"); font-weight:400; font-style:normal; font-display:swap; }
+#s-faceoff{ --fo-display:'CallupDisplay','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  height:100vh; height:100dvh; min-height:0 !important; padding:0 !important; overflow:hidden; container-type:size; container-name:fo-screen; justify-content:flex-start; align-items:center;
+  background:#04112c; }
+#s-faceoff .fo3-stage{ --fo-mode:phone; --A0:.5; --BW:100; --BH:200; --yl:.76; --yr:.32; --ang:-41.348deg; --cosa:.7507;
+  --hb:min(100cqh, 100cqw / var(--A0)); --q:calc(var(--hb) * var(--A0) / 100);
+  position:relative; flex:0 0 auto; width:100cqw; height:100cqh; container-type:size; overflow:hidden; isolation:isolate; }
+#s-faceoff .fo3-board{ position:absolute; inset:0; z-index:0;
+  --by:calc(50cqh - var(--hb) / 2);
+  --y0:calc(var(--by) + var(--hb) * var(--yl) - (var(--yr) - var(--yl)) * (100cqw - var(--A0) * var(--hb)) / (2 * var(--A0)));
+  --yW:calc(var(--by) + var(--hb) * var(--yl) + (var(--yr) - var(--yl)) * (100cqw + var(--A0) * var(--hb)) / (2 * var(--A0)));
+  --ym:calc(var(--by) + var(--hb) * (var(--yl) + var(--yr)) / 2); }
+#s-faceoff .fo4-stadium{ position:absolute; inset:0; z-index:0; background:#0b2a55 url("../assets/faceoff3/fo4-stadium-mobile.webp") center / cover no-repeat; pointer-events:none; }
+#s-faceoff .fo4-fx{ position:absolute; inset:0; background-repeat:no-repeat; background-size:100% 100%; pointer-events:none; }   /* 팩 견본처럼 무대에 채움(object-fit: fill) */
+#s-faceoff .fo4-blue{ clip-path:polygon(0 0, 100% 0, 100% var(--yW), 0 var(--y0)); }
+#s-faceoff .fo4-red{ clip-path:polygon(0 var(--y0), 100% var(--yW), 100% 100%, 0 100%); }
+#s-faceoff .fo4-behind{ z-index:10; }
+#s-faceoff .fo4-front{ z-index:30; }
+#s-faceoff .fo4-behind.fo4-blue{ background-image:url("../assets/faceoff3/fo4-blue-behind.webp"); opacity:.88; }
+#s-faceoff .fo4-behind.fo4-red{ background-image:url("../assets/faceoff3/fo4-red-behind.webp"); opacity:.94; }
+#s-faceoff .fo4-front.fo4-blue{ background-image:url("../assets/faceoff3/fo4-blue-front.webp"); opacity:.8; }
+#s-faceoff .fo4-front.fo4-red{ background-image:url("../assets/faceoff3/fo4-red-front.webp"); opacity:.8; }
+/* 대치선(팩 40) — 무대 가로를 다 덮는 길이(÷ cos · ×1.12 — 팩과 같다) · 높이 = 상자 높이 8%(팩 64px ≈ 800px 화면) · 블루는 사선 위로, 레드는 아래로 상자 높이 0.4% 비켜 놓는다(팩 ∓3px) */
+#s-faceoff .fo4-line{ position:absolute; z-index:40; left:50%; width:calc(100cqw / var(--cosa) * 1.12); height:calc(var(--hb) * .08); background-repeat:no-repeat; background-size:100% 100%; clip-path:none; pointer-events:none;
+  transform:translate(-50%, -50%) rotate(var(--ang)); }
+#s-faceoff .fo4-line.fo4-blue{ top:calc(var(--ym) - var(--hb) * .004); background-image:url("../assets/faceoff3/fo4-blue-line.webp"); }
+#s-faceoff .fo4-line.fo4-red{ top:calc(var(--ym) + var(--hb) * .004); background-image:url("../assets/faceoff3/fo4-red-line.webp"); }
+/* VS(팩 45) — 사선 가운데. 높이 = 상자 높이의 13%(phone) · 14%(pcp) · 18%(pcw) — 팩의 clamp 값을 상자 기준으로 옮김 · 그림 비율 그대로(contain) */
+#s-faceoff .fo4-vs{ position:absolute; z-index:45; left:50%; top:var(--ym); height:calc(var(--hb) * var(--vsh, .13)); aspect-ratio:249/281; transform:translate(-50%, -50%);
+  background:url("../assets/faceoff3/fo4-vs.webp") center / contain no-repeat; pointer-events:none; }
+#s-faceoff .fo3-players{ position:absolute; z-index:20; left:calc(50cqw - var(--hb) * var(--A0) / 2); top:calc(50cqh - var(--hb) / 2); width:calc(var(--hb) * var(--A0)); height:var(--hb); }
+/* 선수 칸 — 모드마다 인라인 변수(--xp/--yp/--wp/--zp · --xs… · --xw…) 중 하나를 고른다(src/15-faceoff.js faceoffTeamHTML) */
+#s-faceoff .fo3-p{ --X:var(--xp); --Y:var(--yp); --W:var(--wp); --Z:var(--zp);
+  position:absolute; left:calc(var(--X) / var(--BW) * 100%); top:calc(var(--Y) / var(--BH) * 100%); width:calc(var(--W) / var(--BW) * 100%); aspect-ratio:4/5; z-index:var(--Z); pointer-events:none; }
+#s-faceoff .fo3-por{ display:block; width:100%; height:100%; max-width:none; object-fit:contain; object-position:center bottom; image-rendering:auto;
+  -webkit-user-drag:none; user-select:none; -webkit-touch-callout:none; filter:drop-shadow(0 0 1px rgba(0,0,0,.35)) drop-shadow(0 calc(var(--q) * .6) calc(var(--q) * 1.2) rgba(0,0,0,.35)); }
+#s-faceoff .fo3-flip .fo3-por{ transform:scaleX(-1); }
+/* 닉네임(좌상단) · AI 상대(우하단) — 팩의 글자 모양(Black Han Sans · 기울임 −10° · 회전 −7° · 굵은 테두리 + 아래 그림자). 자리 · 크기는 v231 그대로(q — 버튼 · 구장 판과 안 겹치게).
+   회전은 왼끝 기준이라 오른끝이 폭 × sin 7° 만큼 올라간다 — 긴 닉네임은 화면 위로 잘렸다(검출기 F16 · 11자 390×844 에서 −7.9px). 그래서 위 여유가 모자라는 폭이면
+   회전만 줄인다(--tnrot — src/15-faceoff.js faceoffFitTitle). 자리 · 판 크기는 그대로(선수 배치표가 닉네임 구역을 피한다). */
+#s-faceoff .fo3-tn{ position:absolute; z-index:50; display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--q) * 1.6); max-width:calc(var(--q) * 50); pointer-events:none; }
+#s-faceoff .fo3-tn.away{ max-width:calc(var(--q) * 24); }
+#s-faceoff .fo3-tn.home{ left:calc(var(--q) * 4); top:calc(var(--q) * 3.4); }
+#s-faceoff .fo3-tn.away{ right:calc(var(--q) * 2.5); bottom:calc(var(--q) * 4 + env(safe-area-inset-bottom, 0px)); align-items:flex-end; }
+#s-faceoff .fo3-tnm{ display:block; max-width:calc(var(--q) * 50); overflow:hidden; text-overflow:ellipsis; font-family:var(--fo-display); font-weight:400; font-style:normal; font-size:calc(var(--q) * 9.5); line-height:1.12; letter-spacing:-.04em;
+  color:#e5f7ff; white-space:nowrap; transform:skewX(-10deg) rotate(calc(var(--tnrot, 7deg) * -1)); transform-origin:left center; padding:.04em .1em .08em;
+  paint-order:stroke fill; -webkit-text-stroke:calc(var(--q) * .75) #031333; text-shadow:calc(var(--q) * .75) calc(var(--q) * 1.25) 0 #031333; }
+#s-faceoff .fo3-tn.away .fo3-tnm{ font-size:calc(var(--q) * 6.6); color:#ffdfd9; -webkit-text-stroke-color:#3b0308; text-shadow:calc(var(--q) * .6) calc(var(--q) * 1) 0 #3b0308; transform-origin:right center; }
+#s-faceoff .fo3-ttl{ font-size:max(10px, calc(var(--q) * 3)); font-weight:700; line-height:1; padding:.35em .7em; border-radius:999px; color:#fff; background:var(--tc, #4a6b9a);
+  box-shadow:0 2px 6px rgba(0,0,0,.4); text-shadow:0 1px 1px rgba(0,0,0,.45); }
+/* 구장 정보 판(우상단) — v231 의 납작한 두 줄: [썸네일] [구장 이름 · 성향] / [출루 · 장타 · 홈런 한 줄] */
+#s-faceoff .fo3-venue{ position:absolute; z-index:50; right:calc(var(--q) * 3); top:calc(var(--q) * 2.6); width:max-content; max-width:calc(var(--q) * 46); box-sizing:border-box; padding:calc(var(--q) * 1.1) calc(var(--q) * 1.5);
+  background:rgba(5,14,34,.84); border:1px solid rgba(150,200,255,.55); border-radius:calc(var(--q) * 1.6); box-shadow:0 0 0 1px rgba(2,8,24,.8), 0 calc(var(--q) * 1) calc(var(--q) * 2.4) rgba(0,0,0,.45);
+  display:flex; flex-direction:column; gap:0; pointer-events:none; }
+#s-faceoff .fo3-vh{ display:none; }
+#s-faceoff .fo3-vi{ width:calc(var(--q) * 3.6); height:calc(var(--q) * 2.7); min-width:11px; min-height:8px; }
+#s-faceoff .fo3-vb{ display:grid; grid-template-columns:auto minmax(0, max-content) minmax(0, auto); grid-template-rows:auto auto; column-gap:calc(var(--q) * 1.2); row-gap:calc(var(--q) * .6); align-items:center; min-width:0; }
+#s-faceoff .fo3-vth, #s-faceoff .fo3-vtx{ display:contents; }
+#s-faceoff .fo3-thumb{ grid-column:1; grid-row:1 / 3; width:calc(var(--q) * 7.5); align-self:stretch; min-height:calc(var(--q) * 6); background:#2b5a2f center / cover no-repeat; border:1px solid rgba(255,255,255,.25); border-radius:calc(var(--q) * .8); }
+#s-faceoff .fo3-vn{ grid-column:2; grid-row:1; font-size:max(9px, calc(var(--q) * 2.5)); color:#fff; font-weight:900; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:-.03em; }
+#s-faceoff .fo3-vt{ grid-column:3; grid-row:1; align-self:center; justify-self:end; min-width:0; font-size:max(9px, calc(var(--q) * 2.4)); font-weight:700; line-height:1; padding:.3em .55em; border-radius:calc(var(--q) * .6); border:1px solid currentColor; white-space:nowrap; }
+#s-faceoff .fo3-venue.hitter .fo3-vt{ color:#ffd06b; }
+#s-faceoff .fo3-venue.pitcher .fo3-vt{ color:#7cc4ff; }
+#s-faceoff .fo3-venue.neutral .fo3-vt{ color:#c3d0e0; }
+#s-faceoff .fo3-vrows{ grid-column:2 / 4; grid-row:2; display:flex; flex-direction:row; flex-wrap:wrap; gap:calc(var(--q) * .4) calc(var(--q) * 1.3); min-width:0; }
+#s-faceoff .fo3-vr{ display:flex; align-items:center; gap:.3em; padding:0; background:none; white-space:nowrap; font-size:max(8px, calc(var(--q) * 2.3)); line-height:1.15; }
+#s-faceoff .fo3-vl{ color:#c9d8ea; font-weight:700; }
+#s-faceoff .fo3-vv{ font-weight:900; color:#e3ebf5; font-variant-numeric:tabular-nums; }
+#s-faceoff .fo3-vv.up{ color:#8cf29a; }
+#s-faceoff .fo3-vv.dn{ color:#ff8f8f; }
+/* 게임 시작(아래 가운데) — 가운데 정렬은 transform 없이(동작 줄이기의 전역 transform:none 대비) */
+#s-faceoff .fo3-start{ position:absolute; z-index:55; left:0; right:0; margin:0 auto; width:max-content; bottom:calc(var(--q) * 3 + env(safe-area-inset-bottom, 0px));
+  display:flex; align-items:center; gap:calc(var(--q) * 1.8); padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; color:#fff; font-family:var(--fo-display); }
+#s-faceoff .fo3-chev{ font-size:calc(var(--q) * 7); font-weight:400; line-height:1; color:#ff6b6b; text-shadow:0 0 calc(var(--q) * .6) rgba(255,60,60,.8), 0 calc(var(--q) * .3) calc(var(--q) * .6) rgba(0,0,0,.6); letter-spacing:-.2em; }
+#s-faceoff .fo3-pill{ display:flex; align-items:center; gap:calc(var(--q) * 2); height:calc(var(--q) * 11); min-height:44px; padding:0 calc(var(--q) * 5) 0 calc(var(--q) * 3.4); box-sizing:border-box;
+  background:rgba(70,6,14,.78); border:2px solid #ff3b4a; border-radius:calc(var(--q) * 2); box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 0 calc(var(--q) * 1.6) rgba(255,60,70,.55), inset 0 0 calc(var(--q) * 1.2) rgba(255,80,90,.25), 0 calc(var(--q) * .6) calc(var(--q) * 1.6) rgba(0,0,0,.5); }
+#s-faceoff .fo3-ball{ width:calc(var(--q) * 5.4); height:calc(var(--q) * 5.4); min-width:20px; min-height:20px; }
+#s-faceoff .fo3-lbl{ font-size:calc(var(--q) * 5.6); font-weight:400; font-style:normal; line-height:1; letter-spacing:-.02em; transform:skewX(-8deg); text-shadow:0 calc(var(--q) * .25) calc(var(--q) * .5) rgba(0,0,0,.55); white-space:nowrap; }
+#s-faceoff .fo3-start:active .fo3-pill{ transform:translateY(2px); }
+/* 등장 — 짧게(선수는 제 팀 쪽에서 미끄러져 들어온다). 동작 줄이기 설정이면 없음 */
+@keyframes fo3InL{ from{ opacity:0; transform:translateX(-16px); } to{ opacity:1; transform:none; } }
+@keyframes fo3InR{ from{ opacity:0; transform:translateX(16px); } to{ opacity:1; transform:none; } }
+#s-faceoff .fo3-in .fo3-home .fo3-p{ animation:fo3InL .34s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i) * 55ms + 60ms); }
+#s-faceoff .fo3-in .fo3-away .fo3-p{ animation:fo3InR .34s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i) * 55ms + 260ms); }
+@media (prefers-reduced-motion: reduce){ #s-faceoff .fo3-in .fo3-home .fo3-p, #s-faceoff .fo3-in .fo3-away .fo3-p{ animation:none; } }
+
+/* ── PC 두 모드 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+@container fo-screen (min-width: 600px) and (min-aspect-ratio: 4/5){
+  #s-faceoff .fo3-stage{ --fo-mode:pcp; --A0:.9; --BW:90; --BH:100; --ang:-26.053deg; --cosa:.8984; --q:calc(var(--hb) * .007); }
+  #s-faceoff .fo4-vs{ --vsh:.14; }
+  #s-faceoff .fo3-p{ --X:var(--xs); --Y:var(--ys); --W:var(--ws); --Z:var(--zs); }
+  #s-faceoff .fo3-venue{ max-width:calc(var(--q) * 60); }
+  #s-faceoff .fo3-thumb{ width:calc(var(--q) * 11.5); }
+}
+@container fo-screen (min-width: 600px) and (min-aspect-ratio: 1/1){
+  #s-faceoff .fo3-stage{ --fo-mode:pcw; --A0:1.6; --BW:160; --BH:100; --yl:.94; --yr:.16; --ang:-25.989deg; --cosa:.8989; }
+  #s-faceoff .fo4-stadium{ background-image:url("../assets/faceoff3/fo4-stadium-pc.webp"); }
+  #s-faceoff .fo4-vs{ --vsh:.18; }
+  #s-faceoff .fo3-p{ --X:var(--xw); --Y:var(--yw); --W:var(--ww); --Z:var(--zw); }
+}

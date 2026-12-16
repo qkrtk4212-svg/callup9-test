@@ -1,0 +1,23 @@
+/* ══════════════════════════════════════════════════════════════
+   01-base.css
+   game.html 의 1번째 <style> 블록을 그대로 옮긴 것.
+   ★ 파일 순서가 캐스케이드다. 이름 앞 번호를 바꾸지 말 것.
+   ★ 선택자 위치는 docs/CSS_INDEX.md 참조.
+   ══════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════
+   01.css — 원본 game.html <style> 의 1/8 구간
+   ★ 순서가 캐스케이드다. 파일 순서·파일 내 순서를 바꾸지 말 것.
+   ★ 어떤 선택자가 어느 파일에 있는지는 styles/INDEX.md 참조.
+   ══════════════════════════════════════════════════════════ */
+
+@font-face{font-family:'Noto Sans KR';font-style:normal;font-weight:400 500;font-display:swap;
+  src:url(../assets/notokr-regular.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans KR';font-style:normal;font-weight:600 700;font-display:swap;
+  src:url(../assets/notokr-bold.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans KR';font-style:normal;font-weight:800 900;font-display:swap;
+  src:url(../assets/notokr-black.woff2) format('woff2')}
+/* 제목용 디스플레이는 별도 패밀리를 두지 않고 900 웨이트를 쓴다.
+   (별도 @font-face 를 두면 merge.py 가 같은 woff2 를 base64 로 중복 인라인해 용량이 커진다)
+   Black Han Sans 로 되돌리려면 에셋 디렉터리에 blackhansans.woff2 를 넣고
+   @font-face에 해당 폰트 파일을 등록한 뒤
+   아래 --ui-display 를 'CallupDisplay' 로 바꾸면 된다. */

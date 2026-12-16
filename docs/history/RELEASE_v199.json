@@ -1,0 +1,33 @@
+{
+  "schema": "callup9.release/1",
+  "version": "v199",
+  "package_version": "1.9.9",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "archive": "callup-nine-full-v199.zip",
+  "standalone": "callup-nine-merged.html",
+  "scope": "playtest fixes: compressed play clock, travelling fielder dive, routine catch split, release-timed throws, catcher label below, distinct fielder labels, no dead time after an out",
+  "checks": {
+    "verify_v199": "59/59",
+    "cell_coverage": "277/277",
+    "motion_contract": "11/11",
+    "wiring": "pass",
+    "js_syntax": "14 files"
+  },
+  "frame_ids": 277,
+  "cels_reachable_at_runtime": 277,
+  "runtime_textures": 12,
+  "stadiums": 7,
+  "viewports": 6,
+  "clipped_sprite_states": 0,
+  "network_requests_during_qa": 0,
+  "image_generation_requests": 0,
+  "physical_device_tested": false,
+  "full_legacy_npm_test_completed": false,
+  "handoff": "AGENT_HANDOFF.md",
+  "continuation_state": "CONTINUATION_v199.json",
+  "qa_report": "verify/character-camera-results/QA_REPORT_v199.md",
+  "standalone_sha256": "b47e27ee8c5b247e3add594d0aebce9e8245966dc1e2c51bd88d979fb7a2e356",
+  "play_time_scale": 0.38,
+  "measured_home_to_first_s": 2.14,
+  "measured_seconds_per_plate_appearance_median": 8.5
+}

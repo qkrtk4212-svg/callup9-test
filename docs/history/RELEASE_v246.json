@@ -1,0 +1,49 @@
+{
+ "schema": "callup9.release/1",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "(이번 회차는 zip 을 만들지 않았다 — 요청 시 release_package.py --zip · maps/ 는 zip 에 넣지 않는다)",
+ "standalone": "callup-nine-merged.html",
+ "version": "v246",
+ "base": "v245",
+ "base_sha256": "2f143fec7e5369fe9951a7b51fdd7c373b383454b241cdec09c11c6ffaf37208",
+ "changes": {
+  "hud_round4": "38차 — styles/54-v246-hud.css(새) · src/22-v246-hud.js(새) · 53 · 18 · 20 · 21 · game.html: 이력 머리 '전체 이력 ›' 칸 오른끝 · 펼침/접힘 애니메이션 · 메뉴 판 · 값 굴림 · 선택 팝 · 카운트 · 베이스(도루 상황판) 변화 효과 · 작전창 오른끝 = 메뉴 단추 오른끝(PC 높이 단계 배율) · 구종 알약 한 줄 같은 높이(4개는 2 × 2) + 등급 딱지(S · A · B · C · D 색) · 구종 ON/OFF · 작전창 글자 가운데 · 누름 · 확정 · 거르기/교체 이모지 제거 · 작전 선택창 새 모양 · 사기 판 새 모양(점수판 아래) · 얼굴 크롭(얼굴 전체 — 좁은 폰은 역할 딱지를 이름 위로) · 문자중계 3줄(PC 68px · 넓고 짧은 화면은 왼쪽 반) · 최신이 맨 위 · 타격 ⓘ · 작전창 높이 상한 60vh → 메뉴 단추 아래(모든 화면 — 효과는 낮은 화면)",
+  "low_landscape": "낮은 가로(높이 ≤395 · 가로세로비 ≥6/5): 작전창 아래로 · 사기 판 점수판 오른쪽 옆(폭 ≥520) · 펼친 이력 위로 밀린 대결 카드 숨김 · 펼친 이력 높이 상한(점수판 아래 + 6) — 568×320 에서 작전 선택창 5칸 · 투구 반원이 잘리던 것은 위 작전창 높이 상한이 고침",
+  "preview_versions": "embed/mlbpark-preview.html 판 선택(드롭다운 · ?v= · #v= · 지난 선택 · 파일 열기 — 파일도 저장 형식 하한 v239 아래는 거부 · 주소 오류는 판 안내 앞에) + tools/preview_versions.py bake · check(저장 형식 하한 v239) · 옛 v245 미리보기는 v246_ui/mlbpark-preview.v245.html"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v246.html",
+  "maps": "C:\\CALLUP9\\release\\maps\\1.0.0\\ (같은 폴더에 둔다 — 없으면 문서 안 전체보기)",
+  "preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (v246 목록판 — 판 목록 v239~v246 · 기본 v246 · preview_versions.py 로 구움. 바뀌기 전 v245 미리보기 = v246_ui\\mlbpark-preview.v245.html)",
+  "ui_code_and_captures": "C:\\CALLUP9\\release\\v246_ui\\ (UI 코드 10개 · v245→v246 diff · preview_versions.py · 실제 캡처 · 안내 · 옛 미리보기)",
+  "mobile_artifact": "https://claude.ai/artifact/1RGYRHVzKKqyyroviPt1m5 (v237 그대로 — 12/07 보류 지시)"
+ },
+ "gate": "변경점 관련 검사만(27차) — verify_v246 47/47(새 — 38차 계약 · 음성 대조) · verify_v243 143/143(재조준) + 음성 대조 · test:merged ALL PASS · test:layout 6건 · test:panel 20 FAIL 은 v245 와 판정 같음(이전부터 — A/B) · 미리보기 bake/check. QA_REPORT_v246.",
+ "scope": "사용자 지시(2026-12-11 38차)",
+ "built_with": "작업 복사본 ws_ui246(v245 최종 위)",
+ "sibling": "v245 = HUD 3차(그대로 둠) · v244 = 2차 + 번트 · 귀루 · v243 = 1차 · v242 = 12/09 AI 시안 3단계. 본선 선택은 사용자 결정.",
+ "inherited_from_v243": {
+  "hud": "경기 화면 HUD = 인계 패키지(hud_patch.css 바이트 그대로 + hud_patch.js 보정 F01~F21)",
+  "data": "실제 데이터만 — 엔진 키 · G._pitcherLog/_batterLog · 박스스코어 ab/h · 덱 투수 def/stamina · #commentary",
+  "camera": "짧은 가로 폰 넓은 카메라(wide_camera_patch.js 바이트 그대로 + F20 · F23) · 태블릿/PC 160%(패키지 의도 — d133)",
+  "layout_fixes": "F17 공수 교대 배율 고정(v198) · F18 교체 버튼 · F19 메뉴 줌 측정 · F22 3루 베이스 · F23 1루 베이스 · F24 좁은 폭 부채꼴 · F25 좁은 폭 작전 선택창"
+ },
+ "standalone_bytes": 119416760,
+ "standalone_sha256": "1d24d500340ecba7ac608ec4cb9eefd6cf94e218fa1c7b885927989e9f3ace2c",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ },
+ "captures": {
+  "verify_v246": 13,
+  "verify_v243": 31
+ },
+ "preview_bake": "굽기 완료: 8개 판 · 기본 v246 · 하한 v239 · C:\\CALLUP9\\release\\mlbpark-preview.html",
+ "preview_check": "PASS: 8개 판 · 기본 v246 · 하한 v239"
+}

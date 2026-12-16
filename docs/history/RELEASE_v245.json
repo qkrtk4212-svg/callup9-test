@@ -1,0 +1,41 @@
+{
+ "schema": "callup9.release/1",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "(이번 회차는 zip 을 만들지 않았다 — 요청 시 release_package.py --zip · maps/ 는 zip 에 넣지 않는다)",
+ "standalone": "callup-nine-merged.html",
+ "version": "v245",
+ "base": "v244",
+ "base_sha256": "2f26be8e64d6fc776dda807075de1bce80fdc8cd21930967f627c5d9fe7784b3",
+ "changes": {
+  "hud_round3": "37차 — styles/53-v245-hud.css(새) · src/18-v243-hud.js · src/21-v243-r2.js: 중계 화면 점수판(비스듬한 판 · B·S·O 색 · 점유 베이스 노랑 · 메뉴 같은 판 + 그림자) · 대결 카드(카드 원화 포트레이트 · 점수판 팀 색 배지 · 이름 · 성적 · 투수 체력 막대) · 이력 머리 단추 'N구 전체 이력 ›'(수비 '노림 N회') · 구종 알약 반원 바깥 어깨로(폰 390 에서 32px 아래) · 숙련도 배지 · 검토 1 · 2차 · 납품 감사 · 재감사 고침(메뉴 누름 밝기 · 키보드 누름 · 폭 349 이하 머리 단추 · 빈 개수 — CHANGELOG_v245)",
+  "ai_key_patch": "다른 세션 패치(patches/aikey_v242.patch) — src/01-data.js pitcherLogKey · batterLogKey(카드 객체마다 순번 mlogUid) · src/04-engine.js 기록 키 교체(쓰기 · 읽기): AI 가 상대 기록을 실제로 읽는다 — 투구 코스(pickPitch: 사람 타자의 노림 기록을 보고 많이 노린 코스를 피함) · 공격 노림(aiTactic: 사람 투수의 코스 기록)(적어도 v237 부터 늘 빈 값이었다)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v245.html",
+  "maps": "C:\\CALLUP9\\release\\maps\\1.0.0\\ (같은 폴더에 둔다 — 없으면 문서 안 전체보기)",
+  "ui_code_and_captures": "C:\\CALLUP9\\release\\v245_ui\\ (UI 코드 8개 · v244→v245 diff(UI · 엔진) · 실제 캡처 · 안내)",
+  "mobile_artifact": "https://claude.ai/artifact/1RGYRHVzKKqyyroviPt1m5 (v237 그대로 — 12/07 보류 지시)"
+ },
+ "gate": "변경점 관련 검사만(27차) — verify_v243 전체(R1~R13 · H1~H10 + v245 계약) + 음성 대조 · verify_v244(엔진 파일 회귀 — 01 · 04 패치) · verify_v214(정적 계약 349). QA_REPORT_v245.",
+ "scope": "사용자 지시(2026-12-11 37차)",
+ "built_with": "작업 복사본 ws_ui245(v244 + AI 키 패치 + 37차)",
+ "sibling": "v244 = 2차 + 번트 · 귀루(그대로 둠) · v243 = 1차 · v242 = 12/09 AI 시안 3단계. 본선 선택은 사용자 결정.",
+ "inherited_from_v243": {
+  "hud": "경기 화면 HUD = 인계 패키지(hud_patch.css 바이트 그대로 + hud_patch.js 보정 F01~F21)",
+  "data": "실제 데이터만 — 엔진 키 · G._pitcherLog/_batterLog · 박스스코어 ab/h · 덱 투수 def/stamina · #commentary",
+  "camera": "짧은 가로 폰 넓은 카메라(wide_camera_patch.js 바이트 그대로 + F20 · F23) · 태블릿/PC 160%(패키지 의도 — d133)",
+  "layout_fixes": "F17 공수 교대 배율 고정(v198) · F18 교체 버튼 · F19 메뉴 줌 측정 · F22 3루 베이스 · F23 1루 베이스 · F24 좁은 폭 부채꼴 · F25 좁은 폭 작전 선택창"
+ },
+ "standalone_bytes": 119360645,
+ "standalone_sha256": "2f143fec7e5369fe9951a7b51fdd7c373b383454b241cdec09c11c6ffaf37208",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

@@ -1,0 +1,35 @@
+/* ═══ v235 [사용자 지시 26차] 대전 준비 등장 · PLAY BALL — 연출 FaceoffFX(src/17-faceoff-fx.js)의 층 ═══════════════════════════════
+   시안(https://claude.ai/artifact/FB5kVBKpYcFMEZdkuUebtN)의 fx26.css 를 게임 이름으로 옮겼다. 검출기 verify/verify_v235.py. */
+
+/* ① 깜빡임 — 화면 전환은 깃발이 맡는다(scrIn2 의 투명도 · 이동 레이어가 오르내리지 않게) · 예전 '슥' 등장(fo3InL/R)은 끈다(새 등장은 WAAPI) */
+#s-faceoff.fofx.on{ animation:none !important; }
+#s-faceoff.fofx .fo3-in .fo3-p{ animation:none !important; }
+#s-faceoff.fofx .fo3-stage{ will-change:transform; }                    /* 흔들림 · 등장 동안 레이어를 그대로 둔다(끝날 때 다시 그리는 깜빡임 방지) */
+#s-faceoff.fofx .fo3-p{ will-change:transform, opacity; transform-origin:50% 100%; }
+#s-faceoff.fofx-pre .fo3-p{ opacity:0; }                                 /* 깃발이 덮은 동안 띄워 둔 채 등장 전 */
+#s-faceoff.fofx-prevs .fo4-vs{ opacity:0; }                              /* VS 내리꽂기 전 */
+#s-faceoff.fofx-vsoff .fo4-vs{ opacity:0; visibility:hidden; }           /* PLAY BALL 로 바뀐 뒤(제자리 · 크기 그대로 숨김) */
+#s-faceoff.fofx .fo4-line{ opacity:var(--fx-line, 1); transition:opacity .45s ease; }
+
+/* ② '게임 시작' 알약 — PLAY BALL 이 대신한다. 화면에서는 숨기되 DOM 에는 남긴다(자동 검사 enter_game 이 글자로 찾아 누른다) */
+#s-faceoff.fofx .fo3-start{ display:none !important; }
+
+/* ③ 캔버스 — 뒤(빛줄기 · 광채 · 흐르는 입자): 대치선(40) 위 · VS(45) · 버튼(46) 아래 / 앞(섬광 · 충격파 · 먼지 · 파편): 맨 위 */
+#s-faceoff .fo3-fxb, #s-faceoff .fo3-fxf{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#s-faceoff .fo3-fxb{ z-index:42; }
+#s-faceoff .fo3-fxf{ z-index:50; }
+
+/* ④ PLAY BALL 버튼 — VS 자리(사선 가운데) · 크기는 FaceoffFX.measure 가 --pbw/--pbh 로. 가운데 맞춤은 transform 없이(동작 줄이기의 전역 transform:none 대비) */
+#s-faceoff .fo3-pbw{ position:absolute; z-index:46; left:calc(50% - var(--pbw, 200px) / 2); top:calc(var(--ym) - var(--pbh, 60px) / 2);
+  width:var(--pbw, 200px); height:var(--pbh, 60px); opacity:0; visibility:hidden; pointer-events:none; }
+#s-faceoff .fo3-pbw.on{ opacity:1; visibility:visible; pointer-events:auto; }
+#s-faceoff .fo3-pb{ display:block; width:100%; height:100%; padding:0; margin:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+#s-faceoff .fo3-pb img{ display:block; width:100%; height:100%; max-width:none; object-fit:contain; image-rendering:pixelated; pointer-events:none;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.55)); -webkit-user-select:none; user-select:none; }
+#s-faceoff .fo3-pb:focus-visible{ outline:3px solid #fff; outline-offset:4px; border-radius:14px; }
+
+/* ⑤ 광고 카드 — 대전 준비 그림을 받는 동안('불러오는 중') */
+#flag-wipe .c9-adcard.loading .c9-ad-btn{ opacity:.85; }
+#flag-wipe .c9-adcard.loading .c9-ad-bt::after{ content:''; display:inline-block; width:.9em; height:.9em; margin-left:.45em; vertical-align:-.12em; border-radius:50%;
+  border:2px solid currentColor; border-right-color:transparent; animation:fofxSpin .8s linear infinite; }
+@keyframes fofxSpin{ to{ transform:rotate(360deg); } }

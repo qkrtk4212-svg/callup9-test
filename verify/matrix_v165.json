@@ -1,0 +1,488 @@
+{
+ "seed": 42,
+ "cases": 20,
+ "executed": 19,
+ "passed": 19,
+ "failed": [],
+ "unreached": [
+  "병살-무사R13"
+ ],
+ "rows": [
+  {
+   "case": "HR-무주자",
+   "master": "hr",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 0,
+   "row": {
+    "outcome": "홈런",
+    "outType": null,
+    "runs": 1,
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "1루타-무주자",
+   "master": "single",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 0,
+   "row": {
+    "outcome": "1루타",
+    "outType": null,
+    "runs": 0,
+    "after": [
+     1,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "2루타",
+   "master": "double",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 0,
+   "row": {
+    "outcome": "2루타",
+    "outType": null,
+    "runs": 0,
+    "after": [
+     0,
+     1,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "3루타",
+   "master": "triple",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 0,
+   "row": {
+    "outcome": "3루타",
+    "outType": null,
+    "runs": 0,
+    "after": [
+     0,
+     0,
+     1
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "삼진",
+   "master": "so",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 0,
+   "row": {
+    "outcome": "out",
+    "outType": "삼진",
+    "runs": 0,
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": true
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "HR-주자",
+   "master": "hr",
+   "before": [
+    1,
+    0,
+    0
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "홈런",
+    "outType": null,
+    "runs": 2,
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "볼넷-무주자",
+   "master": "walk",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "볼넷",
+    "outType": null,
+    "runs": 0,
+    "after": [
+     1,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "플라이-2아웃",
+   "master": "fly",
+   "before": [
+    1,
+    1,
+    0
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "out",
+    "outType": "플라이볼",
+    "runs": 0,
+    "after": [
+     1,
+     1,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": true
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "사구",
+   "master": "hbp",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 1,
+   "row": {
+    "outcome": "볼넷",
+    "outType": null,
+    "runs": 0,
+    "after": [
+     1,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "실책출루",
+   "master": "error",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "실책",
+    "outType": "내야땅볼",
+    "runs": 0,
+    "after": [
+     1,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "1루타-R3",
+   "master": "single",
+   "before": [
+    1,
+    1,
+    1
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "1루타",
+    "outType": null,
+    "runs": 1,
+    "after": [
+     1,
+     1,
+     1
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "악송구+1",
+   "master": "wild",
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "1루타",
+    "outType": null,
+    "runs": 0,
+    "after": [
+     0,
+     1,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "만루홈런",
+   "master": "grandslam",
+   "before": [
+    1,
+    1,
+    1
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "홈런",
+    "outType": null,
+    "runs": 4,
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "병살-R1",
+   "master": "dp",
+   "before": [
+    1,
+    0,
+    0
+   ],
+   "outs": 0,
+   "row": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "runs": 0,
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "dp": true,
+    "extraOut": true,
+    "isOut": true
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "병살-1사주자",
+   "master": "dp",
+   "before": [
+    1,
+    1,
+    0
+   ],
+   "outs": 1,
+   "row": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "runs": 0,
+    "after": [
+     0,
+     1,
+     0
+    ],
+    "dp": true,
+    "extraOut": true,
+    "isOut": true
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "플라이-R3",
+   "master": "fly",
+   "before": [
+    1,
+    0,
+    1
+   ],
+   "outs": 0,
+   "row": {
+    "outcome": "out",
+    "outType": "플라이볼",
+    "runs": 0,
+    "after": [
+     1,
+     0,
+     1
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": true
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "땅볼-2아웃R3",
+   "master": "ground",
+   "before": [
+    0,
+    0,
+    1
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "runs": 0,
+    "after": [
+     0,
+     0,
+     1
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": true
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "땅볼-0/1아웃R3",
+   "master": "ground",
+   "before": [
+    0,
+    0,
+    1
+   ],
+   "outs": 0,
+   "row": {
+    "outcome": "out",
+    "outType": "내야땅볼",
+    "runs": 1,
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": true
+   },
+   "pass": true,
+   "errs": []
+  },
+  {
+   "case": "볼넷-밀어내기",
+   "master": "walk",
+   "before": [
+    1,
+    1,
+    1
+   ],
+   "outs": 2,
+   "row": {
+    "outcome": "볼넷",
+    "outType": null,
+    "runs": 1,
+    "after": [
+     1,
+     1,
+     1
+    ],
+    "dp": false,
+    "extraOut": false,
+    "isOut": false
+   },
+   "pass": true,
+   "errs": []
+  }
+ ],
+ "pageErrors": []
+}

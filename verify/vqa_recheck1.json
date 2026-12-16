@@ -1,0 +1,179 @@
+{
+ "seed": 99,
+ "geo": {
+  "PLATE": {
+   "x": 274,
+   "y": 332
+  },
+  "MOUND": {
+   "x": 274,
+   "y": 294
+  },
+  "B": {
+   "1": {
+    "x": 322,
+    "y": 288
+   },
+   "2": {
+    "x": 274,
+    "y": 249
+   },
+   "3": {
+    "x": 226,
+    "y": 288
+   },
+   "home": {
+    "x": 274,
+    "y": 332
+   }
+  },
+  "FENCE_RC": 189.74,
+  "SHIFT": 0
+ },
+ "targeted": [
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 0,
+   "ev": {
+    "outcome": "볼넷",
+    "outType": null,
+    "bases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     null,
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "basesAfterHit": [
+     {
+      "name": "리어카 4번타자"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "리어카 4번타자",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 1219,
+   "errs": [],
+   "case": "볼넷_1루",
+   "appliedBases": [
+    "리어카 4번타자",
+    0,
+    0
+   ],
+   "appliedOuts": 0
+  },
+  {
+   "kind": "ab",
+   "side": "player",
+   "outsBefore": 1,
+   "ev": {
+    "outcome": "실책",
+    "outType": "내야땅볼",
+    "bases": [
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "리어카 4번타자"
+     },
+     null
+    ],
+    "finalBases": [
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "basesAfterHit": [
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "정량의 사나이"
+     },
+     {
+      "name": "리어카 4번타자"
+     }
+    ],
+    "advances": [],
+    "runsScored": [],
+    "dp": false,
+    "tp": false,
+    "sacFly": false,
+    "tagUp2": false,
+    "rbiGroundout": false,
+    "errSong": false,
+    "special": null,
+    "steal": null,
+    "caughtStealing": false,
+    "extraOut": false,
+    "extraOut2": false,
+    "batter": "만년 유망주",
+    "finalB": 0,
+    "finalS": 0,
+    "iw": false,
+    "bench": false,
+    "isOut": false,
+    "liveB": true
+   },
+   "dur": 2724,
+   "errs": [
+    {
+     "type": "frozen",
+     "runner": "리어카 4번타자",
+     "base": 2,
+     "to": 3
+    }
+   ],
+   "case": "실책_12루",
+   "appliedBases": [
+    "정량의 사나이",
+    "리어카 4번타자",
+    0
+   ],
+   "appliedOuts": 1
+  }
+ ],
+ "passive_flagged": [],
+ "passive_total": 1,
+ "unreached": [],
+ "pageErrors": [],
+ "elapsed": 11.2
+}

@@ -1,0 +1,48 @@
+/* ══════════════════════════════════════════════════════════════
+   05-v76-reward-order-fix.css
+   game.html 의 5번째 <style id="v76-reward-order-fix"> 블록을 그대로 옮긴 것.
+   ★ 파일 순서가 캐스케이드다. 이름 앞 번호를 바꾸지 말 것.
+   ★ 선택자 위치는 docs/CSS_INDEX.md 참조.
+   ══════════════════════════════════════════════════════════════ */
+#s-lobby .lb-rw>div{gap:1px!important}
+#s-lobby .lb-rw>div button{margin:3px 0 2px!important;padding:6px 9px!important;min-width:76px!important}
+#s-lobby .lb-rw>div small{white-space:nowrap!important;word-break:keep-all!important;font-size:8px!important;line-height:1.1!important}
+#s-lobby .lb-rw>div strong{font-size:12px!important;line-height:1.1!important}
+/* ═══════════ v77 NAV / POSTGAME / GACHA RESULT ═══════════ */
+.app-bottom-nav,#s-lobby .lb-nav.app-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#s-gres{position:relative!important;display:none;flex-direction:column;height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important}
+#s-gres.scr.on{display:flex!important}
+#s-gres .gres-t{flex:0 0 auto;margin:0 0 10px;font-family:var(--ui-display);font-weight:900;font-size:20px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.4)}
+#s-gres .gres-c{flex:1 1 auto;min-height:0;width:100%;margin:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 84px;display:flex;justify-content:center;align-items:flex-start;scrollbar-width:none}
+#s-gres .gres-c::-webkit-scrollbar{display:none}
+#s-gres .gres-grid{display:grid;align-items:start}
+/*  v216: 열·카드 폭 규칙은 10-v102-final.css 한 자리로 옮겼다(토큰 --card-w).
+    여기 있던 680px 캡·100%/178px·560px 5열은 10-v102 의 !important 뒤에서 죽어 있었다. */
+#s-gres .gres-actions{position:fixed;left:10px;right:10px;bottom:calc(var(--common-nav-h) + 8px);z-index:305;display:flex;justify-content:center;pointer-events:none}
+#s-gres .gres-actions .btn{pointer-events:auto;min-width:172px;padding:11px 20px;border-radius:14px;font-size:13px;box-shadow:0 10px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+#s-result.post-result-screen{display:none;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;text-align:left!important;background:linear-gradient(180deg,var(--ui-bg1) 0%,var(--ui-bg2) 100%)!important;overflow:hidden!important}
+#s-result.post-result-screen.on{display:flex!important}
+.post-result-shell{width:min(760px,100%);height:100%;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  /* v90: 하단바가 position:fixed 이므로 그 높이만큼 아래 여백을 준다.
+     탭(경기요약/타자기록/투수기록) 내용 길이와 무관하게 하단바는 화면 하단 고정. */
+  padding:10px 10px calc(var(--common-nav-h) + 20px + env(safe-area-inset-bottom))}
+.post-result-shell::-webkit-scrollbar{display:none}
+.post-result-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:7px 4px 5px}
+.post-result-topline>span{font-size:9px;font-weight:900;letter-spacing:.18em;color:#7fa2ce}
+.post-home-btn{border:1px solid rgba(255,255,255,.12);border-radius:11px;background:linear-gradient(180deg,#17498e,#0d326a);color:#fff;padding:8px 12px;font-size:10px;font-weight:900;box-shadow:0 8px 16px rgba(0,10,30,.18)}
+.post-match-head{margin-bottom:9px}
+.post-reward-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.post-reward-strip>div{min-width:0;padding:10px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(180deg,#0f326c,#0a2450);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.post-reward-strip small{display:block;font-size:8px;color:#86a4c9;font-weight:800}
+.post-reward-strip strong{display:block;margin-top:4px;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-reward-strip>div:first-child strong{color:#ffd65d}
+.post-reward-strip>div:nth-child(2) strong{color:#58d19a}
+.post-reward-strip>div:nth-child(3) strong{color:#64c4ff}
+.post-box-tabs{margin-top:9px}
+.post-box-panel{display:none}
+.post-box-panel.on{display:block}
+#s-result .box-summary-grid,#s-result .stat-block{margin-top:9px}
+#s-result .conf{pointer-events:none}
+/*  v215d: @media (min-width:720px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+:where([data-bp~="720"]) #s-gres .gres-actions{left:50%;right:auto;width:min(760px,100%);transform:translateX(-50%)}

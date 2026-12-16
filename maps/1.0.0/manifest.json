@@ -1,0 +1,2333 @@
+{
+ "package": "CALLUP9_Map_AssetPack_v1.0.0",
+ "version": "1.0.0",
+ "sourceGameSha256": "7561495b674afd3b240e221858dd22aab9f9fcc77904a0b837d50f83b9fbccf4",
+ "maps": {
+  "empty": {
+   "key": "empty",
+   "t": [
+    0.7063365346162793,
+    0.7063365346162793,
+    -584.2734235522803,
+    -559.8609457041111
+   ],
+   "fy": 1.5156058762815898,
+   "packT": [
+    0.7063365346162793,
+    0.4660423568356808,
+    -584.2734235522803,
+    -199.29851968137643
+   ],
+   "orig": [
+    1000,
+    1000
+   ],
+   "hole": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "core": [
+    1,
+    1,
+    4,
+    4
+   ],
+   "layers": [
+    {
+     "k": "north_bank_r7",
+     "size": [
+      2304,
+      1080
+     ],
+     "s": [
+      0,
+      0,
+      2304,
+      1080
+     ],
+     "w": [
+      960,
+      318,
+      1152,
+      540
+     ],
+     "alpha": true,
+     "parts": [
+      [
+       "north_bank_r7_00.webp",
+       0,
+       0,
+       2304,
+       1080
+      ]
+     ]
+    },
+    {
+     "k": "park_field_r5",
+     "size": [
+      1254,
+      1254
+     ],
+     "s": [
+      0,
+      0,
+      1254,
+      1254
+     ],
+     "w": [
+      768,
+      640,
+      1536,
+      1536
+     ],
+     "alpha": true,
+     "parts": [
+      [
+       "park_field_r5_00.webp",
+       0,
+       0,
+       1254,
+       1254
+      ]
+     ]
+    },
+    {
+     "k": "ground_r3",
+     "size": [
+      3456,
+      3456
+     ],
+     "s": [
+      0,
+      0,
+      3456,
+      3456
+     ],
+     "w": [
+      768,
+      640,
+      1536,
+      1536
+     ],
+     "alpha": true,
+     "parts": [
+      [
+       "ground_r3_00.webp",
+       0,
+       0,
+       1728,
+       1728
+      ],
+      [
+       "ground_r3_01.webp",
+       1728,
+       0,
+       1728,
+       1728
+      ],
+      [
+       "ground_r3_10.webp",
+       0,
+       1728,
+       1728,
+       1728
+      ],
+      [
+       "ground_r3_11.webp",
+       1728,
+       1728,
+       1728,
+       1728
+      ]
+     ]
+    }
+   ],
+   "files": {
+    "ground_r3_00.webp": {
+     "bytes": 1444294,
+     "sha256": "209ce0bb668abff71e1d8d75e2be31afd32c104d6e16ac6addf2615160796d15"
+    },
+    "ground_r3_01.webp": {
+     "bytes": 1442568,
+     "sha256": "ed3f8c727fa3470eb9fb89c857c59f9defc955eadbc86f3b1449f89895d6edb4"
+    },
+    "ground_r3_10.webp": {
+     "bytes": 982604,
+     "sha256": "18e5d56496174e7d91214f9ef65075c38e57ce0d7829dfde4f3755208b4b2390"
+    },
+    "ground_r3_11.webp": {
+     "bytes": 983272,
+     "sha256": "b07620439c940b6826a814c9fa5556e627e150154e503d42e4243cc142a6912b"
+    },
+    "lod1536.webp": {
+     "bytes": 1474204,
+     "sha256": "d023fb78a087b8417304eb69c7bd3f67ed6cd7a4267278fb16fe488876c3eb45"
+    },
+    "lod768.webp": {
+     "bytes": 334584,
+     "sha256": "7d085c200aa601d1bec96b729a1f87e759fc49c764990c9f43d60b3509a631ad"
+    },
+    "north_bank_r7_00.webp": {
+     "bytes": 3324458,
+     "sha256": "1130858229a000082a9243a7810f4fdff4c0b11f8526bae0bae39a99116ef5f1"
+    },
+    "park_field_r5_00.webp": {
+     "bytes": 736104,
+     "sha256": "f5d578b6a68a82af1a26cd1a64e28d361e7c25d540b7f2db0833074b5b37cc26"
+    },
+    "t00.webp": {
+     "bytes": 552614,
+     "sha256": "dab01e5281a6e10cf197c83854a425bb34a88a7559f4b3372498d96dfd7efc67"
+    },
+    "t01.webp": {
+     "bytes": 446602,
+     "sha256": "90eb58704a8b31ebfcf12310ee550daad38282a7fecc57f8bb4455530e36090f"
+    },
+    "t02.webp": {
+     "bytes": 392178,
+     "sha256": "f3d61c2013831350ae9492f6ab6b78fda0f2b112da01e8d9af05bc2cc527407e"
+    },
+    "t03.webp": {
+     "bytes": 405792,
+     "sha256": "74c4bca5ddb7d26240ad807adfbea6949be7b926de9c4ad09157d4d60d1fdcda"
+    },
+    "t04.webp": {
+     "bytes": 461976,
+     "sha256": "14b0d4182edcd77b5b560a7a5116c7a812bfa5a8b0589b1057ada1d3618d008d"
+    },
+    "t05.webp": {
+     "bytes": 546658,
+     "sha256": "d938973edc7b4910eb9e84f75b0fc6ea32365c2bf760810180c87db7b99f6bb6"
+    },
+    "t10.webp": {
+     "bytes": 490248,
+     "sha256": "da8835ebb937005008b98975e6e9fdad411652565b34aa6afc6a008a1f07b458"
+    },
+    "t11.webp": {
+     "bytes": 488954,
+     "sha256": "77b6e1920917e232da0fe0a8ee6fbae4aa14c10f201d76e5f15961ae652bc0be"
+    },
+    "t12.webp": {
+     "bytes": 423676,
+     "sha256": "c213ca38afee52d78ac5d63225fe5b3af519eb6fa89577d753d98c2d316ec920"
+    },
+    "t13.webp": {
+     "bytes": 426334,
+     "sha256": "c6950115f25cbf6d14a82e4bb2fdfaaf1d9af29c10b7f39ada3a5382e6d1693e"
+    },
+    "t14.webp": {
+     "bytes": 501390,
+     "sha256": "8af0ff2a082983a23ee787e3e9d4ef40c87229100a607042ece63208b58c1629"
+    },
+    "t15.webp": {
+     "bytes": 512594,
+     "sha256": "93dd8e8068e7d6b378f65d17ec40308a883b01dc416ee2a156a44abcaf3e8de1"
+    },
+    "t20.webp": {
+     "bytes": 432798,
+     "sha256": "2ba17df72fdaf71923d2e6537bedccdbfa1cfc554d8f3342e23959b7a5ec5ddb"
+    },
+    "t21.webp": {
+     "bytes": 399916,
+     "sha256": "7abdf8c01dc1404afbe1e5dac2b54b5ea6b01e521de5697b23aee1a15c63f944"
+    },
+    "t22.webp": {
+     "bytes": 356986,
+     "sha256": "d93255a4c7b35bb9c1ba76576fc8e82ca6aa73ff9864f505712b2e66cff87cf3"
+    },
+    "t23.webp": {
+     "bytes": 358530,
+     "sha256": "bbd0cdeda67efeb664adfc51846f5ab26e18577b6ceb38377f5dbb231d2b632c"
+    },
+    "t24.webp": {
+     "bytes": 429690,
+     "sha256": "cc19aa69b757a900ca34e71f6767c7708717bcfc195314da716f501d12167ea6"
+    },
+    "t25.webp": {
+     "bytes": 501220,
+     "sha256": "b45b445bdc5c58b44bb938d15b47aba52f7b02569db8949fc255aee74c2bc0f4"
+    },
+    "t30.webp": {
+     "bytes": 491968,
+     "sha256": "8dfe198d3542281eb06837ac419b3dc634285ecdd061570857b178f43c8489d3"
+    },
+    "t31.webp": {
+     "bytes": 474160,
+     "sha256": "eaeb98b876b9040dc45ab9bb668291ea1637d1100c592b861722d7f7b0eacc16"
+    },
+    "t32.webp": {
+     "bytes": 425474,
+     "sha256": "b8200e5209b936b0041fc88399b5d171ff0d3cf688934c05b0508d22cc895b11"
+    },
+    "t33.webp": {
+     "bytes": 417494,
+     "sha256": "32c44c93d2623088d2c42e83c991da4f068dfb20f816a703941930a6a5b0f5c5"
+    },
+    "t34.webp": {
+     "bytes": 481484,
+     "sha256": "cd71e8a5bcd42048dd6763d9cbb17128e755a956f3d8df2fa54295d8710c4427"
+    },
+    "t35.webp": {
+     "bytes": 490592,
+     "sha256": "486513013fe7692b34d48bc4bf0d4912a5d66e86e06c9522df9477b764db4a2b"
+    },
+    "t40.webp": {
+     "bytes": 487446,
+     "sha256": "c15f5b8ef5a6370d9ea197bc6b41cb1dea799a8506219032693b23e76a01a1a3"
+    },
+    "t41.webp": {
+     "bytes": 472022,
+     "sha256": "e13cc869541079121545c05d2f1af3a1ea633e0aabcb9b2d33ebd4b03188c3d0"
+    },
+    "t42.webp": {
+     "bytes": 440682,
+     "sha256": "f67147ab9a018f4dfcc15422431d05f6e0b04a643c6073044a686dd91350f8e8"
+    },
+    "t43.webp": {
+     "bytes": 447662,
+     "sha256": "e35b1c283d2bee78b0cee52fbc96267a1f604d5343a1669b6f6c6de4f8e3d953"
+    },
+    "t44.webp": {
+     "bytes": 464982,
+     "sha256": "ee6291bd6f1b93878af2f90a84e5feba6a27b72cf963733a79a64f8489d98b72"
+    },
+    "t45.webp": {
+     "bytes": 497692,
+     "sha256": "685c41401fc3cb9bb48eacf03bb99713f9073e8195984e42f4fd33ee49aded54"
+    },
+    "t50.webp": {
+     "bytes": 464482,
+     "sha256": "83387189a5e7389811b6e64e3e1bb515b4789f6d2f90c95b2fe7e3af41836d6d"
+    },
+    "t51.webp": {
+     "bytes": 464408,
+     "sha256": "519ecf225b9ee2a84dbe671b756dcaf3a2bb8fb52fedb38049db9828825b087c"
+    },
+    "t52.webp": {
+     "bytes": 446132,
+     "sha256": "198379f15318bdb8627a96c9a22c5ca35d94c4eea85f61535cb10cde0c624a5a"
+    },
+    "t53.webp": {
+     "bytes": 479880,
+     "sha256": "794f3936f96e8b775de45dee1f2a5c34fbdbcd8dd1bb47e445b4969e8a91aaf3"
+    },
+    "t54.webp": {
+     "bytes": 461492,
+     "sha256": "4ddbfbe38185ac995e335433afae8763028c5587896050297120c7ec574529e8"
+    },
+    "t55.webp": {
+     "bytes": 495588,
+     "sha256": "8b41429ad0a96762b8aa79b994810e012b11479b5f756c10d2835a407ed2c38f"
+    }
+   },
+   "base": {
+    "file": "assets/stadium-base-empty-r7.webp",
+    "bytes": 519272,
+    "sha256": "78abaf2e53ce7d085451f6ccc824ef2b525823db2ae393c38601960c830de1f4"
+   },
+   "thumbs": [
+    {
+     "file": "assets/stadium-thumb-empty-r7-1x.webp",
+     "k": 1,
+     "size": [
+      84,
+      64
+     ],
+     "bytes": 9530,
+     "sha256": "67f86f8215e7fa1c2db98c23fe8fccf29fda34a8523476cfb77cd099f9094643"
+    },
+    {
+     "file": "assets/stadium-thumb-empty-r7-2x.webp",
+     "k": 2,
+     "size": [
+      168,
+      128
+     ],
+     "bytes": 36206,
+     "sha256": "95c0fe148249bd802a7e58264d1477c0cb7690381e0e155b0af5d774e5a1caa4"
+    },
+    {
+     "file": "assets/stadium-thumb-empty-r7-3x.webp",
+     "k": 3,
+     "size": [
+      252,
+      192
+     ],
+     "bytes": 79576,
+     "sha256": "3a39fc39056b0914ec2dfb83fc95e5c65b8e1bfd65a6a6bbc02d55b6ae2dea3a"
+    }
+   ],
+   "worldInline": {
+    "file": "assets/stadium-world-empty-r7.webp",
+    "bytes": 1474204,
+    "sha256": "d023fb78a087b8417304eb69c7bd3f67ed6cd7a4267278fb16fe488876c3eb45"
+   },
+   "bytes": {
+    "all": 27253884,
+    "firstPlay": 16257320,
+    "tiles": 16531796,
+    "sourcePng": 25558164
+   },
+   "sourceHashes": {
+    "sportsParkWorld": "d160042641330bef9f78ec2a6e8bbf683e68c5601615cc6a084bf86edcd7ad2e",
+    "northBank": "d00b29b4d10ac795ad96c9cc62eab0f4310eb8675e71875a54e28993aabaf78e",
+    "previousTerrain": "c41a565b677bc80b65714c949e4f68a71adc1a4841a1b3eec866605a9f8951a5",
+    "protectedFieldMask": "510ab67b850a58e6570f6360f4209c4fef93f5710de70aea057cb0650a3407aa",
+    "groundSurface": "887ce670d67a259dd08a71b965c876f0b4e8c8cc7c6839cb81d6a49462ff21c4",
+    "fieldUnderlay": "ac7a34682a6ab2900101aeb62c5f267e17638d8e2e933044bc250ad903898ce2"
+   },
+   "checks": {
+    "sourceHashes": true,
+    "tilesLossless": true,
+    "layersLossless": true,
+    "filesIntact": true,
+    "binarySeamMask": true,
+    "nativeGeneratedRgbUnmodified": true,
+    "protectedR6RawFieldPixelsUnchanged": true,
+    "protectedR6MarkedFieldPixelsUnchanged": true,
+    "parkFactorsPreserved": true,
+    "northBankLayerLossless": true,
+    "closedFencePreserved": true,
+    "fallbackAndThumbnailsUpdated": true
+   },
+   "revision": {
+    "id": "empty-r7-20261214",
+    "mode": "registered-natural-river-north-bank",
+    "roiWorldXYWH": [
+     0,
+     0,
+     3072,
+     3072
+    ],
+    "sourceHashes": {
+     "sportsParkWorld": "d160042641330bef9f78ec2a6e8bbf683e68c5601615cc6a084bf86edcd7ad2e",
+     "northBank": "d00b29b4d10ac795ad96c9cc62eab0f4310eb8675e71875a54e28993aabaf78e",
+     "previousTerrain": "c41a565b677bc80b65714c949e4f68a71adc1a4841a1b3eec866605a9f8951a5",
+     "protectedFieldMask": "510ab67b850a58e6570f6360f4209c4fef93f5710de70aea057cb0650a3407aa",
+     "groundSurface": "887ce670d67a259dd08a71b965c876f0b4e8c8cc7c6839cb81d6a49462ff21c4",
+     "fieldUnderlay": "ac7a34682a6ab2900101aeb62c5f267e17638d8e2e933044bc250ad903898ce2"
+    },
+    "geometryContract": "C9EmptyFieldR3",
+    "closedGate": "C9ParkEntryR4",
+    "baselineCandidate": "48a0eac2550d70bb97125ccdf2929c73e5514d19a19195130faf7128c3a97dea"
+   },
+   "rev": "r7"
+  },
+  "town": {
+   "key": "town",
+   "t": [
+    1.092274571007913,
+    1.092274571007913,
+    -1176.5725539379823,
+    -1225.440182417626
+   ],
+   "fy": 0.9086867977773504,
+   "packT": [
+    1.092274571007913,
+    1.202036360250439,
+    -1176.5725539379823,
+    -1398.828272445529
+   ],
+   "orig": [
+    1000,
+    1000
+   ],
+   "hole": [
+    1096,
+    1096,
+    880,
+    880
+   ],
+   "core": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "layers": [
+    {
+     "k": "center",
+     "size": [
+      1254,
+      1254
+     ],
+     "alpha": false,
+     "s": [
+      78.375,
+      78.375,
+      1097.25,
+      1097.25
+     ],
+     "w": [
+      1088,
+      1088,
+      896,
+      896
+     ],
+     "parts": [
+      [
+       "center.webp",
+       0,
+       0,
+       1254,
+       1254
+      ]
+     ]
+    },
+    {
+     "k": "detail",
+     "size": [
+      2304,
+      2304
+     ],
+     "alpha": true,
+     "s": [
+      0,
+      0,
+      2304,
+      2304
+     ],
+     "w": [
+      1128.5231259968102,
+      1121.9904306220096,
+      823.1196172248804,
+      823.1196172248804
+     ],
+     "parts": [
+      [
+       "detail.webp",
+       0,
+       0,
+       2304,
+       2304
+      ]
+     ]
+    }
+   ],
+   "files": {
+    "lod768.webp": {
+     "bytes": 333326,
+     "sha256": "4084b4c0f983e181fdfabd48439fa0dde86454cce8f6b983c54ec739caf7501d"
+    },
+    "lod1536.webp": {
+     "bytes": 1454322,
+     "sha256": "2fd3acab23001e50088154e4d3f5cf43bff0f76b212441f5dedb456525ea329e"
+    },
+    "t00.webp": {
+     "bytes": 497198,
+     "sha256": "8e53e0aa0e86383d0710a64ccb69a172ee623a18bc4ccbb6ae9e1e0bbdaff1e0"
+    },
+    "t01.webp": {
+     "bytes": 509666,
+     "sha256": "7fe75d8f92ec7b607b21f60bc694f66e5a6bf161259d67567f17f631cb703d46"
+    },
+    "t02.webp": {
+     "bytes": 477346,
+     "sha256": "e1806ca160790cac6468496536e2ec7c0a14a2b5b56e019f500723fdcff3a22e"
+    },
+    "t03.webp": {
+     "bytes": 476008,
+     "sha256": "42c4b46817f789d76b50ae5db73d90e9a7cc6d2923f73bfa232512121984a01b"
+    },
+    "t04.webp": {
+     "bytes": 506818,
+     "sha256": "149b3333856808295ec0a4a70ee455466c3f35a10b56bf87a94ef5b82b09c4ab"
+    },
+    "t05.webp": {
+     "bytes": 499082,
+     "sha256": "498fe9450f07663aad33e8f26e695c36b444cf09c850e3abb9ea33a9ed8ca398"
+    },
+    "t10.webp": {
+     "bytes": 496452,
+     "sha256": "15424b73bacea68437b08fc134aa20664e0ad0e6f06f68a02a82c448160ee190"
+    },
+    "t11.webp": {
+     "bytes": 500410,
+     "sha256": "bb8346bed4de51c5a1d16807efc4992b01bab5b34ba677ba03fe00a734bf2bf8"
+    },
+    "t12.webp": {
+     "bytes": 477140,
+     "sha256": "ac0c20814bd2fd184ff880305a0ae00dfdb3ef25868ff4a3b335270a5716e760"
+    },
+    "t13.webp": {
+     "bytes": 486092,
+     "sha256": "e294c6b4639a77ee765795063f08b1994c6c8c253eea3c6d670525a9629aafe0"
+    },
+    "t14.webp": {
+     "bytes": 503928,
+     "sha256": "b9deae3518e982837def9c9363e7852c4c0925054675419d902cad8b8f1ef530"
+    },
+    "t15.webp": {
+     "bytes": 496690,
+     "sha256": "348348989c48547e59f2e4f50fa3f07f08763cf5dcc96adfdd06c9eeabb6e8ae"
+    },
+    "t20.webp": {
+     "bytes": 465698,
+     "sha256": "9e494113e228c912bf16bcc0638effb64515b9e8e7d1c4486eb2e2393e30ec22"
+    },
+    "t21.webp": {
+     "bytes": 473958,
+     "sha256": "3b93e820599d6e23b8d9ecb2d07455cecad2d9458c74f8c574e7400b2a006b4a"
+    },
+    "t22.webp": {
+     "bytes": 121046,
+     "sha256": "e5d7f78ce7bbeb61428ac818843192b38151ea8921c1d66f0a1c0ce3a30fc0b1"
+    },
+    "t23.webp": {
+     "bytes": 123826,
+     "sha256": "a16840bc068435f72d541c1f8aec809da39260396bfedb47f32e73136ba15579"
+    },
+    "t24.webp": {
+     "bytes": 495978,
+     "sha256": "ed6ab96c734fd39c36e724f07238783099f77f18123715089fd1750d74c69a31"
+    },
+    "t25.webp": {
+     "bytes": 477248,
+     "sha256": "35b45ced69e62c73f0ffe629c2a02a1f05ff2cfba6e3ecb408dc6d13ba9d8fad"
+    },
+    "t30.webp": {
+     "bytes": 475598,
+     "sha256": "45b220f0a05010be8622c0d33cfc3c8db65c12eb99720c0a313f213ce285bc03"
+    },
+    "t31.webp": {
+     "bytes": 474778,
+     "sha256": "a7a2ff7f219fe14f14962b3dfa3e48e5f4c70082d368220af5d32650f9600aca"
+    },
+    "t32.webp": {
+     "bytes": 116388,
+     "sha256": "cb3432876ff3fd8c7fb4b1e85b432fe8502360fc082b05845ed5a060803725d8"
+    },
+    "t33.webp": {
+     "bytes": 115268,
+     "sha256": "1d003a0b65b58f3fe3c79d986afec4ed4c8e50c6d90baf3a7ccdce51cf685001"
+    },
+    "t34.webp": {
+     "bytes": 477222,
+     "sha256": "3f61e35b9c3dab937e2dc993046d6121e10a9222558cccff8097dafcd3bd37e0"
+    },
+    "t35.webp": {
+     "bytes": 483332,
+     "sha256": "56f951fc9a3a51e0595470e35beba21e7cc47be91da7ab2e5bb64bf88bca87d3"
+    },
+    "t40.webp": {
+     "bytes": 485148,
+     "sha256": "f1cdbbce23a1f1a7a741a9eca12cda872140b08d30a4066f876d683fe43556ef"
+    },
+    "t41.webp": {
+     "bytes": 498366,
+     "sha256": "431c640b25781b405b18a957e341cd36d207f55c16fa528818806310e8ebb7bc"
+    },
+    "t42.webp": {
+     "bytes": 476194,
+     "sha256": "ae02482a4bc2d0d0de52094b1c9df252961e1e3f5c8d5f1161d30f41a06ba4dc"
+    },
+    "t43.webp": {
+     "bytes": 485436,
+     "sha256": "f9ddaad92da6ab83aa16107065cd19a134b06749205db65324fb29811f2736da"
+    },
+    "t44.webp": {
+     "bytes": 492678,
+     "sha256": "a5869b1b14a51c88f4082bcbb196dfa0d60ea708e5fb7f0d23687bb80b72e0e6"
+    },
+    "t45.webp": {
+     "bytes": 494710,
+     "sha256": "4dc08a7d6561797dead14f0aa1576c17631b2e15802d0d012462b5d9d344d0aa"
+    },
+    "t50.webp": {
+     "bytes": 483112,
+     "sha256": "5fe634cdfe6299503e663baf1e10693b6a6aa45ca64bbfcf1a729458fc4b4c01"
+    },
+    "t51.webp": {
+     "bytes": 501610,
+     "sha256": "8c9715800066855c93aff99db84edddd39ea83b90652555648aed468ce7db682"
+    },
+    "t52.webp": {
+     "bytes": 483394,
+     "sha256": "ab434ceb9fa6f11635e3b6d5cb954c8d1a722ab85ba22248032cd3c4952f2bba"
+    },
+    "t53.webp": {
+     "bytes": 468788,
+     "sha256": "119a6ef520e06f16a3f5ed164c8c600789b2bca166562ba7a7a6f11a0875fff7"
+    },
+    "t54.webp": {
+     "bytes": 485506,
+     "sha256": "789047bf898ddc1dcb9f610cc9c945da8b6106dfb64e4d840b30e24f1cc78d8f"
+    },
+    "t55.webp": {
+     "bytes": 476342,
+     "sha256": "2eaec41a6f300ee48b71dcb8120ef3a79dae9642ff6eb03f7923a0d1001d56ff"
+    },
+    "center.webp": {
+     "bytes": 2531134,
+     "sha256": "6f97a3ad661e4f86bd1be78aef5ec78d55de570732c416be8ce66ee24271e569"
+    },
+    "detail.webp": {
+     "bytes": 8410730,
+     "sha256": "44d52503b09e5dd3feb93ff2ccbe3d24e50f5e5568e9d44dcc15d9186eeaa30a"
+    }
+   },
+   "base": {
+    "file": "assets/stadium-base-town.webp",
+    "bytes": 490816,
+    "sha256": "ca7d20122ffcf1b4d74314ffb7954830da01251c29bbde18d76a28ef4feb1e7d"
+   },
+   "thumbs": [
+    {
+     "file": "assets/stadium-thumb-town-1x.webp",
+     "k": 1,
+     "size": [
+      84,
+      64
+     ],
+     "bytes": 11376,
+     "sha256": "9eda69b24b62b671dbd6f0ac881e84b2e29630d10ed1259a80c545056d88455c"
+    },
+    {
+     "file": "assets/stadium-thumb-town-2x.webp",
+     "k": 2,
+     "size": [
+      168,
+      128
+     ],
+     "bytes": 41522,
+     "sha256": "2c17f09d855cb58f355653e5358daf8b78191e21d1e5b9c4e70de9fad16a078b"
+    },
+    {
+     "file": "assets/stadium-thumb-town-3x.webp",
+     "k": 3,
+     "size": [
+      252,
+      192
+     ],
+     "bytes": 90610,
+     "sha256": "aea7cfee17f05bdfd3ce5c6e23df7a1cc8845fc1e1bda812fc7b260b5bd52b75"
+    }
+   ],
+   "worldInline": {
+    "file": "assets/stadium-world-town.webp",
+    "bytes": 1454322,
+    "sha256": "2fd3acab23001e50088154e4d3f5cf43bff0f76b212441f5dedb456525ea329e"
+   },
+   "bytes": {
+    "all": 28787966,
+    "firstPlay": 11751718,
+    "tiles": 16058454,
+    "sourcePng": 37070751
+   },
+   "sourceHashes": {
+    "world": "f03cd395fbcf0a778d6c6aa1c65c1426507c5a34f1eb71acf20442f41f3f1d91",
+    "center": "f3c23e8d62b2a507bd09edbcc75fea411ce5d2f90a887f117e49535339cc259b",
+    "detail": "7a2e679aeaf5e5b79b4ecf1eadceffaac5ce3ff048ab599b881004c08d0a665d"
+   },
+   "checks": {
+    "sourceHashes": true,
+    "tilesLossless": true,
+    "layersLossless": true,
+    "filesIntact": true
+   },
+   "seconds": 1.9
+  },
+  "school": {
+   "key": "school",
+   "t": [
+    0.78125,
+    0.78125,
+    -700.0,
+    -700.0
+   ],
+   "fy": 1.0,
+   "packT": [
+    0.78125,
+    0.78125,
+    -700.0,
+    -700.0
+   ],
+   "orig": [
+    1000,
+    1000
+   ],
+   "hole": [
+    1096,
+    1096,
+    880,
+    880
+   ],
+   "core": [
+    1,
+    1,
+    4,
+    4
+   ],
+   "layers": [
+    {
+     "k": "center",
+     "size": [
+      1254,
+      1254
+     ],
+     "alpha": false,
+     "s": [
+      78.375,
+      78.375,
+      1097.25,
+      1097.25
+     ],
+     "w": [
+      1088,
+      1088,
+      896,
+      896
+     ],
+     "parts": [
+      [
+       "center.webp",
+       0,
+       0,
+       1254,
+       1254
+      ]
+     ]
+    },
+    {
+     "k": "detail",
+     "size": [
+      2304,
+      2304
+     ],
+     "alpha": true,
+     "s": [
+      0,
+      0,
+      2304,
+      2304
+     ],
+     "w": [
+      1126.88995215311,
+      1139.1387559808613,
+      823.1196172248804,
+      823.1196172248804
+     ],
+     "parts": [
+      [
+       "detail.webp",
+       0,
+       0,
+       2304,
+       2304
+      ]
+     ]
+    }
+   ],
+   "files": {
+    "lod768.webp": {
+     "bytes": 317910,
+     "sha256": "35c67bc11ba63ad20c115545700ed1461abc65023e04b50afea8a77c8fe8f6ee"
+    },
+    "lod1536.webp": {
+     "bytes": 1388900,
+     "sha256": "74238baaea052e9ef882223fbf1094a80d28620a2fb1e47f5772ead1a3b64ad6"
+    },
+    "t00.webp": {
+     "bytes": 470774,
+     "sha256": "ee771b6e6b1101387d09cc88ebeeb26b466850f3d8c097b7765a63d7ceb23466"
+    },
+    "t01.webp": {
+     "bytes": 473572,
+     "sha256": "6e06d5d6d21d6d8b674cf284d90481867f21eb0a2e49b2bb77a40b4f1f03bc1f"
+    },
+    "t02.webp": {
+     "bytes": 472480,
+     "sha256": "8002cf8ec4aa126e16bf027dafd987c8abeb444c0c6118a6c29a045fe3178901"
+    },
+    "t03.webp": {
+     "bytes": 471616,
+     "sha256": "9e20e5bc5d66914136e166611342c078b3b837c8813c79ab2b01e1a4b3d45f5f"
+    },
+    "t04.webp": {
+     "bytes": 459630,
+     "sha256": "bbbd7a2f2c43cac36effe60f68e1f0a821c0128573f25f1f2f9a543600882a63"
+    },
+    "t05.webp": {
+     "bytes": 435934,
+     "sha256": "9698e802fd744405aaead2ca517fa953d314e7bb72ea4c74c3e08bc6b9226bf4"
+    },
+    "t10.webp": {
+     "bytes": 461400,
+     "sha256": "cf99de702ee4bdd2615f1275bd2d58adb4ec9cde94c1496e3c6157a0908f4620"
+    },
+    "t11.webp": {
+     "bytes": 480208,
+     "sha256": "e55d75eb1618e3a11902c73543b73ca4854859e98e171a440fdc7592f532e899"
+    },
+    "t12.webp": {
+     "bytes": 470518,
+     "sha256": "d4135785e7ed9bcf68c729326f3fc0fbe0f9247c9ce06cf41f4f7fa820c70605"
+    },
+    "t13.webp": {
+     "bytes": 470020,
+     "sha256": "843441471101cb62a2cf133b30b52e3a2010a757140ad80f387f65b57a74117f"
+    },
+    "t14.webp": {
+     "bytes": 468302,
+     "sha256": "6b03d4cd59bd004567fba703758c46739399d48eb79356fc097c1fa2945319cb"
+    },
+    "t15.webp": {
+     "bytes": 448618,
+     "sha256": "fa3a7e7d83cc14afa481b5011d2e43f91a7cb740bf6bc8ef37f562477bf521de"
+    },
+    "t20.webp": {
+     "bytes": 483018,
+     "sha256": "8f2c66140453954002f81a13bdaee1e14d0240774ca9d8f4941042f349a7bda1"
+    },
+    "t21.webp": {
+     "bytes": 462566,
+     "sha256": "70158d187cd37baba13d0c1086df8836222c284dd20c131dd066d4387ac5c171"
+    },
+    "t22.webp": {
+     "bytes": 121036,
+     "sha256": "1f8cb90efc9178aa3113f9e04f300eeb66a2f070a508951c109e470677c50130"
+    },
+    "t23.webp": {
+     "bytes": 113850,
+     "sha256": "a41a4e87f4355c5ed7201c5f59083276be8aefbf9b72f100fed30756e437c9cb"
+    },
+    "t24.webp": {
+     "bytes": 457200,
+     "sha256": "a46faf27654579e4d9da9c388f07f2f85466acc0c8cad4ef68708d005a889347"
+    },
+    "t25.webp": {
+     "bytes": 448804,
+     "sha256": "20e262901b9346d6147c3c81f7d11ca15428b3f632bd3c21ff435b884740b8ac"
+    },
+    "t30.webp": {
+     "bytes": 470338,
+     "sha256": "3eff034686e3446d443be2c6ce38e73ffcac235a5395379fcfe9e1dddf383de2"
+    },
+    "t31.webp": {
+     "bytes": 466450,
+     "sha256": "149d75ebf7efdf57c397f4de43ed3c5df4c329672566f347d34f71c6d0e51f1d"
+    },
+    "t32.webp": {
+     "bytes": 124088,
+     "sha256": "ff6ec729f3103a422d3ba89de4ca91a8d54de448cf53339b09b6dd5903031130"
+    },
+    "t33.webp": {
+     "bytes": 119918,
+     "sha256": "ae814b01d22a666f5b9e126e7f315e6e6c0f071c0474886a6d7683af77cebe6a"
+    },
+    "t34.webp": {
+     "bytes": 456040,
+     "sha256": "aebd82ae72426f46454667f0872f50b4175a695b8f8fd453172bc5cc653f5046"
+    },
+    "t35.webp": {
+     "bytes": 445524,
+     "sha256": "4f954b20e839cfd1c8707757cde6ea4685a5dbe988d818e8e776b96170dd1276"
+    },
+    "t40.webp": {
+     "bytes": 436432,
+     "sha256": "b4cbd904d1382bf4fb374f275ce8a315266d3589a285869cf8d043940466f245"
+    },
+    "t41.webp": {
+     "bytes": 442378,
+     "sha256": "748ab4d2749dba15ab079af204cc0b56f2c87914b392b33ca2d24440bf438ede"
+    },
+    "t42.webp": {
+     "bytes": 435166,
+     "sha256": "d563ee3ff8ad6dab11b3799db94db00439e3cd9fe3eb78b81c232a5e15a46948"
+    },
+    "t43.webp": {
+     "bytes": 443406,
+     "sha256": "21280464fd37a1dd67e021f98851fda1e2552b93fb4e2c3b41abe86b0161fac4"
+    },
+    "t44.webp": {
+     "bytes": 435324,
+     "sha256": "b07fb5fec9636e2ae8a304c0f500d47a0f4a747fc43c2c59a4b51872b429c55f"
+    },
+    "t45.webp": {
+     "bytes": 433506,
+     "sha256": "c5f6b78033accfc78fce55de5de366504e270017272d23819d40a567427d2599"
+    },
+    "t50.webp": {
+     "bytes": 462436,
+     "sha256": "34181d6e7c032d49d053c9721e609f0826d096c31b42661eb8dc09bc25cc6070"
+    },
+    "t51.webp": {
+     "bytes": 458446,
+     "sha256": "596017447fef3b4e9403836e14ad1a57b2b6ab0f1bd7c044469a060cf1b33c3e"
+    },
+    "t52.webp": {
+     "bytes": 455164,
+     "sha256": "133a8bf5c07dab3d211bf1892102349214120b01ab46dc24f2436f2261f8268d"
+    },
+    "t53.webp": {
+     "bytes": 451002,
+     "sha256": "aab7f6fd6d556e8cfe2a83a8710057a7e049ef97415fbc54955760d9cbaca5f3"
+    },
+    "t54.webp": {
+     "bytes": 460050,
+     "sha256": "9c1a0a66c74594ddcbf1149d34f036ad676d40b7ed55b71623ab4db831d1ddb7"
+    },
+    "t55.webp": {
+     "bytes": 456096,
+     "sha256": "daa6901094bed583eff94cea6dca8f2740d5c28aaa5909de12a3e4af9b0b6c46"
+    },
+    "center.webp": {
+     "bytes": 2611544,
+     "sha256": "63a28c7b2195dc0ebb7dfc5c2bdb5b06c2b7573526e7b04a8828dc5f43b83395"
+    },
+    "detail.webp": {
+     "bytes": 8940280,
+     "sha256": "8c7416387afceca16342bedb609777efaa7380da8c06bd19023c03c6ad6d5857"
+    }
+   },
+   "base": {
+    "file": "assets/stadium-base-school.webp",
+    "bytes": 504620,
+    "sha256": "a7fd50da65549a83cba9f6c8e89baca00e0dec94acdfdef803e943f069b1b55d"
+   },
+   "thumbs": [
+    {
+     "file": "assets/stadium-thumb-school-1x.webp",
+     "k": 1,
+     "size": [
+      84,
+      64
+     ],
+     "bytes": 12032,
+     "sha256": "0d87a181b55baee5936971b284cdc5c9fcb23edb4b24e9938ac6e573cb97c729"
+    },
+    {
+     "file": "assets/stadium-thumb-school-2x.webp",
+     "k": 2,
+     "size": [
+      168,
+      128
+     ],
+     "bytes": 42520,
+     "sha256": "47ebf583290d6aa19c12888085b04b83d0175b163cd468fe14923af8961625bb"
+    },
+    {
+     "file": "assets/stadium-thumb-school-3x.webp",
+     "k": 3,
+     "size": [
+      252,
+      192
+     ],
+     "bytes": 92198,
+     "sha256": "ac980ceaac2fc38546bb5d4669ed9c5e693ad5939c41bb375e1404b61520698f"
+    }
+   ],
+   "worldInline": {
+    "file": "assets/stadium-world-school.webp",
+    "bytes": 1388900,
+    "sha256": "74238baaea052e9ef882223fbf1094a80d28620a2fb1e47f5772ead1a3b64ad6"
+   },
+   "bytes": {
+    "all": 28379944,
+    "firstPlay": 17836204,
+    "tiles": 15121310,
+    "sourcePng": 37690823
+   },
+   "sourceHashes": {
+    "world": "f2de31184644d9890df351576b8603b0b768a6c1189ff7b4b20ed5b8fff4ff1d",
+    "center": "bc901aff3a70619ab2a73c8cc91370abafcc5ee8c0adb0b30551553bba6476ab",
+    "detail": "e62722e16dd9d965cadb28f3dce6f705725e8e110bef24666b8ad5ecfcf48bd1"
+   },
+   "checks": {
+    "sourceHashes": true,
+    "tilesLossless": true,
+    "layersLossless": true,
+    "filesIntact": true
+   },
+   "seconds": 2.0
+  },
+  "pro": {
+   "key": "pro",
+   "t": [
+    1.029296875,
+    1.029296875,
+    -954.0,
+    -954.0
+   ],
+   "fy": 1.0,
+   "packT": [
+    1.029296875,
+    1.029296875,
+    -954.0,
+    -954.0
+   ],
+   "orig": [
+    1254,
+    1254
+   ],
+   "hole": [
+    1096,
+    1096,
+    880,
+    880
+   ],
+   "core": [
+    1,
+    1,
+    4,
+    4
+   ],
+   "layers": [
+    {
+     "k": "center",
+     "size": [
+      1254,
+      1254
+     ],
+     "alpha": false,
+     "s": [
+      78.375,
+      78.375,
+      1097.25,
+      1097.25
+     ],
+     "w": [
+      1088,
+      1088,
+      896,
+      896
+     ],
+     "parts": [
+      [
+       "center.webp",
+       0,
+       0,
+       1254,
+       1254
+      ]
+     ]
+    },
+    {
+     "k": "detail",
+     "size": [
+      2304,
+      2304
+     ],
+     "alpha": true,
+     "s": [
+      0,
+      0,
+      2304,
+      2304
+     ],
+     "w": [
+      1085.244019138756,
+      1077.078149920255,
+      898.2456140350877,
+      898.2456140350877
+     ],
+     "parts": [
+      [
+       "detail.webp",
+       0,
+       0,
+       2304,
+       2304
+      ]
+     ]
+    }
+   ],
+   "files": {
+    "lod768.webp": {
+     "bytes": 315414,
+     "sha256": "843bce776d9c7420ce370b79d66b9db5b9b57bb4411e3416a3e94ac724678e9d"
+    },
+    "lod1536.webp": {
+     "bytes": 1349440,
+     "sha256": "e6cdbe77b993565e67ba714e9efdfc74d125e69bf5f602710a1b05b0c4d6660b"
+    },
+    "t00.webp": {
+     "bytes": 479614,
+     "sha256": "e3be102a686d985e875b1f7c404f0b4865c63ebbd1cc655d7fe511aae4399725"
+    },
+    "t01.webp": {
+     "bytes": 472522,
+     "sha256": "375c9196694d4dc1677dee1e3f9bd03c16fdb3095922d59f5da31449732bb45f"
+    },
+    "t02.webp": {
+     "bytes": 487518,
+     "sha256": "331f7db38f1179ed124d6742c2a012824ca8e4bb1da678df1ee20abf6f32a21d"
+    },
+    "t03.webp": {
+     "bytes": 473442,
+     "sha256": "54f36cd62488396752bcf40e65287a842621fe654912ba1639b4c2581cab838c"
+    },
+    "t04.webp": {
+     "bytes": 484434,
+     "sha256": "acfb53d3b0e9708155e729b69d0606b0301a0959bbf7a93eef3083a9f828258b"
+    },
+    "t05.webp": {
+     "bytes": 478336,
+     "sha256": "be0bc173c48d82ed695d65a7703aba995f99e4a3b3d5eea97d9746c26d9ad796"
+    },
+    "t10.webp": {
+     "bytes": 475600,
+     "sha256": "683941ab18e40de406faff22fe98f1c04a56c140cbe1627cf6b8f9a2c99f573d"
+    },
+    "t11.webp": {
+     "bytes": 473650,
+     "sha256": "6b636864eff91d04eefff04872000fa5e8296d0edc24c74c0615b9bad3f0fbec"
+    },
+    "t12.webp": {
+     "bytes": 487206,
+     "sha256": "025596154fee61e66be45bae0a937692ee81715520d890334df8ca847a28a465"
+    },
+    "t13.webp": {
+     "bytes": 479116,
+     "sha256": "870994529443afe1ddfb0ee729363f11ca252880d3b5b135b1bee98358f403ff"
+    },
+    "t14.webp": {
+     "bytes": 459258,
+     "sha256": "5a5f362a7beba844e27135488d7687bb5ad49ea214c4bc6f39c5119193d3521e"
+    },
+    "t15.webp": {
+     "bytes": 475622,
+     "sha256": "3f8f7ca771be4c9515a32b89b5e341fb26c123314306f94b463c02cad14e8cff"
+    },
+    "t20.webp": {
+     "bytes": 463068,
+     "sha256": "4064404b54389bd80b5e4074fe249c61f61dcbf4d1c42844efe7a4ac2322700d"
+    },
+    "t21.webp": {
+     "bytes": 434574,
+     "sha256": "0284504729344da989ee1109eeb115953788a78e322eaaa235c07f426abbffee"
+    },
+    "t22.webp": {
+     "bytes": 119016,
+     "sha256": "e66ec4e616394ba58b86af0596f4bf59c7390807f8385be8b24f031904761bf0"
+    },
+    "t23.webp": {
+     "bytes": 120618,
+     "sha256": "7a08f0d45625287a864ab7495b120cb1302b413d78b61adc45175dd0cca3a12b"
+    },
+    "t24.webp": {
+     "bytes": 454014,
+     "sha256": "1e4242fda14f5191b8341dab7c1bce0fb657226e3ca94cb5c7d98647f5ca6b21"
+    },
+    "t25.webp": {
+     "bytes": 450056,
+     "sha256": "daf7a57cf9ceeb2774029f33c912cc622d9e21ed16925d1fd1475e0af4957e51"
+    },
+    "t30.webp": {
+     "bytes": 474058,
+     "sha256": "3bbdb6fb096cd6490241a2ca16725fbc487624ee67838b93b9a4a7c98d92d129"
+    },
+    "t31.webp": {
+     "bytes": 430852,
+     "sha256": "d3f899cdd13b926091a57977af3427264f60493b4828b32eea687266404e4aa5"
+    },
+    "t32.webp": {
+     "bytes": 116630,
+     "sha256": "9ed12e1dd997b811edd3933dc5328e4f963e2253bb4880dadcf0d79fe0486064"
+    },
+    "t33.webp": {
+     "bytes": 114312,
+     "sha256": "9cf145ca7755344da165208621b847a985bd2140799ef3d9805ba853c132b629"
+    },
+    "t34.webp": {
+     "bytes": 440184,
+     "sha256": "33fdbdff7abb760254073a2f2744d5f0a1f1fb1f82c5bbda7d4d8a12b66bc6fd"
+    },
+    "t35.webp": {
+     "bytes": 452674,
+     "sha256": "ab7810893f296c5bb7128961c314643a7b838c936de72323f5c63f981d77e703"
+    },
+    "t40.webp": {
+     "bytes": 449998,
+     "sha256": "54ac575b034a85603ff7d233338b42fc16ab679fe2581264a8487880fd82765c"
+    },
+    "t41.webp": {
+     "bytes": 463498,
+     "sha256": "0f96a96ad174bf017919f0b5172b8aec8495b8c813aba2cf42a438a3a8e3acf8"
+    },
+    "t42.webp": {
+     "bytes": 438724,
+     "sha256": "2372c9e81a571c46bdef388e11c16cce19c6df1b0c5a7335791a47b5429b8d92"
+    },
+    "t43.webp": {
+     "bytes": 432958,
+     "sha256": "b1fc03b8cc4c94338ab0573a0512fd83ced638e0b6e33885e87ce3f7f7c98ca4"
+    },
+    "t44.webp": {
+     "bytes": 442536,
+     "sha256": "3c99803e6ac31819b42a6d0252be89e6216a115ffcd0e044ec705f72ee0f00c2"
+    },
+    "t45.webp": {
+     "bytes": 424366,
+     "sha256": "a4040d48f466ba60a2ec347ed1c6ef2b65e3f36b024075db509cbc873ac873b4"
+    },
+    "t50.webp": {
+     "bytes": 452802,
+     "sha256": "81652c246f2cb4d0c4fb45326000982f1a45ee999cd3b6045c4902858071852f"
+    },
+    "t51.webp": {
+     "bytes": 451148,
+     "sha256": "49dd5a0bce097241bd00a9056b044a029cafc38f7be3f1beccebd6f1d49d328e"
+    },
+    "t52.webp": {
+     "bytes": 442766,
+     "sha256": "ae410366cd4eb86b29705c6f41b496862b8d6f1850e35f8e226e5c546ef8a3f8"
+    },
+    "t53.webp": {
+     "bytes": 449494,
+     "sha256": "511c74f4b2a4eac2ad1315bdddb6af77b7f84c7e7f43ce8f46732ae20325cff1"
+    },
+    "t54.webp": {
+     "bytes": 448586,
+     "sha256": "46479bfae711766ea821cac94a3c283e8b2fe10f0f1a74f06d8d8aa8db498362"
+    },
+    "t55.webp": {
+     "bytes": 440704,
+     "sha256": "4445b31cb03a64a93d745d3d86a15415ebf8fa8d7a863ae524eaaffa8f3b8cc9"
+    },
+    "center.webp": {
+     "bytes": 2577890,
+     "sha256": "36de8fd3e056d083cba298e07deef877298e3388aaabf422734e700a6973cf96"
+    },
+    "detail.webp": {
+     "bytes": 8612238,
+     "sha256": "e1e3131050c2edd428b7bf47e1ac7de47c48a110dd69fce841400edc936feb5f"
+    }
+   },
+   "base": {
+    "file": "assets/stadium-base-pro.webp",
+    "bytes": 791216,
+    "sha256": "71e60d9ad6a0c5f483fb1be66b5fd81202b32ee757aef155936542c40d2a5a49"
+   },
+   "thumbs": [
+    {
+     "file": "assets/stadium-thumb-pro-1x.webp",
+     "k": 1,
+     "size": [
+      84,
+      64
+     ],
+     "bytes": 12446,
+     "sha256": "6b540c689e114120952f55c020392116f0eddc92db5b2ac587eba6509eb40425"
+    },
+    {
+     "file": "assets/stadium-thumb-pro-2x.webp",
+     "k": 2,
+     "size": [
+      168,
+      128
+     ],
+     "bytes": 43538,
+     "sha256": "203aab09f2988a67a9da300a2fab62f8ef8a7bb44823457414262e2cc4455bc2"
+    },
+    {
+     "file": "assets/stadium-thumb-pro-3x.webp",
+     "k": 3,
+     "size": [
+      252,
+      192
+     ],
+     "bytes": 93552,
+     "sha256": "4612dd96b65c21992bb22acc3c264725924a5225dae26f0783ac24fa98657921"
+    }
+   ],
+   "worldInline": {
+    "file": "assets/stadium-world-pro.webp",
+    "bytes": 1349440,
+    "sha256": "e6cdbe77b993565e67ba714e9efdfc74d125e69bf5f602710a1b05b0c4d6660b"
+   },
+   "bytes": {
+    "all": 27988936,
+    "firstPlay": 17412688,
+    "tiles": 15133954,
+    "sourcePng": 37445721
+   },
+   "sourceHashes": {
+    "world": "8b5ec1ec850eab069a63f3084a69b20afb686fc0a02399f86a2cf44c928c6156",
+    "center": "c38511f42bdde80808e3f5db767c1603d695d4915cd54c485a7795e12463999f",
+    "detail": "861487e9423885a7be3a62e09a79bb639382f48878e13b1dda63558c17a58f39"
+   },
+   "checks": {
+    "sourceHashes": true,
+    "tilesLossless": true,
+    "layersLossless": true,
+    "filesIntact": true
+   },
+   "seconds": 2.2
+  },
+  "retro": {
+   "key": "retro",
+   "t": [
+    1.7128630705394192,
+    1.7128630705394192,
+    -1380.957676348548,
+    -1381.7041643753441
+   ],
+   "fy": 1.0318452232165178,
+   "packT": [
+    1.7128630705394192,
+    1.6599999999999997,
+    -1380.957676348548,
+    -1300.3599999999997
+   ],
+   "orig": [
+    2508,
+    2508
+   ],
+   "hole": null,
+   "core": [
+    1,
+    1,
+    4,
+    4
+   ],
+   "layers": [
+    {
+     "k": "center",
+     "size": [
+      3072,
+      3072
+     ],
+     "alpha": true,
+     "s": [
+      0.0,
+      0.0,
+      3072.0,
+      3072.0
+     ],
+     "w": [
+      1024,
+      1024,
+      1024,
+      1024
+     ],
+     "parts": [
+      [
+       "center_00.webp",
+       0,
+       0,
+       1536,
+       1536
+      ],
+      [
+       "center_01.webp",
+       1536,
+       0,
+       1536,
+       1536
+      ],
+      [
+       "center_10.webp",
+       0,
+       1536,
+       1536,
+       1536
+      ],
+      [
+       "center_11.webp",
+       1536,
+       1536,
+       1536,
+       1536
+      ]
+     ]
+    }
+   ],
+   "files": {
+    "lod768.webp": {
+     "bytes": 362600,
+     "sha256": "b31d0db35a75386599db9e67379e75ecc7ebf993cb9ab7d7cbbf75c7eb19961a"
+    },
+    "lod1536.webp": {
+     "bytes": 1569956,
+     "sha256": "55d0f8f33af5e32f033b12cf45f314348ba2eff4b46f721d381eed7259551edd"
+    },
+    "t00.webp": {
+     "bytes": 519512,
+     "sha256": "646df7aa314d2239cba0dbeb19c7953169b33a1abdd026df6785935dcffe946c"
+    },
+    "t01.webp": {
+     "bytes": 479662,
+     "sha256": "a21d07530fed20ed7591e698ebd13f754d5173db5b962b6e36df150f02305c1b"
+    },
+    "t02.webp": {
+     "bytes": 441818,
+     "sha256": "dfc139a9ddf647fa7456ef37a50d6e11c0d0fd5ed3a04e89f28baf517b347942"
+    },
+    "t03.webp": {
+     "bytes": 437914,
+     "sha256": "1320f2d20c6ee6290608022b74b644a4911a0e48782af9f88bf9a4b2eb098a19"
+    },
+    "t04.webp": {
+     "bytes": 523120,
+     "sha256": "9d95f65e2101c2ddcbe0f68fe14006bedc9cc0516c4224fdbda6fdce085c8135"
+    },
+    "t05.webp": {
+     "bytes": 510000,
+     "sha256": "f66cefe97c14b8061a9e4b655f14a7e512c83f16dd0c62bd76367e27d1590261"
+    },
+    "t10.webp": {
+     "bytes": 503144,
+     "sha256": "fe07a04d8e895f37a22562d1e11c2142997b999bdd6d400221124e32582a315d"
+    },
+    "t11.webp": {
+     "bytes": 481418,
+     "sha256": "b9f200bb768f4acb9aa454da87d1acf1911eb45232a4afe091dd246bf988a99f"
+    },
+    "t12.webp": {
+     "bytes": 453254,
+     "sha256": "032fe34ebf145590dd0ad3887b49448748938ce1eefb08343f3c163b0db45a94"
+    },
+    "t13.webp": {
+     "bytes": 436436,
+     "sha256": "a6e1a6f12afdb49cf3b0c859bb7c30269c071a9d5b8644b900f3572b2e5f61fb"
+    },
+    "t14.webp": {
+     "bytes": 514808,
+     "sha256": "c83770e9c25810b9379cf338eeb101ad162ecb9b1809fa057a469c25ca255d74"
+    },
+    "t15.webp": {
+     "bytes": 501846,
+     "sha256": "ee95fdb247a8f6501f36b578b85bcd7252109e372307e5267414ac3701c2ae50"
+    },
+    "t20.webp": {
+     "bytes": 520512,
+     "sha256": "acd94b566a7d7dfb19563906f226c56533ba1394686eab95d573a0868f09f852"
+    },
+    "t21.webp": {
+     "bytes": 498784,
+     "sha256": "215748b00748530d71387c4ff4af452149436bdb58bc26826c44d81439d489ca"
+    },
+    "t22.webp": {
+     "bytes": 478598,
+     "sha256": "123386e90de79fc309123974b728f9019cf2b8701a6eb042702382d92a8d3b84"
+    },
+    "t23.webp": {
+     "bytes": 486016,
+     "sha256": "c3fe3768990fde39f7d9f6b3cc55d625f5c57939efc7da9564197043e41aad06"
+    },
+    "t24.webp": {
+     "bytes": 507176,
+     "sha256": "89126c38288c27148169105dea034a411510c20e44f6a5ea102555243e61014b"
+    },
+    "t25.webp": {
+     "bytes": 490322,
+     "sha256": "6d1089f25a15ec64830aafe883df85fa3585d59fcb8ff29430ee1e5fb58f3a81"
+    },
+    "t30.webp": {
+     "bytes": 507574,
+     "sha256": "0ec3338089a00a42bf3d24bbd9cdbead1fe49edf544d85acc507f6fe1c75020e"
+    },
+    "t31.webp": {
+     "bytes": 496852,
+     "sha256": "d67738b64ddc380f490a1093452ef7b3567eb751dbfe0e3fb8105cd96c31a122"
+    },
+    "t32.webp": {
+     "bytes": 500746,
+     "sha256": "2fa90e5c4e352f9ca640d4160750b18d8dacc79325ca2e80b0eec1eda3150409"
+    },
+    "t33.webp": {
+     "bytes": 498762,
+     "sha256": "e44ab37e6682c254f535050e07ed7770d217f8e09aeaf5c243032281b81dbea3"
+    },
+    "t34.webp": {
+     "bytes": 504066,
+     "sha256": "5257f9ca7311c2f17243be74ecff5e2e0d5937e144cd4ac0449ee2f65e3af8b8"
+    },
+    "t35.webp": {
+     "bytes": 487992,
+     "sha256": "5b96703064ab24aaa3976ad6e83dc249633fd63a786d91f0181e6310b01629c4"
+    },
+    "t40.webp": {
+     "bytes": 535902,
+     "sha256": "aaf1e9a87e2b3a17faafbb3a44db4c2bca30e9a950de8735aab1339096066a05"
+    },
+    "t41.webp": {
+     "bytes": 499386,
+     "sha256": "b38807a365d45aea7c582dea59200ac61f33acc610dee735001b6f8940298184"
+    },
+    "t42.webp": {
+     "bytes": 513016,
+     "sha256": "7686eb3e431268a3242b5777e661ec0571f0ae84f96699662a34e3eec0731bd9"
+    },
+    "t43.webp": {
+     "bytes": 511044,
+     "sha256": "c4c154d4c92fdfc135b70114791aff0d274c4896fd2a4109d7e8298c478535b7"
+    },
+    "t44.webp": {
+     "bytes": 494034,
+     "sha256": "13287ddd68a38adc64061a82ec895886e3d3033ff09f8d62ac59acd91eadb0a9"
+    },
+    "t45.webp": {
+     "bytes": 483560,
+     "sha256": "620d95b98f25b3488bdb85a823c3dde1b60029ddb3f2405301678d118356838c"
+    },
+    "t50.webp": {
+     "bytes": 515902,
+     "sha256": "c3cfbb99dc59db461dc395e72fa3a717028a5d0c647658e756c82981eb5e2467"
+    },
+    "t51.webp": {
+     "bytes": 524998,
+     "sha256": "e32b5a42b2bdb9d790585ef850fcf8d0bc45edf21db8ad4841c9b9df5dc21d9b"
+    },
+    "t52.webp": {
+     "bytes": 516818,
+     "sha256": "66d01bf5b167accf410632b151ffb350e33df3a4a70718c36f2fbe595f7ea642"
+    },
+    "t53.webp": {
+     "bytes": 513126,
+     "sha256": "49dc7bd4b6b9fbc5eb1bfc7e514966eb3b891c40be88e46828c1cfa0e837b3fa"
+    },
+    "t54.webp": {
+     "bytes": 506784,
+     "sha256": "056960adc818bb9c30b4dd3b24df9e31499648c1184b072f995d38b64d60c91d"
+    },
+    "t55.webp": {
+     "bytes": 496646,
+     "sha256": "1b59ece787189439f7e30ee6d460f3dab093cc10589c75eae7825beef8fe0626"
+    },
+    "center_00.webp": {
+     "bytes": 3552998,
+     "sha256": "a1f908892ad25ef7ea7d040e55a741734e68da444f985c61354b9a16adb1ad51"
+    },
+    "center_01.webp": {
+     "bytes": 3493624,
+     "sha256": "3d759c624ca2a2fdad5686d223c7c0a4636c866e669e982765022a84abf4d392"
+    },
+    "center_10.webp": {
+     "bytes": 3616426,
+     "sha256": "56b98db1b3e46358b960dab98033ec99329db41a1a3fe4a497994439110de8de"
+    },
+    "center_11.webp": {
+     "bytes": 3480178,
+     "sha256": "0bc1438c5a18de59e99063a0bca24d5910d3d0da44783e5badd925eb4c5c48cd"
+    }
+   },
+   "base": {
+    "file": "assets/stadium-base-retro.webp",
+    "bytes": 2679230,
+    "sha256": "8f90d7f4dde8e60727a69071530df31f9823d4954e1b97055396147545a1beff"
+   },
+   "thumbs": [
+    {
+     "file": "assets/stadium-thumb-retro-1x.webp",
+     "k": 1,
+     "size": [
+      84,
+      64
+     ],
+     "bytes": 12564,
+     "sha256": "26c51b9bf44275f4e3c7bd0e47bb64847be7e1af0a2ccde0102bf0962dd5c74b"
+    },
+    {
+     "file": "assets/stadium-thumb-retro-2x.webp",
+     "k": 2,
+     "size": [
+      168,
+      128
+     ],
+     "bytes": 46944,
+     "sha256": "8ce46ba37d3cfbde9b0dbaad322bc1f09a635676091118a3c4bddcc02361bf41"
+    },
+    {
+     "file": "assets/stadium-thumb-retro-3x.webp",
+     "k": 3,
+     "size": [
+      252,
+      192
+     ],
+     "bytes": 102116,
+     "sha256": "3afb6dccd3b5ec8feb90c9a89043acbca50bef3fc7194131c717bfdb013b4d5e"
+    }
+   ],
+   "worldInline": {
+    "file": "assets/stadium-world-retro.webp",
+    "bytes": 1569956,
+    "sha256": "55d0f8f33af5e32f033b12cf45f314348ba2eff4b46f721d381eed7259551edd"
+   },
+   "bytes": {
+    "all": 33967330,
+    "firstPlay": 22380222,
+    "tiles": 17891548,
+    "sourcePng": 44204217
+   },
+   "sourceHashes": {
+    "world": "2ff92f3aa78c1f3f032629a5bb3f28c01a880edf9f635b2bbd57997b46636053",
+    "center": "7716bb85d9bed455910113d2bd7301bf847f506c868a99b5f60bef82453f6c25",
+    "detail": "7716bb85d9bed455910113d2bd7301bf847f506c868a99b5f60bef82453f6c25"
+   },
+   "checks": {
+    "sourceHashes": true,
+    "tilesLossless": true,
+    "layersLossless": true,
+    "filesIntact": true
+   },
+   "seconds": 3.7
+  },
+  "dome": {
+   "key": "dome",
+   "t": [
+    1.7578125,
+    1.7578125,
+    -1450.0,
+    -1500.0
+   ],
+   "fy": 1.0,
+   "packT": [
+    1.7578125,
+    1.7578125,
+    -1450.0,
+    -1500.0
+   ],
+   "orig": [
+    2508,
+    2508
+   ],
+   "hole": [
+    1096,
+    1096,
+    880,
+    880
+   ],
+   "core": [
+    1,
+    1,
+    4,
+    4
+   ],
+   "layers": [
+    {
+     "k": "center",
+     "size": [
+      1254,
+      1254
+     ],
+     "alpha": false,
+     "s": [
+      78.375,
+      78.375,
+      1097.25,
+      1097.25
+     ],
+     "w": [
+      1088,
+      1088,
+      896,
+      896
+     ],
+     "parts": [
+      [
+       "center.webp",
+       0,
+       0,
+       1254,
+       1254
+      ]
+     ]
+    },
+    {
+     "k": "detail",
+     "size": [
+      2816,
+      2304
+     ],
+     "alpha": true,
+     "s": [
+      0,
+      0,
+      2816,
+      2304
+     ],
+     "w": [
+      910.2222222222222,
+      1024.0,
+      1251.5555555555557,
+      1024.0
+     ],
+     "parts": [
+      [
+       "detail.webp",
+       0,
+       0,
+       2816,
+       2304
+      ]
+     ]
+    }
+   ],
+   "files": {
+    "lod768.webp": {
+     "bytes": 354718,
+     "sha256": "0e62b4f809a370e54ca8e8ee0c47e1ac18b2d043323053925e57b747b574e33e"
+    },
+    "lod1536.webp": {
+     "bytes": 1470150,
+     "sha256": "630e5dbd722f192b976cedac023ecf09783a026474f708298a70e731ea4e9a11"
+    },
+    "t00.webp": {
+     "bytes": 513870,
+     "sha256": "aa55fdc5e5c99a477c24b29432fc214c0a70e52e8f53df29140534d97f0dde75"
+    },
+    "t01.webp": {
+     "bytes": 511522,
+     "sha256": "ee67871ba07b1a476f23e6d41de995ac0ab69643fcba0784fad04b921598b8c9"
+    },
+    "t02.webp": {
+     "bytes": 497684,
+     "sha256": "ae32f56a3beeec4610d3ec82f843957117600a5184deed31cbf9fa3209be12e6"
+    },
+    "t03.webp": {
+     "bytes": 498518,
+     "sha256": "c6eafb17d1c120313101c7d71b7a9e9b7df95409f355f1b37b3f20933a1c272b"
+    },
+    "t04.webp": {
+     "bytes": 503144,
+     "sha256": "820bfb1a3a4a07bc76ce00b39919cfb2425e6d720991cdd81e3a6babbc2d6178"
+    },
+    "t05.webp": {
+     "bytes": 470278,
+     "sha256": "610109fdb6ba88c28310eb8f447a36717fc3443f8d2d803999b982223edbe4be"
+    },
+    "t10.webp": {
+     "bytes": 496860,
+     "sha256": "3826974de41e472bc0e462e96fa54c5ea455a1e73822bbd48bed0e99db31532b"
+    },
+    "t11.webp": {
+     "bytes": 496104,
+     "sha256": "e9a031b3aaf6e863d1625185cacbc3babc6d07184952ff5dfc062629f1095518"
+    },
+    "t12.webp": {
+     "bytes": 491298,
+     "sha256": "fa4159ef41396a4677fcb769cc7e4999b0ce2d663add7695b0d91bce81872125"
+    },
+    "t13.webp": {
+     "bytes": 496006,
+     "sha256": "e2d8457430d0baacfe0b371b5ecd660feaa210760316bbdab4db53ccad382fa5"
+    },
+    "t14.webp": {
+     "bytes": 512100,
+     "sha256": "2efd6ca058490133f3eb6afc59a533e1967262d06bf8459f41462c66d34ab65c"
+    },
+    "t15.webp": {
+     "bytes": 481018,
+     "sha256": "2ed48ced0b2caffacb7276eaa9f7ab2458604a7a622de58a6feda36cbb52cb74"
+    },
+    "t20.webp": {
+     "bytes": 412118,
+     "sha256": "da78eceddde644d3c8d5183e714b718d276352f77be15f0589d5a8e7417f46ec"
+    },
+    "t21.webp": {
+     "bytes": 470538,
+     "sha256": "b11a9e88b24f47a4ac92a004b86010ba894986b86ee56a6f7bacbc5830c594b0"
+    },
+    "t22.webp": {
+     "bytes": 118058,
+     "sha256": "70474f51c613e3711a17182044a6e9d6100e6e71b968a54c2e82719f371ca59b"
+    },
+    "t23.webp": {
+     "bytes": 120284,
+     "sha256": "d96a0c1e7dfd4db279d123dd78cdeb436ad3d87e6005465f1456bccb18dc2400"
+    },
+    "t24.webp": {
+     "bytes": 489178,
+     "sha256": "2e735cd9b97fe34e86a20a8e90964b3a323605f8689467fdbb439527226a3684"
+    },
+    "t25.webp": {
+     "bytes": 468436,
+     "sha256": "f06d689c42b8f94c79a07a4940dadc5224ea7e63189dca1fe53b963a5714f969"
+    },
+    "t30.webp": {
+     "bytes": 420742,
+     "sha256": "960c73ad7c44eecbf4f21808bdb516dbc14a1355bb61e6a40d70bab4ee5744b5"
+    },
+    "t31.webp": {
+     "bytes": 460212,
+     "sha256": "f7d4e880ac9aafc2881e0bd510e1c359926c8be116a4c6cb72a2f43d8c03a56f"
+    },
+    "t32.webp": {
+     "bytes": 120020,
+     "sha256": "d74796c9dceed78095925b6a35db010ab3903097a922a5c45f3e0931312794f0"
+    },
+    "t33.webp": {
+     "bytes": 119996,
+     "sha256": "03ec173a2122b93a17f96bf10233f39927b4cf0bc223c45577895e78d8b570d5"
+    },
+    "t34.webp": {
+     "bytes": 492344,
+     "sha256": "571a176599247323853820cd68dcb6c9d69522073b6303093701e30657d2201e"
+    },
+    "t35.webp": {
+     "bytes": 463258,
+     "sha256": "15fece6da3a41e6a9a4c660b5cb492861cbeebfccddb72f5a976c2ab386af366"
+    },
+    "t40.webp": {
+     "bytes": 525718,
+     "sha256": "0528f86ade3a16717d3de2c08168d487c118cd7602292512d872da6d7d979e85"
+    },
+    "t41.webp": {
+     "bytes": 502928,
+     "sha256": "e3ab3131a306dee3b0215df808592c40845867286c54259113202a29c7f3a80b"
+    },
+    "t42.webp": {
+     "bytes": 498944,
+     "sha256": "c53d32bfeb38b470f3000f1a7c3a79965971b3c6592e14eadfffefa8ba034e34"
+    },
+    "t43.webp": {
+     "bytes": 489914,
+     "sha256": "5941aba67de3a8a85293df2d1d021c586a4b921df9df702e1015dc1c1a957a13"
+    },
+    "t44.webp": {
+     "bytes": 530082,
+     "sha256": "946563a57e6f3f5b1937a4e80a6c24fa6abcc585792cb8ffa8f93c55fe4d0bd3"
+    },
+    "t45.webp": {
+     "bytes": 472976,
+     "sha256": "5595a159a39b63625f23626e797eb42da8aaab92715644716eaf49e1f469d062"
+    },
+    "t50.webp": {
+     "bytes": 489876,
+     "sha256": "6c2984ea890d73db2b37580b3465c75a69a8dd775307dce9a5f6a6d9e6c8e3c1"
+    },
+    "t51.webp": {
+     "bytes": 487960,
+     "sha256": "e5976ae5938ee4d666a60f268a943826ff85c59e80527bda71ac3554505cebb7"
+    },
+    "t52.webp": {
+     "bytes": 480994,
+     "sha256": "fdda78d18a5d70aed266a27243236422a9d7ee17a9eb8968696bd2ed647a4038"
+    },
+    "t53.webp": {
+     "bytes": 489504,
+     "sha256": "7330ed76a68cfc74818b8f1d2c0dc00f49a47c1651dc2acff131e04d4d23fd05"
+    },
+    "t54.webp": {
+     "bytes": 479596,
+     "sha256": "860b100074cd583e733cda24787891fcfac4c724c99aa44c9e11ca625f24e49f"
+    },
+    "t55.webp": {
+     "bytes": 467444,
+     "sha256": "6cbd081a74f2be3876b8bcc3a48c59311a2b73e268b0f1bc3929eed77c346677"
+    },
+    "center.webp": {
+     "bytes": 2400980,
+     "sha256": "bab8f387d7e21907b67fca894b6a4c3d9524c850ba3781df52b21e47c0f5168e"
+    },
+    "detail.webp": {
+     "bytes": 10265296,
+     "sha256": "1e17e5819535290cc67c891920f2a4adff3ad5c04a929ceba9534a547d58615d"
+    }
+   },
+   "base": {
+    "file": "assets/stadium-base-dome.webp",
+    "bytes": 2754628,
+    "sha256": "48094cc3d301df772be8724ee443b762c031fbb736267392ead46de44a44a062"
+   },
+   "thumbs": [
+    {
+     "file": "assets/stadium-thumb-dome-1x.webp",
+     "k": 1,
+     "size": [
+      84,
+      64
+     ],
+     "bytes": 11578,
+     "sha256": "d6cc3eff7b66591fac5ee8cf2e18c3ea6487cc2eec41159891176025d8526227"
+    },
+    {
+     "file": "assets/stadium-thumb-dome-2x.webp",
+     "k": 2,
+     "size": [
+      168,
+      128
+     ],
+     "bytes": 44230,
+     "sha256": "3f07ce25eeaedb09d45229eac20ed1f005d12378e41f51bef340a56251e4f003"
+    },
+    {
+     "file": "assets/stadium-thumb-dome-3x.webp",
+     "k": 3,
+     "size": [
+      252,
+      192
+     ],
+     "bytes": 97902,
+     "sha256": "b009a497254a0c45cf76f5b267154e100fca92f1ca826ba19141f3cd03e539cb"
+    }
+   ],
+   "worldInline": {
+    "file": "assets/stadium-world-dome.webp",
+    "bytes": 1470150,
+    "sha256": "630e5dbd722f192b976cedac023ecf09783a026474f708298a70e731ea4e9a11"
+   },
+   "bytes": {
+    "all": 30530666,
+    "firstPlay": 19429000,
+    "tiles": 16039522,
+    "sourcePng": 40136779
+   },
+   "sourceHashes": {
+    "world": "08f07f5973a266427e3fa098a6f6ed8047141a32cd750de4ede3a0c3dfcfd740",
+    "center": "be29fdcf0472491223ff4b05ced9795aee9c846a09c5caeb33a57237a375493d",
+    "detail": "cd4689d3d98e46a62f67d3bc84d46358584a2942a11a002b6d9b0c25c81e9b23"
+   },
+   "checks": {
+    "sourceHashes": true,
+    "tilesLossless": true,
+    "layersLossless": true,
+    "filesIntact": true
+   },
+   "seconds": 3.7
+  },
+  "paradise": {
+   "key": "paradise",
+   "t": [
+    1.8524822803577394,
+    1.8524822803577394,
+    -1590.2236935291012,
+    -1560.9775002642268
+   ],
+   "fy": 1.1263250890825407,
+   "packT": [
+    1.8524822803577394,
+    1.6447136784165015,
+    -1590.2236935291012,
+    -1245.2584534871676
+   ],
+   "orig": [
+    2508,
+    2508
+   ],
+   "hole": [
+    1096,
+    1096,
+    880,
+    880
+   ],
+   "core": [
+    1,
+    1,
+    4,
+    4
+   ],
+   "layers": [
+    {
+     "k": "center",
+     "size": [
+      1254,
+      1254
+     ],
+     "alpha": false,
+     "s": [
+      78.375,
+      78.375,
+      1097.25,
+      1097.25
+     ],
+     "w": [
+      1088,
+      1088,
+      896,
+      896
+     ],
+     "parts": [
+      [
+       "center.webp",
+       0,
+       0,
+       1254,
+       1254
+      ]
+     ]
+    },
+    {
+     "k": "detail",
+     "size": [
+      3456,
+      2304
+     ],
+     "alpha": true,
+     "s": [
+      0,
+      0,
+      3456,
+      2304
+     ],
+     "w": [
+      1081.1610845295056,
+      1121.9904306220096,
+      906.4114832535885,
+      604.274322169059
+     ],
+     "parts": [
+      [
+       "detail_00.webp",
+       0,
+       0,
+       1728,
+       1152
+      ],
+      [
+       "detail_01.webp",
+       1728,
+       0,
+       1728,
+       1152
+      ],
+      [
+       "detail_10.webp",
+       0,
+       1152,
+       1728,
+       1152
+      ],
+      [
+       "detail_11.webp",
+       1728,
+       1152,
+       1728,
+       1152
+      ]
+     ]
+    }
+   ],
+   "files": {
+    "lod768.webp": {
+     "bytes": 374760,
+     "sha256": "cf8f6b3b20b61c594fe0f66c309f336b723fd9b988263a8ece1778896b4b406d"
+    },
+    "lod1536.webp": {
+     "bytes": 1564974,
+     "sha256": "57966a8141f831bacb185f880b0bc21c892b5265c12c02ed499e89fd6f649bef"
+    },
+    "t00.webp": {
+     "bytes": 330620,
+     "sha256": "65875d7edbc8fa69d83ea4ee7fa7852da2314a79173e72277792a9d78a76f6d2"
+    },
+    "t01.webp": {
+     "bytes": 291216,
+     "sha256": "02623c3781e716f43c528a70eafa084b7263300224b7cf710912fd4deb8aa7f7"
+    },
+    "t02.webp": {
+     "bytes": 263204,
+     "sha256": "9e08c1cbdceb87e66d6be3e2b049ce950bd1eb137c9c19e8f02cfaa7970aac41"
+    },
+    "t03.webp": {
+     "bytes": 263826,
+     "sha256": "964f9198df66f4226ee1ff0fa676f8bb6f8f7a9a2af41adb12d2bfdc13a0b688"
+    },
+    "t04.webp": {
+     "bytes": 304346,
+     "sha256": "455bea08d2be5d9a3878b0ede1b0542b4cec4510aff5873b08c3206ffed76115"
+    },
+    "t05.webp": {
+     "bytes": 304026,
+     "sha256": "d6e2f8918b8b4b0f11b7bb46ab281d11294d98e13d0fa1796353f22bc5336a38"
+    },
+    "t10.webp": {
+     "bytes": 501592,
+     "sha256": "66219072e961e2289602192eaf44e2268e4bcc4df7a484507063483268ef9f44"
+    },
+    "t11.webp": {
+     "bytes": 504236,
+     "sha256": "e5a62f149a3ed3e9f82a9fca93697338ec630014af50ddfa3b1b6673b56adda8"
+    },
+    "t12.webp": {
+     "bytes": 511546,
+     "sha256": "1cb00d3a4df108eaadaaeb1b72602ebd55e5a94cde38879da470b034e0e88c45"
+    },
+    "t13.webp": {
+     "bytes": 515024,
+     "sha256": "a078d413fbb72d3faee8a2fa3f243aa7af09990bfa5696780d9ceaea16f7c3ca"
+    },
+    "t14.webp": {
+     "bytes": 514690,
+     "sha256": "3b5faf35a42a56c2eb35ad384e4eb4b91af6766fe7cf7907a03e5204e806f14f"
+    },
+    "t15.webp": {
+     "bytes": 523102,
+     "sha256": "530d586b5ba76b8baa37407e2e0005431ce5137ccce1ed3dbc2d58f75255ee84"
+    },
+    "t20.webp": {
+     "bytes": 538774,
+     "sha256": "9661d3041033652635812bd417c07648f46395107ba5b1c8e209de2b27b98d3c"
+    },
+    "t21.webp": {
+     "bytes": 563862,
+     "sha256": "4caf3d7fd8152d321569570981aeb53306357c948a7c8c67eb9504098c64643a"
+    },
+    "t22.webp": {
+     "bytes": 149950,
+     "sha256": "154377d5c4a77df2af97d6083340b2c57d1d240283867bd078c258432368bc16"
+    },
+    "t23.webp": {
+     "bytes": 149200,
+     "sha256": "b94f915a47a9074bb871b2b98d588e45c81c71c97ee90d810ad3bc67d831e326"
+    },
+    "t24.webp": {
+     "bytes": 571004,
+     "sha256": "fc82367963de3c55eb7abe4e4358b2520567223c5f5eb399607726033be6b15d"
+    },
+    "t25.webp": {
+     "bytes": 554744,
+     "sha256": "25c57fc8977304f2b896faa8f56bf88abd7254dbbf7eb370f45e91e6177bad09"
+    },
+    "t30.webp": {
+     "bytes": 532744,
+     "sha256": "9539d27fd2a39552245c3e8d5240ab9126f89da699d2d7d9a14df7f464a70ceb"
+    },
+    "t31.webp": {
+     "bytes": 537242,
+     "sha256": "5968ce31032619d84d20e374d0a00106a0c22966ada5376991a753ca7ecc7250"
+    },
+    "t32.webp": {
+     "bytes": 143372,
+     "sha256": "0c601c15051623bc61f084578a4fe76d5f305eb276d70828944ff0cd0208e20d"
+    },
+    "t33.webp": {
+     "bytes": 143228,
+     "sha256": "fe3b6fe0388842a85c7efce617fbf5107b518707e1a0dfd6f3c835d02b987e2b"
+    },
+    "t34.webp": {
+     "bytes": 561156,
+     "sha256": "d4888c3794e1cbb51f098ebed251651dcf45a6ca954663506ea9a70120cc0256"
+    },
+    "t35.webp": {
+     "bytes": 557816,
+     "sha256": "15a526548f383346b9edc494193e0bdbc9e401a0e341d567162fdfe7d68a0135"
+    },
+    "t40.webp": {
+     "bytes": 530222,
+     "sha256": "be7302a322ffca3287c7b975f9afc47d6d3840e4d905ab5dac0587fd0627d8fe"
+    },
+    "t41.webp": {
+     "bytes": 545568,
+     "sha256": "29bccf1f9928020a97de0609f76afed8d679fe696f6ef7048d107278e4c9c3e7"
+    },
+    "t42.webp": {
+     "bytes": 523168,
+     "sha256": "75fa0ea3bc49ed740879adc791818e4e06d6f3025fc010542b184a42acaf2813"
+    },
+    "t43.webp": {
+     "bytes": 520604,
+     "sha256": "f852d2179a6d66c2d1321aadb65fc1a99a2643e2c808230098550ae8a6529711"
+    },
+    "t44.webp": {
+     "bytes": 558644,
+     "sha256": "9cd074f356d8c045d37519f468203c5eb70dfa6e76ee52215ee9fecde73c08b2"
+    },
+    "t45.webp": {
+     "bytes": 544446,
+     "sha256": "50a28bb1f07d5985e98ff035a77dcf314aef33e1cba360562c2da2070b1a91ce"
+    },
+    "t50.webp": {
+     "bytes": 554932,
+     "sha256": "44febcc6429e11ef49cc11153a9e0742d570e3af91d8a6a8f6468d938c27437c"
+    },
+    "t51.webp": {
+     "bytes": 521902,
+     "sha256": "d6785720a2afe07b6be0154be20b3b077c340f7c3801175cb72fc50819b021cf"
+    },
+    "t52.webp": {
+     "bytes": 562068,
+     "sha256": "e5b5e7e0a60223e021da2b9a4317f2725b93805568df7cca51eb7fb15cac8438"
+    },
+    "t53.webp": {
+     "bytes": 556924,
+     "sha256": "20b5deeded5b7b7ed64ee247b5f049cc67cd33c3cc25ec214eee1a73a268a342"
+    },
+    "t54.webp": {
+     "bytes": 525924,
+     "sha256": "3d0f5cc1629fb3904a4ea8a0dde05f58f7cf2df9d990f3afc34644ebc8da0f45"
+    },
+    "t55.webp": {
+     "bytes": 540822,
+     "sha256": "9dfff720e85ee32d89760a919a69e7ce3068bb75dd2c878460eb0221967673a4"
+    },
+    "center.webp": {
+     "bytes": 3068464,
+     "sha256": "638590634402d0931932d16c9001bc8a29ffb0dcc1e7fb8ab565e77fbe6b0dc2"
+    },
+    "detail_00.webp": {
+     "bytes": 3310072,
+     "sha256": "82e67ea4966d58842e02cab69963f1ad1b0265e710cf94725a1e6020f35f1d0a"
+    },
+    "detail_01.webp": {
+     "bytes": 3264786,
+     "sha256": "d3c3ca16724ad0b7a40098f3ddd5dd16b99c5bf3952eb8b2f527194dde1560a0"
+    },
+    "detail_10.webp": {
+     "bytes": 3233270,
+     "sha256": "16b62f8c452bf6399fda05e2ad4f0c6a400c766b2ac8411fd19bc46da4a56d21"
+    },
+    "detail_11.webp": {
+     "bytes": 3314942,
+     "sha256": "8c34f3e44047751a76af5a2f0935c59df0906ee3d49360eae6521236aa5fa46b"
+    }
+   },
+   "base": {
+    "file": "assets/stadium-base-paradise.webp",
+    "bytes": 2840482,
+    "sha256": "26c30913d210e2090d87a4ceb8ef6442c755f2c50757cff3abd1fde98ea291a8"
+   },
+   "thumbs": [
+    {
+     "file": "assets/stadium-thumb-paradise-1x.webp",
+     "k": 1,
+     "size": [
+      84,
+      64
+     ],
+     "bytes": 13994,
+     "sha256": "32f6052afda96c63f86a04355a4318f4ed7315aa3ac469a586c35e0ecd2ea60c"
+    },
+    {
+     "file": "assets/stadium-thumb-paradise-2x.webp",
+     "k": 2,
+     "size": [
+      168,
+      128
+     ],
+     "bytes": 53452,
+     "sha256": "39c2a28b18d06b8d1757964b0f5d0766d3a9ac472133eb4085ee8228e9ef9565"
+    },
+    {
+     "file": "assets/stadium-thumb-paradise-3x.webp",
+     "k": 3,
+     "size": [
+      252,
+      192
+     ],
+     "bytes": 116004,
+     "sha256": "02e25101887a266cd5ea02b9fed6077f1ead028dd6a9b637f69d2742d2dea519"
+    }
+   ],
+   "worldInline": {
+    "file": "assets/stadium-world-paradise.webp",
+    "bytes": 1564974,
+    "sha256": "57966a8141f831bacb185f880b0bc21c892b5265c12c02ed499e89fd6f649bef"
+   },
+   "bytes": {
+    "all": 34447012,
+    "firstPlay": 23578788,
+    "tiles": 16315744,
+    "sourcePng": 43573925
+   },
+   "sourceHashes": {
+    "world": "87cd0e26717c6ed0140f88eb7a45c90e851d7b91e19ceac3232f3b5896645b90",
+    "center": "b3267a4965104d1bb728f066ca814856bef524045374f1a0c3861fefb1b06f38",
+    "detail": "d685e091b171f49841297be47e9f54e808634c5c42196542b34b6354debdec99"
+   },
+   "checks": {
+    "sourceHashes": true,
+    "tilesLossless": true,
+    "layersLossless": true,
+    "filesIntact": true
+   },
+   "seconds": 3.7
+  }
+ },
+ "generated": "2026-12-09 09:54:38",
+ "tool": "tools/build_maps.py"
+}

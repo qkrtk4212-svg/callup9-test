@@ -1,0 +1,33 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v237",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v237.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v236",
+ "measured": {
+  "병합본": "107,258,974 B (v236 107,221,343)",
+  "첫 실행 오프닝(10 Mbps · CPU 4배)": "한 번 출발(되감기 0) · 탭 뒤 1.8~2.2초 · 로고 출발 + 1.1~2.5초(예전 10.6초)",
+  "첫 실행 로비 배너": "로비 진입 전 완료(예전 진입 + 11~12초)",
+  "첫 실행 덱 · 도감 빈 칸(들어가 1초)": "0 · 0(예전 7/10 · 6/9)"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v237.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본 — iframe → callup-nine-v237.html)",
+  "mobile_artifact": "https://claude.ai/artifact/1RGYRHVzKKqyyroviPt1m5 (바뀐 파일만 다시 게시)",
+  "layout_editor": "https://claude.ai/artifact/MmtoKAaCRHM2ipm5cNYmfq",
+  "playball_proto": "https://claude.ai/artifact/FB5kVBKpYcFMEZdkuUebtN"
+ },
+ "gate": "① d98 · ② F21: 10/22 합친 작업 트리 전체 게이트 GATE_EXIT=0(75분 47초). ③ 첫 실행 로딩: 27차 지시대로 관련 검사만 — QA_REPORT_v237 표.",
+ "scope": "사용자 지시(2026-10-26 28차): 첫 실행 로딩 지연 → 사전 로딩(진행) · 상대팀 레드 컬러링 검토 + ① d98 · ② F21(10/22)",
+ "standalone_bytes": 107258974,
+ "standalone_sha256": "7561495b674afd3b240e221858dd22aab9f9fcc77904a0b837d50f83b9fbccf4",
+ "built_with": "작업 트리 그대로(v236 + d98 · F21 + 28차)",
+ "user_instructions_2026_10_26_round28": [
+  "최초 실행 시 로딩 지연으로 게임 퀄리티 저하 여전함.(오프닝씬부터 게임 요소 구석구석. 로딩이 덜 된 요소는 빈 칸이나 에러, 지연으로 발생.)",
+  "사전에 로딩하여 지연이 없도록 하는 방법이 유효하겠는가?",
+  "(검토 보고 뒤) 진행.",
+  "추가로 콜업나인 지금 버전은 선수가 모두 블루 컬러링으로 나온다. 상대팀만 레드 컬러링으로 바꿀 방법이 있는가?"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "callup9.release/1",
+  "version": "v197",
+  "package_version": "1.9.7",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "archive": "callup-nine-full-v197.zip",
+  "standalone": "callup-nine-merged.html",
+  "browser_checks": {
+    "passed": 356,
+    "failed": 0
+  },
+  "frame_ids": 277,
+  "runtime_textures": 12,
+  "stadiums": 7,
+  "viewports": 5,
+  "network_requests_during_qa": 0,
+  "image_generation_requests": 0,
+  "physical_device_tested": false,
+  "full_legacy_npm_test_completed": false,
+  "handoff": "AGENT_HANDOFF.md",
+  "continuation_state": "CONTINUATION_v197.json",
+  "standalone_sha256": "cc7f9600f1e485ec64900ebdc33d49709d63bc5430d675a64fd63fe78311be1e"
+}

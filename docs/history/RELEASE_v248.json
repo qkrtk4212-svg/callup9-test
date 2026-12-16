@@ -1,0 +1,21 @@
+{
+ "version": "v248",
+ "base": "v247",
+ "summary": "타자 원색 · 전술창 가운데 · 귀구 정리 · 줌아웃 하한 · 투수 교체 UI · 중계창/전력투구 연출 · 검사 최소",
+ "docs": [
+  "CHANGELOG_v248.md",
+  "QA_REPORT_v248.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 121294486,
+ "standalone_sha256": "3bd62d4bffb9c5866ecf386aee90b2959123b5b44077ce7b167f1d57a9aecb96",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

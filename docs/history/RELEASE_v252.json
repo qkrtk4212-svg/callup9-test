@@ -1,0 +1,21 @@
+{
+ "version": "v252",
+ "base": "v251",
+ "summary": "선수별 얼굴(CALLUP9_FACES_80) 소스 통합 · 검사 최소",
+ "docs": [
+  "CHANGELOG_v252.md",
+  "QA_REPORT_v252.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 126126325,
+ "standalone_sha256": "11510794d86c9a6fef49d0bf0410838f219c628d7147a3747552944c47a2be03",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

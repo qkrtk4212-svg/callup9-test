@@ -1,0 +1,45 @@
+{
+  "schema": "callup9.handoff/1",
+  "version": "v197",
+  "package_version": "1.9.7",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "base": "user-provided callup-nine-full-v196.zip plus approved CALLUP9 character asset pack v1.0.0",
+  "entry_points": {
+    "handoff": "AGENT_HANDOFF.md",
+    "changelog": "CHANGELOG_v197.md",
+    "development": "game.html",
+    "standalone": "callup-nine-merged.html",
+    "qa_report": "verify/character-camera-results/QA_REPORT.md"
+  },
+  "completed_scope": [
+    "277-frame approved character runtime integration",
+    "150 percent default stadium camera",
+    "dynamic no-blank cover zoom limit",
+    "portrait and wide landscape layouts",
+    "card and minigame character migration"
+  ],
+  "preserved_contracts": {
+    "save_key": "callupNine.save.v86",
+    "direction_order": ["UP", "UP-RIGHT", "RIGHT", "DOWN-RIGHT", "DOWN", "DOWN-LEFT", "LEFT", "UP-LEFT"],
+    "general_pivot_top_left_px": [64, 112],
+    "batter_pivot_top_left_px": [74, 110],
+    "default_camera_percent": 150,
+    "zoom_out_policy": "cover until the source-map boundary would expose blank space",
+    "art_recolored": false,
+    "art_mirrored": false
+  },
+  "verification": {
+    "v197_browser_checks_rerun": 356,
+    "v197_failures": 0,
+    "javascript_runtime_errors": 0,
+    "external_requests_during_tests": 0,
+    "physical_device_tested": false,
+    "full_legacy_npm_test_completed": false
+  },
+  "known_asset_gaps": [
+    "dedicated runner slide art",
+    "dedicated catcher run art",
+    "dedicated stationary generic-fielder catch art"
+  ],
+  "network_policy": "offline-first; do not download or generate images unless the user explicitly authorizes it"
+}

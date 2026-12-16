@@ -1,0 +1,30 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   39-v227.css — v227 (2026-10-15)
+
+   [사용자 지시 18차]
+     2. 상단의 유저 스탯창, 공지, 미션현황 등에 그림자효과가 지나치게 뚜렷하고 좁으며 그라데이션도 없어 어색함.
+        자연스럽고 은은하게 나오도록 변경.                                                                  → ①
+     (1 타자 위치 · 3 송구 · 4 실책 문구 크기는 src/06-render.js — boxXY · FLOAT_SCALE)
+
+   ⚠ 로비 규칙의 변경: v217h 부터 로비는 "판은 불투명 단색, 그림자는 번짐 0 의 하드 섀도"였다(26-v217-lobby.css 주석 —
+     그림 위로 번지는 그림자가 그러데이션 띠로 읽힌다는 검토). 이 지시가 그림자 쪽만 뒤집는다: 그림자는 **짧게 번지는 은은한 그림자**.
+     판은 그대로 불투명 단색이고, 백드롭 블러·판 그러데이션·반투명 판은 여전히 두지 않는다.
+     번짐은 요소 크기에 맞춘다 — 작은 판(스테이터스 칩·판) 10px, 넓은 판(공지 배너·미션) 18px. 알파 ≤ .4 — 그림 위의 어두운 띠가 되지 않게.
+   검출기: menu_hero U13(스테이터스 — 로비) · U2(메뉴 = 로비) · A1(배너 화살표) · A10(로비 그림자 은은함) · menu_layout(kvFx 에서 '부드러운 그림자' 금지를 걷음).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 로비·메뉴의 그림자: 하드(0 2px 0) → 은은하게 번지는 두 겹(넓게 옅은 것 + 가까이 진한 것) ───────────────────────── */
+/* 유저 스테이터스(로비 + 메뉴 5화면 — 같은 한 벌, 38-v225 ⑦ 의 선택자 그대로) */
+:is(#s-lobby.scr .lb > .lb-top, :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top) > .lb-avwrap,
+:is(#s-lobby.scr .lb > .lb-top, :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top) > .lb-prof,
+:is(#s-lobby.scr .lb > .lb-top, :is(#s-shop, #s-col, #s-deck, #s-records, #s-gacha) .mh > .lb-top.us-top) .lb-chip{
+  box-shadow:0 4px 10px rgba(0,0,0,.30), 0 1px 3px rgba(0,0,0,.26);
+}
+/* 공지 배너 · 미션 현황(한 열: 남색 판 / 넓은 화면: 흰 판) · 주간 패널(넓은 화면) — 안쪽 윗줄 빛은 그대로 */
+#s-lobby .lb-ev{ box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px rgba(2,10,30,.34), 0 2px 5px rgba(2,10,30,.24); }
+#s-lobby .lb-ms{ box-shadow:0 8px 18px rgba(2,10,30,.20), 0 2px 5px rgba(2,10,30,.14); }
+:where([data-bp~="820"]) #s-lobby .lb-wk-host{ box-shadow:0 8px 18px rgba(2,10,30,.20), 0 2px 5px rgba(2,10,30,.14); }
+:where(:not([data-bp~="820"])) > #s-lobby .lb-ms{ box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 18px rgba(2,10,30,.34), 0 2px 5px rgba(2,10,30,.24); }
+/* 퀵아이콘(카드뽑기 · 우편함 · 내 순위)의 그림 · 공지 배너 좌우 화살표 — 그림 자체의 그림자(drop-shadow)도 같은 결로 */
+#s-lobby .lb-qk img{ filter:drop-shadow(0 3px 5px rgba(0,0,0,.45)) drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+#s-lobby .lb-ev-nav{ filter:drop-shadow(0 2px 4px rgba(0,0,0,.65)) drop-shadow(0 1px 1px rgba(0,0,0,.45)); }

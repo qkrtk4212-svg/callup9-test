@@ -1,0 +1,35 @@
+{
+ "schema": "callup9.release/1",
+ "version": "v234",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "callup-nine-full-v234.zip",
+ "standalone": "callup-nine-merged.html",
+ "base": "v233",
+ "measured": {
+  "병합본": "106,306,312 B (v233 92,190,887)",
+  "깃발 빈틈(15 화면 × 6 시각)": "0 픽셀",
+  "깃발 문구 보이는 몫": "0.888 ~ 0.983",
+  "콜업 연출 길이": "하 2.2초 · 중 3.0초 · 상 4.1초(건너뛰기 → 최종 ≤ 0.25초)",
+  "배치 옮김 합(보낸 자리에서)": "phone 블루 41.0(97%) · phone 레드 93.0(94%) · pcp 블루 6.0 · pcp 레드 30.6 · pcw 블루 5.3 · pcw 레드 37.7"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v234.html",
+  "embed_preview": "C:\\CALLUP9\\release\\mlbpark-preview.html (710×800 기본 — iframe → callup-nine-v234.html)",
+  "layout_editor": "https://claude.ai/artifact/MmtoKAaCRHM2ipm5cNYmfq"
+ },
+ "gate": "60개 npm 스크립트 · 파이썬 검증기 57회 호출 · 실패 0 · **GATE_EXIT=0** — v234 2026-10-22 01:04:36 시작 · **67분 42초**. play feel 22 PASS/0 FAIL/4 SKIP · menu_hero 446항목 · gres_cards 198항목 · 로그 scratch gate234.log.",
+ "scope": "사용자 지시(2026-10-21 25차): 깃발 장면 전환 · 광고 카드/화면 · 콜업 연출(건너뛰기) · 훈련 등급 게임 안 선택창 · 두 별 맨 앞 · 별 얼굴 · 폰 배치(편집기)",
+ "user_instructions_2026_10_21_round25": [
+  "(첨부 callup-nine-flag-motion-11.zip) 새로 보냄. 블루팀 선발은 외야보다 상위 레이어로 배치.",
+  "첨부파일은 게임시작을 눌렀을 때 요소들이 화면을 뒤덮거나 전환하는 효과를 내며 장면전환을 하고 광고가 나온 뒤 해당 요소들이 해제되거나 퇴장하며 선수단 대치 화면이 나오도록 하는 계획의 구성요소.",
+  "깃발이 현재는 캡쳐처럼 PC 모바일에서 깃발의 문구가 잘려 인지가 안 됨. 문구 혹은 엠블럼을 인지할 수 있는 수준으로 깃발 사이즈와 배율을 조정해볼 것. 단, 화면을 가득 채우고 빈 틈이 없는 건 항상 대전제임.",
+  "진입이 완료된 상태를 캡쳐하여 진단 후 미달 시 수정 반복.",
+  "추가로 광고 화면의 경우 첨부한 이미지처럼 좀 더 유려하도록 바꿔볼 것.",
+  "훈련 콜업 시 훈련에서 등급 설정 때 브라우저 선택창이 아니라 게임 내 선택창으로 변경",
+  "콜업 이펙트 스킵 불가 버그 있음. 변경. 추가로 콜업 이펙트를 좀 더 시중게임에 맞도록 바꿔볼 것.",
+  "(작업 중 추가) 지명타자와 선발투수의 얼굴은 가려지면 안 된다"
+ ],
+ "standalone_bytes": 106306312,
+ "standalone_sha256": "af90b81679bc041ec62e9d3f7d7c4c6a0bc34cba5fd0b2fcaa373ecb53d13f6e"
+}

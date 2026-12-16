@@ -1,0 +1,40 @@
+{
+  "schema": "callup9.release/1",
+  "version": "v201",
+  "package_version": "2.0.1",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "archive": "callup-nine-full-v201.zip",
+  "standalone": "callup-nine-merged.html",
+  "scope": "auto-run layout (release the hidden tactic panel reservation, commentary absorbs it, stagger burst commentary); pose-vs-speed defects (standing pose sliding at 6.7 screen m/s); catcher speed-cap unit bug; decisive-pitch count repetition; threaded verification server that was producing fake failures",
+  "checks": {
+    "verify_v201": "93/93",
+    "cell_coverage": "277/277",
+    "play_feel": "9 PASS / 0 FAIL (F6 KNOWN)",
+    "motion_contract": "11 PASS / 0 FAIL",
+    "rules_oracle": "72/72",
+    "wiring": "pass",
+    "js_syntax": "14 files"
+  },
+  "frame_ids": 277,
+  "cels_reachable_at_runtime": 277,
+  "runtime_textures": 12,
+  "stadiums": 7,
+  "viewports": 6,
+  "clipped_sprite_states": 0,
+  "network_requests_during_qa": 0,
+  "image_generation_requests": 0,
+  "physical_device_tested": false,
+  "full_legacy_npm_test_completed": false,
+  "handoff": "AGENT_HANDOFF.md",
+  "continuation_state": "CONTINUATION_v201.json",
+  "qa_report": "verify/character-camera-results/QA_REPORT_v201.md",
+  "standalone_sha256": "79980a182a4478cae7e1a19e6898eb9c00f4dd5bdc779f4d6799486ec4fc46e4",
+  "play_time_scale": 0.38,
+  "measured_home_to_first_s": 2.14,
+  "measured_seconds_per_plate_appearance_median": 8.5,
+  "open_decisions": [
+    "lineup-size: 타자 4장 덱이라 출루 중인 카드가 다시 타석에 설 수 있다"
+  ],
+  "stand_max_screen_mps": 1.5,
+  "catcher_max_screen_mps": 3.0
+}

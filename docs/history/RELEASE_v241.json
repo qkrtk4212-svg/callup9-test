@@ -1,0 +1,36 @@
+{
+ "schema": "callup9.release/1",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "archive": "(이번 회차는 zip 을 만들지 않았다 — 요청 시 release_package.py --zip · maps/ 는 zip 에 넣지 않는다)",
+ "standalone": "callup-nine-merged.html",
+ "version": "v241",
+ "base": "v240",
+ "base_sha256": "dde1b1a2260c2435a59bb0a1ee6e0c1e7b92e203b588a83d5a60c88c110a8251",
+ "changes": {
+  "pc_idle": "PC 기본 140% → 200%",
+  "world": "자동 카메라 가장자리 = 월드 경계 · 맵 폴더 없으면 문서 안 전체보기(1536²)",
+  "drag": "최대 축소에서도 끌기",
+  "hit_zoom": "타구 줌아웃 고정점 = 홈 화면 자리 유지(위로 넓어짐)",
+  "fx": "PC 연출 0.7배"
+ },
+ "deliverables": {
+  "standalone": "C:\\CALLUP9\\release\\callup-nine-v241.html",
+  "maps": "C:\\CALLUP9\\release\\maps\\1.0.0\\ (같은 폴더에 둔다 — 없으면 문서 안 전체보기)",
+  "mobile_artifact": "https://claude.ai/artifact/1RGYRHVzKKqyyroviPt1m5 (v237 그대로 — 12/07 보류 지시)"
+ },
+ "gate": "사용자 지시(불필요한 검사 배제) — 실측 프로브만. QA_REPORT_v241.",
+ "scope": "사용자 지시(2026-12-09 32차)",
+ "built_with": "작업 트리 그대로(v240 + 32차)",
+ "standalone_bytes": 119197894,
+ "standalone_sha256": "83fd845b83ef44f2d30f8e501b390548c14d511c9ab23109b52211f4c6086235",
+ "maps": {
+  "folder": "maps/",
+  "files": 286,
+  "bytes": 214148665,
+  "manifests": {
+   "1.0.0": "c7b1119a540e37c080c41ad5b73d46cb7e292767cd4beeb9ea9aae7f89b45aec"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

@@ -1,0 +1,381 @@
+/* ══ v215 [사용자 보고] PC·태블릿에서 로비 UI 가 깨진다 ═══════════════════════════
+   [실측 — 네 뷰포트]
+     | 측정            | 폰 430×932 | 태블릿 1024×1366 | PC 1874×845 |
+     | .lb 폭          | 430        | 1024             | 1874        |
+     | 히어로 종횡비    | 1.75       | 1.86             | **4.08**    |
+     | .lb-xp 폭       | 142        | **736**          | **1589**    |
+     | route 칸 크기    | 194×242    | 207×**1034**     | 398×**557** |
+     | 그 칸의 내용 채움 | 10%        | **2%**           | **4%**      |
+
+   [원인 셋]
+     ① `.lb` 에 최대 폭이 없다. 02-main.css:358 의 `max-width:880px` 는 `.lobby-m` 에만
+        걸려 있고 로비는 `.lb`(02-main.css:566)를 쓴다 — 1874px 를 그대로 채운다.
+     ② 히어로가 **높이 고정**이다(`height:clamp(200px,30vh,300px)`, 02-main.css:1206).
+        폭만 늘어나니 배경이 cover 로 확대되어 '게임 시작' 글자 위가 잘린다(1.75 → 4.08).
+     ③ 미션 패널이 남는 세로를 전부 먹는다. `.lb-ms` 가 `flex:1 1 auto` 이고
+        안쪽 마지막 행이 `minmax(0,1fr)`(02-main.css:1090) — 태블릿에서 그 칸이 1034px 이
+        되고 내용은 2% 만 채운다.
+
+   [고침] 폰 레이아웃을 그대로 두고 **셸에 최대 폭**을 걸어 그 안에서 기존 820px 와이드
+     2단 배치가 살아나게 한다. 그 위에 ②③ 을 국소 수정한다.
+   ⚠ 경기 화면(wide-game)은 건드리지 않는다 — 이미 의도대로 동작한다(v196).
+   ⚠ 이 파일은 02-main.css 뒤에 실린다. 같은 선택자를 더 강하게 쓰지 말고 **같은 특이도**로
+     두되 순서로 이긴다 — !important 를 쓰면 다음 사람이 덮을 수 없다. */
+
+/* ── ① 앱 셸 최대 폭 ──────────────────────────────────────────────────── */
+:root{ --app-max-w: 1100px; }
+
+#s-lobby .lb{
+  width:100%;
+  max-width:var(--app-max-w);
+  margin-left:auto; margin-right:auto;
+}
+/*  하단 탭바는 `#s-lobby .lb-nav` 가 아니다 — 그것은 `display:none!important` 로 숨겨져
+    있고(02-main.css:1174 근처), 실제로 보이는 것은 화면 밖의 `#global-nav` 다.
+    그것은 v102 가 일부러 `width:min(760px,100%)` 로 가운데 정렬해 두었다.
+    셸이 1100px 이 되면 760px 바가 아래에 떠 있는 것처럼 보인다 —
+    **바탕은 화면 끝까지** 깔고 **버튼만** 760px 안에 두어 폰에서 보던 모양을 유지한다.
+    ⚠ 버튼 폭(760px/5)은 그대로다. width 를 늘리면 버튼이 220px 씩 벌어져 앱처럼 보이지 않는다. */
+/*  ⚠ padding 으로 버튼을 가운데 몰려 했더니 **버튼이 화면 끝까지 퍼졌다**(실측).
+    grid 열이 패딩을 먹지 않는다. 버튼 배치는 v102 가 정한 760px 가운데 정렬을 그대로 두고,
+    **바탕만** 가상 요소로 화면 끝까지 깐다 — 폰에서 보던 '화면을 가로지르는 바' 모양이다. */
+#global-nav::before{
+  content:'';
+  /*  ⚠ position:fixed 로는 안 된다 — .app-bottom-nav 의 `backdrop-filter` 가
+      고정 위치의 **기준(containing block)** 이 되어 가상 요소가 바 안에 갇힌다(실측).
+      바는 뷰포트 가운데 정렬이므로, 부모 기준 absolute 로 두고 100vw 를 중앙에 건다. */
+  position:absolute; top:0; bottom:0;
+  left:calc(50% - 50vw); width:100vw;
+  background:rgba(4,17,37,.97);
+  border-top:1px solid rgba(255,255,255,.09);
+  box-shadow:0 -12px 26px rgba(0,11,30,.22);
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* ── ② 히어로는 비율로 — 폭이 늘어도 원화가 잘리지 않는다 ─────────────── */
+/*  히어로는 배경(.lb-hero-bg, cover) + 타자(.lb-hero-pl) + 로고(.lb-hero-lg, width:104%)
+    세 겹이다. 폭만 늘면 로고가 104% 로 거대해지고 고정 높이에 잘린다 — PC 실측 종횡비 4.08.
+    ⚠ max-height 와 aspect-ratio 를 같이 주면 **폭이 줄어** 히어로가 열보다 좁아진다
+      (실측: 601 자리에 511). 짧은 창에서는 비율을 포기하고 옛 고정 높이로 되돌린다. */
+/*  (히어로 비율 규칙은 아래 ⑩ 으로 통합했다 — 한 계약 한 자리) */
+
+/* ── ③ 미션 패널이 남는 세로를 먹지 않는다 ───────────────────────────── */
+/*  ⚠ 폰(단일 열)에서는 .lb-ms 가 세로 플렉스의 아이템이라 `align-self:start` 가
+      **가로**를 줄인다(실측 회귀: 폭 414 → 200, 내용 채움 10% → 0%).
+      그래서 이 블록은 **와이드에서만** 건다. 폰 레이아웃은 그대로 둔다. */
+/*  ⚠⚠ 여기서 패널을 **내용 크기**로 두면 안 된다. src/03-ui.js:463 `decide()` 가
+      **패널 자신의 높이**로 무엇을 보여줄지 정하기 때문이다 —
+        inner = clientHeight − 패딩;  dmOn = inner>=160;  chips = inner>=300;  주간보상 = inner>=190
+      내용 크기로 두면 '작아짐 → 칩 숨김 → 더 작아짐' 되먹임이 생기고, 한 번 접히면
+      그 작아진 높이로 다시 판정하므로 **되돌아오지 못한다**(사용자 보고: "미션 화면이 쪼그라든다").
+      실측: 내용 크기일 때 PC inner=306 — 임계 300 과 여유가 **6px** 뿐이었다.
+      (수정 전 v214 는 패널이 열 높이를 채워 inner=636 이라 이 고리가 성립하지 않았다.)
+    [고침] **명시적 높이**를 준다. 그러면 decide() 의 입력이 안정적이고, 내용이 그 안을 채운다.
+    ⚠ 높이를 지우고 auto 로 되돌리면 쪼그라듦이 그대로 돌아온다. */
+/* ══ v215c [사용자 보고 후 감사] 짧은 와이드 창에서 주간 보상을 **받을 길이 없었다** ══
+   [실측] 1366×660 이하에서 #lb-wk-host 아랫단(수령 줄 + "▶ 광고 보고 받기")이
+     하단 네비 밑으로 잘린다. `.lb-main` 은 `overflow:hidden` 이고 문서·#s-lobby·.lb
+     어디에도 세로 스크롤이 없다. 와이드에서는 패널 안 축약판(#lb-wk)이 display:none 이라
+     **주간 보상을 받을 방법이 아예 없었다.**
+   [원인] 오른쪽 열이 `align-self:start` 라 **본문 높이와 무관하게** 내용만큼 자란다.
+     미션 패널 높이(최소 400) + 주간 보상(≈204) 이 본문 가용 높이를 넘으면 그대로 넘친다.
+   [고침] ⓐ 열을 본문 높이에 맞춰 늘리고(stretch), ⓑ 미션 패널이 **남는 높이**를 받게 한다.
+     ⚠ 이것은 ③ 주석이 경고한 '내용 크기' 가 아니다. 높이가 **열의 남은 공간**으로
+       정해지므로 decide() 의 입력이 내용과 무관하다 — 되먹임 고리가 생기지 않는다
+       (v214 가 패널을 열 높이로 채웠을 때 inner=636 으로 안정했던 것과 같은 구조).
+     ⓒ 그래도 모자라는 극단적으로 짧은 창에서는 열을 스크롤시킨다 — 잘려서 못 누르는 것보다 낫다. */
+/*  v215d: @media (min-width:820px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+  :where([data-bp~="820"]) #s-lobby .lb-main{ align-items:stretch; }
+  :where([data-bp~="820"]) #s-lobby .lb-side-col{
+    align-self:stretch; min-height:0;
+    overflow-y:auto; overscroll-behavior:contain;
+  }
+  :where([data-bp~="820"]) #s-lobby .lb-wk-host.on{ flex:0 0 auto; }
+  :where([data-bp~="820"]) #s-lobby .lb-ms{
+    flex:1 1 auto;
+    /*  ⚠ 여기서 `align-self:start` 를 주면 안 된다. .lb-ms 는 이제 **세로 플렉스**
+        (.lb-side-col)의 아이템이라 start 가 세로가 아니라 **가로**를 줄인다 —
+        실측 회귀: 패널 폭 353 → 184, 주루 칸 160, 다이아몬드 0×0.
+        (폰에서 같은 함정을 한 번 밟았다. 세로를 안 먹는 일은 아래 height 가 한다.) */
+    align-self:stretch;
+    /*  상한은 그대로 둔다(⑤ "패널이 남는 세로를 전부 먹지 않는다").
+        하한은 **작게** 잡는다. 하한이 크면(260px 로 두었더니) 짧은 창에서 패널이 안 줄어
+        주간 보상이 열 밖으로 밀려 스크롤해야 버튼에 닿았다(실측 820×600 · 1280×540).
+        패널이 먼저 줄고, decide() 가 설계대로 단계적으로 접는 편이 낫다
+        (inner<300 칩 숨김 → <190 주간 숨김 → <160 주루 숨김). 0 으로 사라지지만 않으면 된다. */
+    height:auto;
+    min-height:120px;
+    max-height:clamp(400px, 50vh, 520px); /* inner = 높이 − 22 → 임계 300 위로 충분히 */
+    grid-template-rows:auto auto minmax(0,1fr);
+  }
+
+/* ── ④ 상단 레벨 바가 화면을 가로지르지 않는다 ───────────────────────── */
+#s-lobby .lb-xpw{ max-width:420px; }
+
+/* ══ ⑤ 나머지 메뉴 화면 — 헤더만 전폭이고 본문은 좁았다 ═══════════════════════════
+   [실측 PC 1874px] 헤더 `.hd` 가 1858~1874 인데 본문은 덱·도감·굿즈샵 880 / 미션·리더보드 760.
+     헤더만 화면을 가로지르니 본문이 가운데 떠 있는 것처럼 보인다.
+   [기록실은 본문도 제한이 없다] `.records-m` 이 1874 — 통계 카드가 그대로 늘어나
+     숫자 하나가 거대한 빈 카드 안에 놓인다(사용자 보고 화면).
+   [고침] 헤더를 **그 화면의 본문 폭**에 맞춘다. 본문 폭 자체는 건드리지 않는다
+     — 이미 각 화면이 정한 값이고, 바꾸면 그리드 열 수가 달라져 회귀 면적이 커진다.
+   ⚠ 가챠(#s-gacha)에는 .hd 가 없다(자식이 SPAN + .gacha-m). 건드릴 것이 없다. */
+#s-deck .hd, #s-col .hd, #s-shop .hd{
+  width:100%; max-width:880px; margin-left:auto; margin-right:auto;
+}
+#s-mission .hd, #s-leaderboard .hd{
+  width:100%; max-width:760px; margin-left:auto; margin-right:auto;
+}
+#s-records .hd, #s-records .records-m{
+  width:100%; max-width:var(--app-max-w); margin-left:auto; margin-right:auto;
+}
+
+/* ══ ⑥ 화면 전환 때 좌우로 흔들린다 ═══════════════════════════════════════════════
+   [사용자 보고] "화면전환이 있을 때마다 화면이 약간 좌우로 움직이는 것 같음."
+   [원인] `@keyframes scrIn2` 의 `scale(.996)` 이다(02-main.css:671).
+     **비율이라 픽셀 효과가 화면 폭에 비례한다** — 폭 1874px 에서
+     1874 × 0.004 ÷ 2 = **3.7px** 씩 좌우가 안으로 밀린다(실측: .scr.on 의 left 가
+     3.7 → 0 으로 약 160 ms 동안 이동). 폰(430px)에서는 0.86px 라 보이지 않는다.
+   [고침] 넓은 화면에서는 **세로 이동만** 남긴다. 축소는 폰에서 '톡' 하는 느낌을 주려던 것이고
+     (v102 주석), 그 의도는 폰에서 그대로 유지된다.
+   ⚠ scale 을 넓은 화면에 되살리면 흔들림이 그대로 돌아온다. 축소율을 줄여도 폭에 비례하는
+     성질은 그대로다 — 폭이 더 큰 모니터에서 다시 보인다. */
+/*  v215d: @media (min-width:820px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+  @keyframes scrIn2Wide{ from{opacity:0;transform:translate3d(0,6px,0)} to{opacity:1;transform:none} }
+  @keyframes scrOut2Wide{ from{opacity:1;transform:none} to{opacity:0;transform:translate3d(0,-5px,0)} }
+  :where([data-bp~="820"]) .scr.on{ animation-name:scrIn2Wide; }
+  :where([data-bp~="820"]) .scr.leaving{ animation-name:scrOut2Wide; }
+
+/* ══ ⑦ 카드뽑기·도감에서 카드가 작다 (모바일 외) ═══════════════════════════════════
+   [지금] 도감 `.col-grid` 는 minmax(130px) → 680px 이상에서 minmax(150px).
+     카드뽑기 결과 `.gres-grid` 는 5열 × 최대 116px.
+     폰 기준값이라 1100px 셸에서는 카드가 작고 여백만 남는다.
+   [고침] 넓은 화면에서만 키운다. 열 수는 auto-fill 이 알아서 줄인다. */
+/*  v215d: @media (min-width:820px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+  /*  v216: 카드 폭은 토큰 하나(02-main.css --card-w). 와이드 값은 여기서 덮어쓴다. */
+  :where([data-bp~="820"]){ --card-w:196px; --card-gap:14px; }
+  :where([data-bp~="820"]) #s-col .col-grid{ grid-template-columns:repeat(auto-fill, minmax(var(--card-w), 1fr)); gap:var(--card-gap); }
+  :where([data-bp~="820"]) #s-deck .pool-grid{ grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:11px; }
+  /*  ⚠ 열만 넓혀서는 카드가 커지지 않는다 — `.card` 에 `width:130px` 이 **고정**이라
+      넓어진 칸 안에서 130px 그대로 남는다(실측: 열 204.5px, 카드 130px).
+      칸을 채우게 하고, 글자·이모지도 `.card.large` 수준으로 같이 키운다. */
+  :where([data-bp~="820"]) #s-col .col-grid > .card, :where([data-bp~="820"]) #s-deck .pool-grid > .card{ width:100%; min-width:0; max-width:none; }
+  /*  v216: 글자·높이도 도감과 결과창이 **같은 규칙**을 본다 — 폭만 맞추면 글자(40 vs 56px)가 달라
+      '같은 크기' 로 안 보인다. 결과창 전용 규칙(5열×168·252px)은 10-v102 의 !important 에 가려
+      죽어 있던 코드였다 — 지운다. */
+  :where([data-bp~="820"]) :is(#s-col .col-grid, #s-gres .gres-grid) > .card{ min-height:260px; }
+  :where([data-bp~="820"]) :is(#s-col .col-grid, #s-gres .gres-grid) > .card .em{ font-size:3.5em; }
+  :where([data-bp~="820"]) :is(#s-col .col-grid, #s-gres .gres-grid) > .card .nm{ font-size:1em; }
+  /*  결과창도 도감처럼 칸을 채운다(fluid). 결과창 폭 상한 760 → 셸 폭(1100): 1080/5 ≈ 205 로 도감 204.5 와 같다. */
+  :where([data-bp~="820"]) #s-gres > .gres-top, :where([data-bp~="820"]) #s-gres > .gres-c{ max-width:var(--app-max-w); }
+  :where([data-bp~="820"]) #s-gres .gres-grid{ grid-template-columns:repeat(auto-fill, minmax(var(--card-w), 1fr)); }
+  :where([data-bp~="820"]) #s-gres .gres-grid > .card{ width:100%; }
+
+/* ══ ⑧ 기록실 티어 안내창이 작다 ═════════════════════════════════════════════════
+   [지금] `.ti2-box` 가 `width:min(400px,92vw)` — 폰 기준이라 PC 에서 작은 쪽지처럼 보인다.
+   [고침] 넓은 화면에서만 키운다. 세로 상한(88vh)은 그대로 둔다 — 티어 표가 길어
+     화면을 넘지 않게 하는 안전장치다. */
+/*  v215d: @media (min-width:820px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+  :where([data-bp~="820"]) #tier-info-modal .ti2-box{ width:min(620px, 92vw); padding:24px; }
+  :where([data-bp~="820"]) #tier-info-modal .tl-row{ font-size:13px; padding:8px 12px; gap:10px; }
+  :where([data-bp~="820"]) #tier-info-modal .ti2-ic{ width:64px; height:64px; }
+
+/* ══ ⑨ 주간 보상을 미션 현황 아랫칸으로 ═══════════════════════════════════════════
+   [지시] "미션현황 아랫칸에 주간보상 추가" (모바일 외).
+   [왜 가능한가] 셸 상한을 건 뒤 오른쪽 열의 미션 패널 아래가 비어 있다.
+     주간 보상은 패널 안 `.lb-side` 에 끼어 있어 좁고, `decide()` 의 rwOn(inner>=190)
+     조건에 따라 사라지기도 한다. 밖으로 꺼내면 넓게 쓰고 조건에도 걸리지 않는다.
+   ⚠ DOM 이동은 src/03-ui.js 의 placeWeekly() 가 한다. 여기서는 자리만 만든다.
+   ⚠ 폰에서는 이동하지 않는다 — 단일 열이라 꺼낼 '아랫칸' 이 없다. */
+/*  v215d: @media (min-width:820px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+  /*  ⚠ `"hero ms" "grid ms" "grid wk"` 로 두면 ms 가 두 행에 걸치면서
+      오른쪽 열 가운데에 빈 틈이 생긴다(실측: 미션 패널 아래 122px 공백).
+      두 행으로 단순하게 — 히어로 옆에 미션, 메뉴 카드 옆에 주간 보상. */
+  :where([data-bp~="820"]) #s-lobby .lb-main{
+    grid-template-areas:"hero ms" "grid wk";
+    grid-template-rows:auto auto;
+  }
+  :where([data-bp~="820"]) #s-lobby .lb-wk-host{
+    grid-area:wk; min-width:0;
+    padding:11px; border-radius:18px;
+    background:rgba(255,255,255,.98); border:1px solid rgba(255,255,255,.88);
+    box-shadow:0 16px 36px rgba(0,15,40,.2);
+  }
+  :where([data-bp~="820"]) #s-lobby .lb-wk-host > .lb-wk{ margin:0; }
+#s-lobby .lb-wk-host{ display:none; }
+/*  v215d: @media (min-width:820px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+ :where([data-bp~="820"]) #s-lobby .lb-wk-host.on{ display:block; }
+
+/* ══ ⑩ 게임시작(히어로)이 폭에 따라 구성이 깨진다 ═══════════════════════════════
+   [사용자 보고] "게임시작 부분이 화면 크기에 따라 커지거나 줄어들면서 큰 화면에서는
+     위치가 이탈된 것으로 보임. 화면이 더 커지면 레이아웃이 다시 잡혀 괜찮아진다."
+   [원인] 히어로 높이가 `clamp(168px,25.4vh,244px)` 로 **폭과 무관**하다(02-main.css:622).
+     폭만 늘어나면 종횡비가 무너지고, 타자(.lb-hero-pl)는 `height:calc(100% + 146px)` 라
+     높이 기준이어서 **히어로 대비 비율이 줄어든다.**
+     실측 종횡비 / 타자가 차지하는 폭 비율:
+       430px → 1.75 / 94.1%     710px → **3.04 / 54.9%**     819px → **3.51 / 47.5%**
+       1100px → 1.78 / 82.1% (여기서 와이드 레이아웃이 잡혀 다시 괜찮아진다)
+     즉 **820px 미만의 넓은 폭**(엠팍 .left_cont 710px 포함)이 가장 나쁜 구간이다.
+   [고침] 폭에 상관없이 **원화 비율**을 지킨다. 그러면 타자·로고의 상대 위치가 고정된다.
+   ⚠ 높이를 다시 vh 로 못 박으면 이 왜곡이 그대로 돌아온다. */
+/*  ⚠ 비율만 고정하면 넓은 단일 열(엠팍 710px)에서 히어로가 **390px** 까지 높아져
+      아래 미션 패널이 눌린다 — 실측으로 패널이 130px 로 접히고 noDm 까지 켜졌다
+      (= '쪼그라듦' 재발). 높이를 함께 묶고, 묶여서 폭이 줄면 **가운데 정렬**한다.
+      전체 폭을 늘려 원화를 비트는 것보다 양옆을 비우는 편이 낫다. */
+/*  ⚠ `aspect-ratio` + `max-height` + `margin-inline:auto` 를 함께 주면 플렉스/그리드
+      아이템의 폭이 **내용 기준**이 되어 히어로가 7px 로 붕괴한다(실측).
+      폭을 **명시**하고(= 높이 상한에서 역산) 그 폭을 가운데 둔다.
+      ══ v215d [사용자 지시] "히어로는 도로 줄이는 게 낫겠다" ════════════════════
+      v215 는 상한을 키웠다(좁은 화면 30vh/330px · 와이드 46vh/420px). 그 결과
+      PC 와이드에서 705×397 로 화면을 압도했다(사용자 스크린샷).
+      **v215 이전의 높이 정책으로 되돌린다** — 02-main.css:621 의
+      `height:clamp(168px, 25.4vh, 244px)` 가 원래 값이었다. 그 값을 상한으로 쓴다.
+      ⚠ 되돌리는 것은 **높이뿐**이다. `aspect-ratio:16/9` 는 유지한다 —
+        원화가 잘리던 문제(사용자 최초 지적)를 고친 것이 그쪽이다.
+      ⚠ 와이드 전용 상한은 **없앤다**. 한 값이면 폭이 커져도 히어로가 같이 커지지 않는다
+        — 사용자가 처음 지적한 "화면 크기에 따라 함께 커진다" 가 이것으로 끝난다. */
+/*  ══ v215e [사용자 지시] "히어로 폭만큼 버튼 2열을 합친 폭을 맞출 것" ═════════
+    히어로가 작아지자 1100px 이상에서 메뉴 카드(705px)가 히어로(406px)보다 훨씬 넓어
+    왼쪽 열이 어긋나 보였다. 둘을 **같은 폭**으로 묶는다.
+    ⚠ 폭 식을 두 번 적으면 한쪽만 고쳐져 어긋난다(한 계약 한 자리).
+      `--lb-col-w` 를 **공통 조상**에 한 번 정의하고 둘이 그것을 쓴다.
+    ⚠ 커스텀 속성은 상속이다 — `--lb-hero-maxh` 를 `.lb-hero` 에 두면 형제인
+      `.lb-grid` 에서는 **읽을 수 없다.** 그래서 선언을 `.lb-main` 으로 올린다.
+    ⚠ `min(100%, …)` 의 100% 는 쓰는 요소의 컨테이닝 블록 기준이다. 히어로와 메뉴는
+      좁은 화면에서는 `.lb-main`, 와이드에서는 `.lb-left-col` 로 **항상 같은 부모**다
+      (placeWeekly 가 둘을 같이 옮긴다) — 그래서 두 값이 언제나 일치한다. */
+/*  ⚠ v216 로 대체됨 — 히어로·메뉴는 **전폭**이고 종횡비를 고정하지 않는다(25-v216-keyvisual.css).
+    위 ⑩·v215e 주석은 왜 그렇게 했었는지의 기록으로 남긴다. 규칙은 25 에만 있다(한 계약 한 자리). */
+
+/* ══ ⑪ 게임시작 아래 버튼이 아래로 밀린다 ═══════════════════════════════════════
+   [사용자 지시] "기존 메뉴의 게임시작 아래의 버튼은 원래대로 위로 붙일 것."
+   [원인] 와이드 2단에서 오른쪽 열(미션 패널 396px)이 왼쪽 첫 행보다 높아,
+     행 높이가 그만큼 늘어나 메뉴 카드가 밀렸다(실측 820px 에서 **218px** 공백).
+   [고침] 오른쪽 두 카드를 한 묶음(.lb-side-col)으로 만들어 **열 전체**를 차지하게 한다.
+     그러면 왼쪽 행 높이는 히어로·메뉴 카드가 정하고 둘이 붙는다. */
+/*  v215d: @media (min-width:820px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+  /*  ⚠ grid 로 두면 오른쪽 열이 두 행에 걸치면서 **행 높이를 끌어올려** 왼쪽의
+      히어로와 메뉴 카드 사이가 벌어진다(실측 820px 에서 95~218px).
+      양쪽을 각각 한 묶음으로 만들어 flex 로 나란히 둔다 — 서로 높이에 간섭하지 않는다. */
+  /*  ⚠ 기본 `.lb-main` 은 **세로 플렉스**다. display:flex 만 주면 방향이 그대로라
+      두 열이 위아래로 쌓이고 왼쪽 열이 62px 로 붕괴한다(실측). 방향을 명시한다. */
+  :where([data-bp~="820"]) #s-lobby .lb-main{
+    display:flex; flex-direction:row; align-items:stretch; gap:10px;
+    grid-template-areas:none; grid-template-rows:none; grid-template-columns:none;
+  }
+  :where([data-bp~="820"]) #s-lobby .lb-left-col{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:10px; }
+  :where([data-bp~="820"]) #s-lobby .lb-side-col{ flex:0 0 clamp(300px, 34%, 420px); }
+  :where([data-bp~="820"]) #s-lobby .lb-side-col{
+    grid-area:side; min-width:0;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  :where([data-bp~="820"]) #s-lobby .lb-wk-host{ grid-area:auto; }
+
+/* ══ ⑫ 주간 보상 — 미션 패널과 같은 화이트톤 ═══════════════════════════════════
+   [사용자 지시] 첨부 이미지(미션 화면의 주간 보상 전체 UI)를 **기존 메인화면 미션 메뉴의
+     화이트톤**으로 바꿔 달 것.
+   [왜 새로 써야 하나] 원본 스타일은 전부 `#s-mission` 으로 한정돼 있어(11-v167.css:243~333)
+     로비에 그대로 넣으면 **스타일이 하나도 붙지 않는다.** 같은 구조를 화이트톤으로 다시 쓴다.
+   ⚠ 색만 바꾼다. 구조·클래스 이름은 원본 그대로여서 claimWeekly 의 선택자가 계속 맞는다. */
+#s-lobby .lb-wk-host .ms-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+#s-lobby .lb-wk-host .ms-head h4{ margin:0; font-size:15px; font-weight:900; color:#0b1c33; letter-spacing:-.03em; }
+#s-lobby .lb-wk-host .ms-head span{ font-size:12px; font-weight:900; color:#1176e8; font-variant-numeric:tabular-nums; }
+
+#s-lobby .lb-wk-host .wk-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:10px; }
+#s-lobby .lb-wk-host .wk-cell{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3px; min-height:74px; padding:8px 4px; border-radius:9px; overflow:hidden;
+  background:#fff; border:1px solid #d7e2ee; box-shadow:0 3px 9px rgba(22,58,112,.07);
+}
+#s-lobby .lb-wk-host .wk-cell.big{ border-color:#f0c652; }
+#s-lobby .lb-wk-host .wk-cell.done{ background:linear-gradient(180deg,#f2fcf6,#e7f8ed); border-color:#bfe4cc; }
+#s-lobby .lb-wk-host .wk-cell.next{
+  border-color:#e8a81e; background:linear-gradient(180deg,#fff8e4,#fff);
+  box-shadow:0 0 0 2px rgba(232,168,30,.22), 0 3px 9px rgba(22,58,112,.07);
+}
+#s-lobby .lb-wk-host .wk-cell.lock{ opacity:.7; }
+#s-lobby .lb-wk-host .wk-lb{ font-size:9px; font-weight:900; color:#73839a; }
+#s-lobby .lb-wk-host .wk-cell.next .wk-lb{ color:#b67a07; }
+#s-lobby .lb-wk-host .wk-rw{ display:flex; flex-direction:column; align-items:center; line-height:1.15; }
+#s-lobby .lb-wk-host .wk-rw b{ font-size:14px; font-weight:900; color:#16304f; font-variant-numeric:tabular-nums; }
+#s-lobby .lb-wk-host .wk-rw small{ font-size:8px; color:#73839a; }
+#s-lobby .lb-wk-host .wk-cell.big .wk-rw b{ color:#b67a07; }
+#s-lobby .lb-wk-host .wk-stamp{
+  position:absolute; inset:auto 0 0 0; padding:2px 0; text-align:center;
+  background:#2fb96e; color:#fff; font-size:8px; font-weight:900; letter-spacing:.04em;
+}
+/*  옆 열은 `clamp(300px,34%,420px)` 이라 820~1038px 구간에서 **300px** 에 머문다.
+    7칸으로 나누면 한 칸 37px — "1,000" 이 14px 볼드로는 칸을 넘는다(실측 820px).
+    그 구간에서만 숫자를 줄인다. 넓어지면 원래 크기로 돌아온다. */
+/*  v215d: @media (min-width:820px) and (max-width:1039px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+  :where([data-bp~="820"]:not([data-bp~="1040"])) #s-lobby .lb-wk-host .wk-cell{ padding:8px 2px; }
+  :where([data-bp~="820"]:not([data-bp~="1040"])) #s-lobby .lb-wk-host .wk-rw b{ font-size:12px; letter-spacing:-.04em; }
+  :where([data-bp~="820"]:not([data-bp~="1040"])) #s-lobby .lb-wk-host .wk-lb{ font-size:8px; }
+  :where([data-bp~="820"]:not([data-bp~="1040"])) #s-lobby .lb-wk-host .wk-rw small{ font-size:7px; }
+
+#s-lobby .lb-wk-host .wk-now{
+  position:absolute; top:0; right:0; padding:2px 5px; border-radius:0 8px 0 6px;
+  background:#e8a81e; color:#fff; font-size:8px; font-weight:900;
+}
+#s-lobby .lb-wk-host .ms-reward{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:10px;
+  margin-top:10px; padding:9px 11px; border-radius:10px;
+  background:#f6f9fd; border:1px solid #d7e2ee;
+}
+#s-lobby .lb-wk-host .ms-reward.ready{ background:linear-gradient(180deg,#fff8e4,#fdfcf7); border-color:#f0c652; }
+#s-lobby .lb-wk-host .ms-reward img{ width:32px; height:32px; object-fit:contain; image-rendering:pixelated; }
+#s-lobby .lb-wk-host .ms-reward strong{ display:block; font-size:12px; font-weight:900; color:#16304f; }
+#s-lobby .lb-wk-host .ms-reward small{ display:block; font-size:10px; color:#73839a; margin-top:2px; }
+#s-lobby .lb-wk-host .ms-btn{
+  padding:9px 13px; border:0; border-radius:9px; cursor:pointer; white-space:nowrap;
+  background:#e6ecf4; color:#9aa9bd; font-weight:900; font-size:11px;
+}
+#s-lobby .lb-wk-host .ms-btn.ad:not(:disabled){
+  background:linear-gradient(135deg,#38a7ff,#1675ff); color:#fff; box-shadow:0 3px 0 #0f4ea8;
+}
+#s-lobby .lb-wk-host .ms-btn:not(:disabled):active{ transform:translateY(2px); box-shadow:none; }
+#s-lobby .lb-wk-host .ms-btn:disabled{ cursor:default; }
+
+/* ══ ⑬ 데일리 미션이 우측으로 넘어가면 미션 4칸을 현재 미션 아래로 ═════════════════
+   [사용자 지시] "데일리 미션이 우측단으로 넘어갈 경우, 기존 데일리 미션 상단의
+     4가지 미션리스트를 현재미션 아래로 내려 레이아웃을 맞출 것."
+   [지금] `.lb-ms` 는 "h h" / "chips chips" / "route side" — 칩이 주루 그림 **위**에 가로로 눕는다.
+   [고침] 와이드에서는 "h h" / "route side" / "route chips" — 칩이 현재 미션(side) **아래**로 간다.
+     주루 그림은 왼쪽 두 행을 차지해 높이가 맞는다. */
+/*  ⚠ 2열("route side")로 두면 **옆 열이 300~353px 뿐**이라 안쪽이 또 반으로 갈린다 —
+      실측 820px 에서 칩 한 칸이 62px, 라벨이 "출…" "대…" 로 잘렸다(1100px 도 동일).
+      주루 그림도 137px 로 눌려 다이아몬드가 90px 였다.
+    [고침] 와이드의 미션 패널은 **한 열**로 쌓는다. 폭을 나누지 않으므로
+      현재 미션·칩·주루 그림이 각각 패널 폭(≈330px)을 그대로 쓴다.
+      칩은 2×2 — 한 칸 ≈160px 라 "출석 체크" 가 줄지 않는다.
+      사용자 지시("4가지 미션리스트를 현재미션 아래로")도 이 순서가 더 곧다. */
+/*  v215d: @media (min-width:820px) → 컨테이너 폭 기준(data-bp). 특이도 보존을 위해 :where() 로 감쌌다. */
+
+  :where([data-bp~="820"]) #s-lobby .lb-ms{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"h" "side" "chips" "route";
+    grid-template-rows:auto auto auto minmax(0,1fr);
+  }
+  :where([data-bp~="820"]) #s-lobby .lb-chips{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  /*  한 칸이 넓어졌으니 라벨도 읽을 크기로. 말줄임(.lb-mn)은 안전망으로 그대로 둔다. */
+  :where([data-bp~="820"]) #s-lobby .lb-chips li{ height:34px; }
+  :where([data-bp~="820"]) #s-lobby .lb-chips .lb-mn{ font-size:12px; }
+  /*  ⚠ 주루 그림은 마지막 행(minmax(0,1fr))이라 **남는 높이만** 받는다.
+      앞 세 행(머리·현재 미션·칩)이 패널을 다 먹으면 18px 만 남아 다이아몬드가
+      0×0 으로 사라진다(실측 1874×845). 바닥을 정해 두고, 패널 높이 하한도 그만큼 올렸다. */
+  :where([data-bp~="820"]) #s-lobby .lb-route{ min-height:140px; }
+
+/* ══ v216 카드뽑기 '18200' ════════════════════════════════════════════════════
+   #ga-pts 는 v196 이 헤더를 지우며 남긴 **포인트 갱신 호환용 비표시 노드**다.
+   뽑기 뒤 animateNumber 가 .num-pulse(display:inline-block)를 붙이면 `[hidden]` 이 풀려
+   화면 맨 위에 날것 숫자가 떴다. JS 는 고쳤고(animateNumber 가 hidden 을 거른다),
+   여기서는 앞으로 누가 다시 걸어도 숨김이 이기게 못 박는다. */
+#ga-pts[hidden]{ display:none !important; }

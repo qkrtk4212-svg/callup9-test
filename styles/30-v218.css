@@ -1,0 +1,102 @@
+/* ══ 30-v218.css — 배너 좌우 버튼 · 보상 수령 터짐 · 홈인 오버레이 금테 · 설정 세그먼트 · 카드 상세 팝업 (v218, 2026-10-07) ═══
+   [사용자 지시]
+     · "공지배너 좌우 버튼 클릭으로 이동하는 것이 필요"
+     · "보상 수령 시 이펙트가 이전에 비해 지나치게 소박한데 잘못나오고 있는 것 같다. 재점검할 것."
+         실측: 폰(단일 열)에서는 연출 대상 #lb-stage(주루 마름모)가 display:none 이라 **보이지 않는 요소**에 금빛 연출이 걸리고
+         화면 플래시만 남았다(v215 에서 미션 카드를 한 줄로 압축한 뒤의 잠복 회귀). 03-ui.js playClaimFx 가 보이는 조상으로 올라가고,
+         대상 중심에서 터지는 링+조각(.claim-burst, body 직속 fixed)을 더했다. 모달의 글로우·파티클(11-v167)은 그대로.
+     · "도감에서 카드를 클릭했을 때 나오는 상세팝업의 디자인을 이번에 적용한 선수카드UI를 넣어 고도화"
+     · "메인비주얼을 … 기존과 추가버전 중 설정에서 선택" → 설정 탭 세그먼트(.st-seg)
+   ⚠ 로비 메인에는 그러데이션·블러를 두지 않는다(v217 3차 지시, menu_layout K3). 여기의 터짐/모달은 수령 순간 1.5초짜리 body 직속 오버레이다. */
+
+/* ── ① 공지 배너 좌우 이동 버튼 ───────────────────────────────────────────── */
+/* v223 [사용자 지시] "공지배너 좌우 이동버튼은 원형이 아니라 그냥 < > 표시(+그림자효과)만 있을 것." —
+   원·테두리·배경을 없애고 꺾쇠(::before, 흰 4px 두 변)만 그린다. 그림자는 번짐 없는 하드 섀도(로비에는 흐린 그림자를 두지 않는다).
+   누르는 상자는 36×44px 그대로(투명). 버튼 글자(‹ ›)는 화면에서 숨기고 aria-label 이 읽힌다. */
+#s-lobby .lb-ev-nav{
+  position:absolute; top:50%; z-index:3; width:36px; height:44px; margin-top:-22px; padding:0;
+  border:0; border-radius:0; background:none; color:transparent; font-size:0; line-height:0;
+  display:grid; place-items:center; cursor:pointer; pointer-events:auto; box-shadow:none;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 0 rgba(0,0,0,0));
+  transition:transform var(--mo-press, .12s) var(--ease-out, ease);
+}
+#s-lobby .lb-ev-nav::before{
+  content:""; display:block; width:13px; height:13px; box-sizing:border-box;
+  border-left:4px solid #fff; border-bottom:4px solid #fff; transform:translateX(3px) rotate(45deg);
+}
+#s-lobby .lb-ev-nav.next::before{ transform:translateX(-3px) rotate(-135deg); }
+#s-lobby .lb-ev-nav.prev{ left:6px; }
+#s-lobby .lb-ev-nav.next{ right:6px; }
+#s-lobby .lb-ev-nav:active{ transform:scale(.88); }
+@media (hover:hover){ #s-lobby .lb-ev-nav:hover{ transform:scale(1.15); } }
+#s-lobby .lb-ev-nav:focus-visible{ outline:3px solid #ffd572; outline-offset:2px; }
+
+/* ── ② 보상 수령 터짐 — 둥근 조각 26개 (v221: 링 2겹 .cb-ring 은 삭제, 후광·광선·별은 32-v221.css ⑤) ───── */
+.claim-burst{ position:fixed; z-index:9401; width:0; height:0; pointer-events:none; }
+.claim-burst .cb-sp{
+  position:absolute; left:0; top:0; width:var(--s, 6px); height:var(--s, 6px); margin:calc(var(--s, 6px) / -2) 0 0 calc(var(--s, 6px) / -2);
+  background:var(--c, #ffd24a); border-radius:50%; opacity:0;
+  animation:cbSpark var(--du, .9s) cubic-bezier(.15,.7,.3,1) var(--dl, 0s) both;
+}
+.claim-burst .cb-sp.strip{ border-radius:2px; height:calc(var(--s, 6px) * 2.2); }
+@keyframes cbSpark{
+  0%  { opacity:1; transform:rotate(var(--a, 0deg)) translateX(6px) rotateZ(0deg) scale(.6); }
+  60% { opacity:1; }
+  100%{ opacity:0; transform:rotate(var(--a, 0deg)) translateX(var(--d, 120px)) rotateZ(540deg) scale(1); }
+}
+
+/* ── ③ 홈인 보상 오버레이(4/4 미수령) — 단색 유지(v217h) + 금테·강한 들썩임 ───────────── */
+#s-lobby .lb-home-ov{ box-shadow:inset 0 0 0 2px #ffd24a, inset 0 0 0 5px rgba(255,210,74,.28); }
+#s-lobby .lb-home-ic{ animation:v218HomeBob 1.5s ease-in-out infinite; }
+@keyframes v218HomeBob{ 0%,100%{ transform:translateY(0) scale(1) } 50%{ transform:translateY(-6px) scale(1.09) } }
+
+/* ── ④ (v219 에서 대체) 설정의 메인 비주얼 선택은 31-v219.css ③ 의 썸네일 그리드(.st-kv/.kv-opt) ── */
+
+/* ── ⑤ 카드 상세 팝업 — 실제 카드(스킨) + 정보 패널 ───────────────────────────── */
+#card-detail-modal .cdm-box{
+  width:min(420px, 94vw); max-height:92vh; overflow-y:auto; overscroll-behavior:contain;
+  padding:16px 16px 14px; border-radius:16px; color:#fff; font-family:inherit;
+  background:#0f1a2e; border:2px solid var(--tier-bd, #ffd700);
+  box-shadow:0 0 0 4px rgba(0,0,0,.35), 0 18px 44px rgba(0,0,0,.6);
+}
+#card-detail-modal .cdm-hero{ display:flex; gap:14px; align-items:center; margin-bottom:12px; }
+#card-detail-modal .cdm-card{ width:150px; flex:0 0 150px; min-height:0; cursor:default; --cd-fw:18px; --cd-pad:7px; --cd-in:6px; }
+#card-detail-modal .cdm-card .cspr{ height:auto; }
+#card-detail-modal .cdm-id{ flex:1 1 auto; min-width:0; }
+#card-detail-modal .cdm-tier{ font-size:12px; font-weight:900; letter-spacing:.08em; }
+#card-detail-modal .cdm-tier small{ color:#9ab; font-weight:700; letter-spacing:0; }
+#card-detail-modal .cdm-name{ font-size:22px; font-weight:900; line-height:1.15; margin-top:4px; word-break:keep-all; }
+#card-detail-modal .cdm-pos{ font-size:12px; color:#9fb4d0; margin-top:3px; }
+#card-detail-modal .cdm-stats{ margin-top:10px; display:flex; flex-direction:column; gap:4px; }
+#card-detail-modal .cdm-stat{
+  display:flex; justify-content:space-between; align-items:center; padding:5px 10px; border-radius:8px;
+  background:rgba(255,255,255,.06); font-size:12px; color:#b8c5e0;
+}
+#card-detail-modal .cdm-stat b{ color:#ffd700; font-size:15px; }
+#card-detail-modal .cdm-sec{ margin-top:10px; padding:10px 12px; border-radius:10px; background:rgba(0,0,0,.35); font-size:12.5px; }
+#card-detail-modal .cdm-h{ color:#9ab; margin-bottom:6px; letter-spacing:.05em; font-size:11.5px; font-weight:800; }
+#card-detail-modal .cdm-pitch{ display:flex; justify-content:space-between; align-items:center; padding:3px 0; }
+#card-detail-modal .cdm-pitch small{ color:#789; font-size:.85em; margin-left:4px; }
+#card-detail-modal .cdm-pitch .pm{ font-weight:900; min-width:18px; text-align:center; border-radius:4px; padding:0 5px; font-size:12px; }
+#card-detail-modal .cdm-pitch .pm-S{ background:#22d3ee; color:#04323a; }
+#card-detail-modal .cdm-pitch .pm-A{ background:#ffd23c; color:#3a2c00; }
+#card-detail-modal .cdm-pitch .pm-B{ background:#34cf78; color:#063019; }
+#card-detail-modal .cdm-pitch .pm-C{ background:#7d93b3; color:#0b1828; }
+#card-detail-modal .cdm-pitch .pm-D{ background:#5a6678; color:#0b1828; }
+#card-detail-modal .cdm-actions{ display:flex; gap:10px; margin-top:16px; }
+#card-detail-modal .cdm-actions button{ flex:1; padding:12px; border:0; border-radius:10px; font-family:inherit; font-weight:900; font-size:14px; cursor:pointer; }
+#card-detail-modal .cdm-train{ background:linear-gradient(135deg,#38a7ff,#1675ff); color:#fff; }
+#card-detail-modal .cdm-train.uc{ background:linear-gradient(135deg,#ffd700,#ff8800); color:#000; }
+#card-detail-modal .cdm-train:disabled{ background:#2a3346; color:#6d7d95; cursor:not-allowed; }
+#card-detail-modal .cdm-close{ background:#2b3650; color:#fff; }
+@media (max-width:379px){
+  #card-detail-modal .cdm-hero{ flex-direction:column; text-align:center; }
+  #card-detail-modal .cdm-id{ width:100%; }
+}
+
+/* ── 모션 최소화 ── */
+@media (prefers-reduced-motion: reduce){
+  .claim-burst{ display:none; }
+  #s-lobby .lb-home-ic{ animation:none !important; }
+  #s-lobby .lb-ev-nav{ transition:none; }
+}

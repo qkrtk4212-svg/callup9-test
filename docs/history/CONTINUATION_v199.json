@@ -1,0 +1,64 @@
+{
+  "schema": "callup9.handoff/1",
+  "version": "v199",
+  "package_version": "1.9.9",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "base": "v198 (motion speed model, playback contract, stable camera, full cel coverage)",
+  "entry_points": {
+    "handoff": "AGENT_HANDOFF.md",
+    "changelog": "CHANGELOG_v199.md",
+    "development": "game.html",
+    "standalone": "callup-nine-merged.html",
+    "qa_report": "verify/character-camera-results/QA_REPORT_v199.md"
+  },
+  "completed_scope": [
+    "play clock compressed to 0.38 so reaching base reads at game pace instead of real time",
+    "fielder dive and slide travel 2.9 m instead of flopping on the spot",
+    "a routine catch uses three upright cels rather than the full prone diving clip",
+    "throws leave the hand at the release cel instead of before the arm moves",
+    "catcher name label moved below the catcher so it stops covering the batter",
+    "every fielder carries a distinct label; the deck's four batters each appear once",
+    "fielders jog back without blocking the next batter, cutting up to two seconds of dead time per out"
+  ],
+  "preserved_contracts": {
+    "save_key": "callupNine.save.v86",
+    "direction_order": ["UP", "UP-RIGHT", "RIGHT", "DOWN-RIGHT", "DOWN", "DOWN-LEFT", "LEFT", "UP-LEFT"],
+    "general_pivot_top_left_px": [64, 112],
+    "batter_pivot_top_left_px": [74, 110],
+    "default_camera_percent": 150,
+    "zoom_out_policy": "cover until the source-map boundary would expose blank space",
+    "art_recolored": false,
+    "art_mirrored": false,
+    "art_resized": false,
+    "per_frame_batter_scaling": false,
+    "min_cel_ms": 48
+  },
+  "motion_model": {
+    "units_per_metre": "derived at runtime from the four 27.432 m base legs; anisotropic",
+    "play_time_scale": 0.38,
+    "throw_mps_range": [18, 42],
+    "run_mps_range": [5.6, 8.2],
+    "pitch_mps_range": [26, 43],
+    "measured_home_to_first_s": 2.14,
+    "measured_ground_out_s": 3.43,
+    "measured_seconds_per_plate_appearance_median": 8.5,
+    "single_tuning_knob": "PLAY_TIME_SCALE in src/06-render.js (1 = real time)"
+  },
+  "verification": {
+    "static_contract": "verify/verify_v199.py",
+    "cel_coverage": "verify/cell_coverage.py",
+    "measured_motion": "verify/motion_contract.py",
+    "cels_reachable": "277/277",
+    "javascript_runtime_errors": 0,
+    "external_requests_during_tests": 0,
+    "physical_device_tested": false,
+    "full_legacy_npm_test_completed": false,
+    "legacy_browser_verifiers_blocked": "verify_layout.py, verify_sets.py, rules_oracle.py and visual_qa.py hardcode a Linux chromium path and need CHROME_BIN on other platforms; unchanged by v199"
+  },
+  "known_asset_gaps": [
+    "dedicated runner slide art — the slide is built from motion plus the widest-stride runner cel",
+    "dedicated catcher run art",
+    "dedicated stationary generic-fielder catch art — v199 approximates it with the diving clip's three upright cels"
+  ],
+  "network_policy": "offline-first; do not download or generate images unless the user explicitly authorizes it"
+}

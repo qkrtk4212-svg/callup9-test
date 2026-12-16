@@ -1,0 +1,9 @@
+{
+  "version": "v252",
+  "base": "v251",
+  "summary": "선수별 얼굴(CALLUP9_FACES_80) 소스 통합 · 검사 최소",
+  "docs": [
+    "CHANGELOG_v252.md",
+    "QA_REPORT_v252.md"
+  ]
+}

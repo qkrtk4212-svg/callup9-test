@@ -1,0 +1,80 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   19-v181.css — 키 기반 목록의 등장/퇴장/이동 연출 · 리더보드 속도
+   ★ 캐스케이드 마지막(18-v179.css 다음)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ════════════ 1. 칩·수치줄 — 새 항목만 등장, 나머지는 옆으로 밀림 ════════════
+   ★ 이동은 JS(FLIP)가 transform 으로 처리한다. 여기서는 등장/퇴장만 담당한다.
+   ★ v180 의 '칩 전체 재등장'(v180ChipIn) 규칙은 무력화한다 —
+     이제 새로 생긴 항목만 kl-in 을 받는다. */
+/* v180 의 '칩마다 스태거'는 해제한다. 개별 칩에 등장 연출을 걸면
+   키 대조로 새로 생긴 칩(kl-in)과 규칙이 충돌하고, 클래스가 벗겨질 때 재생이 반복된다.
+   [전체]를 접어 칩줄이 되돌아올 때는 **줄 단위**로 한 번만 올라오게 한다. */
+#s-deck .fx-line:not(.all) .fx-chips > .fx-chip{ animation:none; }
+#s-deck .fx-line:not(.all) .fx-chips{
+  animation:v181ChipsIn .24s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes v181ChipsIn{
+  from{ opacity:0; transform:translateY(7px); }
+  to  { opacity:1; transform:none; }
+}
+
+#s-deck .fx-chips > .kl-in,
+#s-deck .fx-groups > .kl-in{
+  animation:v181ItemIn .26s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes v181ItemIn{
+  from{ opacity:0; transform:translateY(8px) scale(.9); }
+  60% { opacity:1; }
+  to  { opacity:1; transform:none; }
+}
+/* 퇴장 — 자리를 비우며 사라진다(옆 항목이 FLIP 으로 따라 밀린다) */
+#s-deck .fx-chips > .kl-out,
+#s-deck .fx-groups > .kl-out{
+  animation:v181ItemOut .22s cubic-bezier(.4,0,.7,.2) both;
+  pointer-events:none;
+}
+@keyframes v181ItemOut{
+  from{ opacity:1; transform:none; }
+  to  { opacity:0; transform:translateY(-6px) scale(.86); }
+}
+
+/* ════════════ 2. 팀 세트 효과 행 — 추가/제거 ════════════
+   급작스럽게 사라지던 것을 높이까지 접으며 빠지게 한다. */
+#s-deck .fx-sets > .kl-row-in{
+  animation:v181RowIn .3s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes v181RowIn{
+  from{ opacity:0; transform:translateY(-10px); }
+  to  { opacity:1; transform:none; }
+}
+#s-deck .fx-sets > .kl-row-out{
+  animation:v181RowOut .26s cubic-bezier(.4,0,.7,.2) both;
+  pointer-events:none; overflow:hidden;
+}
+@keyframes v181RowOut{
+  0%   { opacity:1; transform:none;
+         max-height:200px; margin-bottom:6px; padding-top:9px; padding-bottom:9px; }
+  40%  { opacity:0; transform:translateY(-6px); }
+  100% { opacity:0; transform:translateY(-6px);
+         max-height:0; margin-bottom:0; padding-top:0; padding-bottom:0; border-width:0; }
+}
+
+/* ════════════ 3. 리더보드 목록 — 조금 더 빠르게 ════════════
+   v179 는 행당 28ms · 길이 .34s 였다. 20ms · .26s 로 줄인다. */
+#s-leaderboard .lbd-body.lbd-enter .lbd-row{
+  animation-duration:.26s;
+  animation-delay:calc(var(--i, 0) * 20ms + 40ms);
+}
+#s-leaderboard .lbd-body.lbd-enter .lbd-me,
+#s-leaderboard .lbd-body.lbd-enter .lbd-tools,
+#s-leaderboard .lbd-body.lbd-enter .lbd-club-h,
+#s-leaderboard .lbd-body.lbd-enter .lbd-picks{ animation-duration:.24s; }
+#s-leaderboard .lbd-wrap.lbd-in > *{ animation-duration:.28s; }
+
+@media (prefers-reduced-motion: reduce){
+  #s-deck .fx-chips > .kl-in, #s-deck .fx-groups > .kl-in,
+  #s-deck .fx-chips > .kl-out, #s-deck .fx-groups > .kl-out,
+  #s-deck .fx-sets > .kl-row-in, #s-deck .fx-sets > .kl-row-out,
+  #s-deck .fx-line:not(.all) .fx-chips{ animation:none !important; }
+}

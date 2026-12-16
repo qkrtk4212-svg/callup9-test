@@ -1,0 +1,135 @@
+{
+  "schema": "callup9.release/1",
+  "version": "v209",
+  "package_version": "2.0.9",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "archive": "callup-nine-full-v209.zip",
+  "standalone": "callup-nine-merged.html",
+  "scope": "base-running tempo restored; batter-vanish-on-hit root cause removed; result log synced to the field; runner/corner-fielder overlap fixed; catcher ball-return made non-blocking; lead-off added; home-run camera now follows the ball over the fence; ground-out gets a first-base receiver and the ball in hand; fly-out picks the landing point first; scoreboard waits for the runner to touch home",
+  "user_report_2026_09_22": [
+    "타격 후 선수 사라짐",
+    "이미 플라이아웃됐는데 굳이 루까지 진루",
+    "전체적으로 선수 주루 속도가 너무 느림 — 더 빠른 템포"
+  ],
+  "measured": {
+    "run_speed_screen_mps_median": {
+      "v208": 15.1,
+      "v209": 19.9
+    },
+    "run_speed_screen_mps_max": {
+      "v208": 29.9,
+      "v209": 22.4
+    },
+    "leg_cycle_at_top_speed_per_s": {
+      "v208": 7.3,
+      "v209": 5.12,
+      "cap": 4.9
+    },
+    "swing_interval_s": {
+      "v208": 5.2,
+      "v209": 3.67
+    },
+    "pitches_per_169s": {
+      "v208": 48,
+      "v209": 65
+    },
+    "out_call_to_result_log_s": {
+      "v208": 1.56,
+      "v209": 0.0,
+      "n": "17/17"
+    },
+    "batter_hidden_after_hit_s": {
+      "v208": "2.8~4.0",
+      "v209": "0 (측정 3~5건 전부 없음)"
+    },
+    "home_run_ball_on_screen_pct": {
+      "v208": 29,
+      "v209": 86
+    },
+    "home_run_camera_zoom": {
+      "v208": "150% -> 252% -> 138%",
+      "v209": "150% -> 192% -> 114%"
+    },
+    "run_speed_design_mps_median_runner_band": {
+      "v208": 4.3,
+      "v209": 6.6,
+      "band": "5.0-10.0"
+    },
+    "runner_first_baseman_separation_units": {
+      "v208": "~7 (겹침)",
+      "v209": 17.2
+    },
+    "character_height_by_clip_family": {
+      "note": "원화 머리~발(pivot.y − ink.top) × 계열 상수. 모든 계열이 같아야 한다",
+      "v208": {
+        "batter_swing_back": 87.6,
+        "runner_anchor": 93.0,
+        "불일치": "타자만 5.4% 작음"
+      },
+      "v209": {
+        "batter_swing_back": 93.2,
+        "batter_anchor": 92.9,
+        "runner_anchor": 93.0,
+        "runner_run": 92.0
+      }
+    },
+    "first_base_close_play_margin_s": {
+      "n": 29,
+      "median": 0.5,
+      "range": [
+        0.17,
+        1.22
+      ],
+      "note": "1루 포구 → 타자 도달. + = 공이 먼저(아웃 판정과 화면이 일치). 실제 MLB 땅볼은 0.2~0.8초"
+    }
+  },
+  "checks": {
+    "verify_v209": "164/164",
+    "play_feel": "14 PASS / 0 FAIL",
+    "motion_contract": "12 PASS / 0 FAIL",
+    "cell_coverage": "277/277 PASS"
+  },
+  "frame_ids": 277,
+  "runtime_textures": 12,
+  "network_requests_during_qa": 0,
+  "image_generation_requests": 0,
+  "handoff": "AGENT_HANDOFF.md",
+  "changelog": "CHANGELOG_v209.md",
+  "detector_fixes": [
+    "F12: 거리 기준(BALL_JUMP_M) → 속도 기준(d/dt). 프레임 드롭 시 실효 기준이 6배 엄격해지던 결함",
+    "F12 정적 검사: 죽은 상수 대신 살아 있는 문턱(BALL_MAX_SCREEN_MPS)·사용처·검출 키를 고정",
+    "F4: 리드오프(_lead)는 의도된 동작이므로 예외 — F9 의 ab/wu 와 같은 방식",
+    "F10: 배율 승수 → 그려진 높이, 정지 직립(anchor) 계열만 비교",
+    "F1: 배율 승수 → (B-T)/srcH. 승수는 원화 크기 차를 보정하는 값이라 크기가 아니다",
+    "F9: 위반 기록에 좌표·홈에서의 거리·클립을 남겨 원인을 특정할 수 있게 함",
+    "verify_v209: 보고·종료 블록 뒤에 있던 검사 23건을 앞으로 옮김(판정에서 빠져 있었음)",
+    "motion_contract: lead-off 그룹 분리(주루 밴드 중앙값을 끌어내리던 문제)",
+    "F1: 같은 클립 계열 안의 승수만 비교(계열 간 승수 변화는 원화 크기 차를 보정하는 정상 동작). 계열 상수 자체는 verify_v209 가 팩 원본으로 정적 검증",
+    "F9: 1루 오버런 구간을 주로에 포함(제품이 의도적으로 베이스 뒤 26유닛까지 달린다). 1루 쪽만 연장"
+  ],
+  "refuted_from_video": [
+    "아웃 선언과 동시에 주자가 주로 한복판에서 증발 — 아웃 점멸(130ms) OFF 위상에 1fps 샘플이 걸린 착시",
+    "같은 플레이에서 두 주자의 속도가 극단적으로 다름 — 실측 비 1.5배(리드 잡은 선행주자 vs 막 출발한 타자주자)",
+    "타자주자가 1루 라인이 아니라 마운드 쪽으로 달림"
+  ],
+  "video_review": {
+    "confirmed": 27,
+    "single_root_cause_share": "9/27 = stepIntoBox 복구 경합",
+    "refuted": 6,
+    "not_fixed_by_decision": [
+      "아웃 타자가 그 자리에서 점멸 후 소멸 — v55 의 기록된 설계(exitToDugout 은 득점 전용)",
+      "득점 배너가 주루 중인 주자를 가림 [low] — 오버레이 레이아웃 작업",
+      "주자·야수 이름표 겹침 [low] — 야수 회피 폭 확대로 완화, 충돌 회피는 별도 작업"
+    ]
+  },
+  "standalone_sha256": "86e683080c8ead5f48c3b28442b96085ff0b58c8646636f503af04befe72a1c4",
+  "change_review": {
+    "agents": 40,
+    "confirmed": 10,
+    "refuted": 25,
+    "distinct_defects": 6,
+    "introduced_by_v209": 5,
+    "pre_existing": 1,
+    "deepest": "배율 승수를 사람 크기로 착각한 오류가 세 곳(블렌딩·F1·F10)에 있었다 — srcH 를 진단에 실어 (B-T)/srcH 로 함께 고쳤다"
+  }
+}

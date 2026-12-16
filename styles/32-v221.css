@@ -1,0 +1,110 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   32-v221.css — v221 (2026-10-12)
+   ① 선수 포트레이트(.cspr.por)   ② 모바일 도감 2열   ③ 뽑기 결과 초록 테두리 제거
+   ④ 카드 상세 팝업(≤379px) 세로 배치 수정   ⑤ 보상 수령 연출 — 박스 발광·팝 + 후광·광선·별 (도넛 링 삭제)
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① [사용자 지시] "선수별 포트레이트키트 추가. 도감과 뽑기, 덱구성에서 해당 포트레이트로 적용할 것."
+   키트 README: object-fit:contain · object-position:center bottom. 1122×1402 → 높이 224px 축소본이라 도트 확대(pixelated)는 끈다.
+   크기는 .cspr 규칙(02-main 54px · .large 74px · .dslot 38px · 카드 폭 50%/74px) 을 그대로 쓰되 포트레이트는 폭/높이 .8~.87 이라 조금 키운다. */
+.cspr.por{ image-rendering:auto; object-fit:contain; object-position:center bottom; }
+/* [검토] 파생본은 잉크 크롭이라 폭/높이가 .786~.875 로 제각각 — 폭 기준(height:auto)이면 카드마다 그림 높이가 달라 이름 줄이 어긋난다.
+   상자를 가장 좁은 비율(176/224)로 고정하고 contain·bottom 으로 넣어 모든 카드의 줄이 같은 높이에 온다. */
+/* (v222) 카드 안 포트레이트 상자는 33-v222-cards.css ② (키트 규격) — 이 줄은 덱 슬롯 42px 만 남는다 */
+.dslot .cspr.por{ height:42px; }
+
+/* ── ② [사용자 지시] "모바일에서 도감은 2열로 나오도록 할 것." — 호스트 폭 600 미만(data-bp 에 600 토큰이 없을 때)에서 도감만 2열.
+   카드 폭 = (그리드 콘텐츠 폭 − 간격)/2 를 130~176px 로. 320: 143 · 360: ~163 · 430: 176(가운데 정렬 유지, G6).
+   뽑기 결과(.gres-grid)는 29-v217 의 3열 규칙 그대로(사용자 지시는 도감만) — G1(결과 폭 == 도감 폭)은 600 이상에서만 본다.
+   710 엠팍 틀(600 토큰 있음)은 종전대로 5열 130px. */
+:where(:not([data-bp~="600"])) > #s-col .col-grid{
+  --card-w: clamp(130px, calc((100% - var(--card-gap)) / 2), 176px);
+  grid-template-columns:repeat(2, var(--card-w));   /* [검토] auto-fill 이면 560~599px 호스트에서 176px 3열이 된다 — 600 미만은 늘 2열 */
+}
+
+/* ── ③ [사용자 지시] "카드뽑기에서 카드에 초록색 테두리가 있음. 제거." — 10-v102-final.css:206 의 is-new 초록 링(box-shadow).
+   신규 'n' 배지(.new-badge)는 둔다. 같은 특이도(1,2,0)·뒤 파일이라 이긴다. */
+#s-gres .card.is-new{ box-shadow:none; }
+
+/* ── ④ [사용자 지시] "도감에서 선수 선택 시 모바일에서 카드 위에 선수 이름이 겹치는 화면 오류 발생함. 고칠 것."
+   30-v218 ⑤: .cdm-card{flex:0 0 150px} 는 가로 배치의 **폭**이었는데 ≤379px 에서 .cdm-hero 가 세로(column)가 되면 150px 이 **높이**가 되어
+   카드 내용이 상자 밖으로 흘러 아래 이름(.cdm-name)과 겹쳤다(360px 실측). 세로 배치에선 basis auto(내용 높이) + 폭 150px 고정. */
+@media (max-width:379px){
+  #card-detail-modal .cdm-card{ flex:0 0 auto; width:150px; }
+}
+
+/* ── ⑤ [사용자 지시] "보상 수령 이펙트에서 도넛형 레이어가 너무 완성도가 떨어져보임. … 보상박스가 빛나며 터지는 연출" ──
+   구성(03-ui.js playClaimFx → claimFxBox · spawnClaimBurst):
+     대상(.claim-fx)      금빛으로 밝아진다(크기는 안 건드린다 — 패널 전체가 커지지 않게)
+     박스(.claim-box)     보상 아이콘이 눌렸다(.9, 좌우 흔들림) → 부풀며(--pop 1.3) 2.6배 밝기 → 되튕김 → 제자리. 아이콘이 없으면 대상 자체(--pop 1.06)
+     .cb-halo ×2          채운 방사형 발광이 박스 중심에서 2.4배까지 퍼지며 사라진다(도넛 링이 아니라 안이 찬 빛)
+     .cb-ray ×12          원뿔 광선이 뻗었다가 사라진다(screen 합성)
+     .cb-star ×8          4각 별 조각이 회전하며 날아간다
+     .cb-sp ×26           둥근·띠 조각(30-v218 ②)
+   크기는 박스 크기 --bs(56~220px)에 비례한다. 화면 플래시(.claim-flash, 11-v167)는 .3~.36s 에 박스 팝(.4s)과 겹친다. */
+.claim-fx{ animation:v221ClaimGlow .9s cubic-bezier(.3,.7,.4,1) both; will-change:filter; transform:none; }
+@keyframes v221ClaimGlow{
+  0%  { filter:brightness(1)    drop-shadow(0 0 0 rgba(255,210,74,0)); }
+  35% { filter:brightness(1.22) drop-shadow(0 0 14px rgba(255,210,74,.55)); }
+  48% { filter:brightness(1.55) drop-shadow(0 0 28px rgba(255,235,160,.9)); }
+  100%{ filter:brightness(1)    drop-shadow(0 0 0 rgba(255,210,74,0)); }
+}
+.claim-box{
+  animation:v221ClaimBox .9s cubic-bezier(.2,.8,.3,1) both !important;
+  transform-origin:50% 50%; will-change:transform,filter; position:relative; z-index:3;
+}
+@keyframes v221ClaimBox{
+  0%  { transform:scale(1);                                               filter:brightness(1)   drop-shadow(0 0 0 rgba(255,210,74,0)); }
+  20% { transform:scale(.9) rotate(-4deg);                                filter:brightness(1.3) drop-shadow(0 0 10px rgba(255,210,74,.8)); }
+  30% { transform:scale(.88) rotate(4deg);                                filter:brightness(1.7) drop-shadow(0 0 16px rgba(255,235,160,1)); }
+  44% { transform:scale(var(--pop,1.3));                                  filter:brightness(2.6) drop-shadow(0 0 34px rgba(255,245,200,1)); }
+  58% { transform:scale(calc(1 + (var(--pop,1.3) - 1) * .25));            filter:brightness(1.3) drop-shadow(0 0 18px rgba(255,210,74,.8)); }
+  72% { transform:scale(calc(1 + (var(--pop,1.3) - 1) * .5));             filter:brightness(1.15) drop-shadow(0 0 10px rgba(255,210,74,.5)); }
+  100%{ transform:scale(1);                                               filter:brightness(1)   drop-shadow(0 0 0 rgba(255,210,74,0)); }
+}
+.claim-burst{ --bs:120px; }
+.claim-burst .cb-halo{
+  position:absolute; left:0; top:0; width:calc(var(--bs) * 2.2); height:calc(var(--bs) * 2.2);
+  margin:calc(var(--bs) * -1.1) 0 0 calc(var(--bs) * -1.1); border-radius:50%;
+  /* 핵을 반투명(.7)으로 — 팝 순간(180~400ms)에 박스가 후광에 묻히지 않게 [검토] */
+  background:radial-gradient(circle, rgba(255,250,225,.7) 0%, rgba(255,222,110,.5) 28%, rgba(255,170,40,.28) 52%, rgba(255,150,30,0) 70%);
+  mix-blend-mode:screen; opacity:0;
+  animation:cbHalo .78s cubic-bezier(.2,.7,.3,1) both;
+}
+.claim-burst .cb-halo.h2{
+  animation-duration:.95s; animation-delay:.08s;
+  background:radial-gradient(circle, rgba(255,255,255,.6) 0%, rgba(255,235,160,.35) 30%, rgba(255,200,60,0) 62%);
+}
+/* 우편 행은 overflow:hidden(28-v217-mail-season.css) — 선물 아이콘의 팝(1.3배)·발광이 행 테두리에서 잘린다 → 연출 중에만 보이게 [검토] */
+#s-mail .ml-row.claim-fx{ overflow:visible; }
+@keyframes cbHalo{ 0%{ transform:scale(.25); opacity:0 } 22%{ transform:scale(.75); opacity:1 } 45%{ transform:scale(1); opacity:.95 } 100%{ transform:scale(2.4); opacity:0 } }
+.claim-burst .cb-ray{
+  position:absolute; left:0; top:0; width:calc(var(--bs) * .16); height:calc(var(--bs) * var(--l, 1.8));
+  margin-left:calc(var(--bs) * -.08); transform-origin:50% 0;
+  background:linear-gradient(to bottom, rgba(255,250,220,.95), rgba(255,215,90,.7) 35%, rgba(255,180,40,0));
+  clip-path:polygon(50% 0, 100% 100%, 0 100%);
+  mix-blend-mode:screen; opacity:0;
+  animation:cbRay .7s cubic-bezier(.15,.7,.3,1) var(--dl, 0s) both;
+}
+@keyframes cbRay{
+  0%  { transform:rotate(var(--a, 0deg)) scaleY(0);   opacity:0 }
+  25% { transform:rotate(var(--a, 0deg)) scaleY(.7);  opacity:1 }
+  60% { opacity:.9 }
+  100%{ transform:rotate(calc(var(--a, 0deg) + 6deg)) scaleY(1.15); opacity:0 }
+}
+.claim-burst .cb-star{
+  position:absolute; left:0; top:0; width:var(--s, 14px); height:var(--s, 14px);
+  margin:calc(var(--s, 14px) / -2) 0 0 calc(var(--s, 14px) / -2);
+  background:radial-gradient(circle, #fff 0%, #ffe9a0 45%, #ffc53c 100%);
+  clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity:0; animation:cbStar .95s cubic-bezier(.15,.7,.25,1) var(--dl, 0s) both;
+}
+@keyframes cbStar{
+  0%  { opacity:0; transform:rotate(var(--a, 0deg)) translateX(calc(var(--bs) * .2)) rotate(0deg) scale(.4); }
+  12% { opacity:1; }
+  70% { opacity:1; }
+  100%{ opacity:0; transform:rotate(var(--a, 0deg)) translateX(calc(var(--bs) * var(--d, 1.5))) rotate(260deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce){
+  .claim-box{ animation:none !important; }
+}

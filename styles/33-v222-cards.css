@@ -1,0 +1,120 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   33-v222-cards.css — 카드 키트(첨부 callup-nine-card-kit-v220) 레이어 · 메뉴 상단 비주얼 · 덱 구장 보드 (v222, 2026-10-13)
+
+   [사용자 지시]
+     1. 카드 테두리, 배경과 표시형식을 첨부한 파일을 기준으로 바꾼다.
+     2. 첨부한 예시 메뉴 사진을 토대로, 첨부한 상단 배경이미지를 활용해 상단부를 꾸민다.
+     3. 덱구성의 경우 야구장 배경은 첨부이미지를 사용한다.
+     4. 카드에 별표시는 사용되지 않는다.
+     5. 구단별 아이콘은 우측 하단 꼭지점에서 상하단이 같은 px의 지점에 위치해야 한다. 지금보단 더 내려야함
+     6. 카드 이미지에 표시되는 것은 좌하단에 이름, 우하단에 구단아이콘, 등급은 테두리가 표시해주니 제거.
+
+   [키트 규격] 카드 4:5 · 레이어 순서 배경 → 포트레이트(좌 5% · 하 9% · 폭 90% · 높이 84%, contain·bottom) → 하단 35% 가독성 셰이드
+     → 등급 프레임(800×1000, 4px 격자, 안쪽 32px(=4%W) 바깥 링만 불투명) → 구단 아이콘·이름. 바깥 모서리는 계단형 클리핑.
+     경로 매핑(구단×등급 배경 72 · 프레임 9 · 아이콘 8 + 그림 영역 계수)은 생성 파일 34-v222-kitmap.css(tools/import_card_kit.py).
+   [키트 갱신 2026-10-13 · 아이콘 V3 · docs/card-layout.css] 아이콘은 **그림 영역**(manifest visible_bounds) 기준으로 오른쪽·아래 여백이 같다.
+     키트 기본값: --card-inset clamp(6px,4cqw,12px) · --logo-size clamp(24px,20cqw,48px) · 이름 clamp(10px,7.5cqw,20px) · 포트레이트 3%/4%/94%×91%.
+   [사용자 지시 2026-10-13 ②] "다만 실제로는 이름이 너무 작고, 로고와 이름 모두 너무 구석에 붙어있음. 더 뗄 것."
+     → --card-inset 4cqw → **8.5cqw**(프레임 링 4cqw 안쪽으로 4.5cqw 더) · 이름 7.5cqw → **11.5cqw**(가장 긴 낱말이 한 줄에 들어가는 한도 안에서).
+     아이콘·이름 모두 같은 --card-inset 를 쓴다: 아이콘 오른쪽 = 아이콘 아래 = 이름 왼쪽 = 이름 아래(px).
+   [DOM] cardHTML(03-ui.js): .card[data-cteam][data-cskin] > i.cd-bg · div.em>img · i.cd-shade · i.cd-frame · div.nm · i.cd-club · div.cd-count
+     등급 배지(.tier-b)·포지션(.pos)·능력치(.stats)·구종 칩은 카드 면에서 뺐다(상세 팝업 .cdm-* 가 보여 준다). 별 없음.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 카드 본체: 4:5 · 패딩 0 · 컨테이너 단위(cqw) 기준 ─────────────────────────────── */
+.card[data-cskin]{
+  aspect-ratio:4 / 5; padding:0; min-height:0; height:auto;
+  container-type:inline-size;
+  --cd-fw:0px; --cd-pad:0px; --cd-in:0px;
+}
+/* 24-v215(와이드 도감·결과 min-height:260px (1,2,0))·02-main(.card min-height:185px) 를 이긴다 */
+#s-col .col-grid > .card[data-cskin], #s-gres .gres-grid > .card[data-cskin], #s-deck .pool-grid > .card[data-cskin],
+#card-detail-modal .cdm-card, #s-gres .card.large[data-cskin]{ min-height:0; }
+@media (max-width:399px){ .card[data-cskin]{ --cd-fw:0px; --cd-pad:0px; --cd-in:0px; } }
+/* 단일 뽑기 결과(.large)는 세로 flex 컨테이너(#s-gres>.gres-c)의 항목 — min-height:0 이면 낮은 화면에서 높이만 줄어 4:5 가 깨진다 → 줄어들지 않게 [검토] */
+#s-gres .card.large[data-cskin]{ flex-shrink:0; }
+
+/* ── ② 레이어 ───────────────────────────────────────────────────────────────────── */
+/* 배경: 구단×등급(34-v222-kitmap --cd-bg). 유저캐릭터(구단 없음)는 29-v217 의 등급 SVG 폴백. 바깥 모서리 계단 클리핑(키트). */
+.card[data-cskin]>.cd-bg{
+  inset:0; border-radius:0; z-index:0;
+  background:var(--cd-bg) center / cover no-repeat, var(--tier-bg, linear-gradient(157deg,#28303d,#141a24));
+  clip-path:polygon(4% 0,96% 0,96% 1.6%,98% 1.6%,98% 3.2%,100% 3.2%,100% 96.8%,98% 96.8%,98% 98.4%,96% 98.4%,96% 100%,4% 100%,4% 98.4%,2% 98.4%,2% 96.8%,0 96.8%,0 3.2%,2% 3.2%,2% 1.6%,4% 1.6%);
+}
+/* 포트레이트 상자: 키트(갱신) 좌 3% · 하 4% · 94%×91%, contain·bottom */
+.card[data-cskin]>.em{
+  position:absolute; left:3%; bottom:4%; width:94%; height:91%; top:auto; right:auto;
+  display:block; margin:0; padding:0; z-index:2; font-size:0; line-height:0;
+}
+.card[data-cskin]>.em>img, .card[data-cskin]>.em>img.cspr.por, #card-detail-modal .cdm-card>.em>img{
+  position:absolute; left:0; top:0; width:100%; height:100%; max-width:none; margin:0; aspect-ratio:auto;
+  object-fit:contain; object-position:center bottom; display:block; image-rendering:auto;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));
+}
+/* 유저캐릭터의 도트 스프라이트(128px)는 작게·픽셀 그대로 */
+.card[data-cskin]>.em>img.cspr:not(.por), #card-detail-modal .cdm-card>.em>img.cspr:not(.por){ left:20%; width:60%; image-rendering:pixelated; filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45)); }
+/* 24-v215 의 와이드 `.card .em{font-size:3.5em}`(1,2,0)가 위 글자 0 을 이긴다 — 포트레이트가 없을 때의 글자 폴백이 드러나지 않게 */
+:where([data-bp~="820"]) :is(#s-col .col-grid, #s-gres .gres-grid) > .card[data-cskin] > .em{ font-size:0; }
+/* 가독성 셰이드: 키트 inset 65% 3% 3%, 투명 → #031127f5 */
+.card[data-cskin]>.cd-shade{
+  position:absolute; left:0; right:0; bottom:0; height:35%; z-index:3; pointer-events:none;
+  background:linear-gradient(to bottom, rgba(3,17,39,0), rgba(3,17,39,.96));
+  clip-path:polygon(0 0,100% 0,100% 90.86%,98% 90.86%,98% 95.43%,96% 95.43%,96% 100%,4% 100%,4% 95.43%,2% 95.43%,2% 90.86%,0 90.86%);
+}
+/* 등급 프레임: 키트 PNG 를 카드에 100%×100% (4:5 고정이라 비율 보존). 4px 격자라 작은 카드에선 부드럽게 축소한다. */
+.card[data-cskin]>.cd-frame{
+  inset:0; z-index:5; border:0; border-image:none;
+  background:var(--cd-frame) center / 100% 100% no-repeat; image-rendering:auto;
+}
+/* 여백·아이콘 크기 — 카드 폭 기준. 사용자 지시로 키트 기본(4cqw)보다 넓힌 8.5cqw. 값은 쓰는 자식에서 풀린다(cqw = 카드 폭의 1%). */
+.card[data-cskin]{ --card-inset:clamp(9px, 8.5cqw, 22px); --logo-size:clamp(22px, 20cqw, 48px); }
+/* 이름: 좌하단. 글자 = min(11.5cqw, 이름 상자 폭 ÷ 가장 긴 낱말의 글자 수(--nw, cardHTML 이 준다)) — 낱말이 줄 중간에서 끊기지 않는다(keep-all).
+   이름 상자 폭 = 100cqw − 2·여백 − 아이콘 − 4px. 낱말이 둘 이상이면 위로 두 줄. 검출기 gres_cards K4(기대 글자)·K6(80종 × 폭 4종). */
+.card[data-cskin]>.nm{
+  position:absolute; left:8.5%; right:33%; bottom:6.8%; top:auto; z-index:6;   /* cqw 를 모르는 브라우저용 — var() 위치는 아래 @supports 안 */
+  display:block; min-height:0; margin:0; padding:0; text-align:left;
+  font-size:13px; font-weight:900; line-height:1.15; color:#fff;
+  text-shadow:0 2px 3px #000, 1px 1px 0 rgba(0,0,0,.9), -1px 0 0 rgba(0,0,0,.55); word-break:keep-all; overflow-wrap:anywhere;
+}
+/* 구단 아이콘(V3): 요소 상자 = 그림 영역(34-v222-kitmap 의 --lg-* 계수) → 오른쪽·아래 여백이 눈에 보이는 그대로 같은 px.
+   11-v167 캡슐 규칙(색 배경·테두리·글자)을 전부 되돌린다. cqw 를 모르는 브라우저는 아래 폴백(상자째 20%). */
+.card[data-cskin]>.cd-club{
+  top:auto; left:auto; right:8.5%; bottom:6.8%; width:20%; height:auto; aspect-ratio:1; z-index:6;
+  display:block; min-width:0; min-height:0; padding:0; border:0; border-radius:0; box-shadow:none; font-size:0; line-height:0;
+  background:var(--cd-logo) center / contain no-repeat; image-rendering:auto;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.6)); pointer-events:none;
+}
+@supports (width:1cqw){
+  .card[data-cskin]>.nm,
+  #s-col .col-grid > .card[data-cskin] > .nm, #s-gres .gres-grid > .card[data-cskin] > .nm, #s-deck .pool-grid > .card[data-cskin] > .nm,
+  .card.large[data-cskin] > .nm{
+    left:var(--card-inset); right:calc(var(--card-inset) + var(--logo-size) + 4px); bottom:var(--card-inset);
+    /* 글자 = min(11.5cqw, 이름 상자 폭 ÷ 가장 긴 낱말). 상자 폭을 --card-inset·--logo-size 의 px 하한까지 그대로 계산한다 —
+       '57cqw' 근사는 100px 카드에서 상자(56.3cqw)보다 넓어 6자 낱말이 줄 중간에서 끊겼다(검토). 1px 은 반올림 여유. */
+    font-size:clamp(8px, min(11.5cqw, calc((100cqw - 2 * var(--card-inset) - var(--logo-size) - 5px) / var(--nw, 4))), 26px);
+  }
+  .card[data-cskin]>.cd-club{
+    right:var(--card-inset); bottom:var(--card-inset); aspect-ratio:auto;
+    width:calc(var(--logo-size) * var(--lg-w, 1)); height:calc(var(--logo-size) * var(--lg-h, 1));
+    background:var(--cd-logo) no-repeat;
+    background-size:calc(var(--logo-size) * var(--lg-bw, 1)) calc(var(--logo-size) * var(--lg-bh, 1));
+    background-position:calc(var(--logo-size) * var(--lg-x, 0)) calc(var(--logo-size) * var(--lg-y, 0));
+  }
+}
+@supports not (width:1cqw){
+  #s-col .col-grid > .card[data-cskin] > .nm, #s-gres .gres-grid > .card[data-cskin] > .nm, #s-deck .pool-grid > .card[data-cskin] > .nm,
+  .card.large[data-cskin] > .nm{ font-size:13px; }
+}
+.card[data-cskin].is-new>.cd-club{ top:auto; }
+@media (max-width:400px){ .card[data-cskin]>.cd-club{ min-width:0; padding:0; } }
+/* 결과 신규 'n' 배지(10-v102 top/left 5px!important) 도 링(4%W) 안쪽으로 */
+#s-gres .card[data-cskin] .new-badge{ top:6% !important; left:6% !important; }
+/* 보유 수 ×n: 좌상단 링 안쪽 */
+.card[data-cskin]>.cd-count{ top:6%; left:6%; bottom:auto; z-index:7; }
+/* 선택 링은 카드 상자(클리핑 없음)에 그대로 · '사용중' 라벨은 프레임 위 */
+.card[data-cskin].sel{ box-shadow:0 0 0 3px var(--gold); }
+.card[data-cskin].dim::after{ z-index:8; }
+/* 상세 팝업 카드(150px)·단일 결과(.large) — 키트 비율 그대로 */
+#card-detail-modal .cdm-card{ --cd-fw:0px; --cd-pad:0px; --cd-in:0px; }
+
+/* ── ③ 메뉴 상단 비주얼 · ④ 덱 구장 — v223 에서 35-v223.css ①②로 옮겼다(상자형 배너 → 화면 맨 위 배경 · 슬롯 두 줄 → 구장 위 좌표 배치). ── */

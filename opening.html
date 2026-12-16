@@ -1,0 +1,708 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>엠팍 콜업 9</title>
+<style>
+
+:root{
+  --navy:#15315f; --navy2:#0c1f40; --navyHi:#2c5aa0;
+  --cream:#f3efe2; --gold:#f2b736; --goldHi:#ffe27a;
+  --bulb:#fff8e0;
+  --ext-top:#0085fc; --ext-bot:#ae862f;    /* 배경 상하 연장색 (실측) */
+  --px:'Galmuri11','DungGeunMo','NeoDunggeunmo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --ui:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;width:100%;background:#0a1320;overflow:hidden}
+img{display:block}
+
+
+#op{position:absolute;inset:0;overflow:hidden;background:#0a1830;cursor:pointer;
+  user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#shake{position:absolute;inset:0}
+#cam{position:absolute;inset:0;transform-origin:50% 60%;will-change:transform}
+
+/* 배경 상하 연장 — 조명탑이 이미지 가장자리(4.2%/95.8%)에 있어
+   좌우를 절대 자를 수 없다. 폭을 맞추고 남는 상하를 색으로 잇는다. */
+#extDay{position:absolute;left:0;right:0;top:0}
+#extDusk{position:absolute;left:0;right:0;top:0;will-change:opacity}
+#bgWrap{position:absolute;left:0;top:0;will-change:transform}
+#bgWrap img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}
+#bgDusk{will-change:opacity}
+
+
+.lamp{position:absolute;transform:translate(-50%,-50%);pointer-events:none;opacity:0;
+  will-change:opacity}
+.lamp .halo{position:absolute;inset:0;
+  /* 꼬리를 100%까지 끌고 가며 알파를 지수적으로 떨어뜨린다.
+     기존은 86%에서 .07이 그대로 끊겨 원 경계가 단면으로 보였다. */
+  background:radial-gradient(circle,rgba(255,255,252,1) 0%,rgba(255,252,236,.95) 10%,
+    rgba(255,246,208,.70) 22%,rgba(255,236,180,.42) 34%,
+    rgba(220,236,255,.24) 46%,rgba(196,220,255,.13) 57%,
+    rgba(180,208,255,.068) 67%,rgba(172,202,255,.034) 76%,
+    rgba(168,200,255,.016) 84%,rgba(168,200,255,.006) 92%,
+    rgba(168,200,255,0) 100%)}
+.lamp .core{position:absolute;left:50%;top:50%;width:24%;height:24%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#fffdf2 46%,rgba(255,250,220,.6) 74%,transparent 100%);
+  filter:blur(.5px)}
+.lamp .spike{position:absolute;left:50%;top:50%;width:190%;height:190%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 43%,rgba(255,253,240,.62) 49.4%,
+      rgba(255,253,240,.62) 50.6%,transparent 57%),
+    linear-gradient(0deg,transparent 45%,rgba(255,253,240,.44) 49.6%,
+      rgba(255,253,240,.44) 50.4%,transparent 55%);
+  -webkit-mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.62) 26%,rgba(0,0,0,.30) 44%,
+    rgba(0,0,0,.12) 60%,rgba(0,0,0,.04) 76%,rgba(0,0,0,.01) 88%,transparent 100%);
+  mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.62) 26%,rgba(0,0,0,.30) 44%,
+    rgba(0,0,0,.12) 60%,rgba(0,0,0,.04) 76%,rgba(0,0,0,.01) 88%,transparent 100%)}
+@keyframes lampPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}
+  50%{transform:translate(-50%,-50%) scale(1.06)}}
+.lamp.loop .core{animation:lampPulse 3.4s ease-in-out infinite}
+.lamp.loop .spike{animation:lampPulse 4.6s ease-in-out infinite}
+#glowL,#glowR{position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(ellipse at 50% 100%,rgba(160,196,248,.42) 0%,
+    rgba(140,180,240,.22) 24%,rgba(122,162,228,.11) 40%,rgba(112,152,220,.05) 56%,
+    rgba(108,148,214,.018) 72%,rgba(108,148,214,.005) 88%,transparent 100%)}
+.flashes{position:absolute;pointer-events:none}
+#dust2{position:absolute;inset:0;pointer-events:none;opacity:0}
+#dust2 i{position:absolute;border-radius:50%;background:rgba(255,246,214,.6);
+  box-shadow:0 0 5px rgba(255,244,206,.4);will-change:transform,opacity}
+.flashes i{position:absolute;width:3px;height:3px;background:#fffdf2;opacity:0;
+  box-shadow:0 0 6px 2px rgba(255,250,220,.8)}
+
+.vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(126% 94% at 50% 52%,transparent 48%,rgba(6,14,34,.18) 78%,rgba(6,14,34,.40) 100%)}
+#wflash{position:absolute;inset:0;background:#fffdf4;opacity:0;pointer-events:none;will-change:opacity}
+#dim{position:absolute;inset:0;background:#050a18;opacity:1;pointer-events:none;will-change:opacity}
+
+/* ══════ 인트로: 얼굴 3컷 → 카드 플립 ══════ */
+#stage{position:absolute;inset:0;opacity:0;pointer-events:none;perspective:1600px}
+#inner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+#front,#back{position:absolute;inset:0;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;will-change:clip-path}
+#back{transform:rotateY(180deg)}
+#front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#front img:first-child{opacity:1}
+#back img{position:absolute;object-fit:fill}
+/* D. 아이리스 조리개 링 */
+#irisRing{position:absolute;left:50%;top:46%;width:150vmax;height:150vmax;opacity:0;
+  transform:translate(-50%,-50%) scale(1);border-radius:50%;pointer-events:none;
+  border:4px solid rgba(242,183,54,.95);
+  box-shadow:0 0 34px rgba(242,183,54,.55),inset 0 0 34px rgba(242,183,54,.4)}
+/* G. 레터박스 슬램 */
+#slamT,#slamB{position:absolute;left:0;right:0;height:52%;opacity:0;pointer-events:none;
+  background:linear-gradient(180deg,#050b18,#0a1428)}
+#slamT{top:0;transform:translateY(-100%)}
+#slamB{bottom:0;transform:translateY(100%);background:linear-gradient(0deg,#050b18,#0a1428)}
+#slamT::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(242,183,54,.85),transparent)}
+#slamB::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(242,183,54,.85),transparent)}
+/* 사선 와이프 스트릭 */
+#sweep{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(104deg,transparent 36%,rgba(255,248,224,.46) 48%,
+    rgba(255,248,224,.14) 56%,transparent 66%)}
+
+/* ══════ 로고·UI ══════ */
+.safe{position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:min(94%,540px);height:100%;pointer-events:none}
+@media (min-aspect-ratio:1/1){.safe{width:min(86%,780px)}}
+/* 로고 자체에 두꺼운 외곽선과 그림자가 있어 강한 암부가 필요하지 않다.
+   기존 값(.66/.36, 154%x76%)은 배경을 지나치게 가렸다. */
+#logoBack{position:absolute;left:50%;top:42%;width:112%;height:58%;opacity:0;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(6,14,36,.26) 0%,
+    rgba(6,14,36,.12) 46%,transparent 72%)}
+#cards{position:absolute;left:50%;top:42%;width:0;height:0}
+.card{position:absolute;width:clamp(52px,11.5vmin,80px);aspect-ratio:5/7;left:0;top:0;
+  transform:translate(-50%,-50%) scale(.5);opacity:0;border-radius:5px;overflow:hidden;
+  box-shadow:0 8px 22px rgba(2,8,22,.6)}
+.card img{width:100%;height:100%;object-fit:fill}
+/* 폭을 부모(.safe) 기준 %로 잡으면 창 크기에 따라 결과가 요동친다.
+   609x343 창에서 화면 높이의 59%까지 커졌다. layout()이 뷰포트 기준으로 직접 계산한다. */
+#logo{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);
+  opacity:0;text-align:center;will-change:transform,opacity}
+#logo .backlight{position:absolute;left:50%;top:50%;width:220%;height:240%;
+  transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,244,206,.7) 0%,rgba(242,183,54,.24) 32%,transparent 64%)}
+#logo img{width:100%;height:auto;display:block}
+.logoIn{position:relative;width:100%;filter:drop-shadow(0 9px 16px rgba(3,10,26,.55))}
+.logoIn.idle{animation:bob 4.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);filter:drop-shadow(0 9px 16px rgba(3,10,26,.55))}
+  50%{transform:translateY(-7px);filter:drop-shadow(0 16px 24px rgba(3,10,26,.38))}}
+/* 로고 알파를 마스크로 써서 글자 안에서만 빛이 지나가게 한다 */
+.shine{position:absolute;inset:0;pointer-events:none;opacity:0;
+  -webkit-mask:url(assets/ui-logo.png) center/contain no-repeat;
+  mask:url(assets/ui-logo.png) center/contain no-repeat;
+  background:linear-gradient(104deg,transparent 41%,rgba(255,255,255,.26) 47%,
+    rgba(255,255,255,.80) 50%,rgba(255,255,255,.26) 53%,transparent 59%);
+  background-size:300% 100%;background-position:300% 0}
+.shine.idle{opacity:1;animation:shine 5.2s ease-in-out infinite}
+@keyframes shine{0%{background-position:300% 0}54%,100%{background-position:-180% 0}}
+#tap{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);opacity:0;
+  font-family:var(--px);font-size:clamp(12px,3.1vmin,17px);letter-spacing:.22em;
+  color:#ffe27a;white-space:nowrap;padding:8px 18px;border-radius:3px;
+  background:rgba(5,11,26,.62);box-shadow:inset 0 0 0 2px rgba(242,183,54,.5);
+  text-shadow:0 2px 0 rgba(4,10,28,1),0 0 14px rgba(242,183,54,.55)}
+#dust{position:absolute;left:50%;top:42%;width:0;height:0}
+#dust i{position:absolute;width:5px;height:5px;background:#dda96b;opacity:0}
+#skip{position:absolute;right:12px;bottom:12px;opacity:0;pointer-events:auto;
+  font-family:var(--px);font-size:11px;letter-spacing:.16em;color:#e6edf8;
+  padding:7px 13px;border:1px solid rgba(230,237,248,.42);border-radius:3px;
+  background:rgba(5,12,30,.5);cursor:pointer;backdrop-filter:blur(3px)}
+#skip:hover{color:#fff;border-color:rgba(242,183,54,.75)}
+#skip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* 옛 오락기 INSERT COIN 처럼 완전히 켜졌다 꺼진다 */
+@keyframes tapPulse{0%,47%{opacity:1}48%,100%{opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.014)}}
+@keyframes lampFlick{0%,90%,100%{opacity:1}93%{opacity:.84}96%{opacity:1}}
+#tap.loop{animation:tapPulse 1.3s steps(1,end) infinite}
+
+
+@media (prefers-reduced-motion:reduce){#tap.loop,#cam.loop,.lamp.loop{animation:none}}
+
+</style></head><body>
+<div id="op" role="button" tabindex="0" aria-label="시작하려면 탭하세요">
+      <div id="shake"><div id="cam">
+        <div id="extDay"></div><div id="extDusk"></div>
+        <div id="bgWrap"><img id="bgDay" alt=""><img id="bgDusk" alt=""></div>
+        <div id="glowL"></div><div id="glowR"></div>
+        <div class="flashes" id="flashes"></div>
+        <div id="dust2"></div>
+      </div></div>
+
+
+      <div id="sweepB"></div>
+
+      <div id="stage">
+        <div id="inner">
+          <div id="front">
+            <img src="assets/opening-closeup-1.webp" alt="">
+            <img src="assets/opening-closeup-2.webp" alt="">
+            <img src="assets/opening-closeup-3.webp" alt="">
+            <img src="assets/opening-closeup-4.webp" alt="">
+            <img src="assets/opening-closeup-5.webp" alt="">
+            <div id="sweep"></div>
+          </div>
+          <div id="back"><img src="assets/opening-card-back.webp" alt=""></div>
+        </div>
+      </div><div class="dia" id="diaB"></div>
+      <div id="gloss"></div><div id="slamB"></div>
+
+      <div id="sweepF"></div>
+
+      <div id="dim"></div>
+      <div class="vig"></div>
+      <div id="wflash"></div>
+
+      <div class="safe">
+        <div id="logoBack"></div>
+        <div id="cards"></div>
+        <div id="dust"></div>
+        <div id="logo">
+          <div class="backlight"></div>
+          <div class="logoIn"><img src="assets/ui-logo.png" alt="엠팍 콜업나인"><div class="shine"></div></div>
+        </div>
+        <div id="tap">▶ 탭하여 시작</div>
+      </div>
+      <button id="skip" type="button">건너뛰기 ▸</button>
+
+<script>
+
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const op=$('#op'), cam=$('#cam');
+/* 프로토타입은 개발 셸의 #vp를 뷰포트로 썼다. iframe 안에서는 창 자체가 뷰포트다. */
+const vp={get clientWidth(){return innerWidth;},get clientHeight(){return innerHeight;}};
+
+/* ───────── 배경 에셋 실측 상수 ─────────
+   조명탑 x좌표는 전달받은 이미지에서 램프 패널을 픽셀 검출한 값이다.
+   이미지를 교체하면 이 값을 다시 재야 한다. */
+const ART={
+  wide:{day:'assets/opening-bg-wide-day.webp', dusk:'assets/opening-bg-wide-dusk.webp', ar:1672/941,
+        /* 램프 4기의 개별 좌표. 원근 때문에 바깥과 안쪽의 높이가 다르다.
+           낮·초저녁 두 장에서 각각 측정해 평균한 값(편차 0.04~0.24%). */
+        lamps:[[.0620,.1660,1.00],[.2015,.2503,.86],[.8010,.2504,.86],[.9386,.1706,1.00]],
+        skyDay:'#0085fc', skyDusk:'#104ea1'},
+  tall:{day:'assets/opening-bg-tall-day.webp', dusk:'assets/opening-bg-tall-dusk.webp', ar:941/1672,
+        lamps:[[.0719,.3149,1.00],[.2234,.3408,.88],[.7743,.3407,.88],[.9262,.3170,1.00]],
+        skyDay:'#057df2', skyDusk:'#0d3b85'}
+};
+let A=ART.wide, plate={x:0,y:0,w:0,h:0};
+
+function layout(){
+  const w=vp.clientWidth, h=vp.clientHeight, ar=w/h;
+  const nx = ar<1.05 ? ART.tall : ART.wide;
+  if(nx!==A){ A=nx; $('#bgDay').src=A.day; $('#bgDusk').src=A.dusk; buildLamps(); }
+
+  /* 폭 맞춤 고정. 조명탑이 이미지 좌우 끝에 있어 가로 크롭이 불가능하다.
+     배경은 항상 화면 하단에 붙인다. 남는 여백은 위쪽에만 생기고, 그 부분은
+     하늘 단색으로 잇는다(실측상 배경 최상단과 5% 지점의 색차가 1 이하라 이음매가 없다).
+     반대로 아래쪽에 여백을 두면 흙 텍스처가 단색과 만나 경계가 그대로 드러난다. */
+  const pw=w, ph=w/A.ar;
+  const gap=h-ph;
+  const y = gap>0 ? gap : gap;    /* gap<0이면 상단이 잘리고 필드는 보존된다 */
+  const eh = Math.max(0,Math.ceil(gap+1));
+  $('#extDay').style.cssText=`height:${eh}px;background:${A.skyDay}`;
+  $('#extDusk').style.cssText+=`;height:${eh}px;background:${A.skyDusk}`;
+  plate={x:0,y,w:pw,h:ph};
+  const bw=$('#bgWrap');
+  bw.style.cssText=`width:${pw}px;height:${ph}px;transform:translate(0px,${y}px)`;
+  placeLamps(); placeFlashes(); placeCardBack(); placeLogo();
+  }
+
+function buildLamps(){
+  $$('.lamp').forEach(e=>e.remove());
+  const bw=$('#bgWrap');
+  A.lamps.forEach((_,i)=>{
+    const l=document.createElement('div'); l.className='lamp'; l.dataset.b=i;
+    l.innerHTML='<div class="spike"></div><div class="halo"></div><div class="core"></div>';
+    bw.appendChild(l);
+  });
+}
+function placeLamps(){
+  const {w,h}=plate;
+  $$('.lamp').forEach(el=>{
+    const i=+el.dataset.b, L=A.lamps[i];
+    const s=w*(A===ART.tall?.58:.36)*L[2];
+    el.style.cssText+=`;left:${L[0]*w}px;top:${L[1]*h}px;width:${s}px;height:${s}px`;
+  });
+  const put=(el,a,b)=>{ const tx=(A.lamps[a][0]+A.lamps[b][0])/2,
+      ty=(A.lamps[a][1]+A.lamps[b][1])/2;
+    el.style.cssText+=
+    `;left:${tx*plate.w-plate.w*.20}px;top:${plate.y+ty*plate.h-plate.h*.28}px;`+
+    `width:${plate.w*.40}px;height:${plate.h*.34}px`; };
+  put($('#glowL'),0,1); put($('#glowR'),2,3);
+}
+function placeFlashes(){
+  const fl=$('#flashes'), {w,h}=plate;
+  fl.style.cssText=`left:0;top:${plate.y}px;width:${w}px;height:${h}px`;
+  if(fl.childElementCount) return;
+  let s='';
+  const y0=A===ART.tall?.42:.36, y1=A===ART.tall?.50:.50;
+  for(let i=0;i<24;i++){
+    const x=(i*38.7%97).toFixed(1), y=(y0+((i*29.3)%100)/100*(y1-y0))*100;
+    s+=`<i style="left:${x}%;top:${y.toFixed(1)}%"></i>`;
+  }
+  fl.innerHTML=s;
+}
+
+/* 타이틀 크기. 가로 화면은 높이의 약 55%(이전 37%의 1.5배), 세로 화면은 폭 88% 제한.
+   로고 비율 1.35:1 → 폭 75vh가 높이 55.5vh에 해당한다. */
+function placeLogo(){
+  const w=vp.clientWidth, h=vp.clientHeight;
+  const k = (w/h>=1.05) ? .75 : .50;
+  $('#logo').style.width=Math.round(Math.min(w*.88, h*k))+'px';
+}
+
+/* 카드 플립 뒷면을 앞면 클립 영역과 정확히 겹친다 */
+function clipRect(){
+  const w=vp.clientWidth,h=vp.clientHeight;
+  let ch=h*.78, cw=ch*5/7;
+  if(cw>w*.84){ cw=w*.84; ch=cw*7/5; }
+  return {l:(w-cw)/2, t:(h-ch)/2, w:cw, h:ch};
+}
+function clipPath(){
+  const r=clipRect(), w=vp.clientWidth, h=vp.clientHeight;
+  return `inset(${r.t}px ${w-r.l-r.w}px ${h-r.t-r.h}px ${r.l}px round 12px)`;
+}
+function placeCardBack(){
+  const r=clipRect();
+  $('#back img').style.cssText=`left:${r.l}px;top:${r.t}px;width:${r.w}px;height:${r.h}px`;
+}
+
+/* ───────── 타임라인 ───────── */
+let speed=1, anims=[], timers=[], playing=false, total=5000;
+const EO='cubic-bezier(.18,.72,.24,1)', EB='cubic-bezier(.2,1.5,.35,1)',
+      EI='cubic-bezier(.55,0,.85,.35)';
+function run(st){
+  const els=$$(st.sel); if(!els.length) return;
+  els.forEach((el,i)=>anims.push(el.animate(st.kf,{
+    duration:Math.max(1,st.d/speed), delay:(st.t+(st.stag||0)*i)/speed,
+    easing:st.e||'ease-out', fill:st.fill||'both'})));
+}
+function at(ms,fn){ timers.push(setTimeout(fn,ms/speed)); }
+function fadeSeq(sel,dur,pairs){
+  run({t:0,sel,d:dur,e:'linear',kf:pairs.map(([o,v])=>({offset:Math.min(1,Math.max(0,o)),opacity:v}))});
+}
+
+/* CSS animation 은 fill:forwards 로 끝난 Web Animation 을 이기지 못한다.
+   대기 루프는 기존 애니메이션을 확정(commitStyles)한 뒤 취소하고 새로 건다. */
+function toLoop(sel, kf, opt){
+  $$(sel).forEach(el=>{
+    el.getAnimations().forEach(a=>{ try{ a.commitStyles(); a.cancel(); }catch(e){} });
+    const an = el.animate(kf, Object.assign({iterations:Infinity, easing:'linear'}, opt));
+    anims.push(an);
+  });
+}
+/* 먼지 — 야간 구장 흙먼지가 조명에 비쳐 천천히 떠오르는 정도 */
+function buildDust(){
+  const c=$('#dust2'); if(!c || c.childElementCount) return;
+  let h='';
+  for(let i=0;i<26;i++){
+    const sz=1+((i*13)%3);
+    h+='<i style="left:'+((i*37)%100)+'%;top:'+(58+((i*23)%42))+'%;'+
+       'width:'+sz+'px;height:'+sz+'px"></i>';
+  }
+  c.innerHTML=h;
+}
+function dustLoop(){
+  buildDust();
+  const c=$('#dust2'); if(!c) return;
+  c.style.opacity=1;
+  $$('#dust2 i').forEach((el,i)=>{
+    const dur=9000+((i*7)%5)*1900, dx=(i%2?1:-1)*(7+((i*11)%13));
+    const an=el.animate([
+      {transform:'translate(0,0)',opacity:0},
+      {opacity:.62,offset:.14},
+      {opacity:.55,offset:.74},
+      {transform:'translate('+dx+'px,-'+(38+((i*17)%30))+'vh)',opacity:0}],
+      {duration:dur, delay:-((i*430)%dur), iterations:Infinity, easing:'linear'});
+    anims.push(an);
+  });
+}
+function startIdle(){
+  toLoop('#tap',[{opacity:1},{opacity:1,offset:.47},{opacity:0,offset:.48},{opacity:0}],
+         {duration:1060});
+  toLoop('.lamp',[{opacity:.2},{opacity:.2,offset:.88},{opacity:.15,offset:.92},
+                  {opacity:.21,offset:.96},{opacity:.2}],{duration:6200});
+  toLoop('#cam',[{transform:'scale(1)'},{transform:'scale(1.014)',offset:.5},
+                 {transform:'scale(1)'}],{duration:9500,easing:'ease-in-out'});
+  $$('.logoIn,.shine').forEach(e=>e.classList.add('idle'));
+  dustLoop();
+  ambient();
+}
+
+let ambTimer=null;
+function ambient(){
+  clearInterval(ambTimer);
+  const fs=$$('.flashes i');
+  ambTimer=setInterval(()=>{
+    const el=fs[Math.floor(Math.random()*fs.length)]; if(!el) return;
+    el.animate([{opacity:0},{opacity:1,offset:.1},{opacity:0}],{duration:220,easing:'ease-out'});
+  },280);
+  timers.push({__interval:ambTimer});
+}
+function fanCards(CIN){
+  const narrow=vp.clientWidth<620;
+  $$('.card').forEach((el,i)=>{
+    const n=9, mid=(n-1)/2, k=(i-mid)/mid;
+    const rot=k*30, tx=k*(narrow?46:96), ty=Math.abs(k)*24-16;
+    anims.push(el.animate([
+      {opacity:0,transform:`translate(calc(-50% + ${k*260}px),calc(-50% + 210px)) rotate(${rot*2.4}deg) scale(.42)`},
+      {opacity:1,transform:`translate(calc(-50% + ${tx}px),calc(-50% + ${ty}px)) rotate(${rot}deg) scale(1)`}],
+      {duration:380/speed,delay:(CIN+i*46)/speed,easing:EB,fill:'both'}));
+    anims.push(el.animate([
+      {opacity:1,transform:`translate(calc(-50% + ${tx}px),calc(-50% + ${ty}px)) rotate(${rot}deg) scale(1)`},
+      {opacity:0,transform:'translate(-50%,-50%) rotate(0deg) scale(1.9)'}],
+      {duration:240/speed,delay:(CIN+560)/speed,easing:EI,fill:'forwards'}));
+  });
+}
+function logoSeq(T){
+  run({t:T-60, sel:'#wflash', fill:'forwards', kf:[{opacity:0},{opacity:.9,offset:.12},{opacity:0}], d:420});
+  /* 착지 순간 카메라가 한 번 튄다. 로고만 움직이면 무게가 실리지 않는다. */
+  run({t:T-30, sel:'#cam', fill:'forwards', kf:[
+    {transform:'scale(1)'},{transform:'scale(1.055)',offset:.12},
+    {transform:'scale(.994)',offset:.42},{transform:'scale(1)'}], d:620, e:'cubic-bezier(.2,.9,.3,1)'});
+  run({t:T-40, sel:'#shake', kf:[{transform:'translate(0,0)'},
+    {transform:'translate(-10px,7px)',offset:.14},{transform:'translate(9px,-6px)',offset:.3},
+    {transform:'translate(-6px,-4px)',offset:.48},{transform:'translate(5px,4px)',offset:.66},
+    {transform:'translate(-2px,2px)',offset:.84},{transform:'translate(0,0)'}], d:460});
+  /* 낙하 시작점이 화면 밖이므로 그 구간은 opacity 0으로 묶어둔다.
+     예전 값(-330%)은 opacity 0.12~0.36 상태로 화면 위 647px까지 노출됐다. */
+  run({t:T-230, sel:'#logo', kf:[
+    {opacity:0,transform:'translate(-50%,-155%) scale(1.30)'},
+    {opacity:0,transform:'translate(-50%,-92%) scale(1.14)',offset:.45},
+    {opacity:1,transform:'translate(-50%,-50%) scale(1)'}], d:230, e:EI});
+  run({t:T, sel:'#logo', fill:'forwards',
+    kf:[{opacity:1,transform:'translate(-50%,-50%) scale(1,.82)'},
+    {opacity:1,transform:'translate(-50%,-50%) scale(.96,1.08)',offset:.38},
+    {opacity:1,transform:'translate(-50%,-50%) scale(1,1)'}], d:540, e:EB});
+  run({t:T-40, sel:'#logoBack', kf:[{opacity:0},{opacity:1}], d:520});
+  /* 예전에는 offset .2에서 opacity가 1까지 치솟았다 .38로 떨어져 한 번 번쩍였다.
+     피크를 없애고 최종값까지 단조증가시킨다. */
+  run({t:T-30, sel:'.backlight', kf:[
+    {opacity:0,transform:'translate(-50%,-50%) scale(.55)'},
+    {opacity:.22,transform:'translate(-50%,-50%) scale(.88)',offset:.45},
+    {opacity:.32,transform:'translate(-50%,-50%) scale(1)'}], d:820, e:'cubic-bezier(.3,.5,.4,1)'});
+  $$('#dust i').forEach((el,i)=>{
+    const a=(i/14)*Math.PI*2, r=54+((i*37)%46);
+    el.style.setProperty('--dx',(Math.cos(a)*r).toFixed(0)+'px');
+    el.style.setProperty('--dy',(Math.sin(a)*r*.42+22).toFixed(0)+'px');
+  });
+  run({t:T-20, sel:'#dust i', kf:[{opacity:0,transform:'translate(0,0) scale(1)'},
+    {opacity:.95,offset:.12},{opacity:0,transform:'translate(var(--dx),var(--dy)) scale(.25)'}],
+    d:780, stag:14});
+  run({t:T+520, sel:'#tap', kf:[{opacity:0},{opacity:1}], d:300});
+  at(T+900,()=>startIdle());
+}
+
+/* ═════════ 화면 전환 4종 ═════════
+   전부 1.52s에 시작해 2.60s 전후에 끝난다. 이후 구장 타임라인과 맞물린다. */
+const EYE={x:49.8,y:52.8};      /* face_4에서 실측한 두 눈 중심(%) */
+
+
+
+
+
+
+
+
+
+/* B. 카드플립 + 스윕 — 얼굴이 카드에 담긴 뒤, 그 카드가 무더기의 한 장으로 섞여
+   함께 화면 밖으로 날아간다. 제자리에서 사라지지 않으므로 페이드아웃이 없다. */
+function transCombo(CP){
+  const E1='cubic-bezier(.24,.86,.28,1)';
+  /* 1. 카드 비율로 좁히며 기운다 */
+  run({t:1400, sel:'#front,#back', fill:'forwards', kf:[
+    {clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:CP}], d:340, e:E1});
+  run({t:1400, sel:'#inner', fill:'forwards', kf:[
+    {transform:'scale(1.11) rotateX(0deg) rotateY(0deg)'},
+    {transform:'scale(1.07) rotateX(7deg) rotateY(-11deg)',offset:.45},
+    {transform:'scale(1.03) rotateX(2deg) rotateY(-4deg)'}], d:340, e:E1});
+  /* 2. 뒤집히며 한 번 떠오른다 */
+  run({t:1740, sel:'#inner', fill:'forwards', kf:[
+    {transform:'scale(1.03) rotateX(2deg) rotateY(-4deg) translateY(0%)'},
+    {transform:'scale(1.06) rotateX(-5deg) rotateY(88deg) translateY(-5%)',offset:.48},
+    {transform:'scale(.99) rotateX(1deg) rotateY(184deg) translateY(-1%)'}],
+    d:520, e:'cubic-bezier(.4,.02,.24,1)'});
+  run({t:1790, sel:'#gloss', fill:'forwards', kf:[
+    {opacity:0,transform:'translateX(-46%)'},
+    {opacity:1,offset:.34},{opacity:0,transform:'translateX(46%)'}], d:480});
+  /* 3. 중~소 카드가 뒤덮고, 이어 대형 카드가 화면을 메운다 */
+  sweepCards(2100, 720);
+  /* 4. 얼굴 카드는 대형 카드가 화면을 덮은 뒤 그 뒤에서 빠져나간다.
+        opacity를 끝까지 1로 두어 사라지는 장면 자체를 만들지 않는다. */
+  /* 뒤집힌 직후 0.40배까지 줄어 스윕 무더기의 중간 크기 카드와 비슷해진다.
+     (얼굴 카드 clip 폭은 화면의 31%, 0.40배면 12.4%로 중소 카드 대역과 겹친다)
+     그 뒤 소·중 카드가 화면을 빠져나가는 구간에 맞춰 함께 사라진다.
+     transform 순서를 translate → rotate → scale로 두어야 이동량이 축소 배율에
+     끌려 줄어들지 않는다. */
+  run({t:2260, sel:'#stage', fill:'forwards', kf:[
+    {transform:'translate(0,0) rotate(0deg) scale(1)'},
+    {transform:'translate(0,0) rotate(0deg) scale(.40)'}], d:220, e:'cubic-bezier(.3,.7,.35,1)'});
+  run({t:2480, sel:'#stage', fill:'forwards', kf:[
+    {opacity:1,transform:'translate(0,0) rotate(0deg) scale(.40)'},
+    {opacity:1,transform:'translate(9vw,-6vh) rotate(9deg) scale(.41)',offset:.22},
+    {opacity:1,transform:'translate(66vw,-46vmax) rotate(25deg) scale(.44)',offset:.66},
+    {opacity:1,transform:'translate(128vw,-96vmax) rotate(37deg) scale(.46)'}],
+    d:700, e:'cubic-bezier(.32,.06,.3,1)'});
+  run({t:2660, sel:'#wflash', fill:'forwards',
+    kf:[{opacity:0},{opacity:.3,offset:.34},{opacity:0}], d:400});
+  run({t:3320, sel:'#sweepB,#sweepF', fill:'forwards', kf:[{opacity:1},{opacity:0}], d:80});
+  return 3260;
+}
+
+/* 카드 무더기 생성 — 크기를 0.5~1.35배로 흩어 원근이 있는 더미로 보이게 한다 */
+function buildSweep(){
+  const cb=$('#sweepB'), cf=$('#sweepF'), N=39, w=vp.clientWidth, h=vp.clientHeight;
+  cb.innerHTML=''; cf.innerHTML='';
+  const base=Math.max(56, Math.min(w,h)*0.29);
+  for(let i=0;i<N;i++){
+    const d=document.createElement('div');
+    d.className='swc'; d.dataset.i=i;
+    /* 중~소 크기만. 대형은 마지막 한 장이 따로 맡는다. */
+    const sc=0.42+((i*37)%10)*0.072;
+    const cw=base*sc;
+    const lane=(i%7), row=(i/7)|0;
+    d.style.cssText=`left:${(1+lane*15+row*4+((i*29)%6))}%;`+
+      `top:${(1+row*14+((i*23)%7)*2)}%;`+
+      `width:${cw.toFixed(0)}px;height:${(cw*1.4).toFixed(0)}px;`+
+      `z-index:${Math.round(sc*100)}`;
+    d.innerHTML='<img src="assets/opening-card-back.webp" alt="">';
+    (sc<0.72 ? cb : cf).appendChild(d);
+  }
+  /* 화면을 통째로 메우는 마지막 한 장. 5:7이므로 폭·높이 양쪽을 모두 덮도록 잡는다. */
+  /* 화면 폭의 88%. 이전 130%는 카드라기보다 판때기로 보였다.
+     5:7이라 세로는 이 크기로도 화면을 완전히 덮는다. */
+  const bw=Math.max(w*0.88, (h*0.88)/1.4);
+  const big=document.createElement('div');
+  big.className='swc big'; big.id='swcBig';
+  big.style.cssText=`left:50%;top:50%;width:${bw.toFixed(0)}px;height:${(bw*1.4).toFixed(0)}px;`+
+    `margin-left:${(-bw/2).toFixed(0)}px;margin-top:${(-bw*0.7).toFixed(0)}px;z-index:400`;
+  big.innerHTML='<img src="assets/opening-card-back.webp" alt="">';
+  cf.appendChild(big);
+}
+
+/* 카드 무더기 통과 — 결합 전환과 단독 전환이 함께 쓴다 */
+function sweepCards(T, DUR){
+  buildSweep();
+  run({t:T-40, sel:'#sweepB,#sweepF', fill:'forwards', kf:[{opacity:1},{opacity:1}], d:20});
+  /* 중~소 카드가 먼저 화면을 뒤덮는다 */
+  $$('.swc:not(.big)').forEach(el=>{
+    const i=+el.dataset.i, sp=0.94+((i*7)%5)*0.035, rot=-36+((i*13)%11)*7;
+    anims.push(el.animate([
+      {opacity:0,transform:`translate(-130vw,68vh) rotate(${rot-28}deg) scale(.8)`},
+      {opacity:1,offset:.14},
+      {opacity:1,offset:.72},
+      {opacity:0,transform:`translate(130vw,-68vh) rotate(${rot+32}deg) scale(1.16)`}],
+      {duration:(DUR*sp)/speed, delay:(T+i*8)/speed,
+       easing:'cubic-bezier(.32,.06,.3,1)', fill:'both'}));
+  });
+  /* 마지막 대형 카드. 화면 한가운데에서 잠깐 느려졌다가 다시 빠져나간다.
+     키프레임마다 ease-in-out을 걸어 감속·재가속이 등속으로 보이지 않게 한다. */
+  /* 중앙 감속. 이전에는 진입 구간이 ease-out으로 끝나고 중앙 구간이 다시 강한
+     ease-in-out으로 시작해 두 번 감속했고, 그 겹침이 멈칫거림으로 보였다.
+     이징을 모두 약하게 잡아 속도 변화를 연속으로 만들고, 중앙 구간의 시간 비중을
+     14% → 11.5%로 줄여 통과를 빠르게 했다. 속도는 앞 구간의 74% 수준이다. */
+  const big=$('#swcBig');
+  /* 중앙 구간 자체에 ease-in-out을 걸면 그 안에서 다시 느림→빠름→느림이 생겨
+     멈칫거린다. 중앙은 등속으로 두고, 앞뒤 이징의 끝·시작 기울기를 중앙 속도에
+     맞춰 이어 붙인다. 전체 궤적은 감속 → 등속(느림) → 가속으로 연속이 된다.
+       진입 108vw/415ms(평균 .26) → 끝 기울기 .76배 → cubic-bezier(.25,0,.70,.77)
+       중앙  22vw/111ms(=.198) linear
+       퇴장 112vw/439ms(평균 .255) → 시작 기울기 .78배 → cubic-bezier(.30,.23,.60,1) */
+  if(big) anims.push(big.animate([
+    {transform:'translate(-118vw,74vh) rotate(-30deg) scale(1)',
+     easing:'cubic-bezier(.25,0,.70,.77)'},
+    {transform:'translate(-10vw,7vh) rotate(-6deg) scale(1.04)',offset:.43,
+     easing:'linear'},
+    {transform:'translate(12vw,-8vh) rotate(2deg) scale(1.04)',offset:.545,
+     easing:'cubic-bezier(.30,.23,.60,1)'},
+    {transform:'translate(124vw,-78vh) rotate(28deg) scale(1)'}],
+    {duration:(DUR*1.34)/speed, delay:(T+DUR*0.34)/speed, fill:'both'}));
+}
+
+
+
+
+function TL(){
+  const CP=clipPath();
+
+  /* 1. 통로 클로즈업 등장 */
+  run({t:0,   sel:'#stage', kf:[{opacity:1},{opacity:1}], d:20});
+  fadeSeq('#dim',320,[[0,1],[1,0]]);
+  /* 2. 얼굴로 천천히 들어간다 */
+  run({t:140, sel:'#inner', kf:[{transform:'scale(1)'},{transform:'scale(1.11)'}],
+       d:1560, e:'cubic-bezier(.3,.5,.4,1)'});
+  /* 3. 통로 출구 빛이 얼굴을 스친다 */
+  run({t:640, sel:'#sweep', kf:[{opacity:0,transform:'translateX(-14%)'},
+    {opacity:1,offset:.42},{opacity:0,transform:'translateX(14%)'}], d:640});
+  /* 4. 고개를 든다 — 5컷 크로스페이드 */
+  [[760,2],[940,3],[1120,4],[1300,5]].forEach(([t,n])=>
+    run({t, sel:`#front img:nth-child(${n})`, kf:[{opacity:0},{opacity:1}], d:210}));
+  run({t:1400, sel:'#wflash', fill:'forwards', kf:[{opacity:0},{opacity:.14,offset:.2},{opacity:0}], d:340});
+  /* 5~6. 화면 전환 (4종 중 선택) */
+  /* 각 전환 함수가 전환이 끝나는 시각을 돌려준다.
+     점등·카드·타이틀은 그 이후에만 시작한다. */
+  const TEND = transCombo(CP);
+  const BANK = [TEND+120, TEND+320, TEND+520, TEND+720];
+
+  /* 7. 구장 등장 */
+  run({t:2100, sel:'#cam', kf:[{transform:'scale(1.09)'},{transform:'scale(1)'}], d:1500, e:EO});
+
+  /* 8. 조명 순차 점등 — 램프 주변 광원이 켜지고, 배경이 초저녁에서 낮으로 밝아진다.
+     두 배경은 같은 구도로 그려져 램프 좌표 편차가 0.24% 이내라 크로스페이드해도 어긋나지 않는다. */
+  const DUSK=[1,.72,.46,.22,0];
+  const TR=200, DUR=BANK[3]-BANK[0]+TR+260;
+  const pd=[[0,DUSK[0]]];
+  BANK.forEach((t,i)=>{ pd.push([(t-BANK[0])/DUR,DUSK[i]],[(t-BANK[0]+TR)/DUR,DUSK[i+1]]); });
+  pd.push([1,0]);
+  run({t:BANK[0], sel:'#bgDusk,#extDusk', d:DUR, e:'linear',
+       kf:pd.map(([o,v])=>({offset:Math.min(1,Math.max(0,o)),opacity:v}))});
+
+  /* 점등 순서: 왼쪽부터가 아니라 1 → 3 → 4 → 2 */
+  const ORDER=[0,2,3,1];
+  BANK.forEach((t,k)=>{
+    const i=ORDER[k];
+    run({t, sel:`.lamp[data-b="${i}"]`, kf:[{opacity:0},{opacity:1,offset:.18},
+      {opacity:.58,offset:.32},{opacity:1}], d:420, e:EB});
+    run({t, sel:'#wflash', fill:'forwards', kf:[{opacity:0},{opacity:.16,offset:.1},{opacity:0}], d:240});
+    run({t, sel:'#shake', kf:[{transform:'translate(0,0)'},
+      {transform:`translate(${i%2?-3:3}px,-2px)`,offset:.16},{transform:'translate(0,0)'}], d:200});
+    at(t+80,()=>{ $$('.flashes i').forEach((el,k2)=>{ if(k2%4!==i%4) return;
+      el.animate([{opacity:0},{opacity:1,offset:.12},{opacity:0}],
+        {duration:320,delay:k2*8,easing:'ease-out'}); }); });
+  });
+  run({t:BANK[0], sel:'#glowL,#glowR', kf:[{opacity:0},{opacity:1}], d:1200, stag:160});
+  /* 낮으로 바뀌면 조명이 필요 없어진다. 광량을 20% 수준까지 서서히 낮춘다. */
+  run({t:BANK[3]+460, sel:'.lamp', fill:'forwards',
+    kf:[{opacity:1},{opacity:.2}], d:1100, e:'cubic-bezier(.4,0,.5,1)'});
+  run({t:BANK[3]+460, sel:'#glowL,#glowR', fill:'forwards',
+    kf:[{opacity:1},{opacity:.2}], d:1100, e:'cubic-bezier(.4,0,.5,1)'});
+
+  fanCards(BANK[3]+320);
+  logoSeq(BANK[3]+980);
+  return BANK[3]+2140;
+}
+
+/* ───────── 제어 ───────── */
+function reset(){
+  anims.forEach(a=>{try{a.cancel()}catch(e){}}); anims=[];
+  timers.forEach(t=>{ if(t&&t.__interval) clearInterval(t.__interval); else clearTimeout(t); });
+  timers=[]; clearInterval(ambTimer);
+  $('#tap').classList.remove('loop'); cam.classList.remove('loop');
+  $$('.lamp').forEach(l=>l.classList.remove('loop'));
+  $$('.logoIn,.shine').forEach(e=>e.classList.remove('idle'));
+  ['#stage','#inner','#front','#back','#sweep','#streak','#iris','#irisRing',
+   '#slamT','#slamB','#diaT','#diaB','#fcut','#gloss','#sweepB','#sweepF','.swc']
+    .forEach(s=>$$(s).forEach(e=>{e.style.opacity='';e.style.transform='';e.style.clipPath='';}));
+  playing=false;
+}
+function buildCards(){
+  const c=$('#cards'); if(c.childElementCount===9) return;
+  c.innerHTML=Array.from({length:9},
+    ()=>'<div class="card"><img src="assets/opening-card-back.webp" alt=""></div>').join('');
+  $('#dust').innerHTML=Array.from({length:15},()=>'<i></i>').join('');
+}
+function play(){
+  reset(); buildCards(); layout(); playing=true;
+  try{ if(parent) parent.postMessage({type:'CALLUP9_AUDIO',action:'opening-start'},'*'); }catch(e){}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ finish(); return; }
+  total=TL();
+  run({t:400, sel:'#skip', kf:[{opacity:0},{opacity:1}], d:400});
+  at(total,()=>{ playing=false;
+    run({t:0,sel:'#skip',kf:[{opacity:1},{opacity:0}],d:300});
+    at(320,()=>$('#skip').style.pointerEvents='none'); });
+}
+function finish(){
+  try{ if(parent) parent.postMessage({type:'CALLUP9_AUDIO',action:'opening-skip'},'*'); }catch(e){}
+  anims.forEach(a=>{try{a.finish()}catch(e){}});
+  timers.forEach(t=>{ if(t&&t.__interval) clearInterval(t.__interval); else clearTimeout(t); });
+  timers=[];
+  $$('.card,#dust i').forEach(e=>e.style.opacity=0);
+  ['#stage','#wflash','#streak','#iris','#irisRing','#slamT','#slamB',
+   '#diaT','#diaB','#fcut','#gloss','#sweepB','#sweepF'].forEach(x=>{const e=$(x); if(e) e.style.opacity=0;});
+  $('#dim').style.opacity=0; $('#extDusk').style.opacity=0;
+  ['#logo','#logoBack','#tap'].forEach(s=>{const e=$(s); if(e) e.style.opacity=1;});
+  $$('#glowL,#glowR,.lamp').forEach(e=>e.style.opacity=.2);
+  startIdle();
+  $('#skip').style.cssText+=';opacity:0;pointer-events:none';
+  playing=false;
+}
+function seek(ms){
+  timers.forEach(t=>{ if(t&&t.__interval) clearInterval(t.__interval); else clearTimeout(t); });
+  anims.forEach(a=>{ try{a.pause(); a.currentTime=ms;}catch(e){} });
+}
+/* 재생 중 탭 = 스킵, 대기 상태에서 탭 = 게임 시작 */
+let started=false;
+function enterGame(){
+  if(started) return; started=true;
+  /* 로비 배경이 #071018로 어둡다. 화이트로 덮고 넘기면 눈이 부신 직후 급격히
+     어두워져 이질감이 생긴다. 암전으로 이어 붙인다. */
+  $('#dim').animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards',easing:'ease-in'});
+  setTimeout(()=>{
+    try{
+      if(parent && typeof parent.startGame==='function') parent.startGame();
+      else if(parent) parent.postMessage('CALLUP9_START','*');
+    }catch(e){ try{ parent.postMessage('CALLUP9_START','*'); }catch(_e){} }
+  },340);
+}
+$('#skip').addEventListener('click',e=>{e.stopPropagation(); finish();});
+op.addEventListener('click',()=>{ playing ? finish() : enterGame(); });
+op.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playing ? finish() : enterGame(); } });
+
+addEventListener('resize',()=>layout());
+window.__op={play,finish,layout,seek,get plate(){return plate;},get total(){return total;}};
+
+$('#bgDay').src=A.day; $('#bgDusk').src=A.dusk;
+buildLamps(); buildCards();
+layout();
+/* v237: 시작 게이트가 띄운 오프닝(data-drive)은 부모가 그림을 푼 뒤 play() 를 한 번 부른다 — 여기서 먼저 출발하면 그림 없이 돌다가 되감겼다 */
+if(!(window.frameElement && window.frameElement.dataset && window.frameElement.dataset.drive)) play();
+
+</script></body></html>

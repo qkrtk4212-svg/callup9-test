@@ -1,0 +1,114 @@
+{
+  "schema": "callup9.handoff/1",
+  "version": "v201",
+  "package_version": "2.0.1",
+  "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+  "base": "v200 (play-feel QA principle and its fixes)",
+  "entry_points": {
+    "handoff": "AGENT_HANDOFF.md",
+    "changelog": "CHANGELOG_v201.md",
+    "development": "game.html",
+    "standalone": "callup-nine-merged.html",
+    "review": "docs/REVIEW_v199_playvideo.md",
+    "qa_report": "verify/character-camera-results/QA_REPORT_v201.md"
+  },
+  "headline": "자동 진행의 빈 공간을 없애고, 자세가 속도를 따라가지 못하던 결함(서 있는 자세로 6.7 m/s 미끄러짐)을 검출 체계째 고쳤다",
+  "completed_scope": [
+    "숨겨진 전술창의 자리 예약 해제 - 화면의 26.9% 빈 띠 제거",
+    "문자중계가 그 공간을 흡수 (실측 95px/4줄 -> 163px/8줄, 전술창이 가득 찼을 때는 243px/12줄)",
+    "전술창이 뜨고 사라져도 필드 높이는 627px 그대로 (전환 점프 없음)",
+    "같은 순간에 몰리는 중계 문구를 110ms 간격으로 분산 (실측 90초 70줄, 40ms 이내 0건, 최소 117ms)",
+    "F2 판정을 '한 프레임 이동량'에서 '속도'로 전환 - 느린 미끄러짐이 문턱 아래로 빠져나가던 구멍을 막았다",
+    "atBat 이 아직 a.run 플래그를 믿던 것을 _moving 기반으로 교체 (타격 자세로 미끄러지던 원인)",
+    "출루 순간 _walkUp 이 남아도 속도가 자세를 거부하게 함 (STAND_MAX_MPS, 화면 1.5 m/s)",
+    "advanceRunPhase 를 자세 결정보다 먼저 호출 - 판정이 한 프레임 늦던 것을 해소",
+    "포수 속도 상한의 단위 오류 수정: travelMs 는 PLAY_TIME_SCALE 로 압축하므로 4.0 은 실제 화면 10.5 m/s 였다 -> CATCHER_MAX_SCREEN_MPS = 3.0",
+    "결정구(볼넷/삼진/사구)가 직전 투구와 같은 카운트를 되풀이하던 중계 문구 수정",
+    "검증 서버를 ThreadingTCPServer 로 교체 - 단일 스레드라 크롬의 병렬 연결이 끊겨 api.js 가 빠진 채 페이지가 뜨고, 검증기가 'Api is not defined' 로 죽어 게임 결함처럼 보였다",
+    "활성 검증기 7종에 cp949 콘솔 가드 - 전부 통과하고도 마지막 출력에서 죽던 문제",
+    "motion_contract: 의도된 다이빙 런지를 reposition 에서 분리하고, 실패 시 범인 클립 이름을 찍게 함",
+    "motion_contract: 주루 표본이 400프레임 미만이면 SKIP - 얇은 표본의 중앙값이 가속 구간에 지배당해 나던 거짓 실패 제거"
+  ],
+  "qa_principle": {
+    "statement": "검증은 수치 범위가 아니라 '경기 상태와 화면의 불일치'를 직접 찾는다",
+    "invariants": {
+      "F1": "같은 선수의 표시 배율이 한 프레임에 급변하지 않는다",
+      "F2": "움직이면 이동 모션이 재생된다. 판정은 '한 프레임 이동량'이 아니라 **속도**다 - 느린 미끄러짐이 문턱 아래로 빠져나간다",
+      "F3": "이동 모션이 재생되면 실제로 움직인다",
+      "F4": "다음 투구가 시작될 때 이전 플레이의 주자가 이동 중이지 않다",
+      "F5": "선수가 순간이동하지 않는다",
+      "F6": "한 선수가 같은 팀 안에서 동시에 두 곳에 있지 않는다",
+      "F7": "스프라이트가 화면 밖으로 잘리지 않는다",
+      "F8": "투구는 기본 시점에서 시작한다",
+      "F2b": "포수는 걸음 속도 상한을 넘지 않는다(달리기 원화 없음). 상한은 반드시 화면 속도로 적는다 - travelMs 는 PLAY_TIME_SCALE 로 압축한다"
+    },
+    "rules": [
+      "새 연출을 추가하면 그 연출이 깨뜨릴 수 있는 불변식을 play_feel.py 에 함께 추가한다",
+      "검출 문턱은 '사용자가 말한 정도'에 맞춘다. '느릿하게 미끄러진다'를 놓치던 F2 가 그 예다",
+      "검증기가 실패하면 먼저 '검증기가 옳은가'를 확인한다. v201 의 단일 스레드 서버는 게임 결함과 구별되지 않는 실패를 만들었다",
+      "검사에 걸리면 무엇이 범인인지 이름을 찍게 한다. 추측으로 좁히면 엉뚱한 곳을 고친다",
+      "표본이 얇으면 판정하지 말고 SKIP 한다. 거짓 실패는 진짜 실패를 가린다"
+    ]
+  },
+  "open_decisions": [
+    {
+      "id": "lineup-size",
+      "issue": "덱이 타자 4장이라 4타석마다 같은 카드가 다시 타석에 선다. 앞 타석의 주자가 아직 루상이면 한 선수가 출루 중인데 동시에 타석에 서 있는 상태가 된다(야구에서 불가능)",
+      "current": "이름표에 순번 표식(②)을 붙여 표시상으로만 구분. play_feel.py 가 F6 으로 계속 검출하며 KNOWN 으로 보고한다",
+      "options": [
+        "라인업을 9명으로 확장",
+        "출루 중인 카드가 타석에 설 때 대타 인스턴스로 취급",
+        "현행 추상화 유지"
+      ],
+      "needs": "게임 디자인 결정"
+    }
+  ],
+  "preserved_contracts": {
+    "save_key": "callupNine.save.v86",
+    "direction_order": [
+      "UP",
+      "UP-RIGHT",
+      "RIGHT",
+      "DOWN-RIGHT",
+      "DOWN",
+      "DOWN-LEFT",
+      "LEFT",
+      "UP-LEFT"
+    ],
+    "general_pivot_top_left_px": [
+      64,
+      112
+    ],
+    "batter_pivot_top_left_px": [
+      74,
+      110
+    ],
+    "default_camera_percent": 150,
+    "art_recolored": false,
+    "art_mirrored": false,
+    "art_resized": false,
+    "per_frame_batter_scaling": false,
+    "min_cel_ms": 48,
+    "play_time_scale": 0.38,
+    "stand_max_screen_mps": 1.5,
+    "catcher_max_screen_mps": 3.0,
+    "moving_eps_m": 0.022
+  },
+  "verification": {
+    "static_contract": "verify/verify_v201.py (93 checks)",
+    "cel_coverage": "verify/cell_coverage.py",
+    "measured_motion": "verify/motion_contract.py",
+    "play_feel": "verify/play_feel.py",
+    "rules_oracle": "verify/rules_oracle.py (CHROME_BIN 지정 시 이 환경에서도 동작, 72/72 통과)",
+    "physical_device_tested": false,
+    "full_legacy_npm_test_completed": false,
+    "test_server": "verify/_game_harness.py serve() 는 ThreadingTCPServer 여야 한다"
+  },
+  "known_asset_gaps": [
+    "주자 전용 슬라이드 원화 없음",
+    "포수 달리기 원화 없음 - 이동해도 서 있는 자세. 화면 3.0 m/s 상한으로 완화 중",
+    "걸음(walk) 사이클 원화 없음 - 타석 입장은 batter.anchor 정지 자세로 그린다(화면 1.1 m/s 이하)",
+    "일반 야수 제자리 포구 원화 없음 - 다이빙 시트의 서 있는 3셀로 근사"
+  ],
+  "network_policy": "offline-first; do not download or generate images unless the user explicitly authorizes it"
+}

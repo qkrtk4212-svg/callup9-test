@@ -1,0 +1,260 @@
+{
+ "schema": "callup9.handoff/1",
+ "version": "v216",
+ "package_version": "2.1.0",
+ "status": "READY_FOR_CONTINUED_DEVELOPMENT",
+ "base": "v215",
+ "headline": "PC 임베드(710×800)를 1급 목표로 — 카메라를 실제로 6.7% 넓히고(140%), 로비를 1안 '대표 경기장형'으로 다시 짜고(전폭 키비주얼 + 별도 게임시작 버튼), 가챠 결과 카드를 도감과 같은 토큰으로 묶고, '18200' 유령을 없앴다 — 2차 지시로 키비주얼을 화면 배경으로 내리고, 게임 시작은 기존 에셋, 이벤트/공지 캐러셀을 달았다",
+ "entry_points": {
+  "handoff": "AGENT_HANDOFF.md",
+  "changelog": "CHANGELOG_v216.md",
+  "development": "game.html",
+  "standalone": "callup-nine-merged.html",
+  "qa_report": "QA_REPORT_v216.md",
+  "embed_preview": "embed/mlbpark-preview.html",
+  "backlog": "deferred_findings 참조"
+ },
+ "user_instructions_2026_10_02": [
+  {
+   "n": 1,
+   "text": "PC에서는 710x800 정도가 낫겠음",
+   "fix": "embed/mlbpark-preview.html 기본 710×800. menu_layout 뷰에 710×800 추가(L1 세로 넘침 0 · L2 CTA 도달 · L3 메뉴 한 줄 · L4 히어로 폭 == 미션 패널 폭)",
+   "where": "embed/mlbpark-preview.html · verify/menu_layout.py"
+  },
+  {
+   "n": 2,
+   "text": "PC에서는 기본 카메라 구도가 선수 이름을 잘라서 어색함. 기본확대율을 140%로 적용",
+   "measured": "CAM_IDLE_ZOOM 은 화폐단위다 — 상수를 1.40 으로 바꾸면 표시만 140%, 픽셀은 1px 도 안 변한다(A/B 실측). '160%' 는 14회 실측 모두 미재현 — 필드 위 휠이 페이지 스크롤 대신 ×1.12 줌하던 것이 유력. 이름 잘림의 진짜 원인은 ① camIdlePoint 깊이 예산에 칩 높이 없음 ② drawLabel 클램프의 로컬/디바이스 좌표 혼용(우익수 이름 HUD 뒤) ③ #zoom-ctrl 오버레이 누락(좌익수)",
+   "fix": "idleZoom() getter(컨테이너 폭 ≥600 → 1.40, 폰 1.50) — 아이들 목표 21곳(06-render 19 + 05-playback 2)만. bgScale 나눗셈은 상수 유지 → 그려지는 배율 2.556 → 2.386. camLegacy 도 getter(연출 전체 동반). drawScene 이 _lblView 를 남기고 drawLabel 이 칩을 디바이스 좌표로 변환해 비교. #zoom-ctrl 오버레이 추가. 휠은 Ctrl/⌘ 일 때만 줌",
+   "where": "src/06-render.js idleZoom()·drawLabel·visibleTopOverlays·bindZoomGestures / src/05-playback.js camToIdle 2곳 / src/00-layout-width.js BP 600",
+   "verifier": "verify_v210~v214 문자열 핀(getter 형태로 이동) · v189/v190/v192~v195/hbp_probe 기준 idleZoom() · play_feel F7/F8 idleUi"
+  },
+  {
+   "n": 3,
+   "text": "카드뽑기 좌상단의 18200은 뭔가?",
+   "measured": "#ga-pts(v196 호환용 hidden 노드)에 animateNumber 가 .num-pulse(display:inline-block) 를 붙여 [hidden] 이 풀림. 02-state.js 가 날것 숫자를 써서 콤마 없음. 폭·data-bp 무관, '결과창 → 뒤로' 경로",
+   "fix": "animateNumber 가 hidden 노드는 값만 쓰고 끝냄 + #ga-pts[hidden]{display:none!important} + toLocaleString 통일",
+   "where": "src/03-ui.js animateNumber / src/02-state.js goScreen('gacha') / styles/24-v215-wide.css",
+   "verifier": "verify_v196 ① '결과창→뒤로 뒤에도 안 보인다' + '.num-pulse 를 붙여도 숨김이 이긴다(발화 증명)'"
+  },
+  {
+   "n": 4,
+   "text": "카드뽑기 결과창에서 카드의 크기를 PC 모바일 둘 다 도감만큼 키울 것",
+   "measured": "10-v102-final.css 의 minmax(96px)!important 가 05-v76·24-v215 의 가챠 그리드 규칙을 전부 죽이고 있었다(1100 에서 98px — PC 에서 가장 작았다). 05-v76 의 680px 캡도 그 뒤에 숨어 있었다",
+   "fix": "토큰 --card-w(130 / 820↑ 196)·--card-gap 을 02-main.css 한 자리에. 10-v102 는 그 자리에서 토큰으로 교체(!important 제거). 죽은 규칙 4개 삭제. 글자·높이는 :is(#s-col .col-grid, #s-gres .gres-grid) 로 공유",
+   "where": "styles/02-main.css · 05-v76-reward-order-fix.css · 10-v102-final.css · 24-v215-wide.css ⑦",
+   "verifier": "verify/gres_cards.py G1~G4 (신설, test:gres) · GRES_NEGCTRL=1"
+  },
+  {
+   "n": 5,
+   "text": "PC 메인에서 히어로가 밑이랑 좌우폭이 달라 굉장히 어색함. 1안을 참고해 모바일/태블릿/PC 커버",
+   "measured": "v215e 의 --lb-col-w = 25.4vh×16/9 가 히어로·메뉴 폭을 높이에서 역산해 가운데 띄웠다(710 에서 361 vs 미션 694). 1안의 56% 비주얼은 미션 패널 임계와 어느 뷰포트에서도 양립 불가(inner 44/95/37)",
+   "fix": "히어로 전폭·종횡비 고정 폐기·높이 clamp(200px,40vh,380px)(와이드 240/46vh/420). 메뉴 4카드 → 한 줄 아이콘 버튼. 미션 패널은 남는 높이를 받아 decide() 가 접는다(상세는 '전체 보기'). 와이드 오른쪽 열 불변",
+   "where": "styles/25-v216-keyvisual.css (신설) · game.html 로비 히어로 블록 · src/03-ui.js placeWeekly orderKids(cta 추가)",
+   "verifier": "menu_layout M2(전폭+높이 밴드)·M5(inner≥160)·M3(no-dm SKIP)·R3(단일열 rw 꺼짐 허용)·C1(694)·L1~L4 · 음성 대조 12~15 신설, 2 폐기, 11 재조준, 1~15 전수 재발화"
+  },
+  {
+   "n": 6,
+   "text": "첨부 키비주얼을 확대·크롭하고, 기존 게임시작의 선수 및 라이브모션을 적용",
+   "fix": "assets/lobby-keyvisual.webp(1672×941, 473KB) object-fit:cover, object-position 폰 42%/62% · 그 외 50%/64%. .lb-hero-pl(타자 PNG)·TILT 패럴랙스·lbIdlePlayer 키프레임 클래스명 유지로 그대로 재활용",
+   "where": "styles/25-v216-keyvisual.css · assets/lobby-keyvisual.webp"
+  },
+  {
+   "n": 7,
+   "text": "경기시작 버튼 및 기존 메뉴/버튼도 재활용·재배치 — [정정] 버튼을 늘리는 게 아니라 비주얼은 배경, 게임시작은 따로",
+   "measured": "1차안은 '게임 시작' 로고 PNG 를 키워 비주얼 안에 걸쳤다 — 사용자 정정",
+   "fix": "히어로는 비인터랙티브 배경(aria-hidden, pointer-events:none). .lb-cta 는 비주얼 아래 별도 알약 버튼(참고 UI '경기 시작 / PLAY BALL': game-ball.png + 두 줄 라벨 + 화살표, 아랫단 14px 걸침, lbHeroPress(this)). 메뉴 4버튼은 .lb-card/.lb-c1~4/타일 PNG/lbTilePress 재사용",
+   "where": "game.html · styles/25-v216-keyvisual.css · src/03-ui.js orderKids"
+  },
+  {
+   "n": 8,
+   "text": "메인 키비주얼에 햇살이 일렁이고 콘페티가 흩날리는 모션 등 생동감",
+   "fix": ".lb-hero-sun(conic+radial, screen 블렌드, opacity/transform 7.5s) · .lb-hero-cf 콘페티 22개(startHeroAmbient 가 DOM 1회 생성, CSS 변수로 위치·크기·색·속도·지연) · 배경 드리프트 lbKvDrift 16s · 공 아이콘 흔들림. prefers-reduced-motion 이면 DOM 자체를 안 만들고 전부 animation:none",
+   "where": "src/03-ui.js startHeroAmbient/stopHeroAmbient · src/02-state.js goScreen 훅 · styles/25-v216-keyvisual.css"
+  },
+  {
+   "n": 9,
+   "text": "[2차] 키비주얼은 버튼이나 프레임에 두지 않고 배경화. 레퍼런스 화면 참고",
+   "fix": "#s-lobby.scr.on 배경 = 키비주얼 cover(+아래로 짙어지는 그러데이션). .lb-hero 는 상자가 아니라 flex:1 영역. 레퍼런스 A: HUD / 비주얼(우측 퀵아이콘 미션·보상) / 게임 시작 / 메뉴 4 / 배너 / 네비",
+   "where": "styles/25-v216-keyvisual.css · game.html 로비 블록",
+   "pitfalls": "①:where(:not([data-bp~=820])) #s-lobby 는 아무 조상에나 맞아 항상 참 → `> #s-lobby` 로 ② :where 안의 #s-lobby 는 id 특이도 0 → .no-dm 규칙에 짐 ③ 타자 발을 영역 바닥에 맞추면 허공에 뜸 → bottom:-26%"
+  },
+  {
+   "n": 10,
+   "text": "[2차] 게임 시작은 기존 에셋. 버튼은 아이콘 외 재설계 가능(상용 품질)",
+   "fix": ".lb-cta = lobby-hero-title.png(투명 여백 상하 23% 를 음수 % 마진 10.9% 로 걷어 83px). 메뉴 4 = 유리 버튼 + 기존 타일 아이콘 + 색 띠, lbTilePress 유지. HUD 유리판",
+   "where": "styles/25-v216-keyvisual.css"
+  },
+  {
+   "n": 11,
+   "text": "[2차] 이벤트/공지 배너 2장 — 좌우 스와이프, 기기별 확대 크롭, '콜업나인 오픈!' / '베타 시즌 안내', 반투명 검정 그러데이션",
+   "fix": ".lb-ev 캐러셀: 포인터 드래그(18% 임계)·자동 5.2s·점·←→, 드래그 끝 click 삼킴, 모션 최소화면 자동 넘김 없음. 슬라이드 cover + --pos 크롭, ::before 우측 그러데이션. 로비 진입/이탈 훅",
+   "where": "game.html #lb-ev · src/03-ui.js startLobbyEvents/lbEvGo · src/02-state.js 훅",
+   "verifier": "menu_layout E1(2장·문구) E2(실제 이동) E3(그러데이션) E4(전폭) Q1(퀵아이콘) · 대조 16·17"
+  }
+ ],
+ "findings": [
+  {
+   "id": "u1",
+   "title": "PC 710×800 목표",
+   "state": "fixed"
+  },
+  {
+   "id": "u2",
+   "title": "PC 카메라 140% — 상수가 아니라 아이들 목표",
+   "state": "fixed"
+  },
+  {
+   "id": "u2b",
+   "title": "이름 잘림 — drawLabel 좌표계 혼용 · #zoom-ctrl 누락",
+   "state": "fixed"
+  },
+  {
+   "id": "u2c",
+   "title": "필드 위 휠이 페이지 스크롤을 뺏음(임베드)",
+   "state": "fixed"
+  },
+  {
+   "id": "u3",
+   "title": "'18200' — hidden 노드에 .num-pulse",
+   "state": "fixed"
+  },
+  {
+   "id": "u4",
+   "title": "가챠 결과 카드 = 도감 카드(토큰 한 자리)",
+   "state": "fixed"
+  },
+  {
+   "id": "u5",
+   "title": "로비 1안 재설계(전폭 키비주얼 + 별도 CTA + 한 줄 메뉴)",
+   "state": "fixed"
+  },
+  {
+   "id": "g1",
+   "title": "05-playback.js 아이들 목표 2곳 누락(v214 #29 가 잡음)",
+   "state": "fixed"
+  },
+  {
+   "id": "g2",
+   "title": "레거시 카메라 검증기 7개가 죽은 상수를 기준으로 비교",
+   "state": "fixed"
+  },
+  {
+   "id": "g3",
+   "title": "v182 settle 레이스(게이트 부하) — 대기 시간만 완화",
+   "state": "fixed"
+  },
+  {
+   "id": "u9",
+   "title": "키비주얼 배경화 + 레퍼런스 A 구조",
+   "state": "fixed"
+  },
+  {
+   "id": "u10",
+   "title": "게임 시작 기존 에셋 · 유리 메뉴 · HUD",
+   "state": "fixed"
+  },
+  {
+   "id": "u11",
+   "title": "이벤트/공지 캐러셀",
+   "state": "fixed"
+  },
+  {
+   "id": "g4",
+   "title": "menu_layout E2 가 리더보드에 머문 채 로비를 재서 0→0 오탐(대조 17 가짜 발화)",
+   "state": "fixed"
+  },
+  {
+   "id": "g5",
+   "title": "motion_contract reposition p99(게이트 2차 v216i 11/51) — 사구 hbpImpact 의 타석 복귀 0.99 m 한 프레임 대입이 rAF 지터에 따라 16.5~17.9 m/s 로 찍힘(상한 16). 제품은 v215 와 동일. 검출기: 앞뒤 정지인 한 프레임 이동 = 좌표 대입(제외·집계) + 대조 3(복귀 3배속 활공) 발화 p99 21.1",
+   "state": "fixed"
+  },
+  {
+   "id": "r1",
+   "title": "[검토] 타자가 관중석 위에 뜸 — cover 높이 기준이라 position-y 무효 → 단일 열 배경 125% 크롭(지면 0.56vh)",
+   "state": "fixed"
+  },
+  {
+   "id": "r2",
+   "title": "[검토] 납품본 callup-nine-v216.html 이 v216b 빌드로 낡음 → 게이트 후 release_package 재실행",
+   "state": "fixed"
+  },
+  {
+   "id": "r3",
+   "title": "[검토] 배너 제목–쉐브론 붙음 / 9px 이하 글자·대비 / 미리보기 iframe 708px",
+   "state": "fixed"
+  },
+  {
+   "id": "r4",
+   "title": "[검토·미검증 반영] 폰 배트가 퀵아이콘 관통(L6) · HUD 두 줄 칩 · 압축 카드 흰색 · 폰 배경 규칙 특이도 0",
+   "state": "fixed"
+  },
+  {
+   "id": "r5",
+   "title": "[검토] 인라인 삽입은 100dvh·고정 네비가 뷰포트를 봄 → iframe 전용으로 명시(문서)",
+   "state": "documented"
+  }
+ ],
+ "deferred_findings": [
+  {
+   "id": "d1",
+   "title": "camIdlePoint 깊이 예산에 이름표 칩 높이가 없다 — 6.7% 축소로 가려졌을 뿐 폰에서 짧은 창이면 재발 가능",
+   "where": "src/06-render.js camIdlePoint headPx"
+  },
+  {
+   "id": "d2",
+   "title": "1안의 우측 세로 퀵아이콘(미션·출석·이벤트·패스)은 실제 목적지가 있는 것이 둘뿐이라 넣지 않았다 — 사용자 결정 사항",
+   "where": "styles/25-v216-keyvisual.css"
+  },
+  {
+   "id": "d3",
+   "title": "'160%' 의 확정 경로 미확인(휠 추정). 사용자가 휠·핀치 없이 봤다면 다른 경로",
+   "where": "src/06-render.js bindZoomGestures"
+  },
+  {
+   "id": "d4",
+   "title": "motion_contract 셀 체류 검사 미증명 · 돔 1루 4.34 m · 공터 lf/rf 1.68 m · effectiveViewZoom 상한 없음 (v215 이월)",
+   "where": "CHANGELOG_v215.md 남은 것"
+  },
+  {
+   "id": "d5",
+   "title": "배너 PNG 2장 4.7MB 가 병합본에 base64 로 +6.5MB — 손실 없는 webp 로 바꾸면 ≈1/3. 원본 무변경 원칙 때문에 보류(사용자 결정)",
+   "where": "assets/banner-*.png"
+  },
+  {
+   "id": "d6",
+   "title": "퀵아이콘 '보상' 은 미션 화면으로만 간다(주간 보상 탭 직행 API 없음)",
+   "where": "game.html .lb-quick"
+  },
+  {
+   "id": "d7",
+   "title": "[검토·미검증] 와이드 네비가 두 열 어디에도 정렬되지 않고 오른쪽 열 바닥이 47px 짧다 · 미션→네비 간격 6px(나머지 8px) · 반경 단계 혼재",
+   "where": "styles/02-main.css:639 · 24-v215-wide.css ③"
+  },
+  {
+   "id": "d8",
+   "title": "[검토·미검증] 퀵아이콘 두 개의 아이콘 스타일이 다르다(CSS 다이아몬드 vs 픽셀 PNG) — 미션용 픽셀 아이콘이 없다",
+   "where": "game.html .lb-quick"
+  },
+  {
+   "id": "d9",
+   "title": "[검토·미검증] 배너 탭이 '다음 장'일 뿐 공지 상세 화면이 없다(쉐브론이 '더 보기'를 암시)",
+   "where": "src/03-ui.js startLobbyEvents"
+  },
+  {
+   "id": "d10",
+   "title": "[검토·미검증] 로비 이탈 200ms 크로스페이드 · 와이드 타자 배치 — 반증 단계가 세션 한도로 끊겨 미확인",
+   "where": "wf_deec151f-40b journal"
+  },
+  {
+   "id": "d11",
+   "title": "play_feel 의 알려진 간헐 쌍 — F15 '홈 밟은 타자주자가 0.92~0.93초 뒤 4.5~4.7 m 걸어 나감' · F18 '포수 정지 자세 1.41초 9.2 m 글라이드(6.5 m/s)'. 오늘 11판 중 F15 3·F18 2. 서명이 매번 같아 결정적 경로다 — 전용 세션에서 A/B 로 고칠 것(단발로 고치지 말 것)",
+   "where": "verify/play_feel.py F15/F18 · src/06-render.js 홈인 소멸/포수 귀환 경로"
+  },
+  {
+   "id": "d12",
+   "title": "사구 리코일의 타석 복귀가 1 m(2.5·1.5 유닛)를 한 프레임에 '툭' 옮긴다 — 세 대입(1.61→0.63→0.99 m) 중 마지막. 사용자가 v213 에서 타석 입장에 '미끄러짐'보다 '즉시 배치'를 택했으므로 유지. 바꾼다면 STAND_MAX_MPS(화면 1.5 m/s) 아래의 짧은 걸음(≈0.7 s)으로 — 그때는 hbp_probe H3 창(0.9 s)과 F15류 '걸어 나감' 검출을 같이 손봐야 한다",
+   "where": "src/06-render.js hbpImpact · src/05-playback.js animateHBPPitch · verify/motion_contract.py one-frame placements"
+  }
+ ]
+}

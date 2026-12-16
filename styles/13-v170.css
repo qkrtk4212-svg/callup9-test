@@ -1,0 +1,276 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   13-v170.css — 리더보드 확장 · 로비 애니메이션
+   ★ 캐스케이드 마지막(12-v169.css 다음).
+   ★ 지속 애니메이션은 전부 prefers-reduced-motion 에서 꺼진다(마지막 절).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root{ --v170-line:#1c3a63; --v170-dim:#8fa6c8; --v170-panel:#0d1b33; --v170-panel2:#0a1526; }
+
+/* ════════════ 1. 화면 헤더 정렬 ════════════
+   [원인] .hd 는 justify-content:space-between 이다. 자식이 [뒤로][제목] 둘뿐이면
+   제목이 오른쪽 끝으로 밀린다(리더보드 화면에서 실제로 발생).
+   [조치] 뒤로가기와 같은 폭의 투명 스페이서를 오른쪽에 두어 제목을 가운데로 되돌린다. */
+.hd .hd-spacer{ flex:0 0 auto; width:28px; height:1px; }
+
+/* ════════════ 2. 로비 — 티어 캡슐 안 '티어 내 순위' ════════════ */
+#s-lobby .lb-tier.clickable{ cursor:pointer; }
+@media (hover:hover){ #s-lobby .lb-tier.clickable:hover{ filter:brightness(1.12); } }
+#s-lobby .lb-tier.clickable:active{ transform:translateY(1px); }
+#s-lobby .lb-tier-rk[hidden]{ display:none; }
+
+/* ════════════ 3. 로비 — 데일리 미션 주루상황도 애니메이션 ════════════
+   [기존] 달성 순간에만 just-on 이 1회 재생되고, 그 뒤로는 완전히 정지했다.
+   [변경] ① 완료된 루는 은은하게 계속 맥동한다(달성 상태가 살아 있음을 표시)
+          ② 연결된 선분은 초록 빛이 루에서 루로 흘러간다(진행 방향이 읽힌다)
+   ★ 선분 흐름은 stroke-dasharray + dashoffset 애니메이션으로 만든다.
+     stroke 자체는 그라데이션을 유지하고, 그 위에 흐르는 하이라이트를 한 겹 덮는다. */
+
+/* ① 완료된 베이스 — 숨 쉬듯 빛난다 */
+#s-lobby .lb-bs.on rect,
+#s-lobby .lb-hs.on path{
+  animation:v170BaseGlow 2.4s ease-in-out infinite;
+  transform-box:fill-box; transform-origin:center;
+}
+@keyframes v170BaseGlow{
+  0%,100%{ filter:drop-shadow(0 0 0 rgba(25,198,103,0));   transform:scale(1);    }
+  50%    { filter:drop-shadow(0 0 6px rgba(25,198,103,.9)); transform:scale(1.07); }
+}
+/* 완료 노드 라벨의 '완료' 뱃지도 같은 주기로 */
+#s-lobby .lb-node.on b{ animation:v170DoneTag 2.4s ease-in-out infinite; }
+@keyframes v170DoneTag{
+  0%,100%{ box-shadow:0 0 0 0 rgba(21,191,98,0);   }
+  50%    { box-shadow:0 0 0 3px rgba(21,191,98,.30); }
+}
+
+/* ② 연결된 선분 — 빛이 흐른다 */
+#s-lobby .lb-sg.on{
+  stroke:url(#lbGreen);
+  filter:drop-shadow(0 0 3px rgba(25,198,103,.55));
+}
+/* 흐름 하이라이트: 원본 path 위에 겹쳐 그린 복제(마크업은 JS 가 만든다) */
+#s-lobby .lb-flow{
+  fill:none; stroke:#dbffe9; stroke-width:3; stroke-linecap:round;
+  stroke-dasharray:14 46; opacity:.9;
+  animation:v170Flow 1.6s linear infinite;
+}
+@keyframes v170Flow{ from{ stroke-dashoffset:60; } to{ stroke-dashoffset:0; } }
+/* 4변이 모두 이어지면 조금 더 빠르게 돈다(완주 상태의 보상감) */
+#s-lobby .lb-stage.all-on .lb-flow{ animation-duration:1.1s; stroke-width:4; }
+
+/* ════════════ 4. 로비 — 주간 보상 트랙 애니메이션 ════════════
+   [기존] '오늘 받을 칸'만 크기 맥동. 달성도(채움 바)는 정지.
+   [변경] ① 채움 바에 빛줄기가 왼쪽→오른쪽으로 흐른다(진행 중임을 표시)
+          ② 현재 위치 구분점에 확산 링을 얹는다(어디까지 왔는지 즉시 읽힌다) */
+#s-lobby .lb-wk-fill{ position:absolute; overflow:hidden; }
+#s-lobby .lb-wk-fill::after{
+  content:""; position:absolute; inset:0; border-radius:999px;
+  background:linear-gradient(90deg,
+    transparent 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,.9) 50%,
+    rgba(255,255,255,.75) 55%, transparent 100%);
+  background-size:64px 100%; background-repeat:no-repeat;
+  animation:v170Sheen 2.2s ease-in-out infinite;
+}
+@keyframes v170Sheen{
+  0%   { background-position:-64px 0; opacity:0;   }
+  15%  { opacity:.85; }
+  85%  { opacity:.85; }
+  100% { background-position:calc(100% + 64px) 0; opacity:0; }
+}
+/* 현재 위치 구분점 — 확산 링 (::after 는 노드 자체 transform 을 건드리지 않는다) */
+#s-lobby .lb-wk-nodes .wk-n.next::after{
+  content:""; position:absolute; left:50%; top:50%; width:100%; height:100%;
+  transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  border:2px solid rgba(255,159,26,.85);
+  animation:v170Ping 1.6s cubic-bezier(.2,.7,.4,1) infinite;
+}
+@keyframes v170Ping{
+  0%   { transform:translate(-50%,-50%) scale(1);   opacity:.9; }
+  70%  { transform:translate(-50%,-50%) scale(3.2); opacity:0;  }
+  100% { transform:translate(-50%,-50%) scale(3.2); opacity:0;  }
+}
+/* 이미 받은 칸은 켜졌다는 느낌만 유지 */
+#s-lobby .lb-wk-nodes .wk-n.done{ animation:v170DoneDot 2.8s ease-in-out infinite; }
+@keyframes v170DoneDot{
+  0%,100%{ box-shadow:0 0 0 0 rgba(28,168,255,0);   }
+  50%    { box-shadow:0 0 0 3px rgba(28,168,255,.28); }
+}
+/* 완주(7/7)하면 트랙 전체가 한 번씩 반짝인다 */
+#s-lobby .lb-wk.full .lb-wk-fill{ background:linear-gradient(90deg,#2fe07a,#7be0ff,#2fe07a); }
+
+/* ════════════ 5. 리더보드 — 행 클릭 · 내 티어 스크롤 ════════════ */
+#s-leaderboard .lbd-row{ cursor:pointer; transition:background .15s, border-color .15s; }
+@media (hover:hover){ #s-leaderboard .lbd-row:hover{ border-color:#2c6ad0; } }
+#s-leaderboard .lbd-row:active{ transform:translateY(1px); }
+#s-leaderboard .lbd-row:focus-visible{ outline:2px solid #ffd700; outline-offset:2px; }
+#s-leaderboard .lbd-row .lbd-go{ font-size:15px; color:var(--v170-dim); }
+#s-leaderboard .lbd-row.club{ cursor:default; }
+#s-leaderboard .lbd-row.club .lbd-go{ display:none; }
+
+/* 내 티어 목록 — 고정 높이 스크롤 박스(위아래로 티어 전원을 훑는다) */
+#s-leaderboard .lbd-scroll{
+  max-height:min(58vh, 480px); overflow-y:auto; -webkit-overflow-scrolling:touch;
+  border-radius:9px; padding:2px;
+  background:rgba(0,0,0,.16); box-shadow:inset 0 0 0 1px var(--v170-line);
+  overscroll-behavior:contain;
+}
+#s-leaderboard .lbd-scroll::-webkit-scrollbar{ width:6px; }
+#s-leaderboard .lbd-scroll::-webkit-scrollbar-thumb{ background:#2b4670; border-radius:999px; }
+#s-leaderboard .lbd-hint{
+  margin:8px 0 0; font-size:10px; color:var(--v170-dim); line-height:1.5; text-align:center;
+}
+#s-leaderboard .lbd-tools button span{
+  margin-left:5px; padding:1px 5px; border-radius:999px;
+  background:rgba(0,0,0,.3); font-size:.86em; font-variant-numeric:tabular-nums;
+}
+/* 내 위치로 스크롤한 직후 한 번 강조 */
+#s-leaderboard .lbd-row.me.flash{ animation:v170MeFlash 1.5s ease-out 1; }
+@keyframes v170MeFlash{
+  0%  { box-shadow:0 0 0 0 rgba(255,215,0,.9); }
+  60% { box-shadow:0 0 0 8px rgba(255,215,0,0); }
+  100%{ box-shadow:0 0 12px rgba(255,190,60,.24); }
+}
+
+/* ════════════ 6. 유저 1군 덱 모달 ════════════ */
+#user-deck{
+  position:fixed; inset:0; z-index:9350; padding:16px;
+  background:rgba(3,8,20,.9); display:flex; align-items:center; justify-content:center;
+  animation:v167FadeIn .18s ease both;
+}
+#user-deck .ud-box{
+  width:min(480px,95vw); max-height:min(88vh,760px);
+  display:flex; flex-direction:column;
+  background:var(--v170-panel); border:2px solid #ffd700; border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.6);
+  animation:v167PopIn .24s cubic-bezier(.22,.9,.3,1) both;
+}
+#user-deck .ud-load{ padding:40px 0; text-align:center; font-size:12px; color:var(--v170-dim); }
+#user-deck .ud-h{
+  display:flex; align-items:center; gap:8px; padding:13px 15px 11px;
+  border-bottom:1px solid var(--v170-line);
+}
+#user-deck .ud-h b{ font-size:clamp(13px,3.6vw,15px); color:#fff; font-weight:900; }
+#user-deck .ud-sub{
+  padding:2px 8px; border-radius:999px; font-size:10px; font-weight:900;
+  background:rgba(255,215,0,.14); border:1px solid rgba(255,215,0,.4); color:#ffd700;
+}
+#user-deck .ud-x{ margin-left:auto; cursor:pointer; color:var(--v170-dim); padding:2px 6px; font-size:15px; }
+#user-deck .ud-body{ flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 15px; }
+#user-deck .ud-sec{
+  margin:12px 0 7px; font-size:10.5px; font-weight:900; color:#ffd700; letter-spacing:.03em;
+}
+#user-deck .ud-sec:first-child{ margin-top:0; }
+#user-deck .ud-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(124px,1fr)); gap:7px; }
+#user-deck .ud-c{
+  position:relative; padding:9px 10px 8px; border-radius:10px; min-width:0;
+  background:var(--v170-panel2); border:1px solid var(--v170-line);
+}
+#user-deck .ud-c.empty{ opacity:.5; display:grid; place-items:center; min-height:76px; }
+#user-deck .ud-c.empty em{ font-style:normal; font-size:11px; color:var(--v170-dim); }
+#user-deck .ud-slot{
+  display:block; font-size:9px; font-weight:900; color:var(--v170-dim); margin-bottom:4px;
+}
+#user-deck .ud-nm{ display:flex; align-items:center; gap:5px; min-width:0; }
+#user-deck .ud-nm b{
+  font-size:12px; font-weight:900; color:#e8f1ff; min-width:0;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#user-deck .ud-club{
+  flex:0 0 auto; display:inline-grid; place-items:center; min-width:24px; height:15px; padding:0 5px;
+  border-radius:999px; background:var(--club); color:var(--clubT,#fff); font-size:8.5px; font-weight:900;
+}
+#user-deck .ud-meta{ display:flex; gap:5px; margin-top:4px; font-size:9.5px; font-weight:900; }
+#user-deck .ud-pos{ color:var(--v170-dim); }
+#user-deck .ud-st{ display:flex; gap:8px; margin-top:6px; padding-top:6px; border-top:1px solid var(--v170-line); }
+#user-deck .ud-st span{ display:flex; flex-direction:column; gap:1px; }
+#user-deck .ud-st small{ font-size:9px; color:var(--v170-dim); }
+#user-deck .ud-st b{ font-size:13px; font-weight:900; color:#fff; font-variant-numeric:tabular-nums; }
+#user-deck .ud-set{
+  display:grid; grid-template-columns:auto 1fr; align-items:start; gap:8px;
+  padding:8px 10px; margin-bottom:5px; border-radius:9px;
+  background:rgba(255,255,255,.04); border:1px solid var(--v170-line);
+}
+#user-deck .ud-dot{ width:10px; height:10px; border-radius:50%; margin-top:3px; }
+#user-deck .ud-set b{ display:block; font-size:11.5px; font-weight:900; color:#e8f1ff; }
+#user-deck .ud-set small{ display:block; margin-top:2px; font-size:10px; color:#cfe3ff; line-height:1.45; }
+#user-deck .ud-item{
+  display:grid; grid-template-columns:auto 1fr; align-items:start; gap:9px;
+  padding:9px 11px; margin-bottom:5px; border-radius:10px;
+  background:rgba(255,255,255,.04); border:1px solid var(--v170-line);
+}
+#user-deck .ud-item.hitter { border-color:rgba(255,159,67,.35); }
+#user-deck .ud-item.pitcher{ border-color:rgba(123,224,255,.35); }
+#user-deck .ud-ic{ font-size:16px; }
+#user-deck .ud-item b{ font-size:12px; font-weight:900; color:#e8f1ff; margin-right:6px; }
+#user-deck .ud-item small{ display:block; margin-top:3px; font-size:10px; color:#cfe3ff; line-height:1.45; }
+#user-deck .ud-close{
+  margin:0 15px 14px; padding:12px; border:0; border-radius:9px; cursor:pointer;
+  background:#243149; color:#cfe3ff; font-size:12px; font-weight:900;
+}
+
+/* ════════════ 7. 모션 최소화 ════════════ */
+@media (prefers-reduced-motion: reduce){
+  #s-lobby .lb-bs.on rect, #s-lobby .lb-hs.on path,
+  #s-lobby .lb-node.on b, #s-lobby .lb-flow,
+  #s-lobby .lb-wk-fill::after,
+  #s-lobby .lb-wk-nodes .wk-n.next::after,
+  #s-lobby .lb-wk-nodes .wk-n.done,
+  #s-leaderboard .lbd-row.me.flash,
+  #user-deck, #user-deck .ud-box{ animation:none !important; }
+  #s-lobby .lb-flow{ opacity:.55; }
+}
+
+/* ════════════ 8. 로비 프로필 행 — 닉네임 길이에 따른 가변 줄수 (v171) ════════════
+   [v170] 좁은 화면에서 이름에 `flex:1 1 100%` 를 줘 **항상** 두 줄로 만들었다.
+          짧은 닉네임에서도 칩이 아래로 내려가 공간이 낭비됐다.
+   [v171] 강제 줄바꿈을 걷어내고 flex 의 자연 줄바꿈에 맡긴다.
+          · 이름 + 칩이 한 줄에 들어가면  → 한 줄
+          · 들어가지 않으면              → 칩이 둘째 줄로 내려가고 이름이 첫 줄을 다 쓴다
+          flex 는 '줄바꿈이 가능하면 줄이기보다 줄바꿈을 먼저' 하므로,
+          칩을 flex:0 0 auto 로 두면 찌그러지지 않고 정확히 내려간다.
+   ★ 전제: .lb-tier 의 max-width:100% 를 반드시 해제해야 한다(10-v102-final.css:1189).
+     남겨 두면 줄바꿈 대신 칩이 남은 폭까지 찌그러진다(v170에서 실측 25px). */
+#s-lobby .lb-nm{
+  flex-wrap:wrap; row-gap:3px;
+}
+#s-lobby .lb-nm > b{
+  flex:0 1 auto; min-width:0;         /* 자연 폭 — 첫 줄을 넘기면 말줄임 */
+}
+#s-lobby .lb-tier{
+  flex:0 0 auto;                      /* 찌그러지지 않는다 — 안 맞으면 줄바꿈 */
+  overflow:visible;
+  max-width:none;
+  padding:2px 5px;                    /* v171: 좌우 8px → 5px */
+  gap:2px;                            /*        아이콘·티어명 간격 4px → 2px */
+}
+/* v171: 티어명과 순위 배지 사이를 좁히고 배지 자체도 얇게 */
+#s-lobby .lb-tier-rk{
+  margin-left:2px; padding:0 3px; border-radius:999px;
+  background:rgba(0,0,0,.34); color:#fff;
+  font-size:.82em; font-weight:900; font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;
+}
+/* 이름·칩 사이 간격도 한 칸 좁힌다(6px → 5px) */
+#s-lobby .lb-nm{ gap:5px; }
+
+/* 모바일 폭에서는 티어 아이콘을 접는다.
+   칩 배경색이 이미 티어를 나타내고 티어명이 글자로 적혀 있어 아이콘은 중복이다.
+   접으면 약 16px(아이콘 14 + 간격 2)이 확보돼 짧은 닉네임이 한 줄에 들어간다. */
+@media (max-width:430px){
+  #s-lobby .lb-tier .lb-tier-ic{ display:none; }
+}
+
+/* ⚠ v137 의 ≤380px `.lb-tier{font-size:0!important}` 는 티어 글자를 통째로 지운다
+   (10-v102-final.css:1221~1224). 순위 배지(.82em)까지 0 이 되어 빈 알약만 남으므로
+   되살린다. 대신 그 폭에서는 한 단계 더 조인다. */
+@media (max-width:380px){
+  #s-lobby .lb-tier{ font-size:9px !important; padding:2px 4px !important; gap:2px !important; }
+  /* 아이콘은 위 ≤430px 규칙대로 계속 접어 둔다(여기서 되살리면 폭을 다시 먹는다) */
+  #s-lobby .lb-tier-rk{ margin-left:2px; padding:0 3px; }
+  #s-lobby .lb-nm{ gap:4px; }
+}
+
+/* v172: 유저 덱 — 강화분 표기 */
+#user-deck .ud-up{
+  margin-left:3px; font-style:normal; font-size:.68em; font-weight:900;
+  color:#2fe07a; vertical-align:top;
+}
