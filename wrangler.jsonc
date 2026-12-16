@@ -1,0 +1,9 @@
+{
+  "name": "callup9-test",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}
