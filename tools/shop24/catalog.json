@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "wangjo_home",
+    "club": "wangjo",
+    "name": "왕조건설",
+    "short": "왕조",
+    "edition": "home",
+    "title": "우승조감도",
+    "mark": [
+      "0001000",
+      "1001001",
+      "1101011",
+      "1111111",
+      "0111110",
+      "0000000",
+      "0111110"
+    ],
+    "classic": {
+      "body": "#F9F7EC",
+      "sleeve": "#25293B",
+      "trim": "#C99738",
+      "piping": "#262738",
+      "pattern": "v"
+    },
+    "jacket": {
+      "body": "#262938",
+      "sleeve": "#35374A",
+      "trim": "#F1BE4A",
+      "piping": "#FFF0BE",
+      "pattern": "v"
+    },
+    "cap": {
+      "crown": "#232535",
+      "brim": "#242332",
+      "panel": "#272A3C",
+      "logo": "#FCD05A",
+      "button": "#E8AC32"
+    },
+    "helmet": {
+      "crown": "#24283D",
+      "brim": "#C7952E",
+      "panel": "#24283D",
+      "logo": "#FFE384",
+      "button": "#EEC854"
+    },
+    "bat": {
+      "name": "황금 기둥",
+      "barrel": "#2B2A38",
+      "grip": "#262938",
+      "band": "#FCD05A"
+    },
+    "glove": {
+      "name": "황금 포켓",
+      "hide": "#AB6136",
+      "web": "#232535",
+      "lace": "#FCD05A"
+    },
+    "catcher": {
+      "name": "준공 검사",
+      "pad": "#232535",
+      "rail": "#FCD05A",
+      "steel": "#ADC2CE"
+    }
+  },
+  {
+    "id": "wangjo_away",
+    "club": "wangjo",
+    "name": "왕조건설",
+    "short": "왕조",
+    "edition": "away",
+    "title": "야간준공",
+    "mark": [
+      "0001000",
+      "1001001",
+      "1101011",
+      "1111111",
+      "0111110",
+      "0000000",
+      "0111110"
+    ],
+    "classic": {
+      "body": "#292937",
+      "sleeve": "#323345",
+      "trim": "#F9C64B",
+      "piping": "#FFFFF0",
+      "pattern": "side"
+    },
+    "jacket": {
+      "body": "#F4BC45",
+      "sleeve": "#252638",
+      "trim": "#323348",
+      "piping": "#FFEFD3",
+      "pattern": "raglan"
+    },
+    "cap": {
+      "crown": "#222637",
+      "brim": "#DBA23A",
+      "panel": "#232739",
+      "logo": "#FFF0B1",
+      "button": "#F3C14B"
+    },
+    "helmet": {
+      "crown": "#282A40",
+      "brim": "#1B1B28",
+      "panel": "#E7AD3B",
+      "logo": "#1D2235",
+      "button": "#F7C650"
+    },
+    "bat": {
+      "name": "황금 기둥",
+      "barrel": "#292937",
+      "grip": "#1B1B28",
+      "band": "#F9C64B"
+    },
+    "glove": {
+      "name": "황금 포켓",
+      "hide": "#222637",
+      "web": "#F9C64B",
+      "lace": "#F1CB88"
+    },
+    "catcher": {
+      "name": "준공 검사",
+      "pad": "#292937",
+      "rail": "#F9C64B",
+      "steel": "#CCD1E4"
+    }
+  },
+  {
+    "id": "wangjo_retro",
+    "club": "wangjo",
+    "name": "왕조건설",
+    "short": "왕조",
+    "edition": "retro",
+    "title": "창단기념",
+    "mark": [
+      "0001000",
+      "1001001",
+      "1101011",
+      "1111111",
+      "0111110",
+      "0000000",
+      "0111110"
+    ],
+    "classic": {
+      "body": "#EFD8AC",
+      "sleeve": "#FAEACC",
+      "trim": "#966238",
+      "piping": "#61362E",
+      "pattern": "pin"
+    },
+    "jacket": {
+      "body": "#603B36",
+      "sleeve": "#F1CB85",
+      "trim": "#E5A547",
+      "piping": "#FBE8BD",
+      "pattern": "old"
+    },
+    "cap": {
+      "crown": "#714136",
+      "brim": "#582D26",
+      "panel": "#F3D9AC",
+      "logo": "#6C3021",
+      "button": "#D4953F"
+    },
+    "helmet": {
+      "crown": "#774332",
+      "brim": "#53342C",
+      "panel": "#754231",
+      "logo": "#FCE1AC",
+      "button": "#E9AB51"
+    },
+    "bat": {
+      "name": "황금 기둥",
+      "barrel": "#B87743",
+      "grip": "#714136",
+      "band": "#E5A547"
+    },
+    "glove": {
+      "name": "황금 포켓",
+      "hide": "#C88B49",
+      "web": "#582D26",
+      "lace": "#74412A"
+    },
+    "catcher": {
+      "name": "준공 검사",
+      "pad": "#714136",
+      "rail": "#D8AE6A",
+      "steel": "#D2B789"
+    }
+  },
+  {
+    "id": "nakyeop_home",
+    "club": "nakyeop",
+    "name": "낙엽동환경미화단",
+    "short": "낙엽",
+    "edition": "home",
+    "title": "가을야구수거반",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1011101",
+      "1111111",
+      "0111110",
+      "0001000",
+      "0001000"
+    ],
+    "classic": {
+      "body": "#FFEED1",
+      "sleeve": "#7E4322",
+      "trim": "#E97529",
+      "piping": "#894320",
+      "pattern": "yoke"
+    },
+    "jacket": {
+      "body": "#8E4928",
+      "sleeve": "#CD5A1F",
+      "trim": "#F8C072",
+      "piping": "#FFF6DA",
+      "pattern": "twin"
+    },
+    "cap": {
+      "crown": "#8D421E",
+      "brim": "#DF601D",
+      "panel": "#86401F",
+      "logo": "#FFF0B1",
+      "button": "#F9BA39"
+    },
+    "helmet": {
+      "crown": "#964C26",
+      "brim": "#C9531F",
+      "panel": "#954728",
+      "logo": "#FDE0A8",
+      "button": "#F79B37"
+    },
+    "bat": {
+      "name": "싹쓸이",
+      "barrel": "#995331",
+      "grip": "#8E4928",
+      "band": "#FFF0B1"
+    },
+    "glove": {
+      "name": "낙엽 수집가",
+      "hide": "#904527",
+      "web": "#8D421E",
+      "lace": "#FFF0B1"
+    },
+    "catcher": {
+      "name": "가을 방패",
+      "pad": "#8D421E",
+      "rail": "#FFF0B1",
+      "steel": "#ADC2CE"
+    }
+  },
+  {
+    "id": "nakyeop_away",
+    "club": "nakyeop",
+    "name": "낙엽동환경미화단",
+    "short": "낙엽",
+    "edition": "away",
+    "title": "주황노선",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1011101",
+      "1111111",
+      "0111110",
+      "0001000",
+      "0001000"
+    ],
+    "classic": {
+      "body": "#D96321",
+      "sleeve": "#633425",
+      "trim": "#FFD787",
+      "piping": "#FFF4D8",
+      "pattern": "band"
+    },
+    "jacket": {
+      "body": "#FFF0CE",
+      "sleeve": "#A04C2B",
+      "trim": "#DC681D",
+      "piping": "#673424",
+      "pattern": "top"
+    },
+    "cap": {
+      "crown": "#613326",
+      "brim": "#6F3523",
+      "panel": "#F6993C",
+      "logo": "#5F3022",
+      "button": "#F4C140"
+    },
+    "helmet": {
+      "crown": "#D95718",
+      "brim": "#77351F",
+      "panel": "#D75E20",
+      "logo": "#FFF1BA",
+      "button": "#6C351F"
+    },
+    "bat": {
+      "name": "싹쓸이",
+      "barrel": "#D96321",
+      "grip": "#77351F",
+      "band": "#FFD787"
+    },
+    "glove": {
+      "name": "낙엽 수집가",
+      "hide": "#613326",
+      "web": "#FFD787",
+      "lace": "#F1CB88"
+    },
+    "catcher": {
+      "name": "가을 방패",
+      "pad": "#D96321",
+      "rail": "#FFD787",
+      "steel": "#CCD1E4"
+    }
+  },
+  {
+    "id": "nakyeop_retro",
+    "club": "nakyeop",
+    "name": "낙엽동환경미화단",
+    "short": "낙엽",
+    "edition": "retro",
+    "title": "첫단풍",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1011101",
+      "1111111",
+      "0111110",
+      "0001000",
+      "0001000"
+    ],
+    "classic": {
+      "body": "#DCC595",
+      "sleeve": "#A94A28",
+      "trim": "#7E3822",
+      "piping": "#FFEBC0",
+      "pattern": "old"
+    },
+    "jacket": {
+      "body": "#8A3829",
+      "sleeve": "#EBBF77",
+      "trim": "#E78B37",
+      "piping": "#FFE2AD",
+      "pattern": "band"
+    },
+    "cap": {
+      "crown": "#9D4023",
+      "brim": "#6B341E",
+      "panel": "#EBD2A1",
+      "logo": "#8B3725",
+      "button": "#74351F"
+    },
+    "helmet": {
+      "crown": "#8F3822",
+      "brim": "#622F22",
+      "panel": "#8F3822",
+      "logo": "#FFD176",
+      "button": "#EBB046"
+    },
+    "bat": {
+      "name": "싹쓸이",
+      "barrel": "#B87743",
+      "grip": "#9D4023",
+      "band": "#E78B37"
+    },
+    "glove": {
+      "name": "낙엽 수집가",
+      "hide": "#C88B49",
+      "web": "#6B341E",
+      "lace": "#74412A"
+    },
+    "catcher": {
+      "name": "가을 방패",
+      "pad": "#9D4023",
+      "rail": "#D8AE6A",
+      "steel": "#D2B789"
+    }
+  },
+  {
+    "id": "jeonmu_home",
+    "club": "jeonmu",
+    "name": "전무포장이사",
+    "short": "전무",
+    "edition": "home",
+    "title": "이삿날",
+    "mark": [
+      "1111111",
+      "1001001",
+      "1001001",
+      "1000001",
+      "1011101",
+      "1000001",
+      "1111111"
+    ],
+    "classic": {
+      "body": "#FFF9DF",
+      "sleeve": "#126248",
+      "trim": "#198462",
+      "piping": "#E2B549",
+      "pattern": "band"
+    },
+    "jacket": {
+      "body": "#0A6A50",
+      "sleeve": "#0D4A41",
+      "trim": "#F4CF67",
+      "piping": "#FFF1B9",
+      "pattern": "band"
+    },
+    "cap": {
+      "crown": "#10624C",
+      "brim": "#0C4E3B",
+      "panel": "#13664E",
+      "logo": "#FDE487",
+      "button": "#F2BB41"
+    },
+    "helmet": {
+      "crown": "#187C58",
+      "brim": "#125343",
+      "panel": "#187C58",
+      "logo": "#FFE384",
+      "button": "#104D37"
+    },
+    "bat": {
+      "name": "파손 주의",
+      "barrel": "#F4CB81",
+      "grip": "#0A6A50",
+      "band": "#FDE487"
+    },
+    "glove": {
+      "name": "안심 포장",
+      "hide": "#C47838",
+      "web": "#10624C",
+      "lace": "#FDE487"
+    },
+    "catcher": {
+      "name": "무진동 포장",
+      "pad": "#10624C",
+      "rail": "#FDE487",
+      "steel": "#ADC2CE"
+    }
+  },
+  {
+    "id": "jeonmu_away",
+    "club": "jeonmu",
+    "name": "전무포장이사",
+    "short": "전무",
+    "edition": "away",
+    "title": "전국일주",
+    "mark": [
+      "1111111",
+      "1001001",
+      "1001001",
+      "1000001",
+      "1011101",
+      "1000001",
+      "1111111"
+    ],
+    "classic": {
+      "body": "#0B7059",
+      "sleeve": "#155343",
+      "trim": "#FDE18B",
+      "piping": "#F8F9D8",
+      "pattern": "twin"
+    },
+    "jacket": {
+      "body": "#0E4940",
+      "sleeve": "#188465",
+      "trim": "#7FDE9B",
+      "piping": "#FFED9E",
+      "pattern": "side"
+    },
+    "cap": {
+      "crown": "#0D4D40",
+      "brim": "#F0B948",
+      "panel": "#0D5446",
+      "logo": "#FFF3B5",
+      "button": "#EFB63B"
+    },
+    "helmet": {
+      "crown": "#104C46",
+      "brim": "#0B3633",
+      "panel": "#11765D",
+      "logo": "#FDE280",
+      "button": "#FAD375"
+    },
+    "bat": {
+      "name": "파손 주의",
+      "barrel": "#0B7059",
+      "grip": "#0B3633",
+      "band": "#FDE18B"
+    },
+    "glove": {
+      "name": "안심 포장",
+      "hide": "#0D4D40",
+      "web": "#FDE18B",
+      "lace": "#F1CB88"
+    },
+    "catcher": {
+      "name": "무진동 포장",
+      "pad": "#0B7059",
+      "rail": "#FDE18B",
+      "steel": "#CCD1E4"
+    }
+  },
+  {
+    "id": "jeonmu_retro",
+    "club": "jeonmu",
+    "name": "전무포장이사",
+    "short": "전무",
+    "edition": "retro",
+    "title": "포장이사1호",
+    "mark": [
+      "1111111",
+      "1001001",
+      "1001001",
+      "1000001",
+      "1011101",
+      "1000001",
+      "1111111"
+    ],
+    "classic": {
+      "body": "#F0D79B",
+      "sleeve": "#35755A",
+      "trim": "#B97B36",
+      "piping": "#204F3D",
+      "pattern": "pin"
+    },
+    "jacket": {
+      "body": "#265E48",
+      "sleeve": "#EAC785",
+      "trim": "#F0CB65",
+      "piping": "#FAEDCD",
+      "pattern": "old"
+    },
+    "cap": {
+      "crown": "#305D44",
+      "brim": "#24563E",
+      "panel": "#F4D487",
+      "logo": "#224534",
+      "button": "#1C5238"
+    },
+    "helmet": {
+      "crown": "#29664A",
+      "brim": "#194533",
+      "panel": "#29664A",
+      "logo": "#FAD28B",
+      "button": "#E1A348"
+    },
+    "bat": {
+      "name": "파손 주의",
+      "barrel": "#B87743",
+      "grip": "#305D44",
+      "band": "#F0CB65"
+    },
+    "glove": {
+      "name": "안심 포장",
+      "hide": "#C88B49",
+      "web": "#24563E",
+      "lace": "#74412A"
+    },
+    "catcher": {
+      "name": "무진동 포장",
+      "pad": "#305D44",
+      "rail": "#D8AE6A",
+      "steel": "#D2B789"
+    }
+  },
+  {
+    "id": "jegu_home",
+    "club": "jegu",
+    "name": "제구정밀",
+    "short": "제구",
+    "edition": "home",
+    "title": "정중앙",
+    "mark": [
+      "0011100",
+      "0101010",
+      "1000001",
+      "1101011",
+      "1000001",
+      "0101010",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#ECF1F6",
+      "sleeve": "#264367",
+      "trim": "#253D64",
+      "piping": "#6B99BD",
+      "pattern": "side"
+    },
+    "jacket": {
+      "body": "#1C365D",
+      "sleeve": "#335382",
+      "trim": "#AAC5E3",
+      "piping": "#F5FFFF",
+      "pattern": "yoke"
+    },
+    "cap": {
+      "crown": "#183253",
+      "brim": "#193052",
+      "panel": "#1F3D60",
+      "logo": "#E0F4FF",
+      "button": "#93B7D1"
+    },
+    "helmet": {
+      "crown": "#163054",
+      "brim": "#182844",
+      "panel": "#193355",
+      "logo": "#E1F4FF",
+      "button": "#ABC3D1"
+    },
+    "bat": {
+      "name": "영점 조절",
+      "barrel": "#B5C7DB",
+      "grip": "#1C365D",
+      "band": "#E0F4FF"
+    },
+    "glove": {
+      "name": "미세 조정",
+      "hide": "#784636",
+      "web": "#183253",
+      "lace": "#E0F4FF"
+    },
+    "catcher": {
+      "name": "무결점",
+      "pad": "#183253",
+      "rail": "#E0F4FF",
+      "steel": "#ADC2CE"
+    }
+  },
+  {
+    "id": "jegu_away",
+    "club": "jegu",
+    "name": "제구정밀",
+    "short": "제구",
+    "edition": "away",
+    "title": "블루프린트",
+    "mark": [
+      "0011100",
+      "0101010",
+      "1000001",
+      "1101011",
+      "1000001",
+      "0101010",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#1D3B62",
+      "sleeve": "#162A4F",
+      "trim": "#74CDDA",
+      "piping": "#DEECF8",
+      "pattern": "yoke"
+    },
+    "jacket": {
+      "body": "#B2CEE0",
+      "sleeve": "#193658",
+      "trim": "#2B5D88",
+      "piping": "#183458",
+      "pattern": "side"
+    },
+    "cap": {
+      "crown": "#173052",
+      "brim": "#76C6D6",
+      "panel": "#143150",
+      "logo": "#DAF4F6",
+      "button": "#89D6D6"
+    },
+    "helmet": {
+      "crown": "#183960",
+      "brim": "#1F2D44",
+      "panel": "#1B4167",
+      "logo": "#8EF2F4",
+      "button": "#8FD9EB"
+    },
+    "bat": {
+      "name": "영점 조절",
+      "barrel": "#1D3B62",
+      "grip": "#1F2D44",
+      "band": "#74CDDA"
+    },
+    "glove": {
+      "name": "미세 조정",
+      "hide": "#173052",
+      "web": "#74CDDA",
+      "lace": "#F1CB88"
+    },
+    "catcher": {
+      "name": "무결점",
+      "pad": "#1D3B62",
+      "rail": "#74CDDA",
+      "steel": "#CCD1E4"
+    }
+  },
+  {
+    "id": "jegu_retro",
+    "club": "jegu",
+    "name": "제구정밀",
+    "short": "제구",
+    "edition": "retro",
+    "title": "초정밀공업",
+    "mark": [
+      "0011100",
+      "0101010",
+      "1000001",
+      "1101011",
+      "1000001",
+      "0101010",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#EDDDC2",
+      "sleeve": "#ECDDC5",
+      "trim": "#758899",
+      "piping": "#213958",
+      "pattern": "pin"
+    },
+    "jacket": {
+      "body": "#385E75",
+      "sleeve": "#224058",
+      "trim": "#CDB885",
+      "piping": "#F8EACC",
+      "pattern": "twin"
+    },
+    "cap": {
+      "crown": "#355C6F",
+      "brim": "#203950",
+      "panel": "#EBD9B4",
+      "logo": "#25435A",
+      "button": "#25435A"
+    },
+    "helmet": {
+      "crown": "#34596F",
+      "brim": "#203348",
+      "panel": "#32516A",
+      "logo": "#F1D9A6",
+      "button": "#F3CD7E"
+    },
+    "bat": {
+      "name": "영점 조절",
+      "barrel": "#B87743",
+      "grip": "#355C6F",
+      "band": "#CDB885"
+    },
+    "glove": {
+      "name": "미세 조정",
+      "hide": "#C88B49",
+      "web": "#203950",
+      "lace": "#74412A"
+    },
+    "catcher": {
+      "name": "무결점",
+      "pad": "#355C6F",
+      "rail": "#D8AE6A",
+      "steel": "#D2B789"
+    }
+  },
+  {
+    "id": "geopo_home",
+    "club": "geopo",
+    "name": "거포제철",
+    "short": "거포",
+    "edition": "home",
+    "title": "용광로",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1011101",
+      "1110111",
+      "1101011",
+      "0111110",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#F8F4E9",
+      "sleeve": "#FF571E",
+      "trim": "#444551",
+      "piping": "#5E3630",
+      "pattern": "raglan"
+    },
+    "jacket": {
+      "body": "#EC4B1E",
+      "sleeve": "#3B3944",
+      "trim": "#F9B047",
+      "piping": "#FFF0DA",
+      "pattern": "raglan"
+    },
+    "cap": {
+      "crown": "#373844",
+      "brim": "#F4521E",
+      "panel": "#353541",
+      "logo": "#FF7928",
+      "button": "#F97320"
+    },
+    "helmet": {
+      "crown": "#393742",
+      "brim": "#D7471B",
+      "panel": "#35333C",
+      "logo": "#FF702C",
+      "button": "#F55D23"
+    },
+    "bat": {
+      "name": "천장 수리비",
+      "barrel": "#3F3946",
+      "grip": "#EC4B1E",
+      "band": "#FF7928"
+    },
+    "glove": {
+      "name": "화염 포집",
+      "hide": "#A24328",
+      "web": "#373844",
+      "lace": "#FF7928"
+    },
+    "catcher": {
+      "name": "용광로 방벽",
+      "pad": "#373844",
+      "rail": "#FF7928",
+      "steel": "#ADC2CE"
+    }
+  },
+  {
+    "id": "geopo_away",
+    "club": "geopo",
+    "name": "거포제철",
+    "short": "거포",
+    "edition": "away",
+    "title": "야간조",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1011101",
+      "1110111",
+      "1101011",
+      "0111110",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#383945",
+      "sleeve": "#E94D21",
+      "trim": "#F67525",
+      "piping": "#FFF0BC",
+      "pattern": "v"
+    },
+    "jacket": {
+      "body": "#292B36",
+      "sleeve": "#484857",
+      "trim": "#FA6028",
+      "piping": "#FCE3BC",
+      "pattern": "band"
+    },
+    "cap": {
+      "crown": "#30303C",
+      "brim": "#232430",
+      "panel": "#EE531D",
+      "logo": "#242630",
+      "button": "#252535"
+    },
+    "helmet": {
+      "crown": "#30303D",
+      "brim": "#24242D",
+      "panel": "#373649",
+      "logo": "#FF6829",
+      "button": "#FF6C29"
+    },
+    "bat": {
+      "name": "천장 수리비",
+      "barrel": "#383945",
+      "grip": "#24242D",
+      "band": "#F67525"
+    },
+    "glove": {
+      "name": "화염 포집",
+      "hide": "#30303C",
+      "web": "#F67525",
+      "lace": "#F1CB88"
+    },
+    "catcher": {
+      "name": "용광로 방벽",
+      "pad": "#383945",
+      "rail": "#F67525",
+      "steel": "#CCD1E4"
+    }
+  },
+  {
+    "id": "geopo_retro",
+    "club": "geopo",
+    "name": "거포제철",
+    "short": "거포",
+    "edition": "retro",
+    "title": "제철소89",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1011101",
+      "1110111",
+      "1101011",
+      "0111110",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#F5DAAC",
+      "sleeve": "#8F332A",
+      "trim": "#CC5028",
+      "piping": "#512D32",
+      "pattern": "twin"
+    },
+    "jacket": {
+      "body": "#963D2F",
+      "sleeve": "#532E31",
+      "trim": "#E78C45",
+      "piping": "#FFE4AC",
+      "pattern": "old"
+    },
+    "cap": {
+      "crown": "#98392A",
+      "brim": "#502931",
+      "panel": "#E5B36D",
+      "logo": "#69332A",
+      "button": "#532B28"
+    },
+    "helmet": {
+      "crown": "#A54131",
+      "brim": "#612A25",
+      "panel": "#A54131",
+      "logo": "#FFE19B",
+      "button": "#DA8A40"
+    },
+    "bat": {
+      "name": "천장 수리비",
+      "barrel": "#B87743",
+      "grip": "#98392A",
+      "band": "#E78C45"
+    },
+    "glove": {
+      "name": "화염 포집",
+      "hide": "#C88B49",
+      "web": "#502931",
+      "lace": "#74412A"
+    },
+    "catcher": {
+      "name": "용광로 방벽",
+      "pad": "#98392A",
+      "rail": "#D8AE6A",
+      "steel": "#D2B789"
+    }
+  },
+  {
+    "id": "saebyeok_home",
+    "club": "saebyeok",
+    "name": "자유남편새벽야구단",
+    "short": "새벽",
+    "edition": "home",
+    "title": "새벽다섯시",
+    "mark": [
+      "0001000",
+      "1000001",
+      "0011100",
+      "0100010",
+      "1111111",
+      "0000000",
+      "0111110"
+    ],
+    "classic": {
+      "body": "#FAF7FF",
+      "sleeve": "#413E8B",
+      "trim": "#443994",
+      "piping": "#B5F74C",
+      "pattern": "dawn"
+    },
+    "jacket": {
+      "body": "#3E3985",
+      "sleeve": "#302E66",
+      "trim": "#C0F83B",
+      "piping": "#E9FFB5",
+      "pattern": "dawn"
+    },
+    "cap": {
+      "crown": "#343377",
+      "brim": "#28266A",
+      "panel": "#413D89",
+      "logo": "#C6FF50",
+      "button": "#C6F545"
+    },
+    "helmet": {
+      "crown": "#45378B",
+      "brim": "#282266",
+      "panel": "#40358B",
+      "logo": "#C9FD57",
+      "button": "#C6FC3D"
+    },
+    "bat": {
+      "name": "알람 해제",
+      "barrel": "#393965",
+      "grip": "#3E3985",
+      "band": "#C6FF50"
+    },
+    "glove": {
+      "name": "이른 아침",
+      "hide": "#985330",
+      "web": "#343377",
+      "lace": "#C6FF50"
+    },
+    "catcher": {
+      "name": "해 뜨기 전",
+      "pad": "#343377",
+      "rail": "#C6FF50",
+      "steel": "#ADC2CE"
+    }
+  },
+  {
+    "id": "saebyeok_away",
+    "club": "saebyeok",
+    "name": "자유남편새벽야구단",
+    "short": "새벽",
+    "edition": "away",
+    "title": "밤샘원정",
+    "mark": [
+      "0001000",
+      "1000001",
+      "0011100",
+      "0100010",
+      "1111111",
+      "0000000",
+      "0111110"
+    ],
+    "classic": {
+      "body": "#393679",
+      "sleeve": "#292754",
+      "trim": "#B8FA49",
+      "piping": "#F6F9FF",
+      "pattern": "top"
+    },
+    "jacket": {
+      "body": "#272650",
+      "sleeve": "#5145A5",
+      "trim": "#B7FB48",
+      "piping": "#EEE9F8",
+      "pattern": "side"
+    },
+    "cap": {
+      "crown": "#26264F",
+      "brim": "#ABE03F",
+      "panel": "#282650",
+      "logo": "#CCF847",
+      "button": "#BEEB44"
+    },
+    "helmet": {
+      "crown": "#2D245B",
+      "brim": "#473385",
+      "panel": "#2D245B",
+      "logo": "#C0FC42",
+      "button": "#BDF04A"
+    },
+    "bat": {
+      "name": "알람 해제",
+      "barrel": "#393679",
+      "grip": "#473385",
+      "band": "#B8FA49"
+    },
+    "glove": {
+      "name": "이른 아침",
+      "hide": "#26264F",
+      "web": "#B8FA49",
+      "lace": "#F1CB88"
+    },
+    "catcher": {
+      "name": "해 뜨기 전",
+      "pad": "#393679",
+      "rail": "#B8FA49",
+      "steel": "#CCD1E4"
+    }
+  },
+  {
+    "id": "saebyeok_retro",
+    "club": "saebyeok",
+    "name": "자유남편새벽야구단",
+    "short": "새벽",
+    "edition": "retro",
+    "title": "첫차",
+    "mark": [
+      "0001000",
+      "1000001",
+      "0011100",
+      "0100010",
+      "1111111",
+      "0000000",
+      "0111110"
+    ],
+    "classic": {
+      "body": "#EDD6AB",
+      "sleeve": "#52477C",
+      "trim": "#D58845",
+      "piping": "#463660",
+      "pattern": "v"
+    },
+    "jacket": {
+      "body": "#594774",
+      "sleeve": "#7B5298",
+      "trim": "#EFA950",
+      "piping": "#F8E5AF",
+      "pattern": "twin"
+    },
+    "cap": {
+      "crown": "#594979",
+      "brim": "#463A62",
+      "panel": "#F1D9AE",
+      "logo": "#4A3A6B",
+      "button": "#EF914F"
+    },
+    "helmet": {
+      "crown": "#564374",
+      "brim": "#352C4C",
+      "panel": "#514276",
+      "logo": "#FFBE66",
+      "button": "#E88D4B"
+    },
+    "bat": {
+      "name": "알람 해제",
+      "barrel": "#B87743",
+      "grip": "#594979",
+      "band": "#EFA950"
+    },
+    "glove": {
+      "name": "이른 아침",
+      "hide": "#C88B49",
+      "web": "#463A62",
+      "lace": "#74412A"
+    },
+    "catcher": {
+      "name": "해 뜨기 전",
+      "pad": "#594979",
+      "rail": "#D8AE6A",
+      "steel": "#D2B789"
+    }
+  },
+  {
+    "id": "yadeokri_home",
+    "club": "yadeokri",
+    "name": "야덕리청년회",
+    "short": "야덕",
+    "edition": "home",
+    "title": "청년부창단복",
+    "mark": [
+      "0001000",
+      "0101010",
+      "1011101",
+      "0101010",
+      "1011101",
+      "0101010",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#FFF1D0",
+      "sleeve": "#842C43",
+      "trim": "#822840",
+      "piping": "#C08D36",
+      "pattern": "old"
+    },
+    "jacket": {
+      "body": "#79213B",
+      "sleeve": "#8D314B",
+      "trim": "#F4C765",
+      "piping": "#FFF1C8",
+      "pattern": "v"
+    },
+    "cap": {
+      "crown": "#792538",
+      "brim": "#621F30",
+      "panel": "#852A42",
+      "logo": "#FBD778",
+      "button": "#D9A451"
+    },
+    "helmet": {
+      "crown": "#831E3B",
+      "brim": "#681830",
+      "panel": "#831E3B",
+      "logo": "#FFCF71",
+      "button": "#E5973E"
+    },
+    "bat": {
+      "name": "막내 전용",
+      "barrel": "#A25631",
+      "grip": "#79213B",
+      "band": "#FBD778"
+    },
+    "glove": {
+      "name": "반장님 애착템",
+      "hide": "#853F2B",
+      "web": "#792538",
+      "lace": "#FBD778"
+    },
+    "catcher": {
+      "name": "마을 지킴이",
+      "pad": "#792538",
+      "rail": "#FBD778",
+      "steel": "#ADC2CE"
+    }
+  },
+  {
+    "id": "yadeokri_away",
+    "club": "yadeokri",
+    "name": "야덕리청년회",
+    "short": "야덕",
+    "edition": "away",
+    "title": "원정잔치",
+    "mark": [
+      "0001000",
+      "0101010",
+      "1011101",
+      "0101010",
+      "1011101",
+      "0101010",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#822039",
+      "sleeve": "#641931",
+      "trim": "#DFB456",
+      "piping": "#FFF0C2",
+      "pattern": "band"
+    },
+    "jacket": {
+      "body": "#EAC586",
+      "sleeve": "#761B33",
+      "trim": "#882848",
+      "piping": "#FCE7AE",
+      "pattern": "yoke"
+    },
+    "cap": {
+      "crown": "#681A33",
+      "brim": "#C48C38",
+      "panel": "#701C36",
+      "logo": "#FFE99C",
+      "button": "#E7AF58"
+    },
+    "helmet": {
+      "crown": "#711530",
+      "brim": "#4C1226",
+      "panel": "#861B36",
+      "logo": "#F5CE7F",
+      "button": "#E9A359"
+    },
+    "bat": {
+      "name": "막내 전용",
+      "barrel": "#822039",
+      "grip": "#4C1226",
+      "band": "#DFB456"
+    },
+    "glove": {
+      "name": "반장님 애착템",
+      "hide": "#681A33",
+      "web": "#DFB456",
+      "lace": "#F1CB88"
+    },
+    "catcher": {
+      "name": "마을 지킴이",
+      "pad": "#822039",
+      "rail": "#DFB456",
+      "steel": "#CCD1E4"
+    }
+  },
+  {
+    "id": "yadeokri_retro",
+    "club": "yadeokri",
+    "name": "야덕리청년회",
+    "short": "야덕",
+    "edition": "retro",
+    "title": "회관리그",
+    "mark": [
+      "0001000",
+      "0101010",
+      "1011101",
+      "0101010",
+      "1011101",
+      "0101010",
+      "0011100"
+    ],
+    "classic": {
+      "body": "#E3CFA7",
+      "sleeve": "#E7D7B6",
+      "trim": "#A56756",
+      "piping": "#782635",
+      "pattern": "pin"
+    },
+    "jacket": {
+      "body": "#6D2536",
+      "sleeve": "#E2C395",
+      "trim": "#BC8550",
+      "piping": "#FAE0B7",
+      "pattern": "old"
+    },
+    "cap": {
+      "crown": "#6D2630",
+      "brim": "#64232C",
+      "panel": "#EACFA4",
+      "logo": "#681F2E",
+      "button": "#B17846"
+    },
+    "helmet": {
+      "crown": "#732A31",
+      "brim": "#55212A",
+      "panel": "#732A31",
+      "logo": "#F4D294",
+      "button": "#DEAF6D"
+    },
+    "bat": {
+      "name": "막내 전용",
+      "barrel": "#B87743",
+      "grip": "#6D2630",
+      "band": "#BC8550"
+    },
+    "glove": {
+      "name": "반장님 애착템",
+      "hide": "#C88B49",
+      "web": "#64232C",
+      "lace": "#74412A"
+    },
+    "catcher": {
+      "name": "마을 지킴이",
+      "pad": "#6D2630",
+      "rail": "#D8AE6A",
+      "steel": "#D2B789"
+    }
+  },
+  {
+    "id": "boyak_home",
+    "club": "boyak",
+    "name": "바른청년열정인생보약야구단",
+    "short": "보약",
+    "edition": "home",
+    "title": "영업준비중",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1111111",
+      "0111110",
+      "0011100",
+      "0110110",
+      "0100010"
+    ],
+    "classic": {
+      "body": "#F2FFFE",
+      "sleeve": "#0D9FB8",
+      "trim": "#11B4C8",
+      "piping": "#18445B",
+      "pattern": "top"
+    },
+    "jacket": {
+      "body": "#147F99",
+      "sleeve": "#1599B6",
+      "trim": "#A5F6EE",
+      "piping": "#FFFFE5",
+      "pattern": "twin"
+    },
+    "cap": {
+      "crown": "#087F9F",
+      "brim": "#0F5978",
+      "panel": "#11A8C2",
+      "logo": "#FFFFF0",
+      "button": "#FFF1C5"
+    },
+    "helmet": {
+      "crown": "#129DBB",
+      "brim": "#075779",
+      "panel": "#0C96AD",
+      "logo": "#FFFEEB",
+      "button": "#D1FAF9"
+    },
+    "bat": {
+      "name": "서비스 한 방",
+      "barrel": "#E5AF65",
+      "grip": "#147F99",
+      "band": "#FFFFF0"
+    },
+    "glove": {
+      "name": "손맛",
+      "hide": "#BD6334",
+      "web": "#087F9F",
+      "lace": "#FFFFF0"
+    },
+    "catcher": {
+      "name": "철통 보냉",
+      "pad": "#087F9F",
+      "rail": "#FFFFF0",
+      "steel": "#ADC2CE"
+    }
+  },
+  {
+    "id": "boyak_away",
+    "club": "boyak",
+    "name": "바른청년열정인생보약야구단",
+    "short": "보약",
+    "edition": "away",
+    "title": "심야영업",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1111111",
+      "0111110",
+      "0011100",
+      "0110110",
+      "0100010"
+    ],
+    "classic": {
+      "body": "#103D56",
+      "sleeve": "#125671",
+      "trim": "#20C7D4",
+      "piping": "#FFE9B8",
+      "pattern": "side"
+    },
+    "jacket": {
+      "body": "#0CB2C6",
+      "sleeve": "#0C425B",
+      "trim": "#F9EDCF",
+      "piping": "#14516A",
+      "pattern": "raglan"
+    },
+    "cap": {
+      "crown": "#113D59",
+      "brim": "#06ADC4",
+      "panel": "#123F58",
+      "logo": "#52EEEB",
+      "button": "#C7FAEE"
+    },
+    "helmet": {
+      "crown": "#103354",
+      "brim": "#085773",
+      "panel": "#103A59",
+      "logo": "#4CF6EE",
+      "button": "#57DBE2"
+    },
+    "bat": {
+      "name": "서비스 한 방",
+      "barrel": "#103D56",
+      "grip": "#085773",
+      "band": "#20C7D4"
+    },
+    "glove": {
+      "name": "손맛",
+      "hide": "#113D59",
+      "web": "#20C7D4",
+      "lace": "#F1CB88"
+    },
+    "catcher": {
+      "name": "철통 보냉",
+      "pad": "#103D56",
+      "rail": "#20C7D4",
+      "steel": "#CCD1E4"
+    }
+  },
+  {
+    "id": "boyak_retro",
+    "club": "boyak",
+    "name": "바른청년열정인생보약야구단",
+    "short": "보약",
+    "edition": "retro",
+    "title": "개업첫날",
+    "mark": [
+      "0001000",
+      "0011100",
+      "1111111",
+      "0111110",
+      "0011100",
+      "0110110",
+      "0100010"
+    ],
+    "classic": {
+      "body": "#F2D9AB",
+      "sleeve": "#1E7B7B",
+      "trim": "#D4603C",
+      "piping": "#174B53",
+      "pattern": "twin"
+    },
+    "jacket": {
+      "body": "#156267",
+      "sleeve": "#EDCC97",
+      "trim": "#DD6244",
+      "piping": "#FBE4B8",
+      "pattern": "band"
+    },
+    "cap": {
+      "crown": "#176466",
+      "brim": "#BD5139",
+      "panel": "#F4D5A2",
+      "logo": "#10525C",
+      "button": "#BE5237"
+    },
+    "helmet": {
+      "crown": "#195E63",
+      "brim": "#A84431",
+      "panel": "#195E63",
+      "logo": "#FFDE9C",
+      "button": "#D45E3E"
+    },
+    "bat": {
+      "name": "서비스 한 방",
+      "barrel": "#B87743",
+      "grip": "#176466",
+      "band": "#DD6244"
+    },
+    "glove": {
+      "name": "손맛",
+      "hide": "#C88B49",
+      "web": "#BD5139",
+      "lace": "#74412A"
+    },
+    "catcher": {
+      "name": "철통 보냉",
+      "pad": "#176466",
+      "rail": "#D8AE6A",
+      "steel": "#D2B789"
+    }
+  }
+]

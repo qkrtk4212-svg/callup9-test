@@ -34,15 +34,15 @@ let STADIUM = null;                            // 경기장 배경 이미지
 let BALL_IMG = null, BALL_IMG_OK = false;      // 경기용 공 이미지(asset_4)
 // ── 특별 메시지(이펙트) 시스템 ──
 const FX_IMG = {
-  homerun:   {img:null, ok:false, src:'assets/fx-homerun.png'},
-  grandslam: {img:null, ok:false, src:'assets/fx-grandslam.png'},
-  cycle:     {img:null, ok:false, src:'assets/fx-cycle.png'},
-  walkoff:   {img:null, ok:false, src:'assets/fx-walkoff.png'},
-  doublePlay:{img:null, ok:false, src:'assets/fx-doubleplay.png'},
-  triplePlay:{img:null, ok:false, src:'assets/fx-tripleplay.png'},
+  homerun:   {img:null, ok:false, src:'assets/fx-homerun.webp'},
+  grandslam: {img:null, ok:false, src:'assets/fx-grandslam.webp'},
+  cycle:     {img:null, ok:false, src:'assets/fx-cycle.webp'},
+  walkoff:   {img:null, ok:false, src:'assets/fx-walkoff.webp'},
+  doublePlay:{img:null, ok:false, src:'assets/fx-doubleplay.webp'},
+  triplePlay:{img:null, ok:false, src:'assets/fx-tripleplay.webp'},
 };
 // 풀카운트(3-2) 점멸 이펙트 전용 이미지 (A급 팝업과 별도로 점멸 렌더)
-const FULLCOUNT_IMG = {img:null, ok:false, src:'assets/fx-fullcount.png'};
+const FULLCOUNT_IMG = {img:null, ok:false, src:'assets/fx-fullcount.webp'};
 let curFullCount = null;   // {t0, dur} — 점멸 진행 상태
 let _fcShownThisAB = false;   // 이 타석에서 풀카운트를 이미 표시했는지(타석당 1회 보장)
 let curFx = null;        // A급 이미지 팝업 {img,t0,dur,baseFrac,cyFrac,slam}
@@ -147,7 +147,8 @@ const STADIUM_GEOM = {
   empty: {
     /* v253 공터 R7(empty_sports_r7_20261214) */
     BASEPT:{1:{x:356.5576647429251,y:283.7867295374591},2:{x:274,y:235.57345907491828},3:{x:191.4423352570749,y:283.7867295374591},home:{x:274,y:332}},
-    MOUND:{x:274,y:286.16529345603897},
+    MOUND:{x:274,y:286.16529345603897},
+
     // v51: 공터는 펜스가 없는 벌판이라 카메라를 넓게(fieldW 667) 잡는다. 그 결과 같은 논리좌표라도
     //   화면상 외야 확산이 31%까지 좁아져 선수가 가운데 뭉쳐 보였다. 펜스 제약이 없으므로
     //   외야를 넓게 벌려 타 구장(49~59%) 수준으로 맞춘다.
@@ -439,7 +440,8 @@ function drawParkEntryR4(){
   if(STADIUM_KEY!=='empty'||!(bgScale>0))return;
   return window.C9ParkEntryR4.draw(ctx,emptyMarkCanvasPoint);
 }
-// === PARK_ENTRY_R4_COSMETIC_END ===// 맵별 야수 미세조정(파생값에 더해지는 보정). dx>0=우, dy>0=아래(홈쪽).
+// === PARK_ENTRY_R4_COSMETIC_END ===
+// 맵별 야수 미세조정(파생값에 더해지는 보정). dx>0=우, dy>0=아래(홈쪽).
 const FIELDER_TUNE = {
   // 기본은 보정 없음. 필요한 맵만 지정.
   // 동네야구장(공원): 외야수 3명이 외야 펜스(분수·벤치)에 바짝 붙어 보임 → 약간 홈쪽(아래)으로 내림.
@@ -1290,6 +1292,7 @@ function drawSprite(a,role){
   const pose=actorPackPose(a,role);if(!pose)return;
   const fr=pose.frame;let im=packTexture(fr);
   { const r=fr&&actorIsRival(a,role)&&CHARACTER_IMAGES_RED[fr.texture]; if(r&&r.complete&&r.naturalWidth) im=r; }   // v249: 상대팀 빨강
+  if(fr&&typeof C9Wear!=='undefined'&&!actorIsRival(a,role)){ const w=C9Wear.tex(fr.texture); if(w) im=w; }   // v255: 아군 인게임 의상(src/05-v255c-wear.js)
   if(!im?.complete||!im.naturalWidth)return;
   if(a._slideT0) drawSlideDust(a);
   /* The approved swing was drawn with a smaller head than the neutral sheets.
@@ -2190,6 +2193,7 @@ function drawBall(){
     ctx.fillRect(x+r*0.34,y+r*0.34,r*0.66,r*0.66);
   }
 }
+
 function drawScene(advanceCamera){
   if(cvW<2) return;
   if(window.__characterDiag)window.__characterRects=[];
@@ -2328,7 +2332,8 @@ function drawScene(advanceCamera){
   });
   for(const a of list){ drawSprite(a, a._role); }
   drawEmptyFieldFenceR3(_drawZoom,'front');
-  drawParkEntryR4(); // Closed gate hardware only; same R3 fence and collision boundary
+  drawParkEntryR4();
+  C9Cheer.draw(ctx,STADIUM_KEY);
   /* v200: 같은 팀에 같은 이름이 둘 이상 보이면(덱이 타자 4장이라 4타석마다 같은 카드가
      다시 타석에 서는데 앞선 타석의 주자가 아직 루상에 있는 경우) 이름표만으로는
      "한 선수가 출루 중인데 동시에 타석에 서 있는" 것처럼 읽힌다.
@@ -3704,6 +3709,7 @@ function _returnOneNow(id, dur){
   );
 }
 function resetFieldVisual(){
+  C9Cheer.reset();
   SC.ball._held = null;            // v211
   if(SC.batter) SC.batter._walkUp=false;   // v198: 입장 연출 잔여 상태 제거
   FIELDER_IDS.forEach(id=>{ const a=SC.fielders[id]; stopTweens(a); a.act=null; a.x=FHOME[id].x; a.y=FHOME[id].y; a.run=false; faceIdle(a,id); });
@@ -4161,9 +4167,9 @@ async function animateStrikeout(finalPitchAlreadyShown){
    [방식] 연출 진입 전에 arm 해 두고, 연출이 아웃을 선언하는 지점에서 flush 한다.
      연출이 flush 하지 않았으면 종전대로 꼬리에서 출력한다(경로 누락에 안전). */
 let _resComm = null, _resShown = false;
-function armResultComm(msg, cls){ _resComm = {msg, cls}; _resShown = false; }
+function armResultComm(msg, cls, onShow){ _resComm = {msg, cls, onShow}; _resShown = false; }
 function flushResultComm(){
-  if(_resComm && !_resShown){ addComm(_resComm.msg, _resComm.cls); _resShown = true; }
+  if(_resComm && !_resShown){ addComm(_resComm.msg, _resComm.cls); _resShown = true; _resComm.onShow?.(); }
 }
 // ════════════ 아웃 ════════════
 async function animateGroundOut(event){
@@ -6159,32 +6165,39 @@ async function playEvent(event, offDeck, side, pitchChooser){
   }  // end !_liveBuildup
   if(event.intentionalWalk){ updateCount(0,0); if(!gameSkipped && !inningSkip){ addComm(`🚶 ${pitcher.name}, ${event.batter.name} 고의사구 — 1루로 거른다`, 'c-info'); await sleep(Math.max(180, 460/gameSpeed)); } }
   let msg, cls;
+  let reacted=false;
+  const respond=()=>{
+    if(reacted)return;
+    reacted=true;
+    C9Cheer.result(side,event.outcome!=='out'||!!event.runsScored?.length);
+  };
+  const announce=(text,style)=>armResultComm(text,style,respond);
   if(event.outcome==='out'){
-    if(event.outType==='번트'){ msg=`🏏 ${event.batter.name}, 희생번트! 주자를 진루시킨다`; armResultComm(msg,'c-ou'); await animateGroundOut(event); }
-    else if(event.outType==='번트실패'){ msg=`😣 ${event.batter.name}, 번트 실패!`; armResultComm(msg,'c-ou'); await animateGroundOut(event); }
+    if(event.outType==='번트'){ msg=`🏏 ${event.batter.name}, 희생번트! 주자를 진루시킨다`; announce(msg,'c-ou'); await animateGroundOut(event); }
+    else if(event.outType==='번트실패'){ msg=`😣 ${event.batter.name}, 번트 실패!`; announce(msg,'c-ou'); await animateGroundOut(event); }
     else if(event.outType==='플라이볼'){
       // v68: 희생플라이(3루주자 태그업 득점) / 태그업 진루 반영
       if(event.sacFly) msg=`⚾ ${event.batter.name}, 희생플라이! 3루 주자 홈인`;
       else if(event.tagUp2) msg=`⚾ ${event.batter.name}, 외야 플라이 — 주자 태그업 진루`;
       else msg=`⚾ ${event.batter.name}, 외야 플라이로 처리!`;
-      armResultComm(msg, 'c-ou');   // v209: 포구 순간에 로그가 뜨도록 미리 장전
+      announce(msg, 'c-ou');   // v209: 포구 순간에 로그가 뜨도록 미리 장전
       await animateFlyOut(event);
     }   // 플로팅 텍스트는 연출 내부에서 포구 시점에 표시
     else if(event.outType==='내야땅볼'){
-      if(event.triplePlay){ msg=`🔥 ${pitcher.name}, 삼중살!! 한 번에 3아웃, 이닝 종료!`; armResultComm(msg,'c-ou'); await animateDoublePlay(event); }
-      else if(event.doublePlay){ msg=`💥 ${pitcher.name}, 병살 처리! 주자와 타자 모두 아웃!`; armResultComm(msg,'c-ou'); await animateDoublePlay(event); }
+      if(event.triplePlay){ msg=`🔥 ${pitcher.name}, 삼중살!! 한 번에 3아웃, 이닝 종료!`; announce(msg,'c-ou'); await animateDoublePlay(event); }
+      else if(event.doublePlay){ msg=`💥 ${pitcher.name}, 병살 처리! 주자와 타자 모두 아웃!`; announce(msg,'c-ou'); await animateDoublePlay(event); }
       else {
         // v68: 내야땅볼 타점(3루주자 홈인) / 포스 진루 반영
         if(event.rbiGroundout) msg=`⚾ ${event.batter.name} 내야 땅볼 — 3루 주자 홈인(타점)`;
         else msg=`⚾ ${pitcher.name}, ${event.batter.name}${josa(event.batter.name,'을','를')} 내야 땅볼로 처리!`;
-        armResultComm(msg, 'c-ou');   // v209: 1루 아웃 선언 순간에 로그
+        announce(msg, 'c-ou');   // v209: 1루 아웃 선언 순간에 로그
         // v68: '아웃!' 텍스트는 animateGroundOut 이 타자(1루 지점) 위에 이미 띄운다.
         //   여기서 BASEPT[1]에 또 띄우면 '타자 점멸 시 1회 + 사라진 뒤 1루에 또 1회'로
         //   아웃콜이 두 번 뜬다 → 중복 제거(연출 내부 표시만 사용).
         await animateGroundOut(event);
       }
     }
-    else { msg=`🔥 ${pitcher.name}, ${event.batter.name}${josa(event.batter.name,'을','를')} 삼진 처리!`; await animateStrikeout(!!event._liveBuildup); floatText(PLATE.x, PLATE.y-40, '삼진 아웃!', '#ffca3a');
+    else { msg=`🔥 ${pitcher.name}, ${event.batter.name}${josa(event.batter.name,'을','를')} 삼진 처리!`; respond(); await animateStrikeout(!!event._liveBuildup); floatText(PLATE.x, PLATE.y-40, '삼진 아웃!', '#ffca3a');
       if(event.caughtStealing) await animateStrikeThrowOut(event); }   // v165: 히트앤런 삼진+도루자
     cls='c-ou';
   } else if(event.outcome==='볼넷'){
@@ -6218,17 +6231,17 @@ async function playEvent(event, offDeck, side, pitchChooser){
       ? `🚨 수비 실책!! ${event.batter.name}${josa(event.batter.name,'이','가')} 1루로!`
       : `🚨 잡았다 놓쳤다!! ${event.batter.name}${josa(event.batter.name,'이','가')} 살아나갔다!`;
     cls='c-err';
-    armResultComm(msg, cls);
+    announce(msg, cls);
     await animateError(event);
   } else if(event.outcome==='1루타'){
     msg=`🏏 ${event.batter.name}, 안타! 1루로!`;
-    cls='c-sc'; armResultComm(msg, cls); await animateHit('1루타', event.batter, event);
+    cls='c-sc'; announce(msg, cls); await animateHit('1루타', event.batter, event);
   } else if(event.outcome==='2루타'){
-    msg=`💥 ${event.batter.name}, 2루타! 깊은 타구!`; cls='c-sc'; armResultComm(msg, cls); await animateHit('2루타', event.batter, event);
+    msg=`💥 ${event.batter.name}, 2루타! 깊은 타구!`; cls='c-sc'; announce(msg, cls); await animateHit('2루타', event.batter, event);
   } else if(event.outcome==='3루타'){
-    msg=`⚡ ${event.batter.name}, 3루타!! 외야를 가르는 타구!`; cls='c-sc'; armResultComm(msg, cls); await animateHit('3루타', event.batter, event);
+    msg=`⚡ ${event.batter.name}, 3루타!! 외야를 가르는 타구!`; cls='c-sc'; announce(msg, cls); await animateHit('3루타', event.batter, event);
   } else if(event.outcome==='홈런'){
-    msg=`🔥 ${event.batter.name}, 홈런!!! 담장을 넘어간다!`; cls='c-hr'; armResultComm(msg, cls); await animateHit('홈런', event.batter, event);
+    msg=`🔥 ${event.batter.name}, 홈런!!! 담장을 넘어간다!`; cls='c-hr'; announce(msg, cls); await animateHit('홈런', event.batter, event);
   }
 
   // 악송구: outcome이 업그레이드되어 있으므로 errSongBase(원래 안타)로 멘트 표시
@@ -6240,6 +6253,7 @@ async function playEvent(event, offDeck, side, pitchChooser){
   /* v209: 연출이 아웃 선언 시점에 이미 출력했으면(_resShown) 꼬리에서 다시 쓰지 않는다.
      악송구 업그레이드(errSong)처럼 msg 가 뒤에서 바뀌는 경우는 장전분을 버리고 새 멘트를 쓴다. */
   const _skipTailComm = _resShown && !event.errSong;
+  respond();
   _resComm = null; _resShown = false;
   // v63: 벤치클리어링 사구는 위 분기에서 '출루' 멘트를 미니게임 뒤에 이미 출력했으므로 중복 방지.
   if(!_skipTailComm && !(event.outcome==='볼넷' && event._benchClear)) addComm(msg, cls);
@@ -6272,6 +6286,7 @@ async function playEvent(event, offDeck, side, pitchChooser){
       else addComm(`✋ ${r.name} 도루 시도 — 포수 어깨에 막혔다!`, 'c-info');
       await animateStealCaught(fb, fb+1, event);
     }
+    C9Cheer.result(side,event.steal.success);
     await sleep(360);
   }
 

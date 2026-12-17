@@ -1,0 +1,169 @@
+﻿상품 ID,구단 ID,구단명,에디션 코드,에디션,세트 ID,세트명,슬롯,상품군,상품명,아이콘 경로,경기 데이터 경로,데이터 키,적용 스크립트 경로
+wangjo_home_classic,wangjo,왕조건설,home,홈,wangjo_home,우승조감도,classic,반팔 유니폼,우승조감도 반팔 유니폼,sets/wangjo_home/shop/classic.png,sets/wangjo_home/classic/item.json,registered_panels,runtime/kit.js
+wangjo_home_jacket,wangjo,왕조건설,home,홈,wangjo_home,우승조감도,jacket,재킷,우승조감도 재킷,sets/wangjo_home/shop/jacket.png,sets/wangjo_home/jacket/item.json,registered_panels,runtime/kit.js
+wangjo_home_cap,wangjo,왕조건설,home,홈,wangjo_home,우승조감도,cap,모자,우승조감도 모자,sets/wangjo_home/shop/cap.png,catalog.json,cap,gear/headgear.js
+wangjo_home_helmet,wangjo,왕조건설,home,홈,wangjo_home,우승조감도,helmet,타격 헬멧,우승조감도 타격 헬멧,sets/wangjo_home/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+wangjo_home_bat,wangjo,왕조건설,home,홈,wangjo_home,우승조감도,bat,배트,황금 기둥 배트 (홈),sets/wangjo_home/shop/bat.png,catalog.json,bat,equip.js
+wangjo_home_glove,wangjo,왕조건설,home,홈,wangjo_home,우승조감도,glove,글러브,황금 포켓 글러브 (홈),sets/wangjo_home/shop/glove.png,catalog.json,glove,addons/leather.js
+wangjo_home_catcher,wangjo,왕조건설,home,홈,wangjo_home,우승조감도,catcher,포수 장비,준공 검사 포수 장비 (홈),sets/wangjo_home/shop/catcher.png,catalog.json,catcher,equip.js
+wangjo_away_classic,wangjo,왕조건설,away,원정,wangjo_away,야간준공,classic,반팔 유니폼,야간준공 반팔 유니폼,sets/wangjo_away/shop/classic.png,sets/wangjo_away/classic/item.json,registered_panels,runtime/kit.js
+wangjo_away_jacket,wangjo,왕조건설,away,원정,wangjo_away,야간준공,jacket,재킷,야간준공 재킷,sets/wangjo_away/shop/jacket.png,sets/wangjo_away/jacket/item.json,registered_panels,runtime/kit.js
+wangjo_away_cap,wangjo,왕조건설,away,원정,wangjo_away,야간준공,cap,모자,야간준공 모자,sets/wangjo_away/shop/cap.png,catalog.json,cap,gear/headgear.js
+wangjo_away_helmet,wangjo,왕조건설,away,원정,wangjo_away,야간준공,helmet,타격 헬멧,야간준공 타격 헬멧,sets/wangjo_away/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+wangjo_away_bat,wangjo,왕조건설,away,원정,wangjo_away,야간준공,bat,배트,황금 기둥 배트 (원정),sets/wangjo_away/shop/bat.png,catalog.json,bat,equip.js
+wangjo_away_glove,wangjo,왕조건설,away,원정,wangjo_away,야간준공,glove,글러브,황금 포켓 글러브 (원정),sets/wangjo_away/shop/glove.png,catalog.json,glove,addons/leather.js
+wangjo_away_catcher,wangjo,왕조건설,away,원정,wangjo_away,야간준공,catcher,포수 장비,준공 검사 포수 장비 (원정),sets/wangjo_away/shop/catcher.png,catalog.json,catcher,equip.js
+wangjo_retro_classic,wangjo,왕조건설,retro,레트로,wangjo_retro,창단기념,classic,반팔 유니폼,창단기념 반팔 유니폼,sets/wangjo_retro/shop/classic.png,sets/wangjo_retro/classic/item.json,registered_panels,runtime/kit.js
+wangjo_retro_jacket,wangjo,왕조건설,retro,레트로,wangjo_retro,창단기념,jacket,재킷,창단기념 재킷,sets/wangjo_retro/shop/jacket.png,sets/wangjo_retro/jacket/item.json,registered_panels,runtime/kit.js
+wangjo_retro_cap,wangjo,왕조건설,retro,레트로,wangjo_retro,창단기념,cap,모자,창단기념 모자,sets/wangjo_retro/shop/cap.png,catalog.json,cap,gear/headgear.js
+wangjo_retro_helmet,wangjo,왕조건설,retro,레트로,wangjo_retro,창단기념,helmet,타격 헬멧,창단기념 타격 헬멧,sets/wangjo_retro/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+wangjo_retro_bat,wangjo,왕조건설,retro,레트로,wangjo_retro,창단기념,bat,배트,황금 기둥 배트 (레트로),sets/wangjo_retro/shop/bat.png,catalog.json,bat,equip.js
+wangjo_retro_glove,wangjo,왕조건설,retro,레트로,wangjo_retro,창단기념,glove,글러브,황금 포켓 글러브 (레트로),sets/wangjo_retro/shop/glove.png,catalog.json,glove,addons/leather.js
+wangjo_retro_catcher,wangjo,왕조건설,retro,레트로,wangjo_retro,창단기념,catcher,포수 장비,준공 검사 포수 장비 (레트로),sets/wangjo_retro/shop/catcher.png,catalog.json,catcher,equip.js
+nakyeop_home_classic,nakyeop,낙엽동환경미화단,home,홈,nakyeop_home,가을야구수거반,classic,반팔 유니폼,가을야구수거반 반팔 유니폼,sets/nakyeop_home/shop/classic.png,sets/nakyeop_home/classic/item.json,registered_panels,runtime/kit.js
+nakyeop_home_jacket,nakyeop,낙엽동환경미화단,home,홈,nakyeop_home,가을야구수거반,jacket,재킷,가을야구수거반 재킷,sets/nakyeop_home/shop/jacket.png,sets/nakyeop_home/jacket/item.json,registered_panels,runtime/kit.js
+nakyeop_home_cap,nakyeop,낙엽동환경미화단,home,홈,nakyeop_home,가을야구수거반,cap,모자,가을야구수거반 모자,sets/nakyeop_home/shop/cap.png,catalog.json,cap,gear/headgear.js
+nakyeop_home_helmet,nakyeop,낙엽동환경미화단,home,홈,nakyeop_home,가을야구수거반,helmet,타격 헬멧,가을야구수거반 타격 헬멧,sets/nakyeop_home/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+nakyeop_home_bat,nakyeop,낙엽동환경미화단,home,홈,nakyeop_home,가을야구수거반,bat,배트,싹쓸이 배트 (홈),sets/nakyeop_home/shop/bat.png,catalog.json,bat,equip.js
+nakyeop_home_glove,nakyeop,낙엽동환경미화단,home,홈,nakyeop_home,가을야구수거반,glove,글러브,낙엽 수집가 글러브 (홈),sets/nakyeop_home/shop/glove.png,catalog.json,glove,addons/leather.js
+nakyeop_home_catcher,nakyeop,낙엽동환경미화단,home,홈,nakyeop_home,가을야구수거반,catcher,포수 장비,가을 방패 포수 장비 (홈),sets/nakyeop_home/shop/catcher.png,catalog.json,catcher,equip.js
+nakyeop_away_classic,nakyeop,낙엽동환경미화단,away,원정,nakyeop_away,주황노선,classic,반팔 유니폼,주황노선 반팔 유니폼,sets/nakyeop_away/shop/classic.png,sets/nakyeop_away/classic/item.json,registered_panels,runtime/kit.js
+nakyeop_away_jacket,nakyeop,낙엽동환경미화단,away,원정,nakyeop_away,주황노선,jacket,재킷,주황노선 재킷,sets/nakyeop_away/shop/jacket.png,sets/nakyeop_away/jacket/item.json,registered_panels,runtime/kit.js
+nakyeop_away_cap,nakyeop,낙엽동환경미화단,away,원정,nakyeop_away,주황노선,cap,모자,주황노선 모자,sets/nakyeop_away/shop/cap.png,catalog.json,cap,gear/headgear.js
+nakyeop_away_helmet,nakyeop,낙엽동환경미화단,away,원정,nakyeop_away,주황노선,helmet,타격 헬멧,주황노선 타격 헬멧,sets/nakyeop_away/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+nakyeop_away_bat,nakyeop,낙엽동환경미화단,away,원정,nakyeop_away,주황노선,bat,배트,싹쓸이 배트 (원정),sets/nakyeop_away/shop/bat.png,catalog.json,bat,equip.js
+nakyeop_away_glove,nakyeop,낙엽동환경미화단,away,원정,nakyeop_away,주황노선,glove,글러브,낙엽 수집가 글러브 (원정),sets/nakyeop_away/shop/glove.png,catalog.json,glove,addons/leather.js
+nakyeop_away_catcher,nakyeop,낙엽동환경미화단,away,원정,nakyeop_away,주황노선,catcher,포수 장비,가을 방패 포수 장비 (원정),sets/nakyeop_away/shop/catcher.png,catalog.json,catcher,equip.js
+nakyeop_retro_classic,nakyeop,낙엽동환경미화단,retro,레트로,nakyeop_retro,첫단풍,classic,반팔 유니폼,첫단풍 반팔 유니폼,sets/nakyeop_retro/shop/classic.png,sets/nakyeop_retro/classic/item.json,registered_panels,runtime/kit.js
+nakyeop_retro_jacket,nakyeop,낙엽동환경미화단,retro,레트로,nakyeop_retro,첫단풍,jacket,재킷,첫단풍 재킷,sets/nakyeop_retro/shop/jacket.png,sets/nakyeop_retro/jacket/item.json,registered_panels,runtime/kit.js
+nakyeop_retro_cap,nakyeop,낙엽동환경미화단,retro,레트로,nakyeop_retro,첫단풍,cap,모자,첫단풍 모자,sets/nakyeop_retro/shop/cap.png,catalog.json,cap,gear/headgear.js
+nakyeop_retro_helmet,nakyeop,낙엽동환경미화단,retro,레트로,nakyeop_retro,첫단풍,helmet,타격 헬멧,첫단풍 타격 헬멧,sets/nakyeop_retro/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+nakyeop_retro_bat,nakyeop,낙엽동환경미화단,retro,레트로,nakyeop_retro,첫단풍,bat,배트,싹쓸이 배트 (레트로),sets/nakyeop_retro/shop/bat.png,catalog.json,bat,equip.js
+nakyeop_retro_glove,nakyeop,낙엽동환경미화단,retro,레트로,nakyeop_retro,첫단풍,glove,글러브,낙엽 수집가 글러브 (레트로),sets/nakyeop_retro/shop/glove.png,catalog.json,glove,addons/leather.js
+nakyeop_retro_catcher,nakyeop,낙엽동환경미화단,retro,레트로,nakyeop_retro,첫단풍,catcher,포수 장비,가을 방패 포수 장비 (레트로),sets/nakyeop_retro/shop/catcher.png,catalog.json,catcher,equip.js
+jeonmu_home_classic,jeonmu,전무포장이사,home,홈,jeonmu_home,이삿날,classic,반팔 유니폼,이삿날 반팔 유니폼,sets/jeonmu_home/shop/classic.png,sets/jeonmu_home/classic/item.json,registered_panels,runtime/kit.js
+jeonmu_home_jacket,jeonmu,전무포장이사,home,홈,jeonmu_home,이삿날,jacket,재킷,이삿날 재킷,sets/jeonmu_home/shop/jacket.png,sets/jeonmu_home/jacket/item.json,registered_panels,runtime/kit.js
+jeonmu_home_cap,jeonmu,전무포장이사,home,홈,jeonmu_home,이삿날,cap,모자,이삿날 모자,sets/jeonmu_home/shop/cap.png,catalog.json,cap,gear/headgear.js
+jeonmu_home_helmet,jeonmu,전무포장이사,home,홈,jeonmu_home,이삿날,helmet,타격 헬멧,이삿날 타격 헬멧,sets/jeonmu_home/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+jeonmu_home_bat,jeonmu,전무포장이사,home,홈,jeonmu_home,이삿날,bat,배트,파손 주의 배트 (홈),sets/jeonmu_home/shop/bat.png,catalog.json,bat,equip.js
+jeonmu_home_glove,jeonmu,전무포장이사,home,홈,jeonmu_home,이삿날,glove,글러브,안심 포장 글러브 (홈),sets/jeonmu_home/shop/glove.png,catalog.json,glove,addons/leather.js
+jeonmu_home_catcher,jeonmu,전무포장이사,home,홈,jeonmu_home,이삿날,catcher,포수 장비,무진동 포장 포수 장비 (홈),sets/jeonmu_home/shop/catcher.png,catalog.json,catcher,equip.js
+jeonmu_away_classic,jeonmu,전무포장이사,away,원정,jeonmu_away,전국일주,classic,반팔 유니폼,전국일주 반팔 유니폼,sets/jeonmu_away/shop/classic.png,sets/jeonmu_away/classic/item.json,registered_panels,runtime/kit.js
+jeonmu_away_jacket,jeonmu,전무포장이사,away,원정,jeonmu_away,전국일주,jacket,재킷,전국일주 재킷,sets/jeonmu_away/shop/jacket.png,sets/jeonmu_away/jacket/item.json,registered_panels,runtime/kit.js
+jeonmu_away_cap,jeonmu,전무포장이사,away,원정,jeonmu_away,전국일주,cap,모자,전국일주 모자,sets/jeonmu_away/shop/cap.png,catalog.json,cap,gear/headgear.js
+jeonmu_away_helmet,jeonmu,전무포장이사,away,원정,jeonmu_away,전국일주,helmet,타격 헬멧,전국일주 타격 헬멧,sets/jeonmu_away/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+jeonmu_away_bat,jeonmu,전무포장이사,away,원정,jeonmu_away,전국일주,bat,배트,파손 주의 배트 (원정),sets/jeonmu_away/shop/bat.png,catalog.json,bat,equip.js
+jeonmu_away_glove,jeonmu,전무포장이사,away,원정,jeonmu_away,전국일주,glove,글러브,안심 포장 글러브 (원정),sets/jeonmu_away/shop/glove.png,catalog.json,glove,addons/leather.js
+jeonmu_away_catcher,jeonmu,전무포장이사,away,원정,jeonmu_away,전국일주,catcher,포수 장비,무진동 포장 포수 장비 (원정),sets/jeonmu_away/shop/catcher.png,catalog.json,catcher,equip.js
+jeonmu_retro_classic,jeonmu,전무포장이사,retro,레트로,jeonmu_retro,포장이사1호,classic,반팔 유니폼,포장이사1호 반팔 유니폼,sets/jeonmu_retro/shop/classic.png,sets/jeonmu_retro/classic/item.json,registered_panels,runtime/kit.js
+jeonmu_retro_jacket,jeonmu,전무포장이사,retro,레트로,jeonmu_retro,포장이사1호,jacket,재킷,포장이사1호 재킷,sets/jeonmu_retro/shop/jacket.png,sets/jeonmu_retro/jacket/item.json,registered_panels,runtime/kit.js
+jeonmu_retro_cap,jeonmu,전무포장이사,retro,레트로,jeonmu_retro,포장이사1호,cap,모자,포장이사1호 모자,sets/jeonmu_retro/shop/cap.png,catalog.json,cap,gear/headgear.js
+jeonmu_retro_helmet,jeonmu,전무포장이사,retro,레트로,jeonmu_retro,포장이사1호,helmet,타격 헬멧,포장이사1호 타격 헬멧,sets/jeonmu_retro/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+jeonmu_retro_bat,jeonmu,전무포장이사,retro,레트로,jeonmu_retro,포장이사1호,bat,배트,파손 주의 배트 (레트로),sets/jeonmu_retro/shop/bat.png,catalog.json,bat,equip.js
+jeonmu_retro_glove,jeonmu,전무포장이사,retro,레트로,jeonmu_retro,포장이사1호,glove,글러브,안심 포장 글러브 (레트로),sets/jeonmu_retro/shop/glove.png,catalog.json,glove,addons/leather.js
+jeonmu_retro_catcher,jeonmu,전무포장이사,retro,레트로,jeonmu_retro,포장이사1호,catcher,포수 장비,무진동 포장 포수 장비 (레트로),sets/jeonmu_retro/shop/catcher.png,catalog.json,catcher,equip.js
+jegu_home_classic,jegu,제구정밀,home,홈,jegu_home,정중앙,classic,반팔 유니폼,정중앙 반팔 유니폼,sets/jegu_home/shop/classic.png,sets/jegu_home/classic/item.json,registered_panels,runtime/kit.js
+jegu_home_jacket,jegu,제구정밀,home,홈,jegu_home,정중앙,jacket,재킷,정중앙 재킷,sets/jegu_home/shop/jacket.png,sets/jegu_home/jacket/item.json,registered_panels,runtime/kit.js
+jegu_home_cap,jegu,제구정밀,home,홈,jegu_home,정중앙,cap,모자,정중앙 모자,sets/jegu_home/shop/cap.png,catalog.json,cap,gear/headgear.js
+jegu_home_helmet,jegu,제구정밀,home,홈,jegu_home,정중앙,helmet,타격 헬멧,정중앙 타격 헬멧,sets/jegu_home/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+jegu_home_bat,jegu,제구정밀,home,홈,jegu_home,정중앙,bat,배트,영점 조절 배트 (홈),sets/jegu_home/shop/bat.png,catalog.json,bat,equip.js
+jegu_home_glove,jegu,제구정밀,home,홈,jegu_home,정중앙,glove,글러브,미세 조정 글러브 (홈),sets/jegu_home/shop/glove.png,catalog.json,glove,addons/leather.js
+jegu_home_catcher,jegu,제구정밀,home,홈,jegu_home,정중앙,catcher,포수 장비,무결점 포수 장비 (홈),sets/jegu_home/shop/catcher.png,catalog.json,catcher,equip.js
+jegu_away_classic,jegu,제구정밀,away,원정,jegu_away,블루프린트,classic,반팔 유니폼,블루프린트 반팔 유니폼,sets/jegu_away/shop/classic.png,sets/jegu_away/classic/item.json,registered_panels,runtime/kit.js
+jegu_away_jacket,jegu,제구정밀,away,원정,jegu_away,블루프린트,jacket,재킷,블루프린트 재킷,sets/jegu_away/shop/jacket.png,sets/jegu_away/jacket/item.json,registered_panels,runtime/kit.js
+jegu_away_cap,jegu,제구정밀,away,원정,jegu_away,블루프린트,cap,모자,블루프린트 모자,sets/jegu_away/shop/cap.png,catalog.json,cap,gear/headgear.js
+jegu_away_helmet,jegu,제구정밀,away,원정,jegu_away,블루프린트,helmet,타격 헬멧,블루프린트 타격 헬멧,sets/jegu_away/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+jegu_away_bat,jegu,제구정밀,away,원정,jegu_away,블루프린트,bat,배트,영점 조절 배트 (원정),sets/jegu_away/shop/bat.png,catalog.json,bat,equip.js
+jegu_away_glove,jegu,제구정밀,away,원정,jegu_away,블루프린트,glove,글러브,미세 조정 글러브 (원정),sets/jegu_away/shop/glove.png,catalog.json,glove,addons/leather.js
+jegu_away_catcher,jegu,제구정밀,away,원정,jegu_away,블루프린트,catcher,포수 장비,무결점 포수 장비 (원정),sets/jegu_away/shop/catcher.png,catalog.json,catcher,equip.js
+jegu_retro_classic,jegu,제구정밀,retro,레트로,jegu_retro,초정밀공업,classic,반팔 유니폼,초정밀공업 반팔 유니폼,sets/jegu_retro/shop/classic.png,sets/jegu_retro/classic/item.json,registered_panels,runtime/kit.js
+jegu_retro_jacket,jegu,제구정밀,retro,레트로,jegu_retro,초정밀공업,jacket,재킷,초정밀공업 재킷,sets/jegu_retro/shop/jacket.png,sets/jegu_retro/jacket/item.json,registered_panels,runtime/kit.js
+jegu_retro_cap,jegu,제구정밀,retro,레트로,jegu_retro,초정밀공업,cap,모자,초정밀공업 모자,sets/jegu_retro/shop/cap.png,catalog.json,cap,gear/headgear.js
+jegu_retro_helmet,jegu,제구정밀,retro,레트로,jegu_retro,초정밀공업,helmet,타격 헬멧,초정밀공업 타격 헬멧,sets/jegu_retro/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+jegu_retro_bat,jegu,제구정밀,retro,레트로,jegu_retro,초정밀공업,bat,배트,영점 조절 배트 (레트로),sets/jegu_retro/shop/bat.png,catalog.json,bat,equip.js
+jegu_retro_glove,jegu,제구정밀,retro,레트로,jegu_retro,초정밀공업,glove,글러브,미세 조정 글러브 (레트로),sets/jegu_retro/shop/glove.png,catalog.json,glove,addons/leather.js
+jegu_retro_catcher,jegu,제구정밀,retro,레트로,jegu_retro,초정밀공업,catcher,포수 장비,무결점 포수 장비 (레트로),sets/jegu_retro/shop/catcher.png,catalog.json,catcher,equip.js
+geopo_home_classic,geopo,거포제철,home,홈,geopo_home,용광로,classic,반팔 유니폼,용광로 반팔 유니폼,sets/geopo_home/shop/classic.png,sets/geopo_home/classic/item.json,registered_panels,runtime/kit.js
+geopo_home_jacket,geopo,거포제철,home,홈,geopo_home,용광로,jacket,재킷,용광로 재킷,sets/geopo_home/shop/jacket.png,sets/geopo_home/jacket/item.json,registered_panels,runtime/kit.js
+geopo_home_cap,geopo,거포제철,home,홈,geopo_home,용광로,cap,모자,용광로 모자,sets/geopo_home/shop/cap.png,catalog.json,cap,gear/headgear.js
+geopo_home_helmet,geopo,거포제철,home,홈,geopo_home,용광로,helmet,타격 헬멧,용광로 타격 헬멧,sets/geopo_home/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+geopo_home_bat,geopo,거포제철,home,홈,geopo_home,용광로,bat,배트,천장 수리비 배트 (홈),sets/geopo_home/shop/bat.png,catalog.json,bat,equip.js
+geopo_home_glove,geopo,거포제철,home,홈,geopo_home,용광로,glove,글러브,화염 포집 글러브 (홈),sets/geopo_home/shop/glove.png,catalog.json,glove,addons/leather.js
+geopo_home_catcher,geopo,거포제철,home,홈,geopo_home,용광로,catcher,포수 장비,용광로 방벽 포수 장비 (홈),sets/geopo_home/shop/catcher.png,catalog.json,catcher,equip.js
+geopo_away_classic,geopo,거포제철,away,원정,geopo_away,야간조,classic,반팔 유니폼,야간조 반팔 유니폼,sets/geopo_away/shop/classic.png,sets/geopo_away/classic/item.json,registered_panels,runtime/kit.js
+geopo_away_jacket,geopo,거포제철,away,원정,geopo_away,야간조,jacket,재킷,야간조 재킷,sets/geopo_away/shop/jacket.png,sets/geopo_away/jacket/item.json,registered_panels,runtime/kit.js
+geopo_away_cap,geopo,거포제철,away,원정,geopo_away,야간조,cap,모자,야간조 모자,sets/geopo_away/shop/cap.png,catalog.json,cap,gear/headgear.js
+geopo_away_helmet,geopo,거포제철,away,원정,geopo_away,야간조,helmet,타격 헬멧,야간조 타격 헬멧,sets/geopo_away/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+geopo_away_bat,geopo,거포제철,away,원정,geopo_away,야간조,bat,배트,천장 수리비 배트 (원정),sets/geopo_away/shop/bat.png,catalog.json,bat,equip.js
+geopo_away_glove,geopo,거포제철,away,원정,geopo_away,야간조,glove,글러브,화염 포집 글러브 (원정),sets/geopo_away/shop/glove.png,catalog.json,glove,addons/leather.js
+geopo_away_catcher,geopo,거포제철,away,원정,geopo_away,야간조,catcher,포수 장비,용광로 방벽 포수 장비 (원정),sets/geopo_away/shop/catcher.png,catalog.json,catcher,equip.js
+geopo_retro_classic,geopo,거포제철,retro,레트로,geopo_retro,제철소89,classic,반팔 유니폼,제철소89 반팔 유니폼,sets/geopo_retro/shop/classic.png,sets/geopo_retro/classic/item.json,registered_panels,runtime/kit.js
+geopo_retro_jacket,geopo,거포제철,retro,레트로,geopo_retro,제철소89,jacket,재킷,제철소89 재킷,sets/geopo_retro/shop/jacket.png,sets/geopo_retro/jacket/item.json,registered_panels,runtime/kit.js
+geopo_retro_cap,geopo,거포제철,retro,레트로,geopo_retro,제철소89,cap,모자,제철소89 모자,sets/geopo_retro/shop/cap.png,catalog.json,cap,gear/headgear.js
+geopo_retro_helmet,geopo,거포제철,retro,레트로,geopo_retro,제철소89,helmet,타격 헬멧,제철소89 타격 헬멧,sets/geopo_retro/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+geopo_retro_bat,geopo,거포제철,retro,레트로,geopo_retro,제철소89,bat,배트,천장 수리비 배트 (레트로),sets/geopo_retro/shop/bat.png,catalog.json,bat,equip.js
+geopo_retro_glove,geopo,거포제철,retro,레트로,geopo_retro,제철소89,glove,글러브,화염 포집 글러브 (레트로),sets/geopo_retro/shop/glove.png,catalog.json,glove,addons/leather.js
+geopo_retro_catcher,geopo,거포제철,retro,레트로,geopo_retro,제철소89,catcher,포수 장비,용광로 방벽 포수 장비 (레트로),sets/geopo_retro/shop/catcher.png,catalog.json,catcher,equip.js
+saebyeok_home_classic,saebyeok,자유남편새벽야구단,home,홈,saebyeok_home,새벽다섯시,classic,반팔 유니폼,새벽다섯시 반팔 유니폼,sets/saebyeok_home/shop/classic.png,sets/saebyeok_home/classic/item.json,registered_panels,runtime/kit.js
+saebyeok_home_jacket,saebyeok,자유남편새벽야구단,home,홈,saebyeok_home,새벽다섯시,jacket,재킷,새벽다섯시 재킷,sets/saebyeok_home/shop/jacket.png,sets/saebyeok_home/jacket/item.json,registered_panels,runtime/kit.js
+saebyeok_home_cap,saebyeok,자유남편새벽야구단,home,홈,saebyeok_home,새벽다섯시,cap,모자,새벽다섯시 모자,sets/saebyeok_home/shop/cap.png,catalog.json,cap,gear/headgear.js
+saebyeok_home_helmet,saebyeok,자유남편새벽야구단,home,홈,saebyeok_home,새벽다섯시,helmet,타격 헬멧,새벽다섯시 타격 헬멧,sets/saebyeok_home/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+saebyeok_home_bat,saebyeok,자유남편새벽야구단,home,홈,saebyeok_home,새벽다섯시,bat,배트,알람 해제 배트 (홈),sets/saebyeok_home/shop/bat.png,catalog.json,bat,equip.js
+saebyeok_home_glove,saebyeok,자유남편새벽야구단,home,홈,saebyeok_home,새벽다섯시,glove,글러브,이른 아침 글러브 (홈),sets/saebyeok_home/shop/glove.png,catalog.json,glove,addons/leather.js
+saebyeok_home_catcher,saebyeok,자유남편새벽야구단,home,홈,saebyeok_home,새벽다섯시,catcher,포수 장비,해 뜨기 전 포수 장비 (홈),sets/saebyeok_home/shop/catcher.png,catalog.json,catcher,equip.js
+saebyeok_away_classic,saebyeok,자유남편새벽야구단,away,원정,saebyeok_away,밤샘원정,classic,반팔 유니폼,밤샘원정 반팔 유니폼,sets/saebyeok_away/shop/classic.png,sets/saebyeok_away/classic/item.json,registered_panels,runtime/kit.js
+saebyeok_away_jacket,saebyeok,자유남편새벽야구단,away,원정,saebyeok_away,밤샘원정,jacket,재킷,밤샘원정 재킷,sets/saebyeok_away/shop/jacket.png,sets/saebyeok_away/jacket/item.json,registered_panels,runtime/kit.js
+saebyeok_away_cap,saebyeok,자유남편새벽야구단,away,원정,saebyeok_away,밤샘원정,cap,모자,밤샘원정 모자,sets/saebyeok_away/shop/cap.png,catalog.json,cap,gear/headgear.js
+saebyeok_away_helmet,saebyeok,자유남편새벽야구단,away,원정,saebyeok_away,밤샘원정,helmet,타격 헬멧,밤샘원정 타격 헬멧,sets/saebyeok_away/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+saebyeok_away_bat,saebyeok,자유남편새벽야구단,away,원정,saebyeok_away,밤샘원정,bat,배트,알람 해제 배트 (원정),sets/saebyeok_away/shop/bat.png,catalog.json,bat,equip.js
+saebyeok_away_glove,saebyeok,자유남편새벽야구단,away,원정,saebyeok_away,밤샘원정,glove,글러브,이른 아침 글러브 (원정),sets/saebyeok_away/shop/glove.png,catalog.json,glove,addons/leather.js
+saebyeok_away_catcher,saebyeok,자유남편새벽야구단,away,원정,saebyeok_away,밤샘원정,catcher,포수 장비,해 뜨기 전 포수 장비 (원정),sets/saebyeok_away/shop/catcher.png,catalog.json,catcher,equip.js
+saebyeok_retro_classic,saebyeok,자유남편새벽야구단,retro,레트로,saebyeok_retro,첫차,classic,반팔 유니폼,첫차 반팔 유니폼,sets/saebyeok_retro/shop/classic.png,sets/saebyeok_retro/classic/item.json,registered_panels,runtime/kit.js
+saebyeok_retro_jacket,saebyeok,자유남편새벽야구단,retro,레트로,saebyeok_retro,첫차,jacket,재킷,첫차 재킷,sets/saebyeok_retro/shop/jacket.png,sets/saebyeok_retro/jacket/item.json,registered_panels,runtime/kit.js
+saebyeok_retro_cap,saebyeok,자유남편새벽야구단,retro,레트로,saebyeok_retro,첫차,cap,모자,첫차 모자,sets/saebyeok_retro/shop/cap.png,catalog.json,cap,gear/headgear.js
+saebyeok_retro_helmet,saebyeok,자유남편새벽야구단,retro,레트로,saebyeok_retro,첫차,helmet,타격 헬멧,첫차 타격 헬멧,sets/saebyeok_retro/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+saebyeok_retro_bat,saebyeok,자유남편새벽야구단,retro,레트로,saebyeok_retro,첫차,bat,배트,알람 해제 배트 (레트로),sets/saebyeok_retro/shop/bat.png,catalog.json,bat,equip.js
+saebyeok_retro_glove,saebyeok,자유남편새벽야구단,retro,레트로,saebyeok_retro,첫차,glove,글러브,이른 아침 글러브 (레트로),sets/saebyeok_retro/shop/glove.png,catalog.json,glove,addons/leather.js
+saebyeok_retro_catcher,saebyeok,자유남편새벽야구단,retro,레트로,saebyeok_retro,첫차,catcher,포수 장비,해 뜨기 전 포수 장비 (레트로),sets/saebyeok_retro/shop/catcher.png,catalog.json,catcher,equip.js
+yadeokri_home_classic,yadeokri,야덕리청년회,home,홈,yadeokri_home,청년부창단복,classic,반팔 유니폼,청년부창단복 반팔 유니폼,sets/yadeokri_home/shop/classic.png,sets/yadeokri_home/classic/item.json,registered_panels,runtime/kit.js
+yadeokri_home_jacket,yadeokri,야덕리청년회,home,홈,yadeokri_home,청년부창단복,jacket,재킷,청년부창단복 재킷,sets/yadeokri_home/shop/jacket.png,sets/yadeokri_home/jacket/item.json,registered_panels,runtime/kit.js
+yadeokri_home_cap,yadeokri,야덕리청년회,home,홈,yadeokri_home,청년부창단복,cap,모자,청년부창단복 모자,sets/yadeokri_home/shop/cap.png,catalog.json,cap,gear/headgear.js
+yadeokri_home_helmet,yadeokri,야덕리청년회,home,홈,yadeokri_home,청년부창단복,helmet,타격 헬멧,청년부창단복 타격 헬멧,sets/yadeokri_home/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+yadeokri_home_bat,yadeokri,야덕리청년회,home,홈,yadeokri_home,청년부창단복,bat,배트,막내 전용 배트 (홈),sets/yadeokri_home/shop/bat.png,catalog.json,bat,equip.js
+yadeokri_home_glove,yadeokri,야덕리청년회,home,홈,yadeokri_home,청년부창단복,glove,글러브,반장님 애착템 글러브 (홈),sets/yadeokri_home/shop/glove.png,catalog.json,glove,addons/leather.js
+yadeokri_home_catcher,yadeokri,야덕리청년회,home,홈,yadeokri_home,청년부창단복,catcher,포수 장비,마을 지킴이 포수 장비 (홈),sets/yadeokri_home/shop/catcher.png,catalog.json,catcher,equip.js
+yadeokri_away_classic,yadeokri,야덕리청년회,away,원정,yadeokri_away,원정잔치,classic,반팔 유니폼,원정잔치 반팔 유니폼,sets/yadeokri_away/shop/classic.png,sets/yadeokri_away/classic/item.json,registered_panels,runtime/kit.js
+yadeokri_away_jacket,yadeokri,야덕리청년회,away,원정,yadeokri_away,원정잔치,jacket,재킷,원정잔치 재킷,sets/yadeokri_away/shop/jacket.png,sets/yadeokri_away/jacket/item.json,registered_panels,runtime/kit.js
+yadeokri_away_cap,yadeokri,야덕리청년회,away,원정,yadeokri_away,원정잔치,cap,모자,원정잔치 모자,sets/yadeokri_away/shop/cap.png,catalog.json,cap,gear/headgear.js
+yadeokri_away_helmet,yadeokri,야덕리청년회,away,원정,yadeokri_away,원정잔치,helmet,타격 헬멧,원정잔치 타격 헬멧,sets/yadeokri_away/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+yadeokri_away_bat,yadeokri,야덕리청년회,away,원정,yadeokri_away,원정잔치,bat,배트,막내 전용 배트 (원정),sets/yadeokri_away/shop/bat.png,catalog.json,bat,equip.js
+yadeokri_away_glove,yadeokri,야덕리청년회,away,원정,yadeokri_away,원정잔치,glove,글러브,반장님 애착템 글러브 (원정),sets/yadeokri_away/shop/glove.png,catalog.json,glove,addons/leather.js
+yadeokri_away_catcher,yadeokri,야덕리청년회,away,원정,yadeokri_away,원정잔치,catcher,포수 장비,마을 지킴이 포수 장비 (원정),sets/yadeokri_away/shop/catcher.png,catalog.json,catcher,equip.js
+yadeokri_retro_classic,yadeokri,야덕리청년회,retro,레트로,yadeokri_retro,회관리그,classic,반팔 유니폼,회관리그 반팔 유니폼,sets/yadeokri_retro/shop/classic.png,sets/yadeokri_retro/classic/item.json,registered_panels,runtime/kit.js
+yadeokri_retro_jacket,yadeokri,야덕리청년회,retro,레트로,yadeokri_retro,회관리그,jacket,재킷,회관리그 재킷,sets/yadeokri_retro/shop/jacket.png,sets/yadeokri_retro/jacket/item.json,registered_panels,runtime/kit.js
+yadeokri_retro_cap,yadeokri,야덕리청년회,retro,레트로,yadeokri_retro,회관리그,cap,모자,회관리그 모자,sets/yadeokri_retro/shop/cap.png,catalog.json,cap,gear/headgear.js
+yadeokri_retro_helmet,yadeokri,야덕리청년회,retro,레트로,yadeokri_retro,회관리그,helmet,타격 헬멧,회관리그 타격 헬멧,sets/yadeokri_retro/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+yadeokri_retro_bat,yadeokri,야덕리청년회,retro,레트로,yadeokri_retro,회관리그,bat,배트,막내 전용 배트 (레트로),sets/yadeokri_retro/shop/bat.png,catalog.json,bat,equip.js
+yadeokri_retro_glove,yadeokri,야덕리청년회,retro,레트로,yadeokri_retro,회관리그,glove,글러브,반장님 애착템 글러브 (레트로),sets/yadeokri_retro/shop/glove.png,catalog.json,glove,addons/leather.js
+yadeokri_retro_catcher,yadeokri,야덕리청년회,retro,레트로,yadeokri_retro,회관리그,catcher,포수 장비,마을 지킴이 포수 장비 (레트로),sets/yadeokri_retro/shop/catcher.png,catalog.json,catcher,equip.js
+boyak_home_classic,boyak,바른청년열정인생보약야구단,home,홈,boyak_home,영업준비중,classic,반팔 유니폼,영업준비중 반팔 유니폼,sets/boyak_home/shop/classic.png,sets/boyak_home/classic/item.json,registered_panels,runtime/kit.js
+boyak_home_jacket,boyak,바른청년열정인생보약야구단,home,홈,boyak_home,영업준비중,jacket,재킷,영업준비중 재킷,sets/boyak_home/shop/jacket.png,sets/boyak_home/jacket/item.json,registered_panels,runtime/kit.js
+boyak_home_cap,boyak,바른청년열정인생보약야구단,home,홈,boyak_home,영업준비중,cap,모자,영업준비중 모자,sets/boyak_home/shop/cap.png,catalog.json,cap,gear/headgear.js
+boyak_home_helmet,boyak,바른청년열정인생보약야구단,home,홈,boyak_home,영업준비중,helmet,타격 헬멧,영업준비중 타격 헬멧,sets/boyak_home/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+boyak_home_bat,boyak,바른청년열정인생보약야구단,home,홈,boyak_home,영업준비중,bat,배트,서비스 한 방 배트 (홈),sets/boyak_home/shop/bat.png,catalog.json,bat,equip.js
+boyak_home_glove,boyak,바른청년열정인생보약야구단,home,홈,boyak_home,영업준비중,glove,글러브,손맛 글러브 (홈),sets/boyak_home/shop/glove.png,catalog.json,glove,addons/leather.js
+boyak_home_catcher,boyak,바른청년열정인생보약야구단,home,홈,boyak_home,영업준비중,catcher,포수 장비,철통 보냉 포수 장비 (홈),sets/boyak_home/shop/catcher.png,catalog.json,catcher,equip.js
+boyak_away_classic,boyak,바른청년열정인생보약야구단,away,원정,boyak_away,심야영업,classic,반팔 유니폼,심야영업 반팔 유니폼,sets/boyak_away/shop/classic.png,sets/boyak_away/classic/item.json,registered_panels,runtime/kit.js
+boyak_away_jacket,boyak,바른청년열정인생보약야구단,away,원정,boyak_away,심야영업,jacket,재킷,심야영업 재킷,sets/boyak_away/shop/jacket.png,sets/boyak_away/jacket/item.json,registered_panels,runtime/kit.js
+boyak_away_cap,boyak,바른청년열정인생보약야구단,away,원정,boyak_away,심야영업,cap,모자,심야영업 모자,sets/boyak_away/shop/cap.png,catalog.json,cap,gear/headgear.js
+boyak_away_helmet,boyak,바른청년열정인생보약야구단,away,원정,boyak_away,심야영업,helmet,타격 헬멧,심야영업 타격 헬멧,sets/boyak_away/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+boyak_away_bat,boyak,바른청년열정인생보약야구단,away,원정,boyak_away,심야영업,bat,배트,서비스 한 방 배트 (원정),sets/boyak_away/shop/bat.png,catalog.json,bat,equip.js
+boyak_away_glove,boyak,바른청년열정인생보약야구단,away,원정,boyak_away,심야영업,glove,글러브,손맛 글러브 (원정),sets/boyak_away/shop/glove.png,catalog.json,glove,addons/leather.js
+boyak_away_catcher,boyak,바른청년열정인생보약야구단,away,원정,boyak_away,심야영업,catcher,포수 장비,철통 보냉 포수 장비 (원정),sets/boyak_away/shop/catcher.png,catalog.json,catcher,equip.js
+boyak_retro_classic,boyak,바른청년열정인생보약야구단,retro,레트로,boyak_retro,개업첫날,classic,반팔 유니폼,개업첫날 반팔 유니폼,sets/boyak_retro/shop/classic.png,sets/boyak_retro/classic/item.json,registered_panels,runtime/kit.js
+boyak_retro_jacket,boyak,바른청년열정인생보약야구단,retro,레트로,boyak_retro,개업첫날,jacket,재킷,개업첫날 재킷,sets/boyak_retro/shop/jacket.png,sets/boyak_retro/jacket/item.json,registered_panels,runtime/kit.js
+boyak_retro_cap,boyak,바른청년열정인생보약야구단,retro,레트로,boyak_retro,개업첫날,cap,모자,개업첫날 모자,sets/boyak_retro/shop/cap.png,catalog.json,cap,gear/headgear.js
+boyak_retro_helmet,boyak,바른청년열정인생보약야구단,retro,레트로,boyak_retro,개업첫날,helmet,타격 헬멧,개업첫날 타격 헬멧,sets/boyak_retro/shop/helmet.png,catalog.json,helmet,gear/headgear.js
+boyak_retro_bat,boyak,바른청년열정인생보약야구단,retro,레트로,boyak_retro,개업첫날,bat,배트,서비스 한 방 배트 (레트로),sets/boyak_retro/shop/bat.png,catalog.json,bat,equip.js
+boyak_retro_glove,boyak,바른청년열정인생보약야구단,retro,레트로,boyak_retro,개업첫날,glove,글러브,손맛 글러브 (레트로),sets/boyak_retro/shop/glove.png,catalog.json,glove,addons/leather.js
+boyak_retro_catcher,boyak,바른청년열정인생보약야구단,retro,레트로,boyak_retro,개업첫날,catcher,포수 장비,철통 보냉 포수 장비 (레트로),sets/boyak_retro/shop/catcher.png,catalog.json,catcher,equip.js

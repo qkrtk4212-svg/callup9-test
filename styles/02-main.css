@@ -294,7 +294,7 @@ body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif
 .fo-c .nm{font-size:.6em}
 }
 /* ============ PIXEL ART THEME — 입장 후 UI를 오프닝/경기 톤에 통일 ============ */
-:root{--sky:#4db4ff;--grass:#5cc04f;--gold:#ffd24a;--gold2:#ffb300;--panel:#102544;--line:#2a5088;--lineLt:#3f6aa8;--ink:#06101e;--bg-field:url(../assets/ui-bg-field.png);--frame9:url(../assets/ui-frame9.png)}
+:root{--sky:#4db4ff;--grass:#5cc04f;--gold:#ffd24a;--gold2:#ffb300;--panel:#102544;--line:#2a5088;--lineLt:#3f6aa8;--ink:#06101e;--bg-field:url(../assets/ui-bg-field.png);--frame9:url(../assets/ui-frame9.webp)}
 .scr{background:linear-gradient(180deg,#0b2138 0%,#0a1726 52%,#0c1c14 100%)}
 #s-gres{background:linear-gradient(180deg,#1a0f3a,#0a1320 70%)}
 #s-match{background:linear-gradient(180deg,#15102e,#0a1320 70%)}

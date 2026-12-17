@@ -401,7 +401,7 @@ async function playGame(){
     updateHudScore(score.s1, score.s2, `${i+1}회초`, 'player');
     try{ if(typeof SFX!=='undefined' && !gameSkipped && !inningSkip) SFX.play('inning_end',{gain:0.8}); }catch(e){}
     addComm(`📊 ${i+1}회 초 종료 — ${playerName} ${topRuns}점 (누계 ${score.s1})`,'c-inn');
-    await clearRunnersGraceful(); await sleep(800);   // v213 [#31]: 그냥 증발시키지 않는다
+    await clearRunnersGraceful();
     // v87: 9회초가 끝났을 때 홈팀(말 공격 = AI)이 이미 리드 중이면
     //   9회말은 치르지 않는다(KBO 규칙 — 홈팀 승리 확정). 점수판은 'X' 표기.
     if(i === 8 && score.s2 > score.s1){
@@ -431,7 +431,7 @@ async function playGame(){
     // v213 [#34]: 초 공격 뒤에만 나던 이닝 종료음 — 말 공격 뒤에도 울린다.
     try{ if(typeof SFX!=='undefined' && !gameSkipped && !inningSkip) SFX.play('inning_end',{gain:0.8}); }catch(e){}
     addComm(`📊 ${i+1}회 말 종료 — ${aiName} ${botRuns}점 (누계 ${score.s2})`,'c-inn');
-    await clearRunnersGraceful(); await sleep(800);   // v213 [#31]: 그냥 증발시키지 않는다
+    await clearRunnersGraceful();
     r.innings.push({inning:i+1, top:{runs:topRuns}, bot:{runs:botRuns}});
     // 클리닝 타임 (스킵 모드에서는 광고 건너뜀)
     if(i === 4 && !gameSkipped){

@@ -1,0 +1,45 @@
+/* v255 치어리더(CALLUP9-Cheer-Integration lobby.css 그대로) + 상점 치어리더 · 의상 칸 */
+
+#s-lobby.h9active .lb-hero .h9hero{inset:0 clamp(58px,17vw,84px) 0 0;container-type:size}
+#s-lobby.h9active .lb-hero .h9hero canvas{width:min(100cqw,97cqh);height:auto;bottom:0;left:50%}
+#s-lobby.h9active .lb-hero .h9say{bottom:1px;left:50%;padding:4px 8px;font-size:clamp(11px,3vw,14px)}
+#s-lobby.h9active .lb-quick.lb-quick-row{flex-direction:column;gap:0;transform-origin:top right;scale:.85}
+#s-lobby.h9active .lb-hero .h9hero{
+ --under:clamp(46px,17vw,88px);inset:0 0 calc(-1 * var(--under));container-type:size;overflow:visible;clip-path:inset(0 -8px 0 -8px);
+ --space:calc(100cqh - var(--under));--room:clamp(44px,6.4vh,58px);
+ --portrait:min(100cqw, calc((var(--space) - var(--room))*1.18));
+ --start:calc(var(--space) - var(--portrait)*.845);
+}
+#s-lobby.h9active .lb-hero .h9hero canvas{width:var(--portrait);height:auto;aspect-ratio:368/760;top:var(--start);bottom:auto;left:47%;image-rendering:pixelated}
+@media (max-height:660px) and (orientation:portrait){
+ #s-lobby.h9active .lb-main .lb-ev{height:clamp(56px,9vh,60px)}
+}
+#s-lobby.h9active .lb-hero .h9say{
+ top:calc(var(--start) - var(--room) + 1px + min(18px, var(--portrait)*.047, max(5px, var(--room) - 10vw + 1px)));bottom:auto;left:42%;max-width:83%;
+ background:#fffefa;color:#1c3955;line-height:1.3;font-size:clamp(11px,3.45vw,16px);
+ display:flex;align-items:center;padding:8px 16px;
+ border-radius:15px;border:2px solid #92b6d2;box-shadow:0 2px 4px #274b701f;
+}
+#s-lobby .h9say::after{content:'';position:absolute;left:56%;bottom:-7px;width:10px;height:10px;transform:rotate(45deg);background:#fffefa;border:solid #92b6d2;border-width:0 2px 2px 0}
+#s-lobby.h9active .lb-quick.lb-quick-row{flex-direction:column;gap:0;transform-origin:top right;scale:.85}
+@container (max-height:290px){
+ #s-lobby.h9active .lb-hero .h9say{font-size:11px;padding:6px 12px}
+}
+
+
+
+
+
+/* ── v255 상점 ── */
+.h9note{margin:2px 0 8px;font-size:.82em;color:#8aa0c4}
+.shop-body .shop-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:600px){.shop-body .shop-grid{grid-template-columns:1fr 1fr}}
+.shop-subtabs .shop-subtab{cursor:pointer;font:inherit;font-size:.82em}
+.shop-subtabs .shop-subtab.act{background:#1d4f8f;border-color:#4f86cf;color:#fff}
+.shop-clubs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.shop-clubs::-webkit-scrollbar{display:none}
+.shop-club{flex:0 0 auto;padding:4px 10px;border-radius:11px;background:#0e1628;border:1px solid #1a2a48;color:#8aa0c4;font:inherit;font-size:.74em;cursor:pointer}
+.shop-club.act{background:#e9f1ff;border-color:#e9f1ff;color:#10284c;font-weight:700}
+.shop-card .wear-ic{flex:0 0 64px;width:64px;height:64px;image-rendering:pixelated;border-radius:8px;background:#0a1426;border:1px solid #24375c;max-width:none}
+.shop-card .cheer-thumb{flex:0 0 64px;width:64px;height:64px;border-radius:8px;background:#0a1426;border:1px solid #24375c}
+.shop-card.wear-card .shop-name{font-size:.92em}

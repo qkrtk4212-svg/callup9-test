@@ -1,0 +1,21 @@
+{
+ "version": "v255",
+ "base": "v254",
+ "summary": "메인비주얼 헬멧 · 치어리더(구매 · 응원석 배치 · 메인 캐릭터) · 상점 인게임 의상 168종 · 무손실 용량 정리",
+ "docs": [
+  "CHANGELOG_v255.md",
+  "QA_REPORT_v255.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 151664201,
+ "standalone_sha256": "68f8df30589f623017622972026a6847384f53487dc18479c413f0412d4b3fb1",
+ "maps": {
+  "folder": "maps/",
+  "files": 290,
+  "bytes": 211417116,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

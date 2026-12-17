@@ -411,7 +411,7 @@
 /* ══ v114: AD카드 썸네일 확대 · 티어 아이콘/상세 · 구단 탭 ══ */
 /* AD카드 아이콘 — 세로 64px 박스에서 잘리던 것을 정사각 96px 로. 아이콘 실크기 약 1.5배 */
 .ad-thumb{width:96px!important;height:96px!important;flex:0 0 96px!important;border-radius:13px;
-  background:url('../assets/icon-adcard.png') center/100% no-repeat,
+  background:url('../assets/icon-adcard.webp') center/100% no-repeat,
              radial-gradient(circle at 50% 44%,rgba(255,255,255,.30) 0%,rgba(255,255,255,.10) 54%,rgba(6,16,34,.9) 100%)}
 
 /* ══════════════════════════════════════════════════════════

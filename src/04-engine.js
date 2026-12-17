@@ -1010,6 +1010,7 @@ async function playStealEvent(ev, sideTag){
     }
   }
   addComm(msg, cls);
+  C9Cheer.result(sideTag,ev.success);
   await sleep(380);
 }
 

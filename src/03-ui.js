@@ -646,7 +646,7 @@ const KV_SETS = {
   /* v219 [사용자 지시] "메인비주얼 추가 옵션 첨부함" — 4종(각 스프라이트 RGBA + 배경 + 합본 참고, 전부 1254² 정사각).
      배치·배율은 모자+얼굴 크롭 템플릿 매칭(kv_match_set.py, 미리보기로 합본과 대조), 헬멧 꼭대기·턱은 눈금 스프라이트에서 직접 읽음(kvsets/grid4.png).
      KEEP_R = 스프라이트 위 60% 의 잉크 오른끝(머리·몸통·팔) — 다리는 아이콘 열 아래를 지나가도 된다(kv_sets.py 가 띠별로 잰다, spBandR). */
-  orange2: { label:'오렌지 타자 B', bg:'assets/lobby-kv-orange2-bg.webp', pl:'assets/lobby-kv-orange2-pl.png', zoom:1.8,
+  orange2: { label:'오렌지 타자 B', bg:'assets/lobby-kv-orange2-bg.webp', pl:'assets/lobby-kv-orange2-pl.webp', zoom:1.8,
              AR:1,        HELM:0.6310, CHIN:0.6994, BAT_L:0.3686, KEEP_R:0.5435, plL:19.71, plT:35.81, plW:53.50,
              spFaceL:0.449, spFaceR:0.630, tgtP:{x:0.42, y:0.40}, tgtM:{x:0.50, y:0.42},
              spInkL:0.3206, spInkR:0.6475, spInkT:0.4115, spInkB:0.9649, spHelm:0.510, spChin:0.638, spBandR:[0.614,0.6475,0.6196,0.681] },
@@ -2062,6 +2062,8 @@ function profileSettingsHTML(){
                   : '<button type="button" class="st-sw'+(on?' on':'')+'" id="'+id+'" onclick="toggleSetting(\''+id+'\')"><span></span></button>')
     + '</div>';
   return ''
+    + '<div class="st-sec">메인 캐릭터</div>'+Hero9.options()
+
     + '<div class="st-sec">소리</div>'
     + row('set-bgm','배경음악','상황별 9곡 (오프닝·타이틀·로비·뽑기·경기 전·경기·승/무/패)',
         (typeof BGM!=='undefined'?BGM.isOn():false), !SFX.supported(), '브라우저 미지원')
@@ -3143,11 +3145,14 @@ function renderColTeams(){
 
 // ════════════════════════════════ 굿즈샵 (v2.7) ════════════════════════════════
 let _shopCat = 'stadium';   // stadium | costume | equip | misc
-const SHOP_CATS = [ {key:'stadium',label:'경기장'}, {key:'adcard',label:'AD카드'}, {key:'costume',label:'코스튬'}, {key:'equip',label:'장비'}, {key:'misc',label:'기타'} ];
+const SHOP_CATS = [ {key:'stadium',label:'경기장'}, {key:'adcard',label:'AD카드'}, {key:'cheer',label:'치어리더'}, {key:'costume',label:'코스튬'}, {key:'equip',label:'장비'}, {key:'misc',label:'기타'} ];   // v255: 치어리더 · 의상 168종
 // v112: 구단 AD카드 — 구매한 구단의 '단원증'. 덱에 유저캐릭터를 넣으면 그 구단 카드 1장으로
 //   세트 카운트에 잡힌다(장착 1개만 유효). 소속·스탯이 바뀌는 것은 아니다.
 const AD_CARD_PRICE = 15000;   // [추정] 덱 슬롯(5,000P)의 3배. 지표 확인 후 조정 대상.
-const SHOP_SUBCATS = { costume:['얼굴','유니폼','헤어'], equip:['헬멧','배트','야구공'] };
+/* v255: 준비 중이던 얼굴 · 헤어 · 야구공 칸은 상품이 없어 뺐다. 탭 = shop02 슬롯. */
+const SHOP_SUBCATS = { costume:[['classic','반팔 유니폼'],['jacket','재킷'],['cap','모자']], equip:[['helmet','타격 헬멧'],['bat','배트'],['glove','글러브'],['catcher','포수 장비']] };
+let _shopSub = { costume:'classic', equip:'helmet' }, _shopClub = '';
+const CHEER_PRICE = 8000;   // [추정] 치어리더 1명 = 같은 값. 경기 승리 250P 기준 30여 판 · 구장 4~5단계 사이. 지표 확인 후 조정 대상.
 let _shopCache = new Map();
 let _shopRevision = 0;
 function ownsStadium(key){ return (G.player.ownedStadiums||[]).includes(key); }
@@ -3208,7 +3213,7 @@ function parkPanelHTML(key){
 
 function closeStadiumPreview(){ const e=document.getElementById('stadium-preview'); if(e) e.remove(); }
 
-function shopStateKey(cat){return `${cat}:${_shopRevision}:${G.player.stadium}:${(G.player.ownedStadiums||[]).join(',')}:${Array.isArray(G.decks)?G.decks.length:0}:${(G.player.adCards||[]).join(',')}:${G.player.adActive||''}`;}
+function shopStateKey(cat){return `${cat}:${_shopSub[cat]||''}:${_shopClub}:${(G.player.cheer||[]).join(',')}:${(G.player.wearOwned||[]).length}:${JSON.stringify(G.player.wear||{})}:${_shopRevision}:${G.player.stadium}:${(G.player.ownedStadiums||[]).join(',')}:${Array.isArray(G.decks)?G.decks.length:0}:${(G.player.adCards||[]).join(',')}:${G.player.adActive||''}`;}
 function openShop(){
   renderShopCats();
   const body=$('shop-body'), key=shopStateKey(_shopCat);
@@ -3266,10 +3271,78 @@ function buildShopBodyHTML(cat){
       <div class="shop-info"><div class="shop-name">덱 슬롯 추가</div>
       <div class="shop-sub">새로운 선수 조합을 저장할 수 있는 덱 ${next>3?'':next} 슬롯 · 현재 ${owned}/3개</div></div>${btn}</div>`;
   }
-  const subs=SHOP_SUBCATS[cat]||[], catName=(cat==='costume'?'코스튬':'장비');
-  return `<div class="shop-subtabs">${subs.map(s=>`<span class="shop-subtab">${s}</span>`).join('')}</div>
-    <div class="shop-soon"><div style="font-size:2em;margin-bottom:8px">🚧</div>준비 중입니다
-    <div style="font-size:.8em;color:#7a90b0;margin-top:6px">곧 다양한 ${catName} 아이템이 추가됩니다</div></div>`;
+  if(cat==='cheer'){
+    const own=(typeof c9CheerOwned==='function')?c9CheerOwned():[];
+    const head=`<div class="shop-note">치어리더는 <b>경기장 응원석</b>에 서고, 프로필에서 <b>메인 캐릭터</b>로 고를 수 있습니다. 산 순서대로 뒷열 가운데 → 앞열 2명 → 뒷열 양끝에 섭니다.</div>`;
+    const traits=['열혈 주장','장난꾸러기','차분한 전략가'];
+    const cards=[0,1,2].map(k=>{
+      const has=own.includes(k), main=has&&typeof Hero9!=='undefined'&&Hero9.current()===k;
+      const btn=!has?`<button class="shop-buy" onclick="buyCheer(${k})">${CHEER_PRICE.toLocaleString()}P</button>`
+               :main?`<span class="shop-own">✓ 메인</span>`:`<button class="shop-buy eq" onclick="cheerToMain(${k})">메인에 세우기</button>`;
+      return `<div class="shop-card"><canvas class="cheer-thumb" width="88" height="88" data-cheer="${k}"></canvas>
+        <div class="shop-info"><div class="shop-name">치어리더 ${CHEER_NAMES[k]}</div>
+        <div class="shop-sub">${has?`보유 · 응원석 ${own.indexOf(k)+1}번째`:traits[k]}</div></div>${btn}</div>`;
+    }).join('');
+    return head+`<div class="shop-grid">${cards}</div>`;
+  }
+  const subs=SHOP_SUBCATS[cat]||[], sub=_shopSub[cat]||subs[0][0];
+  const eq=wearEquipped(), clubs=[...new Map(WEAR_PRODUCTS.map(p=>[p[1],p[2]])).entries()];
+  const list=WEAR_PRODUCTS.filter(p=>p[6]===sub&&(!_shopClub||p[1]===_shopClub)).map(r=>wearProduct(r[0]));
+  const note=cat==='costume'
+    ? `<div class="shop-note">상의(반팔 유니폼 · 재킷)를 장착하면 <b>우리 팀 선수 전원</b>이 그 세트를 입고 경기에 나갑니다. 모자는 상의 세트의 것이 기본이며, 따로 장착하면 바뀝니다.</div>`
+    : `<div class="shop-note">장비는 <b>상의를 장착한 상태</b>에서 경기에 보입니다. 장착하지 않은 부위는 상의 세트의 기본 장비를 씁니다.${eq.top?'':' <b>지금은 상의가 없습니다.</b>'}</div>`;
+  const tabs=`<div class="shop-subtabs">${subs.map(([k,l])=>`<button type="button" class="shop-subtab${k===sub?' act':''}" onclick="shopSub('${cat}','${k}')">${l}</button>`).join('')}</div>
+    <div class="shop-clubs"><button type="button" class="shop-club${_shopClub?'':' act'}" onclick="shopClub('')">전체</button>${clubs.map(([id,n])=>`<button type="button" class="shop-club${_shopClub===id?' act':''}" onclick="shopClub('${id}')">${n}</button>`).join('')}</div>`;
+  const cards=list.map(p=>{
+    const has=wearOwned(p.id), on=eq[p.eq]===p.id, price=wearPrice(p.id);
+    const btn=!has?`<button class="shop-buy" onclick="buyWear('${p.id}')">${price.toLocaleString()}P</button>`
+             :on?`<button class="shop-buy off" onclick="equipWear('${p.id}',false)">해제</button>`
+             :`<button class="shop-buy eq" onclick="equipWear('${p.id}',true)">장착</button>`;
+    return `<div class="shop-card wear-card"><img class="wear-ic" alt="" src="${WEAR_ICONS[p.id]}" width="64" height="64">
+      <div class="shop-info"><div class="shop-name">${p.name}</div>
+      <div class="shop-sub">${on?'✓ 장착 중 · ':(has?'보유 · ':'')}${p.clubName} · ${p.edition}</div></div>${btn}</div>`;
+  }).join('');
+  return note+tabs+`<div class="shop-grid">${cards}</div>`;
+}
+function shopSub(cat,k){_shopSub[cat]=k;renderShopBody();}
+function shopClub(id){_shopClub=id;renderShopBody();}
+function buyCheer(k){
+  if(!Array.isArray(G.player.cheer)) G.player.cheer=[];
+  if(G.player.cheer.includes(k)) return;
+  const name=CHEER_NAMES[k];
+  if(G.player.points < CHEER_PRICE){ gameToast('포인트 부족', `필요 ${CHEER_PRICE.toLocaleString()}P\n보유 ${G.player.points.toLocaleString()}P`, '#ff6b6b'); return; }
+  gameConfirm('치어리더 영입', `${name}\n${CHEER_PRICE.toLocaleString()}P에 영입하시겠습니까?`, ()=>{
+    Api.purchase('cheer:'+k, CHEER_PRICE).then(r=>{
+      if(!r.ok){ gameToast('구매 실패', r.message, '#ff6b6b'); return; }
+      if(!G.player.cheer.includes(k)) G.player.cheer.push(k);
+      saveGame(); invalidateShopCache(); renderShopBody(true);
+      if(typeof updateLobby==='function') updateLobby();
+      gameToast('영입 완료', `${name}${typeof josa==='function'?josa(name,'이','가'):'이(가)'} 응원석에 섭니다.\n'메인에 세우기'로 로비에도 세울 수 있습니다.`);
+    });
+  }, '영입');
+}
+function cheerToMain(k){ if(typeof Hero9==='undefined'||!c9CheerOwned().includes(k)) return; Hero9.select(k); invalidateShopCache(); renderShopBody(true); }
+function buyWear(id){
+  const p=wearProduct(id); if(!p||wearOwned(id)) return;
+  const price=wearPrice(id);
+  if(G.player.points < price){ gameToast('포인트 부족', `필요 ${price.toLocaleString()}P\n보유 ${G.player.points.toLocaleString()}P`, '#ff6b6b'); return; }
+  gameConfirm('의상 구매', `${p.name}\n${price.toLocaleString()}P에 구매하시겠습니까?`, ()=>{
+    Api.purchase('wear:'+id, price).then(r=>{
+      if(!r.ok){ gameToast('구매 실패', r.message, '#ff6b6b'); return; }
+      if(!Array.isArray(G.player.wearOwned)) G.player.wearOwned=[];
+      if(!G.player.wearOwned.includes(id)) G.player.wearOwned.push(id);
+      saveGame(); invalidateShopCache(); renderShopBody(true);
+      if(typeof updateLobby==='function') updateLobby();
+      gameToast('구매 완료', `${p.name}\n'장착'을 누르면 경기에서 입습니다.`);
+    });
+  }, '구매');
+}
+function equipWear(id,on){
+  const p=wearProduct(id); if(!p||!wearOwned(id)) return;
+  G.player.wear=Object.assign({}, G.player.wear||{});
+  if(on) G.player.wear[p.eq]=id; else if(G.player.wear[p.eq]===id) delete G.player.wear[p.eq];
+  saveGame(); invalidateShopCache(); renderShopBody(true);
+  C9Wear.refresh();
 }
 function renderShopBody(force=false){
   const el=$('shop-body'); if(!el) return;
@@ -3277,6 +3350,7 @@ function renderShopBody(force=false){
   let markup=!force?_shopCache.get(key):null;
   if(!markup){markup=buildShopBodyHTML(_shopCat);_shopCache.set(key,markup);}
   el.innerHTML=markup;
+  if(typeof Hero9!=='undefined') el.querySelectorAll('canvas[data-cheer]').forEach(c=>Hero9.thumb(c,+c.dataset.cheer));   // v255
   el.dataset.shopCat=_shopCat;
   el.dataset.shopKey=key;
 }
