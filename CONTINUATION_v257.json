@@ -1,0 +1,9 @@
+{
+ "version": "v257",
+ "base": "v256",
+ "summary": "인게임 치어리더 3인 동작 교체(FieldCheer v1 · 128px 셀). 남은 일: 상대 팀(3루) 명단 · 가격 [추정] 확정",
+ "docs": [
+  "CHANGELOG_v257.md",
+  "QA_REPORT_v257.md"
+ ]
+}

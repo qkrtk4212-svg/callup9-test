@@ -3,11 +3,15 @@
    메인 캐릭터 기본값은 기존 선수(3). 로비 시트 11·13·14·16~18(교체 전 비교 자료)은 반응 경로가 부르지 않아 넣지 않는다. */
 const CHEER_NAMES=['하린','유나','서윤'];
 function c9CheerOwned(){try{const a=(G&&G.player&&G.player.cheer)||[];return a.filter((k,i)=>[0,1,2].includes(k)&&a.indexOf(k)===i)}catch(e){return []}}
+// C9_FIELD_CELS_V1_BEGIN
 const C9Cheer=(()=>{
-const spots={paradise:[1255,1458,860,366,329,22,-15,40],pro:[626,826,768,403,301,19,-17,39],empty:[500.66,609.75,570,483,360,22,-14,33],school:[500,685,560,380,331,17,-16,38],town:[501,724,760,380,321,22,-12,42],retro:[1250,1515,1050,385,298,18,-14,44],dome:[1264,1817,1420,404,257,17,-21,47]};
-const sheets=["assets/cheer/field/0.webp", "assets/cheer/field/1.webp", "assets/cheer/field/2.webp"].map(src=>{let im=new Image;im.src=src;return im});
-const anchors=[[[116, 196, 185], [116, 196, 184], [116, 196, 185], [116, 196, 185], [116, 196, 185], [116, 196, 185], [116, 196, 184], [116, 196, 184], [116, 196, 184], [116, 196, 183], [116, 196, 183], [116, 196, 182], [116, 196, 182], [115, 196, 181], [114, 196, 183], [114, 196, 184], [115, 196, 186], [114, 196, 186], [114, 196, 186], [115, 196, 184], [114, 196, 182], [114, 196, 182], [115, 196, 181], [116, 196, 181], [117, 196, 181], [117, 196, 181], [117, 196, 180], [117, 196, 180], [117, 196, 179], [117, 196, 179], [117, 196, 179], [117, 196, 182], [117, 196, 182], [117, 196, 182], [117, 196, 182], [117, 196, 182]], [[106, 198, 177], [105, 198, 178], [105, 198, 181], [105, 198, 182], [105, 198, 181], [105, 198, 181], [105, 198, 178], [105, 198, 176], [105, 198, 176], [105, 198, 176], [105, 198, 176], [105, 198, 176], [106, 197, 175], [106, 197, 171], [105, 197, 171], [105, 197, 175], [105, 197, 175], [105, 197, 177], [105, 197, 178], [105, 197, 175], [106, 197, 173], [106, 197, 170], [106, 197, 168], [106, 197, 170], [106, 198, 174], [105, 198, 173], [105, 198, 173], [105, 198, 172], [105, 198, 170], [106, 198, 163], [106, 198, 169], [105, 198, 171], [105, 198, 176], [105, 198, 176], [105, 198, 176], [105, 198, 176]], [[105, 200, 184], [105, 200, 183], [105, 200, 185], [105, 200, 186], [105, 200, 186], [105, 200, 186], [105, 200, 187], [105, 200, 186], [105, 200, 186], [105, 200, 185], [105, 200, 185], [105, 200, 185], [105, 200, 184], [105, 200, 184], [105, 200, 184], [105, 200, 186], [105, 200, 186], [105, 200, 190], [105, 200, 190], [105, 200, 186], [105, 200, 186], [105, 200, 186], [105, 200, 185], [105, 200, 185], [105, 200, 186], [105, 200, 185], [105, 200, 185], [105, 200, 185], [105, 200, 184], [105, 200, 184], [105, 200, 185], [106, 200, 185], [106, 200, 186], [106, 200, 186], [105, 200, 186], [105, 200, 186]]];
-function actorHeight(k){
+ 'use strict'
+ // Roster and result hooks are supplied by the game. No grant, save or profile writes.
+ const spots={paradise:[1255,1458,860,366,329,22,-15,40],pro:[626,826,768,403,301,19,-17,39],empty:[500.66,609.75,570,483,360,22,-14,33],school:[500,685,560,380,331,17,-16,38],town:[501,724,760,380,321,22,-12,42],retro:[1250,1515,1050,385,298,18,-14,44],dome:[1264,1817,1420,404,257,17,-21,47]};
+ const sheets=['assets/cheer/field/harin-v1.png','assets/cheer/field/yuna-v1.png','assets/cheer/field/seoyun-v1.png'].map(src=>{const im=new Image();im.src=src;return im})
+ const team=[{"cols":6,"clips":{"idle":[[0,620],[16,260],[17,230],[18,260],[19,52],[20,92],[21,110],[22,270],[23,260],[0,340]],"cheer":[[0,240],[1,95],[2,103],[3,65],[4,76],[5,75],[6,59],[7,62],[8,114],[9,68],[10,62],[11,85],[12,84],[13,78],[14,85],[15,100],[0,210]],"encourage":[[0,145],[24,118],[25,126],[26,95],[27,95],[28,122],[29,290],[30,96],[31,330],[30,82],[29,89],[32,330],[33,130],[34,125],[35,120],[0,200]]}},{"cols":6,"clips":{"idle":[[0,775],[17,224],[18,232],[19,58],[20,97],[21,121],[22,298],[23,269],[0,420]],"cheer":[[0,105],[16,75],[1,90],[2,84],[3,75],[4,72],[5,72],[6,66],[7,65],[8,89],[9,75],[10,174],[9,68],[11,65],[12,77],[13,84],[14,90],[15,94],[0,141]],"encourage":[[0,140],[24,94],[25,102],[26,87],[27,84],[28,135],[29,328],[30,122],[31,320],[30,111],[32,290],[33,176],[34,154],[35,145],[0,205]]}},{"cols":6,"clips":{"idle":[[0,570],[1,285],[2,340],[3,60],[4,63],[5,140],[6,295],[7,365],[0,462]],"cheer":[[0,90],[8,78],[9,105],[10,80],[11,58],[12,69],[13,65],[14,60],[15,92],[16,238],[17,96],[18,70],[19,68],[20,65],[21,60],[22,90],[23,130],[0,196]],"encourage":[[0,100],[24,118],[25,120],[26,114],[27,95],[28,92],[29,290],[30,80],[31,318],[30,65],[32,380],[33,150],[34,138],[35,131],[0,205]]}}]
+ const motions=team.map(({clips})=>[clips.idle,clips.cheer,clips.encourage])
+ function actorHeight(k){
  if(typeof SPR_K==='number')return 92*SPR_K*BG_SPR_K*BG_SPR_REF*540/(1.12*spots[k][2])
  return {paradise:37,empty:47,dome:40,pro:38,school:41,town:42,retro:41}[k]
 }
@@ -16,64 +20,116 @@ function loc(k,i){
  const [x,y,dx,dy]={paradise:[360,332,27,-13],empty:[270,446,44,0],dome:[342,327,32,-11],pro:[341,332,31,-9],school:[369,336,25,-17],town:[337,342,34,-9],retro:[343,324,31,-7]}[k]
  return {X:x+i*dx,Y:y+i*dy,H:h}
 }
-
-
-
-
-
-
-const timing=[
- [540,235,155,85,90,275,210,220,205,190,230,280],
- [60,88,72,68,65,95,175,88,73,72,82,95],
- [90,95,88,95,110,150,120,105,135,110,100,105]
-]
-const duration=timing.map(row=>row.reduce((a,b)=>a+b,0))
-let action=0,at=0
-function reset(){action=0;at=performance.now()}
-function result(side,attackWon){
- if(gameSkipped||inningSkip){reset();return}
- action=(side==='player')===Boolean(attackWon)?1:2
- at=performance.now()
-}
-function sample(now,i){
- const delay=Math.abs(i)*42
- let m=action,t=now-at-delay
- if(!m)t=(now-at+duration[0]+(i+1)*615)%duration[0]
- else if(t<0)return 0
- else if(t>=duration[m]){
-   t=(t-duration[m])%(duration[0]+(i+1)*160)
-   m=0;t=Math.max(0,t-(i+1)*160)
- }
- for(let j=0;j<12;j++){
-   if(t<timing[m][j])return m*12+j
-   t-=timing[m][j]
- }
- return m*12+11
-}
-/* v255 [사용자 지시] 치어리더는 앞열 2 · 뒷열 3. 1명씩 살수록 뒷열 가운데부터 — 2명이면 앞열 2, 4명이면 앞열 2 + 뒷열 양끝.
-   3명·5명은 그 사이(앞열 2 + 뒷열 가운데 / 전부). 산 순서대로 자리를 받는다.
-   뒷열 = 기존 3인조 자리(loc −1 · 0 · +1). 앞열 = 그 사이 두 칸을 몸높이 .42 만큼 앞으로 — 새 응원석 맵이 오면 slotPos 만 바꾼다. */
-const SLOT_I={BL:-1,B0:0,BR:1,FL:-.5,FR:.5}
+ const SLOT_I={BL:-1,B0:0,BR:1,FL:-.5,FR:.5}
 function formation(n){return [[],['B0'],['FL','FR'],['FL','FR','B0'],['FL','FR','BL','BR'],['FL','FR','BL','B0','BR']][Math.max(0,Math.min(5,n|0))]}
-function slotPos(key,s){const i=SLOT_I[s],p=loc(key,i);if(s[0]==='F')p.Y+=p.H*.42;return p}
-function draw(g,key,now=performance.now()){
- if(!spots[key]||!c9CheerOwned().length)return
- if((gameSkipped||inningSkip)&&action)reset()
- const [px,py,w]=spots[key],s=w*1.12/540*bgScale
- g.save();g.translate(bgX+px*bgScale-270*s,bgY+py*bgScale-282*s);g.scale(s,s)
- g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
- const own=c9CheerOwned(),slots=formation(own.length).map((s,j)=>({...slotPos(key,s),k:own[j],i:SLOT_I[s]})).sort((a,b)=>a.Y-b.Y)
- for(const {X,Y,H,k,i} of slots){
-  const im=sheets[k]
-  if(!im.naturalHeight)continue
-  const p=sample(now,i),[x,y]=anchors[k][p],u=H/anchors[k][0][2]
-  g.save();g.translate(X,Y);g.fillStyle='#07152155';g.beginPath();g.ellipse(0,0,H*.30,H*.065,0,0,7);g.fill()
-  g.drawImage(im,p%6*209,Math.floor(p/6)*209,209,209,-x*u,-y*u,209*u,209*u)
-  g.restore()
+ function slotPos(key,name){
+  if(typeof C9StadiumPack!=='undefined'&&C9StadiumPack.has(key)){
+   const p=C9StadiumPack.slot(key,'first',name,spots[key])
+   return p?{...p,H:actorHeight(key)}:null
+  }
+  // Compatibility with the original game before the stadium pack.
+  const p=loc(key,SLOT_I[name])
+  if(name[0]==='F')p.Y+=p.H*.42
+  return p
  }
- g.restore()
-}
-return {draw,result,reset,loc,sample,spots,formation,slotPos};})();
+ function liveClock(actor){
+  const group=motions[actor]
+  let clip=0,pos=0,request=null,next=0,direction=1
+  function reset(now){
+   clip=0;pos=0;direction=1;request=null;next=now+group[0][0][1]
+  }
+  function cue(n,now){
+   request=n
+   if(!clip){
+    const row=group[0]
+    let before=0,after=0
+    while(pos-before>0&&row[pos-before][0]!==0)before++
+    while(pos+after<row.length&&row[pos+after][0]!==0)after++
+    direction=before<after?-1:1
+    next=Math.min(next,now+(row[pos][0]===0?0:28))
+   }
+  }
+  function frame(now){
+   if(now>=next){
+    const row=group[clip]
+    if(request!==null&&row[pos][0]===0&&(!clip||pos===row.length-1)){
+     clip=request;request=null;pos=0;direction=1
+    }else{
+     pos+=direction
+     if(pos<0||pos>=row.length){clip=request||0;request=null;pos=0;direction=1}
+    }
+    const ms=group[clip][pos][1],paced=clip?ms/Math.min(2,Math.max(1,gameSpeed)):ms
+    next=Math.max(next,now-12)+(request!==null&&!clip?Math.min(ms,28):paced)
+   }
+   return group[clip][pos][0]
+  }
+  function state(){return {actor,clip,pos,request,cell:group[clip][pos][0]}}
+  return {state,frame,cue,reset}
+ }
+ const live=team.map((_,k)=>liveClock(k))
+ let action=0,lastSeen=0
+ function reset(now=performance.now()){
+  action=0;lastSeen=now
+  live.forEach(c=>c.reset(now))
+ }
+ function result(side,attackWon){
+  if(gameSkipped||inningSkip||side==='idle'){reset();return}
+  action=(side==='player')===Boolean(attackWon)?1:2
+  const now=performance.now()
+  lastSeen=now
+  live.forEach(c=>c.cue(action,now))
+ }
+ function sample(now,i){
+  const own=c9CheerOwned()
+  const j=formation(own.length).findIndex(n=>SLOT_I[n]===i)
+  return j===-1?0:live[own[j]].frame(now)
+ }
+ function draw(g,key,now=performance.now()){
+  if(!Object.prototype.hasOwnProperty.call(spots,key))return
+  if((gameSkipped||inningSkip)&&action)reset(now)
+  if(action&&now-lastSeen>2600)reset(now)
+  lastSeen=now
+  const own=c9CheerOwned()
+  if(!own.length)return
+  const [px,py,w]=spots[key],s=w*1.12/540*bgScale
+  if(!(s>0))return
+  const seats=[]
+  formation(own.length).forEach((name,j)=>{
+   const p=slotPos(key,name)
+   if(p&&sheets[own[j]])seats.push({...p,k:own[j]})
+  })
+  seats.sort((a,b)=>a.Y-b.Y)
+  g.save()
+  try{
+   g.translate(bgX+px*bgScale-270*s,bgY+py*bgScale-282*s)
+   g.scale(s,s)
+   for(const {X,Y,H,k} of seats){
+    const im=sheets[k]
+    if(im.naturalWidth!==768||im.naturalHeight!==768)continue
+    const p=live[k].frame(now),cols=team[k].cols
+    const src={x:128*(p%cols),y:128*Math.floor(p/cols)}
+    g.save()
+    try{
+     g.translate(X,Y)
+     g.fillStyle='#07152155';g.beginPath();g.ellipse(0,0,H*.30,H*.065,0,0,7);g.fill()
+     const factor=s*H/116
+     g.scale(1/s,1/s)
+     if(typeof c9DrawPlayerCell==='function'){
+      const zoom=typeof _lblView==='undefined'?1:(_lblView?.z||1)
+      c9DrawPlayerCell(g,im,src,-64*factor,-122*factor,factor,zoom)
+     }else{
+      g.imageSmoothingEnabled=true
+      g.drawImage(im,src.x,src.y,128,128,-64*factor,-122*factor,128*factor,128*factor)
+     }
+    }finally{g.restore()}
+   }
+  }finally{g.restore()}
+ }
+ const state=k=>live[k]?.state()
+ reset()
+ return {draw,result,reset,loc,sample,spots,formation,slotPos,state}
+})();
+// C9_FIELD_CELS_V1_END
 
 
 const Hero9=(()=>{

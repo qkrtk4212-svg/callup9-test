@@ -1,0 +1,21 @@
+{
+ "version": "v257",
+ "base": "v256",
+ "summary": "인게임 치어리더 3인 동작 교체(FieldCheer v1)",
+ "docs": [
+  "CHANGELOG_v257.md",
+  "QA_REPORT_v257.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 149713296,
+ "standalone_sha256": "936b65325facdd9e712be4edaed9e541d4576a9dec120c749b8a6c3df75f38a7",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}
