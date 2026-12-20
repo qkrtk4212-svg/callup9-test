@@ -135,6 +135,6 @@
   display:block; margin-top:3px; font-size:12px; font-weight:900; color:#fff;
   font-variant-numeric:tabular-nums;
 }
-@media (prefers-reduced-motion: reduce){
-  #s-leaderboard .lbd-info{ animation:none !important; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-leaderboard .lbd-info{ animation:none !important; }
+/* /v258 */

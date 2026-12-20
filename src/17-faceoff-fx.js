@@ -32,7 +32,7 @@ const FaceoffFX = (() => {
   const S = FO_FX;
   const rnd = (a, b) => a + fxRand() * (b - a);
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const reduced = () => { try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+  const reduced = () => { try{ return c9Reduced(); }catch(e){ return false; } };
   const el = id => document.getElementById(id);
   let SCR, STAGE, BOARD, VS, cvB, cvF, cxB, cxF, PBW, PBB, PBI;
   let token = 0, running = false, state = 'off';

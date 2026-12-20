@@ -1,0 +1,21 @@
+{
+ "version": "v259",
+ "base": "v258",
+ "summary": "로비 치어리더 3인 동작 교체(로비 15차)",
+ "docs": [
+  "CHANGELOG_v259.md",
+  "QA_REPORT_v259.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 167605099,
+ "standalone_sha256": "1e4062b8b67c717073516bc035590940ce52889e3bf7b3a5e010fdfbed6565fc",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

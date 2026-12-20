@@ -611,23 +611,23 @@
 #s-gacha .gr-note b{ color:var(--v167-gold); font-variant-numeric:tabular-nums; }
 
 /* ════════════════════ 11. 접근성 — 모션 최소화 ════════════════════ */
-@media (prefers-reduced-motion: reduce){
-  #s-lobby .lb-ms-dot,
-  #s-mission .ms-seg .ms-dot,
-  #s-lobby .lb-wk-nodes .wk-n.next,
-  #s-lobby .lb-home-b,
-  #s-lobby .lb-home-ic,
-  #reward-modal .rwm-ico img,
-  #reward-modal .rwm-glow,
-  #reward-modal .rwm-sp{ animation:none !important; }
-  #reward-modal .rwm-glow{ border-radius:50%; }
-  #reward-modal .rwm-sp{ opacity:.5; }
-  .claim-fx,
-  .claim-flash,
-  #profile-modal .pf-box,
-  #reward-modal .rwm-box,
-  #s-lobby .lb-home-ov{ animation:none !important; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-lobby .lb-ms-dot,
+  html.c9-rm #s-mission .ms-seg .ms-dot,
+  html.c9-rm #s-lobby .lb-wk-nodes .wk-n.next,
+  html.c9-rm #s-lobby .lb-home-b,
+  html.c9-rm #s-lobby .lb-home-ic,
+  html.c9-rm #reward-modal .rwm-ico img,
+  html.c9-rm #reward-modal .rwm-glow,
+  html.c9-rm #reward-modal .rwm-sp{ animation:none !important; }
+  html.c9-rm #reward-modal .rwm-glow{ border-radius:50%; }
+  html.c9-rm #reward-modal .rwm-sp{ opacity:.5; }
+  html.c9-rm .claim-fx,
+  html.c9-rm .claim-flash,
+  html.c9-rm #profile-modal .pf-box,
+  html.c9-rm #reward-modal .rwm-box,
+  html.c9-rm #s-lobby .lb-home-ov{ animation:none !important; }
+/* /v258 */
 
 /* ════════════════════ 12. 프로필 모달 — 설정 탭 (v167b) ════════════════════
    [원인] 기존 설정 UI 스타일은 전부 `#settings-modal .st-*` 로 스코프돼 있다

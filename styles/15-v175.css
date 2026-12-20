@@ -41,13 +41,13 @@
 #s-leaderboard .lbd-info-wrap.open{ visibility:visible; }
 #s-leaderboard .lbd-i{ transition:background .16s, color .16s, border-color .16s, transform .16s; }
 #s-leaderboard .lbd-i.on{ transform:rotate(180deg); }
-@media (prefers-reduced-motion: reduce){
-  #s-leaderboard .lbd-info-wrap,
-  #s-leaderboard .lbd-info-wrap > .lbd-info,
-  #s-leaderboard .lbd-i{ transition:none !important; }
-  #s-leaderboard .lbd-info-wrap > .lbd-info{ transform:none; }
-  #s-leaderboard .lbd-i.on{ transform:none; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-leaderboard .lbd-info-wrap,
+  html.c9-rm #s-leaderboard .lbd-info-wrap > .lbd-info,
+  html.c9-rm #s-leaderboard .lbd-i{ transition:none !important; }
+  html.c9-rm #s-leaderboard .lbd-info-wrap > .lbd-info{ transform:none; }
+  html.c9-rm #s-leaderboard .lbd-i.on{ transform:none; }
+/* /v258 */
 
 /* ════════════ 2. 덱 화면 — 보유 카드 목록 스크롤 복구 ════════════
    [원인] 06-v78-overrides.css:72 가 `.deck-m{height:auto!important; overflow:hidden!important}`

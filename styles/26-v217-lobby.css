@@ -250,8 +250,8 @@ body:has(#s-lobby.on) #global-nav::before{ background:rgb(4,17,37); box-shadow:n
 :where([data-bp~="820"]) #s-lobby .lb-main > .lb-ev.lb-ev-row{ grid-area:ev; width:min(100%, 760px); justify-self:center; margin-top:10px; }
 
 /* ── 모션 최소화 ───────────────────────────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce){
-  #s-lobby .lb-hero-cf{ display:none; }
-  #s-lobby .lb-hero-pl, #s-lobby .lb-cta img, #s-lobby .lb-cta, #s-lobby .lb-cta.pressed, #s-lobby .lb-qk.pressed img{ animation:none !important; }
-  #s-lobby .lb-cta, #s-lobby .lb-qk, #s-lobby .lb-qk img, #s-lobby .lb-ev-nav, #s-lobby .lb-ev-slide{ transition:none; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-lobby .lb-hero-cf{ display:none; }
+  html.c9-rm #s-lobby .lb-hero-pl, html.c9-rm #s-lobby .lb-cta img, html.c9-rm #s-lobby .lb-cta, html.c9-rm #s-lobby .lb-cta.pressed, html.c9-rm #s-lobby .lb-qk.pressed img{ animation:none !important; }
+  html.c9-rm #s-lobby .lb-cta, html.c9-rm #s-lobby .lb-qk, html.c9-rm #s-lobby .lb-qk img, html.c9-rm #s-lobby .lb-ev-nav, html.c9-rm #s-lobby .lb-ev-slide{ transition:none; }
+/* /v258 */

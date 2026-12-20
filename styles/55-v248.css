@@ -75,6 +75,6 @@ html body #s-game.c9-ui.c9-ui[data-c9-mode] #tactic-panel #tactic-btns .ptpow.pt
   100%{background-position:-4px 110%,3px 135%,-2px 165%,0 0}}
 @keyframes c9PowHeat{from{opacity:.75}to{opacity:1}}
 
-@media (prefers-reduced-motion:reduce){
-  html body #sub-panel,html body #sub-panel *,html body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow,html body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow::before,html body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow::after{animation-duration:1ms!important;animation-iteration-count:1!important}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm body #sub-panel,html.c9-rm body #sub-panel *,html.c9-rm body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow,html.c9-rm body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow::before,html.c9-rm body #s-game.c9-ui #tactic-panel #tactic-btns .ptpow::after{animation-duration:1ms!important;animation-iteration-count:1!important}
+/* /v258 */

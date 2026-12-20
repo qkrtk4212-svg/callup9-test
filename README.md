@@ -1,17 +1,17 @@
-# 엠팍 콜업나인 (mpark call-up9) — v257 소스
+# 엠팍 콜업나인 (mpark call-up9) — v260 소스
 
 MLBPARK 웹뷰용 HTML5 픽셀아트 야구 카드 배틀 게임. 바닐라 JavaScript + Canvas 2D, 프레임워크 · 번들러 없음.
-이 저장소는 **개발용 분리 소스**다. 납품용 단일 HTML(약 150 MB)은 빌드 산출물이라 넣지 않았다(`npm run build` 로 만든다).
+이 저장소는 **개발용 분리 소스**다. 납품용 단일 HTML(약 168 MB)은 빌드 산출물이라 넣지 않았다(`npm run build` 로 만든다).
 
-## 이 패키지 (v257 · GitHub 업로드용)
+## 이 패키지 (v260 · GitHub 업로드용)
 
 - 모든 파일이 25 MB 미만(최대 약 10 MB) — GitHub 파일 한도 안. 웹 업로드는 한 번에 100개까지라 `git` 으로 올리는 것을 권한다.
-- 빠진 것: 빌드 산출물(`callup-nine-merged.html`), 검증 스크린샷 · 비교 이미지, 로그, 옛 공터맵 백업. 지난 판의 CHANGELOG · QA · RELEASE · CONTINUATION 은 `docs/history/` 로 옮겼다(최신 v257 만 루트).
+- 빠진 것: 빌드 산출물(`callup-nine-merged.html`), 검증 스크린샷 · 비교 이미지, 로그, 옛 공터맵 백업. 지난 판의 CHANGELOG · QA · RELEASE · CONTINUATION 은 `docs/history/` 로 옮겼다(최신 v260 만 루트).
 - 서버 연동 준비: 재화 · 가챠 · 보상 같은 권위 동작은 `api.js` 한 곳(LocalBackend ↔ RemoteBackend)을 거친다. 엔드포인트 계약은 [docs/SERVER_CONTRACT.md](docs/SERVER_CONTRACT.md).
 - 맵: `maps/1.0.0/` 은 경기 중 HTTP 로 읽는 고해상도 타일(문서 밖). 없으면 `assets/` 의 기본 그림으로 경기한다. 등록 정보는 `src/06-maps-reg.js`, 로더는 `src/06-maps.js`.
 - 선수 그림: `src/06-character-pack.js` + `assets/characters_v8/`(V8.5 팩 · `tools/bake_v8_pack.py`), 선수별 얼굴 · 머리카락 `src/23-v252-faces.js` + `assets/faces80/`(원본 팩 `tools/hair80/`).
-- 상점 의상 · 치어리더(v255): 의상 런타임 `src/05-v255a~c-*.js` + `assets/shop/`(원본 표 `tools/shop24/`), 치어리더 `src/06-v255-cheer.js` + `assets/cheer/`. 응원석 무대 · 발 좌표는 v256 맵팩(`C9StadiumPack` · `maps/1.0.0/cheer-20261218/`), 경기장 동작은 v257 128px 셀 시트(`assets/cheer/field/*-v1.png`).
-- 판마다 바뀐 점: 루트 `CHANGELOG_v257.md`, 지난 판은 `docs/history/`.
+- 상점 의상 · 치어리더(v255): 의상 런타임 `src/05-v255a~c-*.js` + `assets/shop/`(원본 표 `tools/shop24/`), 치어리더 `src/06-v255-cheer.js` + `assets/cheer/`. 응원석 무대 · 발 좌표는 v256 맵팩(`C9StadiumPack` · `maps/1.0.0/cheer-20261218/`), 경기장 동작은 v257 128px 셀 시트(`assets/cheer/field/*-v1.png`). 로비 동작은 v259 전신 프레임(`src/05-v259-lobby-data.js` + `assets/cheer/lobby15/`).
+- 판마다 바뀐 점: 루트 `CHANGELOG_v260.md`, 지난 판은 `docs/history/`.
 
 ## 5분 안에 실행
 

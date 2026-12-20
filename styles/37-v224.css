@@ -109,11 +109,11 @@
 #s-deck .df-pitch .dslot.dfx-empty > .dslot-empty{ animation:dslotEmptyIn .26s ease-out both; }
 #s-deck .pool-grid > .card.pfx-used{ animation:poolUsed .36s ease-out both; }
 #s-deck .pool-grid > .card.pfx-back{ animation:poolBack .42s ease-out both; }
-@media (prefers-reduced-motion: reduce){
-  #s-deck .df-pitch .dslot.dfx-in > .card, #s-deck .df-pitch .dslot.dfx-out > .card,
-  #s-deck .df-pitch .dslot.dfx-empty > .dslot-empty, #s-deck .pool-grid > .card.pfx-used, #s-deck .pool-grid > .card.pfx-back{ animation:none; }
-  #s-deck .df-pitch .dslot.dfx-in::after{ content:none; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-deck .df-pitch .dslot.dfx-in > .card, html.c9-rm #s-deck .df-pitch .dslot.dfx-out > .card,
+  html.c9-rm #s-deck .df-pitch .dslot.dfx-empty > .dslot-empty, html.c9-rm #s-deck .pool-grid > .card.pfx-used, html.c9-rm #s-deck .pool-grid > .card.pfx-back{ animation:none; }
+  html.c9-rm #s-deck .df-pitch .dslot.dfx-in::after{ content:none; }
+/* /v258 */
 
 /* ── ③ 메뉴 상단 배경 — 높이 30% 단축 ────────────────────────────────────────────────────────────────────
    v223 실측 320: 177 · 360: 190 · 430: 218 · 710: 240 · 1248: 252 → 목표(×0.7) 124 · 133 · 153 · 168 · 176.
@@ -216,11 +216,11 @@
 #s-lobby .lb-ev-slide.tapped{ animation:lbEvTap .24s ease-out both; }
 /* 누르는 순간 .lb-ev 에 .dragging 이 붙어 25-v216:107 이 transition 을 통째로 끈다(손 따라가기용) → 자리(transform)만 즉시, 누름(scale·filter)은 흐르게 */
 #s-lobby .lb-ev.dragging .lb-ev-slide{ transition:scale .12s ease, filter .12s ease; }
-@media (prefers-reduced-motion: reduce){
-  #s-lobby .lb-ev-slide{ transition:none; }
-  #s-lobby .lb-ev:hover .lb-ev-slide, #s-lobby .lb-ev .lb-ev-slide:active{ scale:1; }
-  #s-lobby .lb-ev-slide.tapped{ animation:none; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-lobby .lb-ev-slide{ transition:none; }
+  html.c9-rm #s-lobby .lb-ev:hover .lb-ev-slide, html.c9-rm #s-lobby .lb-ev .lb-ev-slide:active{ scale:1; }
+  html.c9-rm #s-lobby .lb-ev-slide.tapped{ animation:none; }
+/* /v258 */
 
 /* ── ⑥ 공지 팝업(#lb-notice · .ln-wrap) — 배너를 누르면 뜬다. 바깥(어두운 곳)을 눌러도 닫힌다 ───────────────────────────
    body 직속 창. 뜰 때 lnBgIn + lnIn(아래에서 튀어 오름), 닫힐 때는 closeModalFx(mdBgOut · mdOut — 다른 창과 같은 퇴장).
@@ -251,7 +251,7 @@
   position:absolute; right:8px; top:8px; width:36px; height:36px; border:0; border-radius:50%; cursor:pointer;
   background:rgba(3,10,26,.72); color:#fff; font-size:20px; font-weight:900; line-height:1; display:grid; place-items:center;
 }
-@media (prefers-reduced-motion: reduce){ .ln-wrap, .ln-wrap .ln-box{ animation:none; } }
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */ html.c9-rm .ln-wrap, html.c9-rm .ln-wrap .ln-box{ animation:none; } /* /v258 */
 
 /* ── ⑦ 카드의 선수명 — 한 단계 얇게 ──────────────────────────────────────────────────────────────────────
    [사용자 지시 7차] "뽑기 도감 덱구성에서 전반적으로 카드의 선수명 폰트 굵기를 한단계 얇게 할 것."

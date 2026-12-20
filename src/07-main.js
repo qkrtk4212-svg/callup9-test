@@ -108,8 +108,10 @@ function tierRank2(name){
 //       스탬프 시점에 연출 안에서 터뜨리고 컨페티 레이어를 딤 위로 올린다.
 function playGameEndFx(kind, s1, s2){
   return new Promise(resolve=>{
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce){ if(kind==='win') confettiBurst(); resolve(); return; }
+    const reduce = c9Reduced();
+    // v258: 연출 효과 끔 = 콘페티도 없다(설정 설명 '콘페티·승패 연출·캐릭터 움직임'). 예전 동작 줄이기 분기는 여기서 콘페티를
+    //  터뜨렸는데 애니메이션이 꺼져 있어 노란 섬광 두 덩이와 조각 한 줄이 멈춘 채 5.2초 남았다(v258 검토).
+    if(reduce){ resolve(); return; }
 
     const fast = !!gameSkipped;                       // 스킵 시 축약본
     const T = fast ? {line:200, count:340, stamp:240, hold:300}
@@ -224,7 +226,7 @@ function playGameEndFx(kind, s1, s2){
 //  자동 진행이 아니라 '탭하여 계속'으로 끊는다(종료 연출과 동일한 2단 탭 규칙).
 function playTierChangeFx(fromTier, toTier, up){
   return new Promise(resolve=>{
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = c9Reduced();
     if(reduce){ resolve(); return; }
     try{ if(typeof SFX!=='undefined') SFX.play(up?'tierup':'tierdown'); }catch(e){}
     const el = document.createElement('div');

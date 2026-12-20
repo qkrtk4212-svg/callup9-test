@@ -293,9 +293,9 @@
 .osh-opt.on::after{ content:'✓'; margin-left:2px; font-size:14px; }
 
 /* ── 동작 줄이기 — 콜업 연출은 JS 가 처음부터 최종 상태(cux-settled)로 그린다 · 여기서는 움직임을 전부 끈다 ── */
-@media (prefers-reduced-motion: reduce){
-  #callup-fx, #callup-fx::before, #callup-fx *, #callup-fx *::before, #callup-fx *::after{ animation:none !important; transition:none !important; }
-  .osh-overlay, .osh-overlay.osh-closing, .osh-sheet, .osh-overlay.osh-closing .osh-sheet{ animation:none !important; }
-  .osh-overlay.osh-closing{ background-color:transparent; }
-  .osh-overlay.osh-closing .osh-sheet{ opacity:0; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #callup-fx, html.c9-rm #callup-fx::before, html.c9-rm #callup-fx *, html.c9-rm #callup-fx *::before, html.c9-rm #callup-fx *::after{ animation:none !important; transition:none !important; }
+  html.c9-rm .osh-overlay, html.c9-rm .osh-overlay.osh-closing, html.c9-rm .osh-sheet, html.c9-rm .osh-overlay.osh-closing .osh-sheet{ animation:none !important; }
+  html.c9-rm .osh-overlay.osh-closing{ background-color:transparent; }
+  html.c9-rm .osh-overlay.osh-closing .osh-sheet{ opacity:0; }
+/* /v258 */

@@ -1,0 +1,9 @@
+{
+ "version": "v260",
+ "base": "v259",
+ "summary": "서윤 로비 대기 호흡 자동 재생. 남은 일: NG 대사와 서윤 NG 영역 [추정] 확정",
+ "docs": [
+  "CHANGELOG_v260.md",
+  "QA_REPORT_v260.md"
+ ]
+}

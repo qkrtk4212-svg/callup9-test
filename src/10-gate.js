@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════════════ */
 
 const TAP_GATE = true;      // 테스터 빌드: 시작 게이트 사용
-const reducedMotion = ()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+const reducedMotion = ()=>{ try{ return c9Reduced(); }catch(e){ return false; } };
 /* v237: 오프닝 문서(srcdoc 문자열)에서 그림 주소를 읽어 0순위로 받는다 — 이 화면 방향의 배경만(오프닝 layout 과 같은 규칙: 가로/세로 < 1.05 → tall) ·
    첫 장면 그림 먼저 · 로고(4.73초에 쓴다) 나중. 합본은 그림이 srcdoc 안에 data: 로 들어 있어 받을 것이 없다(출발 전 decode 만). */
 function openingQueue(doc){

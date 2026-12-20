@@ -204,6 +204,6 @@
 :where([data-bp~="820"]) #s-lobby .lb-left-col > .lb-ev{ width:100%; }
 
 /* ── 접근성: 모션 최소화 ───────────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce){
-  #s-lobby .lb-ev-slide{ transition:none; }        /* v217: 비주얼·CTA 의 모션 최소화는 26-v217-lobby.css */
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-lobby .lb-ev-slide{ transition:none; }        /* v217: 비주얼·CTA 의 모션 최소화는 26-v217-lobby.css */
+/* /v258 */

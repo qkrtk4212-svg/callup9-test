@@ -215,10 +215,10 @@
 #s-lobby .lb-chip.tix-empty{animation:tixEmpty 1.5s ease-in-out infinite}
 #s-lobby .lb-chip.tix-empty b{color:#ff8c8c!important}
 #s-lobby .lb-chip.tix-alarm{animation:tixAlarm .6s ease-in-out}
-@media (prefers-reduced-motion: reduce){
-#game-end-fx,#game-end-fx *,#tier-up-fx,#tier-up-fx *,
-  .card .new-badge,#s-lobby .lb-chip.tix-empty,#s-lobby .lb-chip.tix-alarm{animation:none!important}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm #game-end-fx,html.c9-rm #game-end-fx *,html.c9-rm #tier-up-fx,html.c9-rm #tier-up-fx *,
+  html.c9-rm .card .new-badge,html.c9-rm #s-lobby .lb-chip.tix-empty,html.c9-rm #s-lobby .lb-chip.tix-alarm{animation:none!important}
+/* /v258 */
 /* ══════ v108: UI 피드백 보강 ══════ */
 /* 득점 연출 — 점수가 오른 팀 행이 튀며 발광 */
 @keyframes hudScored{
@@ -256,10 +256,10 @@
 #s-game .tactic-head,#s-game .mlog-info{transition:transform .13s ease, filter .13s ease}
 #s-lobby .lb-av:active,#first-team-btn:active,
 #s-game .tactic-head:active,#s-game .mlog-info:active{transform:scale(.94);filter:brightness(1.15)}
-@media (prefers-reduced-motion: reduce){
-#game-hud .hud-row.scored,#game-hud .hud-row.scored-big,
-  #game-hud #hud-inn.inn-change,.shop-card.bought{animation:none!important}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm #game-hud .hud-row.scored,html.c9-rm #game-hud .hud-row.scored-big,
+  html.c9-rm #game-hud #hud-inn.inn-change,html.c9-rm .shop-card.bought{animation:none!important}
+/* /v258 */
 /* v106: 기록실 상세 진입 순서 정리.
    v105 는 탭 패널의 애니메이션을 통째로 껐다. 그 결과 패널만 지연 없이 즉시 나타나
    '맨 아랫단이 먼저 나오고 윗단이 따라오는' 반대 증상이 생겼다.
@@ -644,12 +644,12 @@
 #tier-info-modal .tl-row.on::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
   background:#ffd24a;box-shadow:0 0 8px rgba(255,210,74,.6)}
 /* ⑦ 모션 감소 환경에서는 v119 신규 모션 전부 정지 */
-@media (prefers-reduced-motion: reduce){
-#team-info-modal,#tier-info-modal,.gdlg-wrap,
-  #team-info-modal>.ti-box,#tier-info-modal>.ti2-box,.gdlg-wrap>.gdlg,
-  .col-teams-view .tcard,#team-info-modal .tr-card,#tier-info-modal .tl-row{ animation:none!important }
-.gdlg-btn,.pt-btn,.shop-buy,.col-teams .tchip,.tr-card,.deck-tab{ transition:none!important }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm #team-info-modal,html.c9-rm #tier-info-modal,html.c9-rm .gdlg-wrap,
+  html.c9-rm #team-info-modal>.ti-box,html.c9-rm #tier-info-modal>.ti2-box,html.c9-rm .gdlg-wrap>.gdlg,
+  html.c9-rm .col-teams-view .tcard,html.c9-rm #team-info-modal .tr-card,html.c9-rm #tier-info-modal .tl-row{ animation:none!important }
+html.c9-rm .gdlg-btn,html.c9-rm .pt-btn,html.c9-rm .shop-buy,html.c9-rm .col-teams .tchip,html.c9-rm .tr-card,html.c9-rm .deck-tab{ transition:none!important }
+/* /v258 */
 /* ══════ v120: 경기 종료 연출 재구성 ══════
    3단 구성 — ① 딤+라인 전개 ② 스코어 카운트업 ③ 결과 스탬프+결과별 이펙트.
    전체 지속은 JS 가 타이머로 제어하고, CSS 는 상태 클래스(.ge-counting/.ge-counted/.ge-stamped)에 반응한다.
@@ -730,9 +730,9 @@
 :where([data-bp~="720"]) #game-end-fx .ge-label{font-size:1.85rem}
 :where([data-bp~="720"]) #game-end-fx .ge-teams{gap:96px;font-size:.72rem}
 :where([data-bp~="720"]) #game-end-fx .ge-skip{font-size:12.5px}
-@media(prefers-reduced-motion:reduce){
-#game-end-fx,#game-end-fx *{animation:none!important}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm #game-end-fx,html.c9-rm #game-end-fx *{animation:none!important}
+/* /v258 */
 /* ══════ v121: 축포 컨페티 · 티어 교체 연출 · 가챠 스윕 페이드 ══════ */
 /* (A) 가챠 하이라이트 스윕이 끝 위치에 그대로 남지 않도록 페이드아웃을 넣는다.
       클래스 제거(JS)와 이중 안전장치. */
@@ -771,9 +771,9 @@
 
 :where([data-bp~="720"]) #tier-up-fx .tu-icons{width:150px;height:150px}
 :where([data-bp~="720"]) #tier-up-fx .tu-ic, :where([data-bp~="720"]) #tier-up-fx .tu-ring{width:132px;height:132px}
-@media(prefers-reduced-motion:reduce){
-.conf .cx,.conf .cy,.conf .cb,#tier-up-fx,#tier-up-fx *{animation:none!important}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm .conf .cx,html.c9-rm .conf .cy,html.c9-rm .conf .cb,html.c9-rm #tier-up-fx,html.c9-rm #tier-up-fx *{animation:none!important}
+/* /v258 */
 /* ══════ v122: 구단 엠블럼 확대 (리스트 1.5배 · 모달 2배) ══════
    기준값은 v121 의 리스트 68px / 모달 62px. 요청 배율을 전 해상도에서 그대로 지킨다.
    에셋은 288px 로 재생성해 확대 표시에서도 업스케일이 생기지 않는다
@@ -870,9 +870,9 @@
 /* 스파크는 새 아이콘이 꽂히는 s3 에서 터진다 */
 #tier-up-fx .tu-sp{opacity:0}
 #tier-up-fx.tu-swap .tu-sp{animation:tuSp 1.1s ease-out var(--d,0ms) both}
-@media(prefers-reduced-motion:reduce){
-.conf .cflash,#game-end-fx .ge-next,#tier-up-fx .tu-glow,#tier-up-fx .tu-next{animation:none!important}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm .conf .cflash,html.c9-rm #game-end-fx .ge-next,html.c9-rm #tier-up-fx .tu-glow,html.c9-rm #tier-up-fx .tu-next{animation:none!important}
+/* /v258 */
 /* v123 수정: 티어 연출 컨테이너가 2초짜리 geBg/tuIn 으로 스스로 사라지고 있었다.
    (0%→100% 에서 opacity 0 으로 끝나는 키프레임 + fill:both)
    연출을 4.6초로 늘려도 2초 뒤엔 화면에서 안 보이던 것이 "너무 빨리 지나감"의 실제 원인이다.
@@ -936,10 +936,10 @@
 @keyframes cwSway { 0%{transform:translateX(calc(var(--sway,10px) * -1))}
                     100%{transform:translateX(var(--sway,10px))} }
 .conf .cw{display:block;animation:cwSway var(--sd,.9s) ease-in-out var(--delay,0s) infinite alternate}
-@media(prefers-reduced-motion:reduce){
-#game-end-fx .ge-aura,#game-end-fx .ge-sweep,.ge-mote,.conf .cw,
-  #tier-up-fx .ge-sweep,#tier-up-fx .ge-motes{animation:none!important;opacity:.4}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm #game-end-fx .ge-aura,html.c9-rm #game-end-fx .ge-sweep,html.c9-rm .ge-mote,html.c9-rm .conf .cw,
+  html.c9-rm #tier-up-fx .ge-sweep,html.c9-rm #tier-up-fx .ge-motes{animation:none!important;opacity:.4}
+/* /v258 */
 /* v125: 컨페티 — 착지 x 균등 배분 + 정점 시점 개별화.
    .cx 의 left 는 인라인으로 지정하므로 cx-l/cx-r 좌우 고정 규칙을 해제한다. */
 .conf .cx{left:auto;right:auto}
@@ -1244,9 +1244,9 @@
   box-shadow:0 6px 18px rgba(0,0,0,.35);animation:bgmHint 1.8s ease-in-out infinite}
 @keyframes bgmHint{0%,100%{opacity:.85;transform:translateX(-50%) translateY(0)}
                    50%{opacity:1;transform:translateX(-50%) translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){
-#bgm-lock-hint{animation:none}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm #bgm-lock-hint{animation:none}
+/* /v258 */
 /* ══════ v138: 테스터 빌드 시작 게이트 ══════
    오프닝 iframe 로드를 탭 전까지 막고, 탭 시점에 오디오 해제 → 오프닝 → BGM 을 동시에 출발시킨다. */
 #tap-gate{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;
@@ -1266,9 +1266,9 @@
   animation:tgPulse 1.7s ease-in-out infinite}
 @keyframes tgPulse{0%,100%{opacity:.72;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 #tap-gate .tg-note{margin-top:12px;font-size:clamp(10px,2.9vw,12.5px);color:#93aac6;word-break:keep-all}
-@media(prefers-reduced-motion:reduce){
-#tap-gate,#tap-gate .tg-tap,#tap-gate.tg-out{animation:none!important}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm #tap-gate,html.c9-rm #tap-gate .tg-tap,html.c9-rm #tap-gate.tg-out{animation:none!important}
+/* /v258 */
 
 
 
@@ -1320,6 +1320,6 @@
                  60%{transform:translateY(2px) scale(1.08)}
                  100%{transform:translateY(0) scale(1);opacity:1}}
 #score-pop .sp-dash{font-size:clamp(20px,5.4vw,30px);font-weight:900;color:#7fa8dd}
-@media(prefers-reduced-motion:reduce){
-  #score-pop.on,#score-pop .sp-s.hit{animation:none}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #score-pop.on,html.c9-rm #score-pop .sp-s.hit{animation:none}
+/* /v258 */

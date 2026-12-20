@@ -76,7 +76,7 @@ let _tileBusy = false;
 function lbTilePress(el, screen){
   if(_tileBusy) return;
   _tileBusy = true;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(el && !reduce){
     el.classList.remove('pressed');
     void el.offsetWidth;                 // 연타에도 재시작되도록 리플로우 강제
@@ -90,7 +90,7 @@ function lbTilePress(el, screen){
 function lbQuick(el, screen){
   if(_tileBusy) return;
   _tileBusy = true;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(el && !reduce){
     el.classList.remove('pressed'); void el.offsetWidth; el.classList.add('pressed');
     setTimeout(()=>el.classList.remove('pressed'), 400);
@@ -103,7 +103,7 @@ function lbQuick(el, screen){
 document.addEventListener('pointerdown', e=>{
   const b = e.target && e.target.closest && e.target.closest('#global-nav button');
   if(!b || b.disabled) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce) return;
   b.classList.remove('pressed'); void b.offsetWidth; b.classList.add('pressed');
   setTimeout(()=>b.classList.remove('pressed'), 340);
@@ -139,7 +139,7 @@ const HERO_CF_LAYERS = [
   { host:'lb-hero-cf',     n:16, px:[6,11], dur:[9,14],  op:[0.85,1.0]  }
 ];
 function startHeroAmbient(){
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce) return;
   const rnd = (a,b)=> a + Math.random()*(b-a);
   const lob = document.getElementById('s-lobby');
@@ -186,7 +186,7 @@ function lbEvGo(i, user){
 function lbEvArm(){
   clearInterval(LB_EV.timer); LB_EV.timer = 0;
   if(document.getElementById('lb-notice')) return;      // v224: 공지 팝업이 떠 있는 동안은 넘기지 않는다(오버레이가 덮으면 pointerleave 가 다시 켜려 든다)
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce || LB_EV.n < 2) return;
   LB_EV.timer = setInterval(()=>{ if(document.hidden) return; lbEvGo(LB_EV.i + 1, false); }, 5200);
 }
@@ -263,7 +263,7 @@ function lbEvTap(slide){
   if(LB_EV.noticeAt && performance.now() - LB_EV.noticeAt < 400) return;          // 닫힌 직후의 클릭(더블클릭의 둘째)이 다시 열지 않게 [검토]
   const k = [...slide.parentElement.children].indexOf(slide);
   if(k !== LB_EV.i) return;                         // 화면 밖 슬라이드의 클릭은 무시
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   slide.classList.remove('tapped'); void slide.offsetWidth; slide.classList.add('tapped');
   setTimeout(()=>slide.classList.remove('tapped'), 300);
   setTimeout(()=>openLbNotice(k), reduce ? 0 : 110);
@@ -316,6 +316,18 @@ function closeLbNotice(){
 function stopHeroAmbient(){
   for(const id of ['lb-hero-cf','lb-hero-cf-far']){ const host=document.getElementById(id); if(host) host.innerHTML=''; }
 }
+/* v258: 연출 효과를 바꾸면(설정 창은 로비 위에 뜬다) 로비의 움직임을 바로 맞춘다 — 콘페티 만들기/걷기 · 배너 자동 넘김 · 주루 '흐르는 빛'.
+   CSS 로 도는 것(타자 숨쉬기 등)은 html.c9-rm 하나로 바로 바뀐다. 치어리더 로비 캐릭터는 06-v255-cheer.js 가 따로 듣는다. */
+window.addEventListener('c9motion', ()=>{
+  try{
+    const sw = document.getElementById('set-motion');   // 저장 데이터 초기화로 바뀐 때도 스위치가 지금 값을 보이게
+    if(sw){ sw.classList.toggle('on', C9Motion.on()); sw.setAttribute('aria-checked', String(C9Motion.on())); }
+    const lob = document.getElementById('s-lobby'); if(!lob || !lob.classList.contains('on')) return;
+    if(c9Reduced()) stopHeroAmbient(); else startHeroAmbient();
+    lbEvArm();
+    if(typeof LB!=='undefined' && LB.render) LB.render();
+  }catch(e){}
+});
 
 /* v217: 패럴랙스 start/stop/request/status 함수 제거 — 위 ① 참조. */
 
@@ -328,7 +340,7 @@ function lbHeroPress(el){
     el.classList.add('pressed');
     setTimeout(()=>el.classList.remove('pressed'), 460);
   }
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   setTimeout(()=>{ _heroBusy = false; startBattle(); }, reduce ? 0 : 200);
 }
 
@@ -346,7 +358,7 @@ function animateNumber(el, to, ms){
   const from = parseInt(String(el.textContent).replace(/[^0-9-]/g,''), 10) || 0;
   to = to|0;
   if(from === to){ el.textContent = to.toLocaleString(); return; }
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce){ el.textContent = to.toLocaleString(); return; }
   const dur = ms || Math.min(900, 260 + Math.abs(to-from) * 0.35);
   const t0 = performance.now();
@@ -363,7 +375,7 @@ function animateNumber(el, to, ms){
 function coinFloat(anchorEl, delta, suffix){
   try{ if(typeof SFX!=='undefined' && delta>0) SFX.play('coin'); }catch(e){}
   if(!delta || !anchorEl) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce) return;
   const r = anchorEl.getBoundingClientRect();
   if(!r.width && !r.height) return;                 // v223: 기준 칸이 화면에 없다(숨은 화면) — 왼쪽 위 구석(0,-6)에 띄우지 않는다
@@ -528,7 +540,7 @@ function updateSegFlow(n, on){
   if(!seg || !seg.parentNode) return;
   const id = 'lb-flow'+n;
   let flow = document.getElementById(id);
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(!on){ if(flow) flow.remove(); return; }
   if(reduce){ if(flow) flow.remove(); return; }
   if(!flow){
@@ -1079,7 +1091,7 @@ const LB = (function(){
     const dn=$$('#lb-dm-done'); if(dn) dn.textContent = cnt;
     const states = [lbDone(0), lbDone(1), lbDone(2), lbDone(3)];
     const visible = lobbyVisible();
-    const reduceMo0 = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMo0 = c9Reduced();
     // v91: 로비가 실제로 보이는 렌더에서만 연출한다.
     // v168: 선분 i(=lb-seg{i+1}) 의 양 끝 미션 인덱스
     const SEG_ENDS = [[3,0],[0,1],[1,2],[2,3]];
@@ -1528,7 +1540,7 @@ function spawnClaimBurst(target, box){
    v218 수준(대상 금빛 발광 + 터짐 링·조각 + 화면 플래시 → 모달)으로 되돌린다. 검토에서 고친 것(보이는 대상 선택·미션 화면 재그림·버튼 재활성)은 유지. */
 function playClaimFx(target){
   return new Promise(resolve=>{
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = c9Reduced();
     if(reduce || !target){ resolve(); return; }
     try{ if(typeof SFX!=='undefined') SFX.play('reward'); }catch(e){}
     const el = claimFxTarget(target);
@@ -1709,7 +1721,7 @@ function openCol(){
 //  (기록실 박스스코어 탭에만 걸려 있던 tabPanel 을 도감·상점에도 적용)
 function playTabFx(el){
   if(!el) return;
-  try{ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; }catch(e){}
+  try{ if(c9Reduced()) return; }catch(e){}
   el.style.animation='none';
   void el.offsetWidth;                      // 리플로우 강제 — 같은 애니메이션 재시작에 필요
   el.style.animation='tabPanel .28s cubic-bezier(.22,.9,.3,1) both';
@@ -1923,6 +1935,11 @@ function toggleSetting(id){
   const btn=document.getElementById(id); if(!btn) return;
   const on=!btn.classList.contains('on');
   btn.classList.toggle('on', on);
+  btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  // v258 [사용자 지시] 켬/끔 애니메이션 — 손잡이가 탄력 있게 미끄러지고 켤 때는 빛이 번진다(57-v258-motion.css). 연출 효과 설정과 무관하게 돈다.
+  btn.classList.remove('st-flip-on', 'st-flip-off'); void btn.offsetWidth; btn.classList.add(on ? 'st-flip-on' : 'st-flip-off');
+  clearTimeout(btn._flipT); btn._flipT = setTimeout(()=>btn.classList.remove('st-flip-on', 'st-flip-off'), 700);
+  if(id==='set-motion' && typeof C9Motion!=='undefined') C9Motion.set(on);
   if(id==='set-bgm'){ try{ SFX.unlock(); BGM.setOn(on); }catch(e){} }
   if(id==='set-sound')  SFX.setSound(on);
   if(id==='set-haptic') SFX.setHaptic(on);
@@ -2059,7 +2076,7 @@ function profileSettingsHTML(){
       '<div class="st-row'+(disabled?' off':'')+'">'
     +   '<div class="st-t"><div class="st-n">'+label+'</div><div class="st-d">'+desc+'</div></div>'
     +   (disabled ? '<span class="st-na">'+(note||'미지원')+'</span>'
-                  : '<button type="button" class="st-sw'+(on?' on':'')+'" id="'+id+'" onclick="toggleSetting(\''+id+'\')"><span></span></button>')
+                  : '<button type="button" class="st-sw'+(on?' on':'')+'" id="'+id+'" role="switch" aria-checked="'+(on?'true':'false')+'" aria-label="'+label+'" onclick="toggleSetting(\''+id+'\')"><span></span></button>')
     + '</div>';
   return ''
     + '<div class="st-sec">메인 캐릭터</div>'+Hero9.options()
@@ -2070,6 +2087,8 @@ function profileSettingsHTML(){
     + row('set-sound','효과음','타격·환호·버튼 소리', s.sound, !SFX.supported(), '브라우저 미지원')
     + row('set-haptic','진동','타격·결과 시 짧은 진동', s.haptic, !SFX.hapticSupported(), '기기 미지원')
     + '<div class="st-sec">화면</div>'
+    // v258 [사용자 지시] 연출 효과 켬/끔 — 기기 '동작 줄이기' 대신 이 스위치가 정한다(src/00-motion.js). 문구는 사용자 확인(12/18)
+    + row('set-motion','연출 효과','콘페티·승패 연출·캐릭터 움직임', (typeof C9Motion!=='undefined' ? C9Motion.on() : true), false)
     + '<div class="st-row st-col"><div class="st-t"><div class="st-n">메인 비주얼</div>'
     +   '<div class="st-d">홈 화면 키비주얼 '+Object.keys(KV_SETS).length+'종 — 고르면 바로 바뀝니다</div></div>'
     +   '<div class="st-kv" data-set="kv" role="radiogroup" aria-label="메인 비주얼">'
@@ -2405,7 +2424,7 @@ function closeModalFx(el, done){
   if(el.id) el.removeAttribute('id');
   el.style.pointerEvents='none';
   const box=el.firstElementChild;
-  let reduce=false; try{ reduce=matchMedia('(prefers-reduced-motion:reduce)').matches; }catch(e){}
+  let reduce=false; try{ reduce=c9Reduced(); }catch(e){}
   if(reduce){ el.remove(); if(done) done(); return; }
   el.style.animation='mdBgOut .17s ease forwards';
   if(box) box.style.animation='mdOut .2s cubic-bezier(.4,0,.9,1) forwards';
@@ -2968,7 +2987,7 @@ function playCallupFx(o){
       advance();
     };
     try{
-      const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const reduce = !!(c9Reduced());
       const toTier = o.toTier || nextTier(o.fromTier);
       const id = o.cardId || (o.userChar ? 'uc' : null);
       const base = (id && findCard(id)) || { name:o.name || '', type:'userchar', tier:toTier };
@@ -3679,7 +3698,7 @@ const GACHA_HYPE = [
 //   결과 자체는 이미 서버(또는 LocalBackend)에서 확정된 뒤라 연출은 순수 시각 효과다.
 function playGachaPreFx(count){
   return new Promise(resolve=>{
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = c9Reduced();
     if(reduce){ resolve(); return; }
     const old = document.getElementById('gacha-pre'); if(old) old.remove();
     const el = document.createElement('div');
@@ -3795,7 +3814,7 @@ function showGachaResult(cards){
   const redraw=$('gres-redraw-btn');if(redraw)redraw.textContent='다시 뽑기';
   goScreen('gres');
 
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   const els = [...wrap.querySelectorAll('.card')];
   if(!reduce && els.length){
     const gap = els.length > 1 ? 110 : 0;
@@ -3955,7 +3974,7 @@ function updateDeckSlots(){
    ⚠ 클래스 이름은 dfx-* / pfx-* — 세트 패널의 안쪽 상자와 같은 이름을 쓰면 17-v177:73 이 칸에 overflow:hidden 을 건다 [검토].
    화면에 들어올 때의 첫 그리기는 연출하지 않는다(_deckFxArmed — openDeck 이 끝에서 켠다). 모양은 styles/37-v224.css ②. */
 let _deckFxArmed = false;
-function deckFxReduce(){ try{ return matchMedia('(prefers-reduced-motion:reduce)').matches; }catch(e){ return false; } }
+function deckFxReduce(){ try{ return c9Reduced(); }catch(e){ return false; } }
 function deckSlotFx(slot, cls){
   if(!slot) return;
   clearTimeout(slot._fxT);
@@ -4050,7 +4069,7 @@ function deckRevealTray(){
   const navTop = (nav && getComputedStyle(nav).display !== 'none') ? nav.getBoundingClientRect().top : innerHeight;
   const d = tray.getBoundingClientRect().bottom + 8 - navTop;
   if(d <= 4) return;
-  let reduce = false; try{ reduce = matchMedia('(prefers-reduced-motion:reduce)').matches; }catch(e){}
+  let reduce = false; try{ reduce = c9Reduced(); }catch(e){}
   try{ m.scrollBy({ top:d, behavior: reduce ? 'auto' : 'smooth' }); }catch(e){ m.scrollTop += d; }
 }
 function deckTrayTap(id){ selectFromPool(id); }                                   // 고른 칸에 넣는다
@@ -4351,7 +4370,7 @@ function syncKeyedList(host, items, opt){
   const o = opt || {};
   const enterCls = o.enter || 'kl-in';
   const exitCls  = o.exit  || 'kl-out';
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
 
   // 현재 살아 있는(퇴장 중이 아닌) 항목
   const prev = new Map();
@@ -4578,7 +4597,7 @@ function deckRevealPool(){
     const head = side.querySelector('.pool-toolbar');
     if(head){
       const d = head.getBoundingClientRect().top - side.getBoundingClientRect().top;
-      if(d < -1){ let reduce = false; try{ reduce = matchMedia('(prefers-reduced-motion:reduce)').matches; }catch(e){}
+      if(d < -1){ let reduce = false; try{ reduce = c9Reduced(); }catch(e){}
         try{ side.scrollBy({ top:d, behavior: reduce ? 'auto' : 'smooth' }); }catch(e){ side.scrollTop += d; } }
     }
     return;
@@ -4590,7 +4609,7 @@ function deckRevealPool(){
   if(!r) return;
   const d = r.top + (card ? Math.min(r.height * .55, 110) : 96) - navTop;
   if(d <= 4) return;
-  let reduce = false; try{ reduce = matchMedia('(prefers-reduced-motion:reduce)').matches; }catch(e){}
+  let reduce = false; try{ reduce = c9Reduced(); }catch(e){}
   try{ m.scrollBy({ top:d, behavior: reduce ? 'auto' : 'smooth' }); }catch(e){ m.scrollTop += d; }
 }
 /* (v225: deckHeadWatch — sticky 보드 머리의 판을 지켜보던 함수 — 는 머리 줄과 함께 없앴다.) */

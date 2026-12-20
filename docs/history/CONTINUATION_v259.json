@@ -1,0 +1,9 @@
+{
+ "version": "v259",
+ "base": "v258",
+ "summary": "로비 치어리더 3인 전신 프레임 동작(로비 15차). 남은 일: 서윤 대기 동작 · NG 대사와 서윤 NG 영역 [추정] 확정",
+ "docs": [
+  "CHANGELOG_v259.md",
+  "QA_REPORT_v259.md"
+ ]
+}

@@ -161,7 +161,7 @@ img{display:block}
 #tap.loop{animation:tapPulse 1.3s steps(1,end) infinite}
 
 
-@media (prefers-reduced-motion:reduce){#tap.loop,#cam.loop,.lamp.loop{animation:none}}
+/* v258: 연출 효과 끔(html.c9-rm — 게임 설정 'callup9motion') */ html.c9-rm #tap.loop,html.c9-rm #cam.loop,html.c9-rm .lamp.loop{animation:none}
 
 </style></head><body>
 <div id="op" role="button" tabindex="0" aria-label="시작하려면 탭하세요">
@@ -648,10 +648,13 @@ function buildCards(){
     ()=>'<div class="card"><img src="assets/opening-card-back.webp" alt=""></div>').join('');
   $('#dust').innerHTML=Array.from({length:15},()=>'<i></i>').join('');
 }
+/* v258: 기기 '동작 줄이기' 대신 게임의 연출 효과 설정(부모 문서와 같은 localStorage 'callup9motion' — 끔 = '0')을 본다 */
+function c9OpRM(){ try{ return localStorage.getItem('callup9motion')==='0'; }catch(e){ return false; } }
+if(c9OpRM()) document.documentElement.classList.add('c9-rm');
 function play(){
   reset(); buildCards(); layout(); playing=true;
   try{ if(parent) parent.postMessage({type:'CALLUP9_AUDIO',action:'opening-start'},'*'); }catch(e){}
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ finish(); return; }
+  if(c9OpRM()){ finish(); return; }
   total=TL();
   run({t:400, sel:'#skip', kf:[{opacity:0},{opacity:1}], d:400});
   at(total,()=>{ playing=false;

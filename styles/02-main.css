@@ -872,13 +872,13 @@ body{-webkit-font-smoothing:none}
 .post-box-panel.on tr:nth-child(n+5),.post-box-panel.on li:nth-child(n+5){animation-delay:.15s}
 .post-box-tabs button{transition:transform .13s ease}
 .post-box-tabs button:active{transform:scale(.955)}
-@media (prefers-reduced-motion: reduce){
-.scr.on,.scr.leaving,#global-nav,#gacha-pre,#gacha-pre *,
-  #s-records .record-game.pressed,#s-records .record-game.pressed::after,
-  #records-detail-view.opening,#records-detail-view.opening>*,
-  .post-box-panel.on,.post-box-panel.on tr,.post-box-panel.on li,
-  .box-tab-panel.on,.box-tab-panel.on tr,.box-tab-panel.on li{ animation:none!important;transition:none!important }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm .scr.on,html.c9-rm .scr.leaving,html.c9-rm #global-nav,html.c9-rm #gacha-pre,html.c9-rm #gacha-pre *,
+  html.c9-rm #s-records .record-game.pressed,html.c9-rm #s-records .record-game.pressed::after,
+  html.c9-rm #records-detail-view.opening,html.c9-rm #records-detail-view.opening>*,
+  html.c9-rm .post-box-panel.on,html.c9-rm .post-box-panel.on tr,html.c9-rm .post-box-panel.on li,
+  html.c9-rm .box-tab-panel.on,html.c9-rm .box-tab-panel.on tr,html.c9-rm .box-tab-panel.on li{ animation:none!important;transition:none!important }
+/* /v258 */
 /* ══════════════ v93: 완성도 패스 ══════════════ */
 /* ── A. 화면 전환 ──
    .scr 는 display 토글만 하고 있어 화면이 '툭' 바뀐다.
@@ -949,14 +949,14 @@ button:not(:disabled):not(.lb-hero):not(.no-press):active{ transform:scale(.955)
 .empty-state .es-ico{ font-size:2.1rem; opacity:.55 }
 .empty-state .es-t{ font-size:.9rem; font-weight:800; color:#9fb4d0 }
 .empty-state .es-d{ font-size:.76rem; line-height:1.55 }
-@media (prefers-reduced-motion: reduce){
-.scr.on,#s-game.on,#s-title.on,#s-gres .card.gv,#s-gres .card.gv-hi::before,
-  #s-gres .card.gv-hi::after,#gv-flash.on,.coin-float,.num-pulse,
-  #card-detail-modal,#card-train-modal,#train-modal,#user-master-panel,#live-sb,
-  #card-detail-modal>div,#card-train-modal>div,#train-modal>div,#user-master-panel>div,#live-sb .lsb{
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm .scr.on,html.c9-rm #s-game.on,html.c9-rm #s-title.on,html.c9-rm #s-gres .card.gv,html.c9-rm #s-gres .card.gv-hi::before,
+  html.c9-rm #s-gres .card.gv-hi::after,html.c9-rm #gv-flash.on,html.c9-rm .coin-float,html.c9-rm .num-pulse,
+  html.c9-rm #card-detail-modal,html.c9-rm #card-train-modal,html.c9-rm #train-modal,html.c9-rm #user-master-panel,html.c9-rm #live-sb,
+  html.c9-rm #card-detail-modal>div,html.c9-rm #card-train-modal>div,html.c9-rm #train-modal>div,html.c9-rm #user-master-panel>div,html.c9-rm #live-sb .lsb{
     animation:none!important }
-button:not(:disabled):active{ transform:none!important }
-}
+html.c9-rm button:not(:disabled):active{ transform:none!important }
+/* /v258 */
 /* ══════ v90: 로비 아이들링 / 클릭 반응 애니메이션 ══════ */
 /* v96: 기울기 패럴랙스 — 아이들 모션에 --tlt* 오프셋을 합성한다.
    JS 가 CSS 변수만 갱신하므로 애니메이션이 끊기지 않는다. */
@@ -1043,16 +1043,16 @@ button:not(:disabled):active{ transform:none!important }
 #s-lobby .lb-now.swap-in{ box-shadow:0 0 0 2px rgba(23,140,255,.35) }
 #s-lobby .lb-now{ transition:box-shadow .35s ease }
 /* 접근성: 모션 최소화 설정을 존중한다 */
-@media (prefers-reduced-motion: reduce){
-#s-lobby .lb-hero-pl,#s-lobby .lb-hero-lg,#s-lobby .lb-hero::after,
-  #s-lobby .lb-hero.pressed,#s-lobby .lb-hero.pressed .lb-hero-lg,
-  #s-lobby .lb-hero.pressed .lb-flash,
-  #s-lobby .lb-bs.just-on rect,#s-lobby .lb-hs.just-on path,#s-lobby .lb-node.just-on,
-  #s-lobby .lb-node.just-on b,#s-lobby .lb-sg.just-on,#s-lobby .lb-chips li.just-on,
-  #s-lobby .lb-now.swap-out>*,#s-lobby .lb-now.swap-in>*,
-  #s-lobby .lb-card.pressed,#s-lobby .lb-card.pressed img,#s-lobby .lb-card.pressed .lb-cglow{
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+html.c9-rm #s-lobby .lb-hero-pl,html.c9-rm #s-lobby .lb-hero-lg,html.c9-rm #s-lobby .lb-hero::after,
+  html.c9-rm #s-lobby .lb-hero.pressed,html.c9-rm #s-lobby .lb-hero.pressed .lb-hero-lg,
+  html.c9-rm #s-lobby .lb-hero.pressed .lb-flash,
+  html.c9-rm #s-lobby .lb-bs.just-on rect,html.c9-rm #s-lobby .lb-hs.just-on path,html.c9-rm #s-lobby .lb-node.just-on,
+  html.c9-rm #s-lobby .lb-node.just-on b,html.c9-rm #s-lobby .lb-sg.just-on,html.c9-rm #s-lobby .lb-chips li.just-on,
+  html.c9-rm #s-lobby .lb-now.swap-out>*,html.c9-rm #s-lobby .lb-now.swap-in>*,
+  html.c9-rm #s-lobby .lb-card.pressed,html.c9-rm #s-lobby .lb-card.pressed img,html.c9-rm #s-lobby .lb-card.pressed .lb-cglow{
     animation:none!important }
-}
+/* /v258 */
 /* 4버튼 그리드 */
 #s-lobby .lb-grid{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.1vh,10px)}
 #s-lobby .lb-card{position:relative;overflow:hidden;min-height:clamp(64px,9.4vh,102px);border-radius:16px;

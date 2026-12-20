@@ -95,8 +95,8 @@
 }
 
 /* ── 모션 최소화 ── */
-@media (prefers-reduced-motion: reduce){
-  .claim-burst{ display:none; }
-  #s-lobby .lb-home-ic{ animation:none !important; }
-  #s-lobby .lb-ev-nav{ transition:none; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm .claim-burst{ display:none; }
+  html.c9-rm #s-lobby .lb-home-ic{ animation:none !important; }
+  html.c9-rm #s-lobby .lb-ev-nav{ transition:none; }
+/* /v258 */

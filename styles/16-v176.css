@@ -53,7 +53,7 @@
 #s-deck .deck-teams::before,
 #s-col  .col-teams::before{ display:none !important; content:none !important; }
 
-@media (prefers-reduced-motion: reduce){
-  #s-deck .deck-teams::after, #s-col .col-teams::after,
-  #s-deck .deck-teams::before, #s-col .col-teams::before{ transition:none; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-deck .deck-teams::after, html.c9-rm #s-col .col-teams::after,
+  html.c9-rm #s-deck .deck-teams::before, html.c9-rm #s-col .col-teams::before{ transition:none; }
+/* /v258 */

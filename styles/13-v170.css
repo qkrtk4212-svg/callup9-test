@@ -208,16 +208,16 @@
 }
 
 /* ════════════ 7. 모션 최소화 ════════════ */
-@media (prefers-reduced-motion: reduce){
-  #s-lobby .lb-bs.on rect, #s-lobby .lb-hs.on path,
-  #s-lobby .lb-node.on b, #s-lobby .lb-flow,
-  #s-lobby .lb-wk-fill::after,
-  #s-lobby .lb-wk-nodes .wk-n.next::after,
-  #s-lobby .lb-wk-nodes .wk-n.done,
-  #s-leaderboard .lbd-row.me.flash,
-  #user-deck, #user-deck .ud-box{ animation:none !important; }
-  #s-lobby .lb-flow{ opacity:.55; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-lobby .lb-bs.on rect, html.c9-rm #s-lobby .lb-hs.on path,
+  html.c9-rm #s-lobby .lb-node.on b, html.c9-rm #s-lobby .lb-flow,
+  html.c9-rm #s-lobby .lb-wk-fill::after,
+  html.c9-rm #s-lobby .lb-wk-nodes .wk-n.next::after,
+  html.c9-rm #s-lobby .lb-wk-nodes .wk-n.done,
+  html.c9-rm #s-leaderboard .lbd-row.me.flash,
+  html.c9-rm #user-deck, html.c9-rm #user-deck .ud-box{ animation:none !important; }
+  html.c9-rm #s-lobby .lb-flow{ opacity:.55; }
+/* /v258 */
 
 /* ════════════ 8. 로비 프로필 행 — 닉네임 길이에 따른 가변 줄수 (v171) ════════════
    [v170] 좁은 화면에서 이름에 `flex:1 1 100%` 를 줘 **항상** 두 줄로 만들었다.

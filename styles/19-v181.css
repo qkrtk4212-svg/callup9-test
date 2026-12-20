@@ -72,9 +72,9 @@
 #s-leaderboard .lbd-body.lbd-enter .lbd-picks{ animation-duration:.24s; }
 #s-leaderboard .lbd-wrap.lbd-in > *{ animation-duration:.28s; }
 
-@media (prefers-reduced-motion: reduce){
-  #s-deck .fx-chips > .kl-in, #s-deck .fx-groups > .kl-in,
-  #s-deck .fx-chips > .kl-out, #s-deck .fx-groups > .kl-out,
-  #s-deck .fx-sets > .kl-row-in, #s-deck .fx-sets > .kl-row-out,
-  #s-deck .fx-line:not(.all) .fx-chips{ animation:none !important; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-deck .fx-chips > .kl-in, html.c9-rm #s-deck .fx-groups > .kl-in,
+  html.c9-rm #s-deck .fx-chips > .kl-out, html.c9-rm #s-deck .fx-groups > .kl-out,
+  html.c9-rm #s-deck .fx-sets > .kl-row-in, html.c9-rm #s-deck .fx-sets > .kl-row-out,
+  html.c9-rm #s-deck .fx-line:not(.all) .fx-chips{ animation:none !important; }
+/* /v258 */

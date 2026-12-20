@@ -352,6 +352,7 @@ function applyProfile(d){
     try{ rankInit(); }catch(e){ console.warn('[rank] 초기화 실패', e); }
     try{ sanitizeCardRefs(); }catch(e){}   // v113: 카드 참조 무결성 강제
     G._restored = true;
+    try{ C9Motion.sync(); }catch(e){}   // v258: 세이브의 연출 효과 설정을 첫 화면 값(localStorage)과 맞춘다
     return true;
   }catch(e){ return false; }
 }
@@ -360,7 +361,7 @@ function loadGame(){
   try{ const raw=localStorage.getItem(SAVE_KEY); return raw ? applyProfile(JSON.parse(raw)) : false; }
   catch(e){ return false; }
 }
-function resetSave(){ Api.resetProfile(); }
+function resetSave(){ try{ C9Motion.forget(); }catch(e){} Api.resetProfile(); }   // v258: 연출 효과도 기본(켬)으로
 
 // ── 대전권(스태미나) 시간 회복: 2시간당 1장, 상한 LB_TICKET_MAX ──
 function ticketTick(){
@@ -458,7 +459,7 @@ function closeRecordDetail(){const h=$('records-home-view'),d=$('records-detail-
 //   목록 카드에 프레스 반응을 주고, 상세 화면은 블록별로 순차 등장시킨다.
 function recordPressFx(el){
   if(!el) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce) return;
   el.classList.remove('pressed'); void el.offsetWidth; el.classList.add('pressed');
   setTimeout(()=>el.classList.remove('pressed'), 440);
@@ -980,7 +981,7 @@ function goScreen(s, opts){
   const _lsb=document.getElementById('live-sb'); if(_lsb) _lsb.remove();   // v86
   // v101: 크로스페이드 — 나가는 화면을 잠깐 겹쳐 두고 페이드아웃시킨다.
   //   기존에는 즉시 display:none 이라 새 화면만 페이드인해 '툭' 끊기는 느낌이 있었다.
-  const _reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const _reduce = c9Reduced();
   const _prev = document.querySelector('.scr.on');
   if(s === 'leaderboard'){ const from = _prev ? _prev.id.replace(/^s-/, '') : ''; if(from !== 'leaderboard') _lbdFrom = LBD_BACK_OK.includes(from) ? from : 'lobby'; }   // v225: 뒤로가기의 목적지
   document.querySelectorAll('.scr.leaving').forEach(e=>e.classList.remove('leaving'));

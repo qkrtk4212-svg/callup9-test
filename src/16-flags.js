@@ -114,7 +114,7 @@ const FlagWipe = (()=>{
   let S = null;           // 진행 중인 전환
   let lastDesign = -1;    // pickDesign 의 기록 — 난수 규칙(직전과 같으면 한 번 더) 전용 · v234 그대로
   let lastShown = -1;     // v235: 실제로 덮은 디자인 — 미리 받기 순서 · 대체의 '직전과 다른 것'(대체가 lastDesign 을 덮으면 다음 판 난수 소비가 v234 와 달라진다 — 검토 반영)
-  const reduced = () => { try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+  const reduced = () => { try{ return c9Reduced(); }catch(e){ return false; } };
   const ease = x => x * x * x * (x * (x * 6 - 15) + 10);
   function pickDesign(){ let d = Math.floor(Math.random() * FLAG_DESIGNS.length); if(d === lastDesign) d = (d + 1 + Math.floor(Math.random() * (FLAG_DESIGNS.length - 1))) % FLAG_DESIGNS.length; lastDesign = d; return d; }
   function loadImg(src){ return new Promise((res, rej) => { const im = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im)); im.onerror = () => rej(new Error('flag image ' + src)); im.src = src; }); }

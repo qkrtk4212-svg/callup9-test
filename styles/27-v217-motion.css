@@ -48,9 +48,9 @@ button:not(:disabled):not(.lb-hero):not(.no-press):active{ transform:translateY(
 button:focus-visible, [role="button"]:focus-visible{ outline:3px solid #ffd572; outline-offset:2px; }
 
 /* 모션 최소화 */
-@media (prefers-reduced-motion: reduce){
-  button, .shop-card, .card[onclick], #global-nav button .lb-i, #s-lobby .lb-ms{ transition:none !important; }
-  button:not(:disabled):active{ transform:none !important; }
-  #global-nav button.pressed .lb-i{ animation:none !important; }
-  @media (hover:hover){ button:hover, .card[onclick]:hover, .shop-card:hover, #s-lobby .lb-ms:hover{ transform:none !important; } }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm button, html.c9-rm .shop-card, html.c9-rm .card[onclick], html.c9-rm #global-nav button .lb-i, html.c9-rm #s-lobby .lb-ms{ transition:none !important; }
+  html.c9-rm button:not(:disabled):active{ transform:none !important; }
+  html.c9-rm #global-nav button.pressed .lb-i{ animation:none !important; }
+  @media (hover:hover){ html.c9-rm button:hover, html.c9-rm .card[onclick]:hover, html.c9-rm .shop-card:hover, html.c9-rm #s-lobby .lb-ms:hover{ transform:none !important; } }
+/* /v258 */

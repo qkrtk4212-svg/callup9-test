@@ -1226,7 +1226,7 @@ function showGameHud(on){
 //   점수가 오른 팀 행은 팝 + 발광, 이닝이 바뀌면 표시가 슬라이드 교체된다.
 function _hudPop(el, cls){
   if(!el) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce) return;
   el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
   setTimeout(()=>el.classList.remove(cls), 900);
@@ -1382,7 +1382,7 @@ function applyColumnHeights(fw, wrap, targetF, targetW){
     try{ fieldBufPrealloc(targetF); }catch(e){}
   }
   _colTgtF = targetF; _colTgtW = targetW;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(_colInstant || reduce || !_colInit){         // 최초/드래그/모션최소화는 즉시
     _colInit = true;
     _colCurF = targetF; _colCurW = targetW;
@@ -1425,7 +1425,7 @@ function applyColumnHeights(fw, wrap, targetF, targetW){
 let _padTgt = 0, _padCur = 0, _padRaf = 0, _padInit = false, _padLast = 0;
 function setColPad(wrap, target){
   _padTgt = Math.round(target);
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   /* ⚠ `!_padCur` 로 최초를 판정하면 예약이 0px 인 상태(접힘 등)에서 매번 '최초'가 되어
      즉시 대입된다 → 한 프레임에 144px 점프(실측). 별도 플래그로 최초만 구분한다. */
   if(_colInstant || reduce || !_padInit){
@@ -1464,7 +1464,7 @@ let _boxPrevH = 0, _boxAnim = false, _boxTimer = 0;
 function animateBoxHeight(newH){
   const box = document.getElementById('tactic-box');
   if(!box) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(_colInstant || reduce){ _boxPrevH = newH; return; }
   const prev = _boxPrevH;
   _boxPrevH = newH;
@@ -1948,7 +1948,7 @@ function tacticContentSwap(mutate){
     if(typeof mutate === 'function') mutate();
     return;
   }
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce){ if(typeof mutate === 'function') mutate(); return; }
   /* height 가 아직 명시돼 있지 않으면 지금 값을 심는다(전이 출발점).
      이미 명시돼 있으면 내용이 바뀌어도 높이는 움직이지 않는다. */

@@ -105,6 +105,6 @@
   70% { opacity:1; }
   100%{ opacity:0; transform:rotate(var(--a, 0deg)) translateX(calc(var(--bs) * var(--d, 1.5))) rotate(260deg) scale(1); }
 }
-@media (prefers-reduced-motion: reduce){
-  .claim-box{ animation:none !important; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm .claim-box{ animation:none !important; }
+/* /v258 */

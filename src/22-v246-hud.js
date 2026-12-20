@@ -7,7 +7,7 @@
   const sg = document.getElementById('s-game');
   if(!sg) return;
   const $ = id => document.getElementById(id);
-  const RM = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const RM = { get matches(){ return c9Reduced(); } };   // v258: 기기 '동작 줄이기' 대신 연출 효과 설정(C9Motion)을 본다
 
   /* ── §0 효과 도우미 ── */
   function fxOk(){

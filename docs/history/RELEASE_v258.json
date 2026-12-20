@@ -1,0 +1,21 @@
+{
+ "version": "v258",
+ "base": "v257",
+ "summary": "연출 효과 켬/끔 설정(내 프로필 → 설정 → 화면) — 기기 '동작 줄이기' 대신 게임 안 스위치 · 스위치 애니메이션 · 끌 때 로비 치어리더 정지(경기장 치어리더는 계속)",
+ "docs": [
+  "CHANGELOG_v258.md",
+  "QA_REPORT_v258.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 149727099,
+ "standalone_sha256": "b84da2e19dd3480182e4498870eb0891b70b51e10c6a04edc7f5e6d61bae05ed",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

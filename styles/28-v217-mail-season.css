@@ -132,8 +132,8 @@
 #s-mission .ms-season .ms-note{ font-size:11px; }   /* 글자 하한 11px — 11-v167 의 clamp 는 360px 폭에서 10px 로 내려간다 */
 
 /* ── 3. 동작 축소 — 이 파일의 전환(테두리·배경·진행 바)을 끈다. 입장/탭/수령 연출은 02-main·11-v167 의 블록이 이미 끈다. ── */
-@media (prefers-reduced-motion: reduce){
-  #s-mail .ml-row,
-  #s-mission .ms-sprog i{ transition:none; }
-  #s-mail .ml-claim:not(:disabled):active{ transform:none; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-mail .ml-row,
+  html.c9-rm #s-mission .ms-sprog i{ transition:none; }
+  html.c9-rm #s-mail .ml-claim:not(:disabled):active{ transform:none; }
+/* /v258 */

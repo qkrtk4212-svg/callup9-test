@@ -187,9 +187,9 @@ html:has(#s-game.c9-ui.on) #morale-tip>div:first-child{font-weight:800!important
 }
 
 /* ══ §12 모션 최소화 — 이 층과 50~53 층의 효과 · 전이(JS 효과는 22 가 matchMedia 로 거른다) ══ */
-@media (prefers-reduced-motion:reduce){
- html body #s-game.c9-ui.c9-ui #c9-tools,html body #s-game.c9-ui.c9-ui #c9-tools>*,html body #s-game.c9-ui.c9-ui #c9-tools button{transition:none!important;animation:none!important}
- html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns button,html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-sub-btn,html body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns .c9-picked,html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk,html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk::after,html body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk .c9-pm{transition:none!important;animation:none!important}
- html body #s-game.c9-ui.c9-ui.c9-hist-anim[data-c9-mode]:not(.c9-ctx-dock) #c9-context{transition:none!important}
- #s-game .c9-tgh{display:none!important}
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+ html.c9-rm body #s-game.c9-ui.c9-ui #c9-tools,html.c9-rm body #s-game.c9-ui.c9-ui #c9-tools>*,html.c9-rm body #s-game.c9-ui.c9-ui #c9-tools button{transition:none!important;animation:none!important}
+ html.c9-rm body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns button,html.c9-rm body #s-game.c9-ui.c9-ui #tactic-panel #tactic-sub-btn,html.c9-rm body #s-game.c9-ui.c9-ui #tactic-panel #tactic-btns .c9-picked,html.c9-rm body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk,html.c9-rm body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk::after,html.c9-rm body #s-game.c9-ui.c9-ui[data-c9-mode="pitch"] #tactic-panel #tactic-btns .ptk .c9-pm{transition:none!important;animation:none!important}
+ html.c9-rm body #s-game.c9-ui.c9-ui.c9-hist-anim[data-c9-mode]:not(.c9-ctx-dock) #c9-context{transition:none!important}
+ html.c9-rm #s-game .c9-tgh{display:none!important}
+/* /v258 */

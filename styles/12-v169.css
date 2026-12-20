@@ -257,9 +257,9 @@
 }
 #s-leaderboard .lbd-pick.on{ border-color:#ffd700; color:#fff; background:rgba(255,215,0,.10); }
 
-@media (prefers-reduced-motion: reduce){
-  #ticket-buy .tb-box, #ticket-buy{ animation:none !important; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #ticket-buy .tb-box, html.c9-rm #ticket-buy{ animation:none !important; }
+/* /v258 */
 
 /* 기록실 헤더 — 리더보드 진입 버튼 */
 #s-records .rank-b{

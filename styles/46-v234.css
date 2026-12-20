@@ -75,7 +75,7 @@
 #s-ad .ad-box.c9-adcard .ad-timer{ display:inline; margin:0; font-size:1em; font-weight:900; color:#5b3d0c; font-variant-numeric:tabular-nums; }
 #s-ad .ad-box.c9-adcard #ad-match-info{ border-top-color:rgba(226,189,98,.3) !important; }
 
-@media (prefers-reduced-motion: reduce){
-  #flag-wipe .c9-adcard, #flag-wipe .c9-adcard.on, #flag-wipe .c9-adcard.out{ transition:none; }
-  .c9-adcard.ready .c9-ad-btn{ animation:none; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #flag-wipe .c9-adcard, html.c9-rm #flag-wipe .c9-adcard.on, html.c9-rm #flag-wipe .c9-adcard.out{ transition:none; }
+  html.c9-rm .c9-adcard.ready .c9-ad-btn{ animation:none; }
+/* /v258 */

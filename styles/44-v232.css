@@ -99,7 +99,7 @@
 @keyframes fo3InR{ from{ opacity:0; transform:translateX(16px); } to{ opacity:1; transform:none; } }
 #s-faceoff .fo3-in .fo3-home .fo3-p{ animation:fo3InL .34s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i) * 55ms + 60ms); }
 #s-faceoff .fo3-in .fo3-away .fo3-p{ animation:fo3InR .34s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i) * 55ms + 260ms); }
-@media (prefers-reduced-motion: reduce){ #s-faceoff .fo3-in .fo3-home .fo3-p, #s-faceoff .fo3-in .fo3-away .fo3-p{ animation:none; } }
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */ html.c9-rm #s-faceoff .fo3-in .fo3-home .fo3-p, html.c9-rm #s-faceoff .fo3-in .fo3-away .fo3-p{ animation:none; } /* /v258 */
 
 /* ── PC 두 모드 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
 @container fo-screen (min-width: 600px) and (min-aspect-ratio: 4/5){

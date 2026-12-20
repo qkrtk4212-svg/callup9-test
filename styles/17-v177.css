@@ -79,6 +79,6 @@
 }
 #s-deck .tset-scope b{ color:#cfe3ff; }
 
-@media (prefers-reduced-motion: reduce){
-  #s-deck .fx-wrap, #s-deck .fx-all i, #s-deck .fx-chip{ transition:none !important; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-deck .fx-wrap, html.c9-rm #s-deck .fx-all i, html.c9-rm #s-deck .fx-chip{ transition:none !important; }
+/* /v258 */

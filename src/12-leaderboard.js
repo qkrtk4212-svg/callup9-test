@@ -232,7 +232,7 @@ function toggleLbNear(){ setLbScope(_lbScope === 'tier' ? 'top' : 'tier'); }
      (margin/height 를 건드리면 스크롤 위치 계산이 흔들린다). */
 function lbPlayEnter(body){
   if(!body) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = c9Reduced();
   if(reduce) return;
   body.classList.remove('lbd-enter');
   void body.offsetWidth;

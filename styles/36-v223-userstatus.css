@@ -70,11 +70,11 @@
 :is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-empty b{ color:#ff8c8c!important }
 /* ← 10-v102-final.css:217 */
 :is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-alarm{ animation:tixAlarm .6s ease-in-out }
-@media (prefers-reduced-motion: reduce){
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
 /* ← 10-v102-final.css:219 */
-:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-empty,
-:is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-alarm{ animation:none!important }
-}
+html.c9-rm :is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-empty,
+html.c9-rm :is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-chip.tix-alarm{ animation:none!important }
+/* /v258 */
 /* ← 10-v102-final.css:255 */
 :is(#s-shop,#s-col,#s-deck,#s-records,#s-gacha) .lb-av{ transition:transform .13s ease, filter .13s ease }
 /* ← 10-v102-final.css:257 */

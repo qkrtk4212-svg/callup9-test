@@ -131,14 +131,14 @@
 #s-leaderboard .lbd-seg button{ transition:background .18s, color .18s, transform .14s; }
 #s-leaderboard .lbd-seg button:active{ transform:scale(.94); }
 
-@media (prefers-reduced-motion: reduce){
-  #s-deck .fx-chips-w, #s-deck .fx-wrap, #s-deck .fx-adw{ transition:none !important; }
-  #s-deck .fx-line:not(.all) .fx-chips > .fx-chip{ animation:none !important; }
-  #s-deck .fx-chip.just, #s-deck .tset.just, #s-deck .tset-e.just,
-  #s-leaderboard .lbd-wrap.lbd-in > *,
-  #s-leaderboard .lbd-body.lbd-enter .lbd-row,
-  #s-leaderboard .lbd-body.lbd-enter .lbd-me,
-  #s-leaderboard .lbd-body.lbd-enter .lbd-tools,
-  #s-leaderboard .lbd-body.lbd-enter .lbd-club-h,
-  #s-leaderboard .lbd-body.lbd-enter .lbd-picks{ animation:none !important; }
-}
+/* v258: 연출 효과 끔(html.c9-rm) — 옛 @media (prefers-reduced-motion: reduce) */
+  html.c9-rm #s-deck .fx-chips-w, html.c9-rm #s-deck .fx-wrap, html.c9-rm #s-deck .fx-adw{ transition:none !important; }
+  html.c9-rm #s-deck .fx-line:not(.all) .fx-chips > .fx-chip{ animation:none !important; }
+  html.c9-rm #s-deck .fx-chip.just, html.c9-rm #s-deck .tset.just, html.c9-rm #s-deck .tset-e.just,
+  html.c9-rm #s-leaderboard .lbd-wrap.lbd-in > *,
+  html.c9-rm #s-leaderboard .lbd-body.lbd-enter .lbd-row,
+  html.c9-rm #s-leaderboard .lbd-body.lbd-enter .lbd-me,
+  html.c9-rm #s-leaderboard .lbd-body.lbd-enter .lbd-tools,
+  html.c9-rm #s-leaderboard .lbd-body.lbd-enter .lbd-club-h,
+  html.c9-rm #s-leaderboard .lbd-body.lbd-enter .lbd-picks{ animation:none !important; }
+/* /v258 */

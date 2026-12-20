@@ -1,0 +1,9 @@
+{
+ "version": "v258",
+ "base": "v257",
+ "summary": "연출 효과 켬/끔 설정(src/00-motion.js · html.c9-rm · styles/57-v258-motion.css). 남은 일: 실제 아이폰 확인 · 설정 탭 저장 데이터 초기화 새로고침(이전 판부터)",
+ "docs": [
+  "CHANGELOG_v258.md",
+  "QA_REPORT_v258.md"
+ ]
+}

@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   const $ = id => document.getElementById(id);
-  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = () => c9Reduced();
 
   /* ── ① 전술창 가운데 놓기 — 왼쪽 단(타자 · 투수 카드 #c9-context, n구 이력 #c9-history)의 오른쪽 끝 L 과 화면 오른쪽 끝 사이 가운데.
      패널의 오른쪽 여백만 바꾼다(가로 화면의 scale 은 오른쪽 아래 기준이라 보이는 폭 그대로 계산된다). 자리가 모자라면 원래 CSS 그대로. */
