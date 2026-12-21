@@ -1,0 +1,9 @@
+{
+ "version": "v261",
+ "base": "v260",
+ "summary": "오프닝 하늘 띠(브라우저 강제 다크) 수정. 남은 일: 사용자 휴대폰 재확인 · NG 대사와 서윤 NG 영역 [추정] 확정",
+ "docs": [
+  "CHANGELOG_v261.md",
+  "QA_REPORT_v261.md"
+ ]
+}

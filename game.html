@@ -3,9 +3,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"/>
+<meta name="color-scheme" content="only light">
 <meta content="width=device-width,initial-scale=1,maximum-scale=1" name="viewport"/>
 <meta content="#071018" name="theme-color"/>
-<title>콜업나인 v260</title>
+<title>콜업나인 v262</title>
 <link rel="icon" href="data:,">   <!-- v217: 브라우저의 /favicon.ico 자동 요청(콘솔 404 3건)을 막는다 -->
 <!-- v86: Google Fonts CDN 의존 제거 → 한글 서브셋 woff2 자체 호스팅(merge.py 가 base64 인라인).
      Noto Sans CJK KR (SIL OFL 1.1) 한글완성형+라틴 서브셋. 라이선스: assets/NotoSansCJK-OFL-License.txt -->
@@ -83,7 +84,7 @@
 <!-- TITLE -->
 <div class="scr on" id="s-title">
 <iframe class="opening-frame" data-srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;
-&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover&quot;&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;only light&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover&quot;&gt;
 &lt;title&gt;엠팍 콜업 9&lt;/title&gt;
 &lt;style&gt;
 
@@ -107,8 +108,11 @@ img{display:block}
 
 /* 배경 상하 연장 — 조명탑이 이미지 가장자리(4.2%/95.8%)에 있어
    좌우를 절대 자를 수 없다. 폭을 맞추고 남는 상하를 색으로 잇는다. */
-#extDay{position:absolute;left:0;right:0;top:0}
-#extDusk{position:absolute;left:0;right:0;top:0;will-change:opacity}
+/* v261: 브라우저 강제 다크가 단색만 어둡게 칠해 하늘에 띠가 생겼다 → 여백도 배경 그림 윗단(4%)을 뒤집어 늘여 채운다(이음매 = 같은 줄) */
+:root{color-scheme:only light}
+#extDay img,#extDusk img{position:absolute;left:0;bottom:0;width:100%;height:2500%;transform:scaleY(-1)}
+#extDay{position:absolute;left:0;right:0;top:0;overflow:hidden}
+#extDusk{position:absolute;left:0;right:0;top:0;overflow:hidden;will-change:opacity}
 #bgWrap{position:absolute;left:0;top:0;will-change:transform}
 #bgWrap img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}
 #bgDusk{will-change:opacity}
@@ -251,7 +255,7 @@ img{display:block}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;div id=&quot;op&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;시작하려면 탭하세요&quot;&gt;
       &lt;div id=&quot;shake&quot;&gt;&lt;div id=&quot;cam&quot;&gt;
-        &lt;div id=&quot;extDay&quot;&gt;&lt;/div&gt;&lt;div id=&quot;extDusk&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;extDay&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;/div&gt;&lt;div id=&quot;extDusk&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;/div&gt;
         &lt;div id=&quot;bgWrap&quot;&gt;&lt;img id=&quot;bgDay&quot; alt=&quot;&quot;&gt;&lt;img id=&quot;bgDusk&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
         &lt;div id=&quot;glowL&quot;&gt;&lt;/div&gt;&lt;div id=&quot;glowR&quot;&gt;&lt;/div&gt;
         &lt;div class=&quot;flashes&quot; id=&quot;flashes&quot;&gt;&lt;/div&gt;
@@ -321,7 +325,7 @@ let A=ART.wide, plate={x:0,y:0,w:0,h:0};
 function layout(){
   const w=vp.clientWidth, h=vp.clientHeight, ar=w/h;
   const nx = ar&lt;1.05 ? ART.tall : ART.wide;
-  if(nx!==A){ A=nx; $('#bgDay').src=A.day; $('#bgDusk').src=A.dusk; buildLamps(); }
+  if(nx!==A){ A=nx; $('#bgDay').src=$('#extDay img').src=A.day; $('#bgDusk').src=$('#extDusk img').src=A.dusk; buildLamps(); }
 
   /* 폭 맞춤 고정. 조명탑이 이미지 좌우 끝에 있어 가로 크롭이 불가능하다.
      배경은 항상 화면 하단에 붙인다. 남는 여백은 위쪽에만 생기고, 그 부분은
@@ -785,7 +789,7 @@ op.addEventListener('keydown',e=&gt;{
 addEventListener('resize',()=&gt;layout());
 window.__op={play,finish,layout,seek,get plate(){return plate;},get total(){return total;}};
 
-$('#bgDay').src=A.day; $('#bgDusk').src=A.dusk;
+$('#bgDay').src=$('#extDay img').src=A.day; $('#bgDusk').src=$('#extDusk img').src=A.dusk;
 buildLamps(); buildCards();
 layout();
 /* v237: 시작 게이트가 띄운 오프닝(data-drive)은 부모가 그림을 푼 뒤 play() 를 한 번 부른다 — 여기서 먼저 출발하면 그림 없이 돌다가 되감겼다 */
@@ -1264,7 +1268,7 @@ if(!(window.frameElement &amp;&amp; window.frameElement.dataset &amp;&amp; windo
 </div>
 </div>
 </div>
-<div id="build-ver" onclick="toggleMasterPanel()" style="position:absolute;top:4px;left:6px;z-index:50;font:bold 11px monospace;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px;cursor:pointer;user-select:none;" title="클릭: 마스터(상황 강제) 패널">v260</div>
+<div id="build-ver" onclick="toggleMasterPanel()" style="position:absolute;top:4px;left:6px;z-index:50;font:bold 11px monospace;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px;cursor:pointer;user-select:none;" title="클릭: 마스터(상황 강제) 패널">v262</div>
 <!-- Characters load from the approved pack; no legacy atlas. -->
 </div><!-- /field-w -->
 <!-- ── 스코어보드 + 주루/아웃 (경기장 아래, 중계 위) ── -->

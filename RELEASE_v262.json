@@ -1,0 +1,21 @@
+{
+ "version": "v262",
+ "base": "v261",
+ "summary": "로비 치어리더 24차 통합",
+ "docs": [
+  "CHANGELOG_v262.md",
+  "QA_REPORT_v262.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 215914505,
+ "standalone_sha256": "4543a2063402014c4d52bd13113545ecfd3f7ea67adb3694518e6d416b3f519a",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

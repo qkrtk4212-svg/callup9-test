@@ -154,11 +154,6 @@ class Actor{
  breathe(){this.seq=this.d.clips[this.d.breath].frames;this.key=this.d.breath;this.amb=true;this.back=0;this.pos=0;this.elapsed=0}
  start(p){
   const key=this.next[p],c=this.d.clips[key]
-  if(this.amb){   // 호흡 중: 원화까지 가까운 쪽으로 빠르게 되짚은 뒤 시작
-   const f=this.seq,i=this.pos,way=(i<=f.length-i?f.slice(0,i+1).reverse():f.slice(i)).map(r=>[r[0],28])
-   this.seq=[...way,...c.frames];this.back=0;this.key=key;this.amb=false;this.pos=0;this.elapsed=0;this.next[p]=this.draw(p)
-   return c
-  }
   const [enter,exit,to]=c.routes[this.pos],hold=Math.min(40,Math.max(20,this.remaining))
   this.back=to;this.seq=[[this.id,hold],...enter,...c.frames,...exit];this.key=key;this.amb=false;this.pos=0;this.elapsed=0;this.next[p]=this.draw(p)
   return c
@@ -173,13 +168,91 @@ class Actor{
 }
 // 그림은 고른 한 명 것만, 지금 쓸 것(대기 · 재생 중 · 다음 두 동작)만 풀어 둔다 — 서윤은 263장이라 다 들고 있으면 휴대폰 메모리가 크다.
 const pool=new Map();
+// Seoyun 21 – 모든 표시는 전신 한 장. 기준 그림부터 앞으로만 연결한다.
+class SeoyunActor extends Actor {
+ breathe(){
+  // 호흡을 연달아 뽑지 않는다. 다음 터치가 호흡이면 다른 한 장과 순서만 바꾼다.
+  const k=this.d.breath
+  if(this.next.normal===k){
+   let deck=this.bags.normal
+   if(deck.length){
+    this.next.normal=this.draw('normal')
+    deck.unshift(k)
+   }else{
+    this.next.normal=this.draw('normal')
+    deck=this.bags.normal
+    // 마지막 한 장은 자동으로 노출했다. 새 덱에 중복으로 더하지 않는다.
+   }
+   // 호흡이 덱 경계에 끼어도 직전의 일반 터치와 같은 반응은 뒤로 보낸다.
+   if(this.next.normal===this.previousNormal){
+    const j=deck.findIndex(id=>id!==k && id!==this.previousNormal)
+    if(j>=0){
+     this.next.normal=this.last.normal=deck[j]
+     deck[j]=this.previousNormal
+    }
+   }
+  }
+  super.breathe()
+ }
+ start(p){
+  const key=this.next[p], c=this.d.clips[key], lead=[]
+  if(this.amb && this.id!==this.d.idle[0][0]){
+   // 호흡의 어느 시점에서든 남은 눈뜨기만 거쳐 기본 자세로 복귀.
+   // 지금 그림이 한 번도 노출되지 않은 채로 넘어가지 않도록 한다.
+   lead.push([this.id, Math.min(48,Math.max(16,55-this.elapsed))])
+   for(const pos of this.d.release[this.pos])lead.push([this.seq[pos][0],55])
+  }
+  this.seq=lead.concat(c.frames)
+  this.back=0;this.key=key;this.amb=false;this.pos=0;this.elapsed=0
+  if(p==='normal')this.previousNormal=key
+  this.next[p]=this.draw(p)
+  return c
+ }
+ tick(ms){
+  const frame=this.pos
+  super.tick(ms)
+  if(this.pos!==frame)this.elapsed=Math.min(this.elapsed, Math.max(0,this.seq[this.pos][1]-40))
+ }
+}
+function needSeoyun(){
+ const d=act.d, ids=new Set([d.idle[0][0]])
+ // 진행 중인 장면을 우선 로드한다. 다른 동작은 첫 진입부만 준비하고 탭에서 나머지를 푼다.
+ if(!c9Reduced()){
+  for(const r of act.seq.slice(act.pos))ids.add(r[0])
+  for(const r of d.clips[d.breath].frames)ids.add(r[0])
+  for(const k of [act.next.normal,act.next.ng])
+   for(const r of d.clips[k].frames.slice(0,5))ids.add(r[0])
+ }
+ for(const i of pool.keys())if(!ids.has(i))pool.delete(i)
+ for(const id of ids)if(!pool.has(id))loadSeoyun(d,id,0)
+}
+function loadSeoyun(d,id,retry){
+ const im=new Image()
+ pool.set(id,im);im.valid=false;im.decoding='async'
+ const current=()=>pool.get(id)===im && act && act.d===d
+ const fail=()=>{
+  if(!current())return
+  if(!retry)return loadSeoyun(d,id,1)
+  im.bad=true
+ }
+ im.onload=async()=>{
+  if(!current())return
+  if(im.decode){try{await im.decode()}catch{if(!im.naturalWidth)return fail()}}
+  if(current())im.valid=im.naturalWidth===d.w && im.naturalHeight===d.h
+  if(!im.valid && current())fail()
+ }
+ im.onerror=fail
+ im.src=d.files[id]
+}
+
 function need(){
+ if(act instanceof SeoyunActor)return needSeoyun()
  const d=act.d,ids=new Set(d.idle.map(r=>r[0]));act.seq.forEach(r=>ids.add(r[0]));
  for(const k of [act.next.normal,act.next.ng,...(d.breath?[d.breath]:[])])d.clips[k].frames.forEach(r=>ids.add(r[0]));
  for(const i of pool.keys())if(!ids.has(i))pool.delete(i);
  for(const i of ids)if(!pool.has(i)){const im=new Image;im.src=d.files[i];pool.set(i,im);if(im.decode)im.decode().catch(()=>{})}
 }
-const ready=i=>{const im=pool.get(i);return !!(im&&im.complete&&im.naturalWidth)};
+const ready=i=>{const im=pool.get(i);return !!(im && (act instanceof SeoyunActor ? im.valid : im.complete&&im.naturalWidth))};
 function paint(){
  if(act.id===shown||!ready(act.id))return
  const d=act.d;g.clearRect(0,0,cv.width,cv.height)
@@ -190,14 +263,23 @@ function stop(){cancelAnimationFrame(raf);clearTimeout(timer);raf=timer=0}
 function loop(now){
  raf=0;if(who===3||!act)return
  // v258 [사용자 지시] 연출 효과 끔이면 로비 치어리더도 멈춘다 — 기본 자세 한 장만.
- if(c9Reduced()){if(act.key||act.pos)act.reset(0);paint();if(shown!==act.id)timer=setTimeout(loop,60);return}
+ if(c9Reduced()){
+  if(act.key||act.pos)act.reset(0)
+  if(who===2){need();if(pool.get(act.id)?.bad)return}
+  paint();if(shown!==act.id)timer=setTimeout(loop,60);return
+ }
  if(!visible()){last=0;timer=setTimeout(loop,220);return}
  now=performance.now();const was=act.key
  const n=act.pos+1<act.seq.length?act.seq[act.pos+1][0]:act.id
- if(ready(act.id)&&ready(n))act.tick(last?now-last:0)   // 다음 장이 아직이면 건너뛰지 않고 기다린다
+ if(who===2 && (pool.get(act.id)?.bad||pool.get(n)?.bad)){
+  if(pool.get(0)?.bad){stop();return}
+  act.reset(0);say.textContent=greet[who];need()
+ }else if(ready(act.id)&&ready(n))act.tick(last?now-last:0)   // 다음 장이 아직이면 건너뛰지 않고 기다린다
  last=now;paint()
  if(was&&!act.key){say.textContent=greet[who];need()}
- if(!act.key&&act.d.idle.length===1&&shown===act.id){last=0;timer=setTimeout(()=>{if(who!==3&&act&&!act.key&&visible()&&!c9Reduced())act.breathe();loop()},1600+Math.random()*1800);return}   // 서윤: 원화로 1.6~3.4초 쉬고 호흡
+ if(!act.key&&act.d.idle.length===1&&shown===act.id){last=0;timer=setTimeout(()=>{if(who!==3&&act&&!act.key&&visible()&&!c9Reduced()){
+  act.breathe();if(who===2)need()
+ }loop()},1600+Math.random()*1800);return}   // 서윤: 원화로 1.6~3.4초 쉬고 호흡
  raf=requestAnimationFrame(loop)
 }
 function wake(){stop();last=0;loop()}
@@ -206,7 +288,7 @@ function select(k,save=true){
  who=k;held=null;if(save){try{if(game){G.player.settings=G.player.settings||{};G.player.settings.homeHero=k;saveGame()}else localStorage.setItem('callup9hero',k)}catch{}}
  stop();pool.clear();act=null;root.hidden=k===3;root.closest('#s-lobby')?.classList.toggle('h9active',k!==3)
  if(k<3){
-  const d=LOBBY15[k];act=new Actor(d);shown=-1;cv.width=Math.round(368/d.scale);cv.height=Math.round(760/d.scale);cv.style.imageRendering=k===2?'auto':'pixelated'
+  const d=LOBBY15[k];act=k===2?new SeoyunActor(d):new Actor(d);shown=-1;cv.width=Math.round(368/d.scale);cv.height=Math.round(760/d.scale);cv.style.imageRendering=k===2?'auto':'pixelated'
   say.dataset.name=names[k];say.style.setProperty('--accent',['#62efe0','#ffbd61','#d3baff'][k]);say.textContent=greet[k];cv.setAttribute('aria-label',names[k]+' 응원하기');need();wake()
  }
  document.querySelectorAll('[data-h9]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h9===k))
@@ -241,7 +323,7 @@ function setup(host,isgame){
  #s-lobby .h9say{bottom:calc(64px + 5%);left:46%}.h9say.fresh{animation:h9pop .23s ease-out}html.c9-rm .h9say.fresh{animation:none}@keyframes h9pop{from{opacity:.25;transform:translate(-50%,7px)}}
  .h9options{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:8px 0}.h9options button{padding:10px 5px;border-radius:12px;background:#102d53;border:1px solid #527197;color:#fff;cursor:pointer;font:700 15px system-ui}.h9options small{display:block;margin-top:3px;font:500 12px system-ui}.h9options button[aria-pressed=true]{color:#06374a;background:#72f3de;border-color:#89ffff}`;document.head.append(st);
  connect();
- window.addEventListener('c9motion',()=>{if(who!==3)wake()})   // v258: 연출 효과를 바꾸면 바로 멈추거나 다시 움직인다
+ window.addEventListener('c9motion',()=>{if(who===2 && act){if(c9Reduced()&&act.key)say.textContent=greet[who];need()}if(who!==3)wake()})   // v258: 연출 효과를 바꾸면 바로 멈추거나 다시 움직인다
  if(game)new MutationObserver(()=>{if(choice()!==who)select(choice(),false)}).observe(document.getElementById('s-lobby'),{attributes:true,attributeFilter:['class']});
 }
 function thumb(c,k){const d=LOBBY15[k],[x0,y0,s]=d.face,im=Object.assign(new Image,{src:d.files[d.idle[0][0]]});im.addEventListener('load',()=>{const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,x0,y0,s,s,0,0,c.width,c.height)},{once:true})}

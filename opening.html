@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="UTF-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>엠팍 콜업 9</title>
 <style>
 
@@ -23,8 +23,11 @@ img{display:block}
 
 /* 배경 상하 연장 — 조명탑이 이미지 가장자리(4.2%/95.8%)에 있어
    좌우를 절대 자를 수 없다. 폭을 맞추고 남는 상하를 색으로 잇는다. */
-#extDay{position:absolute;left:0;right:0;top:0}
-#extDusk{position:absolute;left:0;right:0;top:0;will-change:opacity}
+/* v261: 브라우저 강제 다크가 단색만 어둡게 칠해 하늘에 띠가 생겼다 → 여백도 배경 그림 윗단(4%)을 뒤집어 늘여 채운다(이음매 = 같은 줄) */
+:root{color-scheme:only light}
+#extDay img,#extDusk img{position:absolute;left:0;bottom:0;width:100%;height:2500%;transform:scaleY(-1)}
+#extDay{position:absolute;left:0;right:0;top:0;overflow:hidden}
+#extDusk{position:absolute;left:0;right:0;top:0;overflow:hidden;will-change:opacity}
 #bgWrap{position:absolute;left:0;top:0;will-change:transform}
 #bgWrap img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}
 #bgDusk{will-change:opacity}
@@ -166,7 +169,7 @@ img{display:block}
 </style></head><body>
 <div id="op" role="button" tabindex="0" aria-label="시작하려면 탭하세요">
       <div id="shake"><div id="cam">
-        <div id="extDay"></div><div id="extDusk"></div>
+        <div id="extDay"><img alt=""></div><div id="extDusk"><img alt=""></div>
         <div id="bgWrap"><img id="bgDay" alt=""><img id="bgDusk" alt=""></div>
         <div id="glowL"></div><div id="glowR"></div>
         <div class="flashes" id="flashes"></div>
@@ -236,7 +239,7 @@ let A=ART.wide, plate={x:0,y:0,w:0,h:0};
 function layout(){
   const w=vp.clientWidth, h=vp.clientHeight, ar=w/h;
   const nx = ar<1.05 ? ART.tall : ART.wide;
-  if(nx!==A){ A=nx; $('#bgDay').src=A.day; $('#bgDusk').src=A.dusk; buildLamps(); }
+  if(nx!==A){ A=nx; $('#bgDay').src=$('#extDay img').src=A.day; $('#bgDusk').src=$('#extDusk img').src=A.dusk; buildLamps(); }
 
   /* 폭 맞춤 고정. 조명탑이 이미지 좌우 끝에 있어 가로 크롭이 불가능하다.
      배경은 항상 화면 하단에 붙인다. 남는 여백은 위쪽에만 생기고, 그 부분은
@@ -702,7 +705,7 @@ op.addEventListener('keydown',e=>{
 addEventListener('resize',()=>layout());
 window.__op={play,finish,layout,seek,get plate(){return plate;},get total(){return total;}};
 
-$('#bgDay').src=A.day; $('#bgDusk').src=A.dusk;
+$('#bgDay').src=$('#extDay img').src=A.day; $('#bgDusk').src=$('#extDusk img').src=A.dusk;
 buildLamps(); buildCards();
 layout();
 /* v237: 시작 게이트가 띄운 오프닝(data-drive)은 부모가 그림을 푼 뒤 play() 를 한 번 부른다 — 여기서 먼저 출발하면 그림 없이 돌다가 되감겼다 */

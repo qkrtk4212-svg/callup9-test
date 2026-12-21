@@ -1,0 +1,9 @@
+{
+ "version": "v262",
+ "base": "v261",
+ "summary": "로비 치어리더 24차 통합. 남은 일: 사용자 휴대폰에서 오프닝 띠 재확인 · NG 대사 [추정] 확정",
+ "docs": [
+  "CHANGELOG_v262.md",
+  "QA_REPORT_v262.md"
+ ]
+}

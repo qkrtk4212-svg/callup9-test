@@ -1,0 +1,21 @@
+{
+ "version": "v261",
+ "base": "v260",
+ "summary": "오프닝 하늘 띠(브라우저 강제 다크) 수정",
+ "docs": [
+  "CHANGELOG_v261.md",
+  "QA_REPORT_v261.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "standalone_bytes": 167606611,
+ "standalone_sha256": "c6350b32403010cdd3afe2155c0be8f5fce8098a197be1bbf3b7a826c7a708c8",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}
