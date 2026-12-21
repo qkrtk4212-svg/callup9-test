@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "currency": "P",
+  "default": "old",
+  "themes": [
+    {"id":"old", "name":"오리지널 블루", "line":"free", "price":0, "kit":"drive", "sku":null, "detail":"차분한 남색과 각진 선수 정보창"},
+    {"id":"drive", "name":"라이브 블루", "line":"free", "price":0, "kit":"drive", "sku":null, "detail":"푸른 중계 그래픽과 원형 선수 초상"},
+    {"id":"oldnavy", "name":"네이비 엣지", "line":"standard", "price":8000, "kit":"heritage", "sku":"uiTheme:oldnavy", "detail":"각진 금색 테두리와 네이비 실밥"},
+    {"id":"heritage", "name":"네이비 크라운", "line":"standard", "price":8000, "kit":"heritage", "sku":"uiTheme:heritage", "detail":"금빛 원형 초상과 골드 스코어보드"},
+    {"id":"classic", "name":"빈티지 스코어북", "line":"special", "price":15000, "kit":"classic", "sku":"uiTheme:classic", "detail":"크림색 기록지와 붉은 야구공 실밥"},
+    {"id":"carbon", "name":"레드 카본", "line":"special", "price":15000, "kit":"carbon", "sku":"uiTheme:carbon", "detail":"검은 카본 질감과 선명한 레드 라인"},
+    {"id":"arcade", "name":"픽셀 나인", "line":"special", "price":15000, "kit":"arcade", "sku":"uiTheme:arcade", "detail":"픽셀 버튼과 레트로 전광판"}
+  ]
+}

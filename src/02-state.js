@@ -314,6 +314,7 @@ function saveGame(){
     if(wrote && typeof wrote.then === 'function') wrote.then(r=>{ if(!r || r.ok !== false) deckMarkSaved(deckSigs); }, ()=>{});
     else if(wrote !== null) deckMarkSaved(deckSigs);
   }
+  return wrote;
 }
 // 같은 프레임에 여러 번 호출돼도 1회만 기록(가챠 10연차 등)
 function markSave(){ if(_saveTimer) return; _saveTimer=setTimeout(()=>{_saveTimer=null;saveGame();},250); }
@@ -325,6 +326,7 @@ function applyProfile(d){
     if(d.player && typeof d.player==='object'){
       const uc = G.player.userChar;
       Object.assign(G.player, d.player);
+      window.C9Themes.restore(d.player);
       G.player.userChar = Object.assign({}, uc, d.player.userChar||{});
       if(!Array.isArray(G.player.ownedStadiums)||!G.player.ownedStadiums.length) G.player.ownedStadiums=['empty'];
       if(!Array.isArray(G.player.adCards)) G.player.adCards=[];                 // v112
@@ -976,6 +978,7 @@ const LBD_BACK_OK = ['lobby','records','col','shop','deck','gacha','mission','ma
 let _lbdFrom = 'lobby';
 function lbdBack(){ const to = LBD_BACK_OK.includes(_lbdFrom) ? _lbdFrom : 'lobby'; _lbdFrom = 'lobby'; goScreen(to); }
 function goScreen(s, opts){
+  if(s==='game') window.C9Themes.sync();
   if(!(opts && opts.keepBgm)){ try{ if(typeof BGM!=='undefined') BGM.forScreen(s); }catch(e){} }   // v133: 화면별 BGM 전환(v235: 깃발이 덮은 동안 띄우는 대전 준비는 곡을 그대로)
   if(s !== 'faceoff' && typeof FaceoffFX !== 'undefined') FaceoffFX.stop();   // v235: 대전 준비를 떠나면 연출 고리 · 타이머를 멈춘다
   const _lsb=document.getElementById('live-sb'); if(_lsb) _lsb.remove();   // v86

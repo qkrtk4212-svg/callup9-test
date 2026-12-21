@@ -1,0 +1,22 @@
+{
+ "version": "v263",
+ "base": "v262",
+ "summary": "경기 UI 테마 7종 통합 — 무료 2종(오리지널 블루 기본 · 라이브 블루) · 스탠다드 2종 8,000P · 스페셜 3종 15,000P(합 61,000P) · 설정 화면 · 굿즈샵 '경기 UI'",
+ "docs": [
+  "CHANGELOG_v263.md",
+  "QA_REPORT_v263.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "theme_catalog": "tools/ui-themes/themes.json",
+ "standalone_bytes": 224299267,
+ "standalone_sha256": "38b6386421ad812108c28e109e6a9ab68b63f95a59483eddb08de55737aea822",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

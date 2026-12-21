@@ -1,0 +1,82 @@
+/* Only the profile row, goods tab and preview dialog. Game paint lives in engine/field.css. */
+#c9t-setting, #c9t-shop, #c9t-viewer{
+  --c9t-rule:#35547a;--c9t-muted:#b5cde6;--c9t-gold:#ffce66;
+  color:#f3f8ff;line-height:1.35;letter-spacing:-.035em;
+}
+:is(#c9t-setting,#c9t-shop,#c9t-viewer) button{
+  font-family:inherit;font-weight:800;letter-spacing:inherit;color:inherit;
+  text-align:inherit;cursor:pointer;touch-action:manipulation;box-sizing:border-box;
+  border:0;background:none;padding:0;margin:0;line-height:1.25;
+  transition:transform 100ms ease,filter 120ms ease;
+}
+:is(#c9t-setting,#c9t-shop,#c9t-viewer) button:active:not(:disabled){transform:translateY(1px) scale(.983);filter:brightness(.88)}
+:is(#c9t-setting,#c9t-shop,#c9t-viewer) button:focus-visible{outline:2px solid #ffdc7a;outline-offset:2px}
+.c9t-pic{display:block;width:100%;height:auto;background-color:#111e33;background-size:100% auto;background-repeat:no-repeat}
+.c9t-pic.c9t-top{aspect-ratio:390/69;background-position:top}
+.c9t-pic.c9t-base{aspect-ratio:390/296;background-position:bottom}
+#c9t-setting button.c9t-setting-btn{
+  display:flex;width:100%;align-items:center;gap:11px;min-height:66px;
+  background:linear-gradient(125deg,#183253,#122540);border:1px solid var(--c9t-rule);
+  padding:7px;border-radius:10px;text-align:left;
+}
+#c9t-setting .c9t-mini{width:26%;max-width:84px;aspect-ratio:1.42;background-position:50% 88%;border-radius:5px;box-shadow:0 0 0 1px #a3c3e748}
+#c9t-setting b{display:block;font-size:14px;color:#fff}
+#c9t-setting small{display:block;font-size:11px;color:var(--c9t-muted);margin-top:2px}
+#c9t-setting strong{margin-left:auto;font-size:12px;color:#bde2ff;border:1px solid #5388bf;background:#21466f;padding:7px 11px;border-radius:8px;white-space:nowrap}
+#c9t-shop{width:100%;container-type:inline-size;padding-bottom:12px}
+#c9t-shop p{font-size:12px;color:var(--c9t-muted);line-height:1.55;margin:0 0 15px;word-break:keep-all}
+#c9t-shop .c9t-group{margin:0 0 16px;--c9t-accent:#72dbd0}
+#c9t-shop [data-line="special"]{--c9t-accent:var(--c9t-gold)}
+#c9t-shop h3{font-size:14px;display:flex;align-items:center;gap:10px;margin:0 0 8px;color:var(--c9t-accent);font-weight:900}
+#c9t-shop h3::after{content:"";height:1px;background:linear-gradient(to right,var(--c9t-accent),#42648c66);opacity:.6;flex:1}
+#c9t-shop .c9t-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#c9t-shop .c9t-tile{
+  display:flex;flex-direction:column;box-sizing:border-box;align-items:stretch;overflow:hidden;
+  background:linear-gradient(155deg,#1a365a,#101e36);border:1px solid #39587d;border-radius:11px;
+  text-align:left;min-width:0;box-shadow:0 3px 8px #040e2445;
+}
+#c9t-shop .c9t-thumb{display:block;background:#09172b;overflow:hidden}
+#c9t-shop .c9t-thumb .c9t-base{aspect-ratio:390/214;background-position:50% 87%}
+#c9t-shop .c9t-legend{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px 7px;padding:9px 10px 10px}
+#c9t-shop .c9t-legend b{font-weight:900;font-size:14px;word-break:keep-all}
+#c9t-shop .c9t-legend strong{font-size:13px;font-weight:900;color:var(--c9t-gold);font-variant-numeric:tabular-nums}
+#c9t-shop .c9t-legend .c9t-got{color:#85f3cd}
+@container (max-width:410px){
+  #c9t-shop .c9t-legend{flex-direction:column;align-items:flex-start}
+}
+@container (min-width:540px){
+  #c9t-shop .c9t-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#c9t-viewer{
+  --tint:#98ceff;box-sizing:border-box;position:fixed;inset:0;margin:auto;
+  width:min(422px,calc(100vw - 20px),calc(105dvh - 196px));min-width:min(290px,96vw);max-width:none;
+  background:linear-gradient(165deg,#1c3859,#101f36 70%);padding:0;overscroll-behavior:contain;
+  max-height:calc(100dvh - 18px);overflow:auto;
+  border:1px solid #52769e;border-radius:17px;box-shadow:0 15px 70px #010611ad;
+}
+#c9t-viewer::backdrop{background:rgba(3,9,21,.81)}
+#c9t-viewer[data-line="standard"]{--tint:#72dbd0}
+#c9t-viewer[data-line="special"]{--tint:var(--c9t-gold)}
+#c9t-viewer .c9t-wrap{padding:0 13px 14px}
+#c9t-viewer header{display:flex;align-items:center;gap:10px;position:static;height:49px;padding:0;background:none;border:0;box-shadow:none}
+#c9t-viewer header span{font-size:16px;font-weight:900;color:#fff}
+#c9t-viewer header small{font-size:12px;font-weight:800;color:var(--c9t-muted);font-variant-numeric:tabular-nums}
+#c9t-viewer button{min-width:44px;min-height:44px;text-align:center}
+#c9t-viewer button[data-act=close]{margin-left:auto;margin-right:-8px;color:#bad4ef;font:400 27px/1 Arial,sans-serif}
+#c9t-viewer .c9t-view{overflow:hidden;background:#061323;border-radius:8px;box-shadow:0 0 0 1px #799aba55;touch-action:pan-y}
+#c9t-viewer .c9t-view .c9t-top{margin-bottom:3px}
+#c9t-viewer .c9t-nav{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;text-align:center;margin-top:14px}
+#c9t-viewer .c9t-nav button{font:400 30px/1 Arial,sans-serif;border-radius:12px;background:#233e60;border:1px solid #416289;color:#e2effe;padding-bottom:4px}
+#c9t-viewer .c9t-nav small{display:block;color:var(--tint);font-size:12px;font-weight:800}
+#c9t-viewer h2{font:inherit;font-size:21px;font-weight:900;color:#fff;margin:2px 0 0}
+#c9t-viewer p{font-weight:700;font-size:13px;display:block;color:var(--c9t-muted);margin:6px 0 15px;text-align:center;word-break:keep-all}
+#c9t-viewer button[data-act=choose]{background:linear-gradient(#348ade,#1b63be);color:white;border-radius:10px;width:100%;font-size:15px;box-shadow:inset 0 -3px #123d8173;min-height:47px}
+#c9t-viewer button[data-buy=true]{background:linear-gradient(#ffcf65,#f5a333);color:#352009;box-shadow:inset 0 -3px #99520054}
+#c9t-viewer button:disabled{color:#bdcfea;background:#263f5c;box-shadow:none;cursor:default}
+@media(max-height:580px){
+  #c9t-viewer .c9t-nav{margin-top:9px}
+  #c9t-viewer header{height:44px}
+  #c9t-viewer p{margin:4px 0 9px}
+}
+/* v263: 게임 안 '연출 효과' 끔(html.c9-rm)을 따른다 */
+html.c9-rm :is(#c9t-setting,#c9t-shop,#c9t-viewer) button{transition:none}

@@ -114,6 +114,34 @@ SKU 규칙: `stadium:<key>`(empty·town·school·pro·retro·dome·paradise), `d
 **가격은 서버가 정한다.** 클라가 보내는 가격은 신뢰하지 않는다(현재 `api.js` 는
 로컬 백엔드용으로만 price 를 넘기며, 원격 호출에는 sku 만 실린다).
 
+#### v263 경기 UI 테마 — `uiTheme:<id>` ★서버 필수
+꾸미기 전용 상품(경기 결과 · 능력치에 영향 없음). 카탈로그 원본은 `tools/ui-themes/themes.json` — 서버도 이 파일(또는 같은 값)을 가격표로 쓴다.
+
+| SKU | 이름 | 구분 | 가격 |
+|---|---|---|---:|
+| `uiTheme:oldnavy` | 네이비 엣지 | 스탠다드 | 8,000P |
+| `uiTheme:heritage` | 네이비 크라운 | 스탠다드 | 8,000P |
+| `uiTheme:classic` | 빈티지 스코어북 | 스페셜 | 15,000P |
+| `uiTheme:carbon` | 레드 카본 | 스페셜 | 15,000P |
+| `uiTheme:arcade` | 픽셀 나인 | 스페셜 | 15,000P |
+
+`old`(오리지널 블루 · 기본) · `drive`(라이브 블루)는 무료라 SKU 가 없고 판매하지 않는다.
+
+요청 `{ sku }` → 성공 `{ ok:true, state:{ points, ownedUiThemes:[id…] }, data:{ sku } }`
+
+**서버가 판정해야 하는 것**
+1. **가격** — SKU 로 서버 가격표에서 찾는다. 요청에 가격이 있어도 쓰지 않는다. 없는 SKU 는 `UNKNOWN_SKU`.
+2. **보유** — 이미 가진 테마면 차감 없이 `ALREADY_OWNED` 와 함께 현재 `state:{ points, ownedUiThemes }` 를 돌려준다(클라는 이 상태로 보유를 맞춘다 — 다른 기기에서 산 경우).
+3. **잔액 · 차감** — 잔액이 모자라면 `INSUFFICIENT_POINTS`. 차감과 보유 기록은 한 트랜잭션(둘 중 하나만 되는 상태 금지).
+4. **중복 요청** — 같은 SKU 동시 요청 · 재전송은 한 번만 처리(사용자별 잠금 또는 멱등 키). 두 번째는 `ALREADY_OWNED`.
+5. **시즌 미션** — 성공한 구매만 `shop` 통계에 센다(거절 · 중복은 세지 않는다).
+6. **적용 테마** — 프로필의 `settings.uiTheme` 은 보유(무료 2종 포함)한 id 만 저장한다. 모르는 값 · 미보유는 `old` 로 되돌려 저장한다.
+   (현재 원격 `saveProfile` 은 덱만 보내므로, 서버 연동 시 설정 저장 경로를 함께 열어야 한다.)
+7. **프로필 응답** — `GET /profile` 의 `player` 에 `ownedUiThemes`(유료 id 배열)와 `settings.uiTheme` 을 싣는다. 클라는 읽을 때 모르는 값 · 무료 id · 중복을 걸러낸다(`C9Themes.restore`).
+
+클라 쪽(v263): `src/99-c9-themes.js` 의 `requestPurchase` 가 `Api.purchase(sku)` 응답의 `state` 를 그대로 반영한다. 실패면 아무것도 바꾸지 않는다.
+로컬 백엔드(`api.js` LocalBackend.purchase)는 같은 판정(`C9Themes.quote` — 가격 · 보유 · 없는 SKU)을 쓴다.
+
 ### `POST /ad/claim` ★서버 필수
 `{ kind: 'ticket'|'gacha', adToken }` → 광고 보상 지급.
 

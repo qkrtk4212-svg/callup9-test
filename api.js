@@ -322,10 +322,19 @@ const AD_GACHA_DAILY_MAX = 10;
     // ── 상점 ──
     async purchase(sku, price) {
       const p = G.player;
+      // v263 경기 UI 테마(uiTheme:<id>) — 가격은 카탈로그(tools/ui-themes/themes.json → C9Themes.quote)가 정하고 호출부 값은 쓰지 않는다.
+      //   보유 중이면 차감 없이 거절(ALREADY_OWNED), 성공하면 보유 목록까지 여기서 기록한다 — 서버 계약(docs/SERVER_CONTRACT.md)과 같은 규칙.
+      let theme = null;
+      if (/^uiTheme:/.test(String(sku))) {
+        theme = global.C9Themes ? global.C9Themes.quote(sku, p) : { ok: false, code: 'UNKNOWN_SKU', message: '판매하지 않는 경기 UI 테마입니다.' };
+        if (!theme.ok) return fail(theme.code, theme.message);
+        price = theme.price;
+      }
       if (p.points < price) return fail('INSUFFICIENT_POINTS', `필요 ${price} / 보유 ${p.points}`);
       p.points -= price;
+      if (theme) p.ownedUiThemes = (Array.isArray(p.ownedUiThemes) ? p.ownedUiThemes : []).concat(theme.id);
       if (global.Season) Season.track('shop');   // v217 시즌 미션 집계 — 굿즈샵 구매 횟수
-      return ok({ points: p.points }, { sku });
+      return ok(theme ? { points: p.points, ownedUiThemes: p.ownedUiThemes.slice() } : { points: p.points }, { sku });
     },
 
     // ── 광고 보상 ──
@@ -602,7 +611,11 @@ const AD_GACHA_DAILY_MAX = 10;
       });
       let json = null;
       try { json = await res.json(); } catch (e) { /* noop */ }
-      if (!res.ok) return fail((json && json.code) || 'HTTP_' + res.status, (json && json.message) || res.statusText);
+      if (!res.ok) {
+        const f = fail((json && json.code) || 'HTTP_' + res.status, (json && json.message) || res.statusText);
+        if (json && json.state && typeof json.state === 'object') f.state = json.state;   // v263: 거절과 함께 온 현재 상태(예: ALREADY_OWNED)를 넘긴다
+        return f;
+      }
       return json;
     }
 

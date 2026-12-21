@@ -2094,6 +2094,7 @@ function profileSettingsHTML(){
     +   '<div class="st-kv" data-set="kv" role="radiogroup" aria-label="메인 비주얼">'
     +     Object.keys(KV_SETS).map(k=>kvOptionHTML(k)).join('')
     +   '</div></div>'
+    + window.C9Themes.settingsHTML()
     + '<div class="st-sec">데이터</div>'
     + '<div class="st-row"><div class="st-t"><div class="st-n">저장 데이터 초기화</div>'
     +   '<div class="st-d">카드·덱·기록·포인트가 모두 사라집니다</div></div>'
@@ -3164,7 +3165,7 @@ function renderColTeams(){
 
 // ════════════════════════════════ 굿즈샵 (v2.7) ════════════════════════════════
 let _shopCat = 'stadium';   // stadium | costume | equip | misc
-const SHOP_CATS = [ {key:'stadium',label:'경기장'}, {key:'adcard',label:'AD카드'}, {key:'cheer',label:'치어리더'}, {key:'costume',label:'코스튬'}, {key:'equip',label:'장비'}, {key:'misc',label:'기타'} ];   // v255: 치어리더 · 의상 168종
+const SHOP_CATS = [ {key:'stadium',label:'경기장'}, {key:'uiTheme',label:'경기 UI'}, {key:'adcard',label:'AD카드'}, {key:'cheer',label:'치어리더'}, {key:'costume',label:'코스튬'}, {key:'equip',label:'장비'}, {key:'misc',label:'기타'} ];   // v255: 치어리더 · 의상 168종
 // v112: 구단 AD카드 — 구매한 구단의 '단원증'. 덱에 유저캐릭터를 넣으면 그 구단 카드 1장으로
 //   세트 카운트에 잡힌다(장착 1개만 유효). 소속·스탯이 바뀌는 것은 아니다.
 const AD_CARD_PRICE = 15000;   // [추정] 덱 슬롯(5,000P)의 3배. 지표 확인 후 조정 대상.
@@ -3232,7 +3233,7 @@ function parkPanelHTML(key){
 
 function closeStadiumPreview(){ const e=document.getElementById('stadium-preview'); if(e) e.remove(); }
 
-function shopStateKey(cat){return `${cat}:${_shopSub[cat]||''}:${_shopClub}:${(G.player.cheer||[]).join(',')}:${(G.player.wearOwned||[]).length}:${JSON.stringify(G.player.wear||{})}:${_shopRevision}:${G.player.stadium}:${(G.player.ownedStadiums||[]).join(',')}:${Array.isArray(G.decks)?G.decks.length:0}:${(G.player.adCards||[]).join(',')}:${G.player.adActive||''}`;}
+function shopStateKey(cat){if(cat==='uiTheme') return window.C9Themes.shopKey();return `${cat}:${_shopSub[cat]||''}:${_shopClub}:${(G.player.cheer||[]).join(',')}:${(G.player.wearOwned||[]).length}:${JSON.stringify(G.player.wear||{})}:${_shopRevision}:${G.player.stadium}:${(G.player.ownedStadiums||[]).join(',')}:${Array.isArray(G.decks)?G.decks.length:0}:${(G.player.adCards||[]).join(',')}:${G.player.adActive||''}`;}
 function openShop(){
   renderShopCats();
   const body=$('shop-body'), key=shopStateKey(_shopCat);
@@ -3250,6 +3251,7 @@ function shopCat(key,btn){
   playTabFx($('shop-body'));      // v119: 카테고리 전환 등장 효과
 }
 function buildShopBodyHTML(cat){
+  if(cat==='uiTheme') return window.C9Themes.shopHTML();
   if(cat==='stadium'){
     // v169: 파크 팩터가 v167 부터 실제 판정에 반영되는데 어디에도 설명이 없었다.
     const head = `<div class="shop-note">경기장마다 <b>파크 팩터</b>가 다릅니다. 장착한 구장이 경기 판정에

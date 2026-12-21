@@ -92,6 +92,8 @@
     "test:v243": "node tools/py.mjs verify/verify_v243.py",
     "test:v246": "node tools/py.mjs verify/verify_v246.py",
     "build:maps": "node tools/py.mjs tools/build_maps.py",
+    "build:themes": "node tools/py.mjs tools/ui-themes/install.py --sync .",
+    "test:v263": "node tools/py.mjs verify/verify_v263_themes.py --part all",
     "test:sprite": "node tools/py.mjs verify/sprite_registration.py",
     "test:scenario": "node tools/py.mjs verify/scenario_probe.py 8970 240 error,wild",
     "test:catcher": "node tools/py.mjs verify/catcher_probe.py 8976 14",

@@ -1,0 +1,10 @@
+{
+ "version": "v263",
+ "base": "v262",
+ "summary": "경기 UI 테마 7종 통합. 가격은 tools/ui-themes/themes.json 하나가 기준(바꾸면 npm run build:themes → npm run build). 남은 일: 서버 연동 시 POST /shop/purchase 에 uiTheme SKU 등록 · 설정 저장 경로(docs/SERVER_CONTRACT.md) · '저장 데이터 초기화'가 새로고침하지 않는 기존 문제(사용자 결정 대기) · 실제 휴대폰 확인",
+ "docs": [
+  "CHANGELOG_v263.md",
+  "QA_REPORT_v263.md"
+ ],
+ "verify": "python -I verify/verify_v263_themes.py --part match,commerce,rich,remote"
+}
