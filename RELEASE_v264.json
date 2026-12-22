@@ -1,0 +1,22 @@
+{
+ "version": "v264",
+ "base": "v263",
+ "summary": "로비 치어리더 3인 통합팩 36(40종)",
+ "docs": [
+  "CHANGELOG_v264.md",
+  "QA_REPORT_v264.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "theme_catalog": "tools/ui-themes/themes.json",
+ "standalone_bytes": 212894379,
+ "standalone_sha256": "b5f16c6ac54d9249d63d980b59eafe40d2d70550df905262ac244482e5e76a71",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

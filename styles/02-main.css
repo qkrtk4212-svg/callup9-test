@@ -1360,3 +1360,5 @@ table{border-collapse:collapse}
 :where([data-bp~="720"]) .menu-ui-screen>.app-bottom-nav, :where([data-bp~="720"]) #s-gacha>.app-bottom-nav, :where([data-bp~="720"]) #s-gres>.app-bottom-nav, :where([data-bp~="720"]) #s-deck>.app-bottom-nav, :where([data-bp~="720"]) #s-col>.app-bottom-nav, :where([data-bp~="720"]) #s-shop>.app-bottom-nav, :where([data-bp~="720"]) #s-records>.app-bottom-nav{left:50%;right:auto;width:min(760px,100%);transform:translateX(-50%);border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08);border-radius:18px 18px 0 0}
 :where([data-bp~="720"]) .records-stats{grid-template-columns:repeat(4,1fr)}
 :where([data-bp~="720"]) .box-note-grid{grid-template-columns:repeat(4,1fr)}
+
+#s-lobby.h9active .lb-hero:active:has(.h9hero canvas:active){transform:none}

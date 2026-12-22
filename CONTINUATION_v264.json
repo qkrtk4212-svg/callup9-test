@@ -1,0 +1,9 @@
+{
+ "version": "v264",
+ "base": "v263",
+ "summary": "로비 치어리더 3인 통합팩 36(40종). 남은 일: 실기기 확인",
+ "docs": [
+  "CHANGELOG_v264.md",
+  "QA_REPORT_v264.md"
+ ]
+}
