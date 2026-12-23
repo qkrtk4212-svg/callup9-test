@@ -1,0 +1,22 @@
+{
+ "version": "v265",
+ "base": "v264",
+ "summary": "포지션 장비 V24 통합(188종)",
+ "docs": [
+  "CHANGELOG_v265.md",
+  "QA_REPORT_v265.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "theme_catalog": "tools/ui-themes/themes.json",
+ "standalone_bytes": 221199473,
+ "standalone_sha256": "dd53e8e9d953bf8b1759c959ed22aeb3a767b8a09f04bdadcef5ac79d040182a",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ }
+}

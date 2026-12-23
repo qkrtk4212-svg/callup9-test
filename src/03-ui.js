@@ -3170,8 +3170,8 @@ const SHOP_CATS = [ {key:'stadium',label:'경기장'}, {key:'uiTheme',label:'경
 //   세트 카운트에 잡힌다(장착 1개만 유효). 소속·스탯이 바뀌는 것은 아니다.
 const AD_CARD_PRICE = 15000;   // [추정] 덱 슬롯(5,000P)의 3배. 지표 확인 후 조정 대상.
 /* v255: 준비 중이던 얼굴 · 헤어 · 야구공 칸은 상품이 없어 뺐다. 탭 = shop02 슬롯. */
-const SHOP_SUBCATS = { costume:[['classic','반팔 유니폼'],['jacket','재킷'],['cap','모자']], equip:[['helmet','타격 헬멧'],['bat','배트'],['glove','글러브'],['catcher','포수 장비']] };
-let _shopSub = { costume:'classic', equip:'helmet' }, _shopClub = '';
+const SHOP_SUBCATS = { costume:[['full','전신'],['hair','헤어스타일'],['cap','모자'],['face','안경'],['classic','반팔 유니폼'],['jacket','재킷']], equip:[['helmet','타격 헬멧'],['bat','배트'],['glove','글러브'],['catcher','포수 장비']] };
+let _shopSub = { costume:'full', equip:'helmet' }, _shopClub = '';
 const CHEER_PRICE = 8000;   // [추정] 치어리더 1명 = 같은 값. 경기 승리 250P 기준 30여 판 · 구장 4~5단계 사이. 지표 확인 후 조정 대상.
 let _shopCache = new Map();
 let _shopRevision = 0;
@@ -3241,7 +3241,7 @@ function openShop(){
 }
 function renderShopCats(){
   const el=$('shop-cats'); if(!el) return;
-  el.innerHTML = SHOP_CATS.map(c=>`<button class="pt-btn${c.key===_shopCat?' act':''}" onclick="shopCat('${c.key}',this)">${c.label}</button>`).join('');
+  el.innerHTML = SHOP_CATS.map(c=>`<button class="pt-btn${c.key===_shopCat?' act':''}" onclick="shopCat('${c.key}',this)">${c.label}</button>`).join(''); if(window.TrialShop) TrialShop.mount();
 }
 function shopCat(key,btn){
   _shopCat=key;
@@ -3310,20 +3310,22 @@ function buildShopBodyHTML(cat){
   const eq=wearEquipped(), clubs=[...new Map(WEAR_PRODUCTS.map(p=>[p[1],p[2]])).entries()];
   const list=WEAR_PRODUCTS.filter(p=>p[6]===sub&&(!_shopClub||p[1]===_shopClub)).map(r=>wearProduct(r[0]));
   const note=cat==='costume'
-    ? `<div class="shop-note">상의(반팔 유니폼 · 재킷)를 장착하면 <b>우리 팀 선수 전원</b>이 그 세트를 입고 경기에 나갑니다. 모자는 상의 세트의 것이 기본이며, 따로 장착하면 바뀝니다.</div>`
-    : `<div class="shop-note">장비는 <b>상의를 장착한 상태</b>에서 경기에 보입니다. 장착하지 않은 부위는 상의 세트의 기본 장비를 씁니다.${eq.top?'':' <b>지금은 상의가 없습니다.</b>'}</div>`;
+    ? `<div class="shop-note">반팔 유니폼과 재킷은 <b>팀 전체</b>에 적용됩니다. 모자는 따로 바꿀 수 있습니다. 전신 코스튬을 입은 선수는 코스튬이 우선합니다.</div>`
+    : `<div class="shop-note">구단 장비는 <b>상의 착용 시</b> 적용됩니다. 배트·글러브·포수 장비의 전체 탭에서는 상의 없이도 포지션 장비를 무료로 써 볼 수 있습니다.${eq.top?'':' <b>지금은 상의가 없습니다.</b>'}</div>`;
   const tabs=`<div class="shop-subtabs">${subs.map(([k,l])=>`<button type="button" class="shop-subtab${k===sub?' act':''}" onclick="shopSub('${cat}','${k}')">${l}</button>`).join('')}</div>
-    <div class="shop-clubs"><button type="button" class="shop-club${_shopClub?'':' act'}" onclick="shopClub('')">전체</button>${clubs.map(([id,n])=>`<button type="button" class="shop-club${_shopClub===id?' act':''}" onclick="shopClub('${id}')">${n}</button>`).join('')}</div>`;
+    `;
+  if(cat==='costume' && ['full','hair','face'].includes(sub))return TrialShop.costumes(tabs,sub);
+  const withClubs=tabs+`<div class="shop-clubs"><button type="button" class="shop-club${_shopClub?'':' act'}" onclick="shopClub('')">전체</button>${clubs.map(([id,n])=>`<button type="button" class="shop-club${_shopClub===id?' act':''}" onclick="shopClub('${id}')">${n}</button>`).join('')}</div>`;
   const cards=list.map(p=>{
     const has=wearOwned(p.id), on=eq[p.eq]===p.id, price=wearPrice(p.id);
     const btn=!has?`<button class="shop-buy" onclick="buyWear('${p.id}')">${price.toLocaleString()}P</button>`
              :on?`<button class="shop-buy off" onclick="equipWear('${p.id}',false)">해제</button>`
              :`<button class="shop-buy eq" onclick="equipWear('${p.id}',true)">장착</button>`;
-    return `<div class="shop-card wear-card"><img class="wear-ic" alt="" src="${WEAR_ICONS[p.id]}" width="64" height="64">
+    return `<div class="shop-card wear-card" data-product="${p.id}"><img class="wear-ic" alt="" src="${WEAR_ICONS[p.id]}" width="64" height="64">
       <div class="shop-info"><div class="shop-name">${p.name}</div>
       <div class="shop-sub">${on?'✓ 장착 중 · ':(has?'보유 · ':'')}${p.clubName} · ${p.edition}</div></div>${btn}</div>`;
   }).join('');
-  return note+tabs+`<div class="shop-grid">${cards}</div>`;
+  return (sub==='cap'?TrialShop.capNote():note)+withClubs+TrialShop.equipment(cat,sub,_shopClub)+`<div class="shop-grid">${cards}</div>`;
 }
 function shopSub(cat,k){_shopSub[cat]=k;renderShopBody();}
 function shopClub(id){_shopClub=id;renderShopBody();}
@@ -3373,7 +3375,7 @@ function renderShopBody(force=false){
   el.innerHTML=markup;
   if(typeof Hero9!=='undefined') el.querySelectorAll('canvas[data-cheer]').forEach(c=>Hero9.thumb(c,+c.dataset.cheer));   // v255
   el.dataset.shopCat=_shopCat;
-  el.dataset.shopKey=key;
+  el.dataset.shopKey=key; if(window.TrialShop) TrialShop.mount();
 }
 function invalidateShopCache(){_shopRevision++;_shopCache.clear();}
 // v112: AD카드 구매 / 장착 토글
@@ -4644,7 +4646,7 @@ function removeFromDeck(key){
 }
 
 function setActivePool(key){
-  G.activePool = key;
+  G.activePool = key; if(window.Try6) Try6.refresh();
   const isP = isPitcherSlot(key);
   document.querySelectorAll('#s-deck .dslot').forEach(s=>s.classList.toggle('active', s.id===slotDomId(key)));
   const lbl = key==='pitcher'?'선발 투수':deckSlotChip(key);   // v223: 보드 칩과 같은 이름(포수·내야수·외야수·지명타자)

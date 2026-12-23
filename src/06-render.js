@@ -891,9 +891,9 @@ SC.runners.forEach((r,i)=>{ r._slot='r'+i; });
 SC.tempRunners.forEach((r,i)=>{ r._slot='t'+i; });
 // Bind at label assignment. Actor slots are reused and runner wrappers hold _card.
 const c9RosterIds = new Set(ALL_CARDS.map(c=>c.id));
-const c9RosterByActor = new WeakMap();
+const c9RosterByActor = new WeakMap(), trialRoster = new WeakMap();
 function c9BindRoster(a,source){
-  const card=source?._card || source;
+  const card=source?._card || source; trialRoster.set(a,card);
   const id=typeof card==='string' ? card : card?.id;
   if(c9RosterIds.has(id)) c9RosterByActor.set(a,id);
   else c9RosterByActor.delete(a);
@@ -1479,10 +1479,10 @@ const c9DrawPlayerCell = (() => {
 })();
 function drawSprite(a,role){
   if(!a.vis)return;
-  const pose=actorPackPose(a,role);if(!pose)return;
+  const pose=Try6.pose(a,role,actorPackPose(a,role));if(!pose)return;
   const fr=pose.frame;let im=packTexture(fr);
   { const r=fr&&actorIsRival(a,role)&&CHARACTER_IMAGES_RED[fr.texture]; if(r&&r.complete&&r.naturalWidth) im=r; }   // v249: 상대팀 빨강
-  if(fr&&typeof C9Wear!=='undefined'&&!actorIsRival(a,role)){ const w=C9Wear.tex(fr.texture); if(w) im=w; }   // v255: 아군 인게임 의상(src/05-v255c-wear.js)
+  if(fr&&typeof C9Wear!=='undefined'&&!actorIsRival(a,role)&&!Try6.full(a,role,fr)){ const w=C9Wear.tex(fr.texture); if(w) im=w; }   // v255: 아군 인게임 의상(src/05-v255c-wear.js)
   if(!im?.complete||!im.naturalWidth)return;
   if(a._slideT0) drawSlideDust(a);
   /* The approved swing was drawn with a smaller head than the neutral sheets.
@@ -1530,7 +1530,9 @@ function drawSprite(a,role){
   a._fw=128;a._fh=fr.pivot[1]-fr.ink[1];a._labelDy=-(a._fh*g)-Math.max(4,4*vS);
   a._packFrame=pose.id;a._packClip=pose.clip;
   const cardCell=c9CardCell(im,fr,pose,a,role);   // v252: 카드 얼굴(23-v252-faces.js)
-  c9DrawPlayerCell(ctx,cardCell?.image??im,cardCell?.frame??fr,dx,dy,g,_lblView?.z || 1);
+  const trialCell=Try6.cell(im,fr,cardCell,a,role);
+  c9DrawPlayerCell(ctx,trialCell?.image??cardCell?.image??im,trialCell?.frame??cardCell?.frame??fr,dx,dy,g,_lblView?.z || 1);
+  if(trialCell?.glow) Try6.drawEffect(ctx,trialCell.glow,dx,dy,g);
   // Diagnostic bounds are computed in the actual canvas transform for QA.
   if(window.__characterDiag){
     const tr=ctx.getTransform(),b=fr.ink;
@@ -2522,6 +2524,7 @@ function drawScene(advanceCamera){
     return p.y - q.y;               // 그 외에는 원근(y) 순서
   });
   for(const a of list){ drawSprite(a, a._role); }
+  Try6.fireLayer(ctx);
   drawEmptyFieldFenceR3(_drawZoom,'front');
   drawParkEntryR4();
   if (_c9StandVisible || !C9StadiumPack.has(STADIUM_KEY)) C9Cheer.draw(ctx,STADIUM_KEY);
@@ -2547,7 +2550,7 @@ function drawScene(advanceCamera){
     }
   }
   for(const a of list){
-    if(!a._lbl) continue;
+    if(!a._lbl || (a===SC.batter && Try6.trailVisible())) continue;
     // 라벨을 스프라이트 '머리 꼭대기' 바로 위에 붙인다(화면 픽셀 기준).
     //   기존엔 논리좌표 고정 오프셋(-38)이라 줌 레벨에 따라 라벨이 머리에서 멀리 떴다.
     //   머리 높이 ≈ dh*0.93, 여기에 폰트 절반 + 소량 간격만 띄워 거리를 절반 이하로 줄인다.
@@ -3023,6 +3026,7 @@ function bounceZ(k, h, n){
   return 4*(h*Math.pow(0.42, i))*t*(1-t);
 }
 function ballArc(toX,toY,dur,h,ease,seam,bounces){
+  if(!seam) Try6.flight();
   SC.ball._held = null;                     // v211: 날아가는 순간 소유권이 풀린다
   SC.ball._seam = !!seam;
   const _bn = bounces|0;
@@ -3382,14 +3386,14 @@ function holdBall(a){
      && metresBetween(SC.ball.x, SC.ball.y, a.x, a.y) > 1.5){   // v212: throwFrom 과 같은 문턱
     /* v237 [d98]: 이음새 약속을 돌려준다 — 귀구(returnBallToPitcher)가 '공이 손에 들어왔다' 까지 기다릴 수 있게. 다른 호출자는 그대로 무시한다. */
     return ballArc(a.x, a.y, travelMs(SC.ball.x, SC.ball.y, a.x, a.y, 14, 90), 2, null, true)
-      .then(()=>{ SC.ball._held = a; SC.ball._heldPx = {x:a.x, y:a.y}; }).catch(()=>{});
+      .then(()=>{ SC.ball._held = a; Try6.caught(a); SC.ball._heldPx = {x:a.x, y:a.y}; }).catch(()=>{});
   }
   SC.ball.x=a.x; SC.ball.y=a.y; SC.ball.z=0; SC.ball.vis=true;
   /* v211 [2차] 한 번 대입하는 것만으로는 부족하다. 커버 야수가 공을 받은 뒤
      정위치로 걸어 돌아가면 **공만 베이스에 남는다**(검출기 F20 이 220초에 3~5건 잡았다).
      소유권을 기록해 두고 매 프레임 따라가게 한다 — 야구에서 공은 사람 손에 있다.
      공이 다시 날아가는 순간(ballArc/throwArc/좌표 리셋)에 소유권이 풀린다. */
-  SC.ball._held = a; SC.ball._heldPx = {x:a.x, y:a.y};
+  SC.ball._held = a; Try6.caught(a); SC.ball._heldPx = {x:a.x, y:a.y};
 }
 function releaseBall(){ SC.ball._held = null; SC.ball._heldPx = null; }
 /* 매 프레임, 트윈이 끝난 뒤에 호출한다. 트윈이 도는 동안에는 트윈이 이긴다. */
@@ -4093,7 +4097,7 @@ async function swingBat(silent){
    [고침] 엔진이 이미 손에 쥐고 있는 course·arch 를 연출로 흘려보낸다. 새 원화는 없다 —
      도착점과 포물선 높이와 비행 시간만 바뀐다.
    opt = { course, arch, isBall, foul } */
-async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt){
+async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt,trialFair=false){
   if(gameSkipped||inningSkip)return;
   await awaitBallHome();   // v209: 앞 플레이의 포수 귀구가 끝나야 다음 공을 던진다
   await awaitCatcherHome();   // v211: 포수가 홈에 없으면 던지지 않는다(영상검토 ⑩)
@@ -4189,6 +4193,7 @@ async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt){
   }
   /* v214: 사구는 공이 미트에 닿지 않는다 — 포구 소리를 내면 안 된다. */
   if(_o.hbp){ SC.ball.vis=true; return; }
+  if(willSwing && (inPlay || trialFair) && !_o.foul && !_o.hbp) Try6.contact(SC.batter);
   if(!inPlay) gameSfx('mitt', {gain: willSwing ? 0.72 : 0.85});
   if(holdAtPlate){SC.ball.vis=true;return;}
   SC.ball.vis=false;
@@ -4285,7 +4290,7 @@ async function animateHBPBeat(opt){
   await animatePackPitch(false, false, false, _o);
   await hbpImpact(hbX, hbY);
 }
-async function animatePitch(willSwing,opt){return animatePackPitch(willSwing,true,false,opt);}   // v244: opt 없으면 종전과 같다
+async function animatePitch(willSwing,opt,trialFair){return animatePackPitch(willSwing,true,false,opt,trialFair);}   // v244: opt 없으면 종전과 같다
 async function animateStrikeout(finalPitchAlreadyShown){
   // v192: 라이브 카운트 경로에서는 3스트라이크 결정구가 이미 animatePitchLight()로 화면에 나왔다.
   // 결과 연출에서 ballArc를 다시 호출하면 마운드에서 공이 한 번 더 날아오는 '삼진 중복 투구'가 된다.
@@ -4493,7 +4498,7 @@ async function animateGroundOut(event){
     if(_rem > 0) await sleep(Math.min(230, _rem)*gameSpeed);
   }
   if(fielder && fielder._lungeP && !gameSkipped && !inningSkip) await fielder._lungeP;   // v228: 슬라이딩이 공 위에서 끝난 뒤에 줍는다(아래 송구의 이음새가 공을 끌어 오지 않게)
-  gameSfx('catch');                                  // 내야 포구
+  Try6.caught(fielder); gameSfx('catch');                                  // 내야 포구
   // 1루 송구 — 받는 야수는 베이스 '안쪽(2루 쪽)' 을 밟아 타자와 분리
   const first=SC.fielders['1b'];
   const innx=BASEPT[2].x-b1.x, inny=BASEPT[2].y-b1.y, il=Math.hypot(innx,inny)||1;
@@ -4695,7 +4700,7 @@ async function animateDoublePlay(event){
   // ③ 포구
   actAt(fielder, 'field', 360, 260);
   await Promise.all([ hitArc(tx, ty, 'ground'), runActor(fielder, tx, ty, {minMs:200}) ]);
-  gameSfx('catch');
+  Try6.caught(fielder); gameSfx('catch');
 
   let outs = 0;
   /* v211: 아웃을 만든 포구 지점에 공을 **그대로 두면** 커버가 정위치로 돌아갈 때
@@ -5165,7 +5170,7 @@ async function animateError(event){
 
   if(kind==='overthrow'){
     // ── 과송구: 깨끗이 잡고 던졌는데 1루를 한참 넘긴다 ──
-    gameSfx('catch', {gain:.62});
+    Try6.caught(f); gameSfx('catch', {gain:.62});
     playAct(f,'field',280); await sleep(Math.max(90, 200/gameSpeed));
     const over = beyondM(f.x, f.y, tgt.x, tgt.y, 7+Math.random()*6);   // 베이스 7~13 m 뒤
     const cvE = coverBase(1, {exclude: fid});                          // 1루수는 베이스에 있다
@@ -5190,7 +5195,7 @@ async function animateError(event){
              gameSfx('mitt'); playAct(cv2.actor,'field',220); holdBall(cv2.actor); }
   } else if(kind==='weak'){
     // ── 약송구: 힘없이 던져 베이스 앞에 처박힌다. 1루수가 베이스를 비우고 나온다 ──
-    gameSfx('catch', {gain:.62});
+    Try6.caught(f); gameSfx('catch', {gain:.62});
     playAct(f,'field',280); await sleep(Math.max(90, 200/gameSpeed));
     const shortP = beyondM(f.x, f.y, tgt.x, tgt.y, -(5+Math.random()*3));   // 베이스 5~8 m 앞
     /* 구속 override 가 핵심이다 — throwArc 가 travelMs 에 넘기므로, 설계 16 m/s 는
@@ -5849,7 +5854,7 @@ async function animateHit(type, batter, event){
     }
     await throwFrom(SC.fielders[fid], cutoff.x, cutoff.y, {actMs:340});   // 외야수 → 컷오프(외야 어깨)
     gameSfx('mitt');
-    playAct(cutoff,'relay',280);
+    Try6.caught(cutoff); playAct(cutoff,'relay',280);
     await sleep(Math.max(60, 120/gameSpeed));
     /* ══ v211 [영상검토 ④] "루수가 공을 잡고 베이스에 있는데도 주자가 루 끝까지 달려 안타처리" ══
        [실측] 컷오프 송구(≈31 m/s)는 주자(≈6.8 m/s)보다 **항상** 먼저 닿는다 — 2루타 0.55~1.14초,
@@ -6341,7 +6346,7 @@ async function playEvent(event, offDeck, side, pitchChooser){
   }
   // v63: 벤치클리어링 사구는 슬로모션 투구(몸에 맞음 연출)로 대체. 그 외는 일반 결정구.
   if(event.mistake==='사구' && event._benchClear){ await animateHBPPitch(); }
-  else await animatePitch(event.outcome!=='볼넷', event._finalPitchOpt);   // v244(검토 bunt-1): 번트 수동 수비에서 고른 코스 · 구종의 궤적(없으면 종전과 같다)
+  else await animatePitch(event.outcome!=='볼넷', event._finalPitchOpt,Try6.fair(event));   // v244(검토 bunt-1): 번트 수동 수비에서 고른 코스 · 구종의 궤적(없으면 종전과 같다)
   // 결정구 결과로 최종 카운트 확정 표시
   updateCount(finalB, finalS);
   // 결정구 투구의 볼/스트라이크 중계 (볼넷=마지막 4구째 볼, 삼진=마지막 3구째 스트라이크)
