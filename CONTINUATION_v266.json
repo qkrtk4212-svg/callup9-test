@@ -1,0 +1,9 @@
+{
+ "version": "v266",
+ "base": "v265",
+ "summary": "중단 경기 재개 · 기권 · 12시간 몰수패 + 인게임 연출(A급 v12 · B/C v7) + 미니게임 v7(벤치클리어링 · 도루 저지)",
+ "docs": [
+  "CHANGELOG_v266.md",
+  "QA_REPORT_v266.md"
+ ]
+}

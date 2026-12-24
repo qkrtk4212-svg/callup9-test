@@ -40,7 +40,7 @@
     "outType": null,
     "bases": [
      {
-      "name": "왕년 타격왕"
+      "name": "떠날 준비"
      },
      null,
      null
@@ -50,7 +50,7 @@
       "name": "리어카 4번타자"
      },
      {
-      "name": "왕년 타격왕"
+      "name": "떠날 준비"
      },
      null
     ],
@@ -59,7 +59,7 @@
       "name": "리어카 4번타자"
      },
      {
-      "name": "왕년 타격왕"
+      "name": "떠날 준비"
      },
      null
     ],
@@ -84,11 +84,11 @@
     "isOut": false,
     "liveB": true
    },
-   "dur": 2671,
+   "dur": 2626,
    "errs": [],
    "case": "안타_1루",
    "appliedBases": [
-    "왕년 타격왕",
+    "떠날 준비",
     0,
     0
    ],
@@ -103,13 +103,13 @@
     "outType": null,
     "bases": [
      {
+      "name": "돈방망이"
+     },
+     {
       "name": "리어카 4번타자"
      },
      {
-      "name": "왕년 타격왕"
-     },
-     {
-      "name": "품질보증서"
+      "name": "떠날 준비"
      }
     ],
     "finalBases": [
@@ -125,13 +125,13 @@
     "advances": [],
     "runsScored": [
      {
+      "name": "돈방망이"
+     },
+     {
       "name": "리어카 4번타자"
      },
      {
-      "name": "왕년 타격왕"
-     },
-     {
-      "name": "품질보증서"
+      "name": "떠날 준비"
      },
      {
       "name": "만년 유망주"
@@ -156,40 +156,40 @@
     "isOut": false,
     "liveB": true
    },
-   "dur": 7049,
+   "dur": 7113,
    "errs": [],
    "case": "만루홈런",
    "appliedBases": [
+    "돈방망이",
     "리어카 4번타자",
-    "왕년 타격왕",
-    "품질보증서"
+    "떠날 준비"
    ],
    "appliedOuts": 1
   },
   {
    "kind": "ab",
    "side": "player",
-   "outsBefore": 2,
+   "outsBefore": 1,
    "ev": {
     "outcome": "out",
     "outType": "삼진",
     "bases": [
      {
-      "name": "품질보증서"
+      "name": "은행나무 원수"
      },
      null,
      null
     ],
     "finalBases": [
      {
-      "name": "품질보증서"
+      "name": "은행나무 원수"
      },
      null,
      null
     ],
     "basesAfterHit": [
      {
-      "name": "품질보증서"
+      "name": "은행나무 원수"
      },
      null,
      null
@@ -208,22 +208,22 @@
     "extraOut": false,
     "extraOut2": false,
     "batter": "리어카 4번타자",
-    "finalB": 1,
+    "finalB": 0,
     "finalS": 0,
     "iw": false,
     "bench": false,
     "isOut": true,
     "liveB": true
    },
-   "dur": 1550,
+   "dur": 1785,
    "errs": [],
    "case": "삼진_1루",
    "appliedBases": [
-    "품질보증서",
+    "은행나무 원수",
     0,
     0
    ],
-   "appliedOuts": 2
+   "appliedOuts": 1
   },
   {
    "kind": "ab",
@@ -272,7 +272,7 @@
     "caughtStealing": false,
     "extraOut": false,
     "extraOut2": false,
-    "batter": "떠날 준비",
+    "batter": "돈방망이",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -280,7 +280,7 @@
     "isOut": true,
     "liveB": true
    },
-   "dur": 2438,
+   "dur": 2597,
    "errs": [],
    "case": "땅볼_1루_0아웃",
    "appliedBases": [
@@ -303,7 +303,7 @@
      },
      null,
      {
-      "name": "떠날 준비"
+      "name": "돈방망이"
      }
     ],
     "finalBases": [
@@ -329,7 +329,7 @@
     ],
     "runsScored": [
      {
-      "name": "떠날 준비"
+      "name": "돈방망이"
      }
     ],
     "dp": false,
@@ -343,7 +343,7 @@
     "caughtStealing": false,
     "extraOut": false,
     "extraOut2": false,
-    "batter": "만년 유망주",
+    "batter": "리어카 4번타자",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -351,13 +351,13 @@
     "isOut": true,
     "liveB": true
    },
-   "dur": 2999,
+   "dur": 2914,
    "errs": [],
    "case": "땅볼_13루_1아웃",
    "appliedBases": [
     "만년 유망주",
     0,
-    "떠날 준비"
+    "돈방망이"
    ],
    "appliedOuts": 1
   },
@@ -378,22 +378,22 @@
     "finalBases": [
      null,
      null,
-     {
-      "name": "은행나무 원수"
-     }
+     null
     ],
     "basesAfterHit": [
      null,
      null,
+     null
+    ],
+    "advances": [],
+    "runsScored": [
      {
       "name": "은행나무 원수"
      }
     ],
-    "advances": [],
-    "runsScored": [],
     "dp": false,
     "tp": false,
-    "sacFly": false,
+    "sacFly": true,
     "tagUp2": false,
     "rbiGroundout": false,
     "errSong": false,
@@ -402,7 +402,7 @@
     "caughtStealing": false,
     "extraOut": false,
     "extraOut2": false,
-    "batter": "떠날 준비",
+    "batter": "돈방망이",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -410,7 +410,7 @@
     "isOut": true,
     "liveB": true
    },
-   "dur": 2175,
+   "dur": 2991,
    "errs": [],
    "case": "플라이_3루_1아웃",
    "appliedBases": [
@@ -467,7 +467,7 @@
     "caughtStealing": false,
     "extraOut": false,
     "extraOut2": false,
-    "batter": "가을의 사나이",
+    "batter": "만년 유망주",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -475,7 +475,7 @@
     "isOut": true,
     "liveB": true
    },
-   "dur": 2966,
+   "dur": 2995,
    "errs": [],
    "case": "플라이_2루_0아웃",
    "appliedBases": [
@@ -494,7 +494,7 @@
     "outType": "내야땅볼",
     "bases": [
      {
-      "name": "별점 5.0"
+      "name": "마을회관 벽"
      },
      null,
      null
@@ -522,7 +522,7 @@
     "caughtStealing": false,
     "extraOut": true,
     "extraOut2": false,
-    "batter": "왕년 타격왕",
+    "batter": "떠날 준비",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -530,11 +530,11 @@
     "isOut": true,
     "liveB": true
    },
-   "dur": 4283,
+   "dur": 3705,
    "errs": [],
    "case": "병살_1루_0아웃",
    "appliedBases": [
-    "별점 5.0",
+    "마을회관 벽",
     0,
     0
    ],
@@ -553,7 +553,7 @@
      },
      null,
      {
-      "name": "떠날 준비"
+      "name": "돈방망이"
      }
     ],
     "finalBases": [
@@ -569,7 +569,7 @@
     "advances": [],
     "runsScored": [
      {
-      "name": "떠날 준비"
+      "name": "돈방망이"
      }
     ],
     "dp": true,
@@ -583,7 +583,7 @@
     "caughtStealing": false,
     "extraOut": true,
     "extraOut2": false,
-    "batter": "가을의 사나이",
+    "batter": "만년 유망주",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -591,13 +591,13 @@
     "isOut": true,
     "liveB": true
    },
-   "dur": 4200,
+   "dur": 3682,
    "errs": [],
    "case": "병살_13루_0아웃",
    "appliedBases": [
     "만년 유망주",
     0,
-    "떠날 준비"
+    "돈방망이"
    ],
    "appliedOuts": 0
   },
@@ -610,7 +610,7 @@
     "outType": "내야땅볼",
     "bases": [
      {
-      "name": "왕년 타격왕"
+      "name": "떠날 준비"
      },
      null,
      null
@@ -638,7 +638,7 @@
     "caughtStealing": false,
     "extraOut": true,
     "extraOut2": false,
-    "batter": "품질보증서",
+    "batter": "도면대로",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -646,11 +646,11 @@
     "isOut": true,
     "liveB": true
    },
-   "dur": 4266,
+   "dur": 3698,
    "errs": [],
    "case": "병살_1루_1아웃",
    "appliedBases": [
-    "왕년 타격왕",
+    "떠날 준비",
     0,
     0
    ],
@@ -668,7 +668,7 @@
       "name": "가을의 사나이"
      },
      {
-      "name": "품질보증서"
+      "name": "도면대로"
      },
      null
     ],
@@ -695,7 +695,7 @@
     "caughtStealing": false,
     "extraOut": true,
     "extraOut2": true,
-    "batter": "은행나무 원수",
+    "batter": "리어카 4번타자",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -703,12 +703,12 @@
     "isOut": true,
     "liveB": true
    },
-   "dur": 5166,
+   "dur": 4614,
    "errs": [],
    "case": "삼중살_12루",
    "appliedBases": [
     "가을의 사나이",
-    "품질보증서",
+    "도면대로",
     0
    ],
    "appliedOuts": 0
@@ -716,27 +716,27 @@
   {
    "kind": "ab",
    "side": "ai",
-   "outsBefore": 0,
+   "outsBefore": 1,
    "ev": {
     "outcome": "볼넷",
     "outType": null,
     "bases": [
      {
-      "name": "별점 5.0"
+      "name": "마을회관 벽"
      },
      {
       "name": "만년 유망주"
      },
      {
-      "name": "왕년 타격왕"
+      "name": "떠날 준비"
      }
     ],
     "finalBases": [
      {
-      "name": "왕년 타격왕"
+      "name": "돈방망이"
      },
      {
-      "name": "별점 5.0"
+      "name": "마을회관 벽"
      },
      {
       "name": "만년 유망주"
@@ -744,10 +744,10 @@
     ],
     "basesAfterHit": [
      {
-      "name": "왕년 타격왕"
+      "name": "돈방망이"
      },
      {
-      "name": "별점 5.0"
+      "name": "마을회관 벽"
      },
      {
       "name": "만년 유망주"
@@ -756,7 +756,7 @@
     "advances": [],
     "runsScored": [
      {
-      "name": "왕년 타격왕"
+      "name": "떠날 준비"
      }
     ],
     "dp": false,
@@ -770,60 +770,60 @@
     "caughtStealing": false,
     "extraOut": false,
     "extraOut2": false,
-    "batter": "왕년 타격왕",
+    "batter": "돈방망이",
     "finalB": 0,
-    "finalS": 2,
+    "finalS": 0,
     "iw": false,
     "bench": false,
     "isOut": false,
     "liveB": true
    },
-   "dur": 2259,
+   "dur": 2261,
    "errs": [],
    "case": "볼넷_만루",
    "appliedBases": [
-    "별점 5.0",
+    "마을회관 벽",
     "만년 유망주",
-    "왕년 타격왕"
+    "떠날 준비"
    ],
-   "appliedOuts": 0
+   "appliedOuts": 1
   },
   {
    "kind": "ab",
    "side": "ai",
-   "outsBefore": 0,
+   "outsBefore": 1,
    "ev": {
     "outcome": "실책",
     "outType": "내야땅볼",
     "bases": [
      {
-      "name": "떠날 준비"
+      "name": "마을회관 벽"
      },
      {
-      "name": "떠날 준비"
+      "name": "돈방망이"
      },
      null
     ],
     "finalBases": [
      {
-      "name": "별점 5.0"
+      "name": "도면대로"
      },
      {
-      "name": "떠날 준비"
+      "name": "마을회관 벽"
      },
      {
-      "name": "떠날 준비"
+      "name": "돈방망이"
      }
     ],
     "basesAfterHit": [
      {
-      "name": "별점 5.0"
+      "name": "도면대로"
      },
      {
-      "name": "떠날 준비"
+      "name": "마을회관 벽"
      },
      {
-      "name": "떠날 준비"
+      "name": "돈방망이"
      }
     ],
     "advances": [],
@@ -839,7 +839,7 @@
     "caughtStealing": false,
     "extraOut": false,
     "extraOut2": false,
-    "batter": "별점 5.0",
+    "batter": "도면대로",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -847,15 +847,15 @@
     "isOut": false,
     "liveB": true
    },
-   "dur": 2966,
+   "dur": 3547,
    "errs": [],
    "case": "실책_12루",
    "appliedBases": [
-    "떠날 준비",
-    "떠날 준비",
+    "마을회관 벽",
+    "돈방망이",
     0
    ],
-   "appliedOuts": 0
+   "appliedOuts": 1
   },
   {
    "kind": "ab",
@@ -872,14 +872,14 @@
     "finalBases": [
      null,
      {
-      "name": "왕년 타격왕"
+      "name": "돈방망이"
      },
      null
     ],
     "basesAfterHit": [
      null,
      {
-      "name": "왕년 타격왕"
+      "name": "돈방망이"
      },
      null
     ],
@@ -896,7 +896,7 @@
     "caughtStealing": false,
     "extraOut": false,
     "extraOut2": false,
-    "batter": "왕년 타격왕",
+    "batter": "돈방망이",
     "finalB": 0,
     "finalS": 0,
     "iw": false,
@@ -904,7 +904,7 @@
     "isOut": false,
     "liveB": true
    },
-   "dur": 5982,
+   "dur": 5207,
    "errs": [],
    "case": "악송구_무주자",
    "appliedBases": [
@@ -937,7 +937,7 @@
     },
     "isOut": false
    },
-   "dur": 2659,
+   "dur": 2370,
    "errs": [],
    "case": "도루_1루_A",
    "appliedBases": [
@@ -968,7 +968,7 @@
     },
     "isOut": true
    },
-   "dur": 2781,
+   "dur": 2803,
    "errs": [],
    "case": "홈스틸_A",
    "appliedBases": [
@@ -983,8 +983,8 @@
    "side": "player",
    "outsBefore": 0,
    "ev": {
-    "outcome": "out",
-    "outType": "내야땅볼",
+    "outcome": "1루타",
+    "outType": null,
     "bases": [
      {
       "name": "은행나무 원수"
@@ -993,37 +993,45 @@
      null
     ],
     "finalBases": [
-     null,
-     null,
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "은행나무 원수"
+     },
      null
     ],
     "basesAfterHit": [
-     null,
-     null,
+     {
+      "name": "만년 유망주"
+     },
+     {
+      "name": "은행나무 원수"
+     },
      null
     ],
     "advances": [],
     "runsScored": [],
-    "dp": true,
+    "dp": false,
     "tp": false,
     "sacFly": false,
     "tagUp2": false,
     "rbiGroundout": false,
     "errSong": false,
-    "special": "doublePlay",
+    "special": null,
     "steal": null,
     "caughtStealing": false,
-    "extraOut": true,
+    "extraOut": false,
     "extraOut2": false,
-    "batter": "리어카 4번타자",
-    "finalB": 0,
-    "finalS": 0,
+    "batter": "만년 유망주",
+    "finalB": 3,
+    "finalS": 1,
     "iw": false,
     "bench": false,
-    "isOut": true,
+    "isOut": false,
     "liveB": true
    },
-   "dur": 4383,
+   "dur": 2719,
    "errs": [],
    "case": "히트앤런_1루_B",
    "appliedBases": [
@@ -1035,10 +1043,10 @@
   }
  ],
  "passive_flagged": [],
- "passive_total": 20,
+ "passive_total": 23,
  "unreached": [],
  "pageErrors": [],
- "elapsed": 224.2,
+ "elapsed": 245.5,
  "loops": {
   "max": 1,
   "at": null

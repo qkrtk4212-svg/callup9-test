@@ -1,0 +1,23 @@
+{
+ "version": "v266",
+ "base": "v265",
+ "summary": "중단 경기 재개 · 기권 · 12시간 몰수패 + 인게임 연출(A급 v12 · B/C v7) + 미니게임 v7(벤치클리어링 · 도루 저지)",
+ "docs": [
+  "CHANGELOG_v266.md",
+  "QA_REPORT_v266.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "theme_catalog": "tools/ui-themes/themes.json",
+ "standalone_bytes": 225106213,
+ "standalone_sha256": "b78f638b2b930e9a7f16e7b6b3e469e2ed88ebab335f4d380c6bedaf24cad809",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ },
+ "online_note": "중단 · 기권 · 몰수 정산은 로컬 저장 기준 — 온라인판은 docs/SERVER_CONTRACT.md §6 서버 계약 필요"
+}

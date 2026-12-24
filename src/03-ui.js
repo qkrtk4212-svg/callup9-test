@@ -64,6 +64,7 @@ async function startGame(){
     try{ C9Load.prefetchMenus(3); }catch(e){}   // 덱 · 도감 카드(보유 카드는 세이브를 읽은 지금 안다) — 로비 그림 다음
   }
   goScreen('lobby');
+  window.C9Interrupted.enter();
 }
 
 // ════════════════════════════════ LOBBY ════════════════════════════════
@@ -4817,6 +4818,7 @@ function showAd(type, callback){
 // ════════════════════════════════ BATTLE START ════════════════════════════════
 let _battleStarting = false;   // v234: 대전권 소비 ~ 깃발 전환 시작 사이의 다시 누름 막기
 function startBattle(){
+  if(window.C9Interrupted.intercept()) return;
   /* v234: 깃발 전환 · 광고 카드가 떠 있는 동안 아래에 덮인 로비 · 결과 화면의 버튼이 키보드로 다시 눌려도 대전권을 또 쓰지 않는다. */
   if(_battleStarting || (typeof FlagWipe !== 'undefined' && FlagWipe.active)) return;
   const battleDeck=getActiveDeck();
@@ -4852,7 +4854,9 @@ function startBattle(){
     //   미션 달성 연출이 '로비를 떠나는 프레임'에 소진돼 버린다.
     //   (경기 후 로비로 돌아오면 이미 반영 완료 상태라 연출이 안 보였다)
     //   대전권 표시는 로비로 돌아올 때 goScreen('lobby') → updateLobby() 가 갱신한다.
-    lbDaily().battles++; saveGame(); startMatching();
+    lbDaily().battles++;
+    c9PrepareBattle();
+    if(window.C9Interrupted.ready()) startMatching();
   }).finally(()=>{ _battleStarting = false; });
 }
 
@@ -4887,8 +4891,7 @@ function startMatching(){
 
 /* opts(v235): deferPlay — 선수 등장을 미루고 숨긴 채 띄운다(깃발 경로 — 깃발이 걷힐 때 FaceoffFX.play) · keepBgm — 덮인 동안은 로비 곡 그대로.
    인자 없이 부르면(광고 화면 대체 · 검사기) 예전처럼 곧바로 띄우며 등장한다. */
-function showFaceoff(opts){
-  opts = opts || {};
+function c9PrepareBattle(){
   const activeDeck=getActiveDeck();const playerDeck=cloneDeckShape(activeDeck);
   const aiDeck=generateAIDeck(activeDeck);
   // v167: 파크 팩터를 경기 시작 시점에 고정한다.
@@ -4898,6 +4901,12 @@ function showFaceoff(opts){
   /* v239: 등락폭은 **경기 시작 시 실제 승점 구간**으로 정한다 — 여기서 잡아 둔다. match = 매칭이 고른 상대(없으면 null — 검사기가 대전 준비를 직접 띄운 경우). */
   G.battle.rankStart = rankInt(G.player.points2);
   G.battle.match = G._rankMatch || null; G._rankMatch = null;
+}
+
+function showFaceoff(opts){
+  opts = opts || {};
+  if(!window.C9Interrupted.prepared()) c9PrepareBattle();
+  const {playerDeck,aiDeck,parkKey}=G.battle;
 
   /* v228 [사용자 지시 19차] 대전 준비 화면을 시안 + 에셋팩으로 다시 짰다 — 그리는 쪽은 src/15-faceoff.js(renderFaceoff).
      넘기는 것은 예전과 같다: 닉네임 + 칭호(v167 — 서버 연동 후에는 상대의 칭호도), 구장 이름 · 파크 팩터(성향 · 설명), 양 팀 덱(이제 불펜까지 — 덱에 있는 만큼).

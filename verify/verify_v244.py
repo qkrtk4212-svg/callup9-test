@@ -36,7 +36,8 @@
      1 m 넘게 · 경기 속도 30 m/s 넘게(이전 프레임 시작 → 지금으로 나눔) 건너뛰거나, 임시 주자를 세울 때 같은 이름 실제 주자와 1 m 넘게
      떨어지면 순간이동) · 동작 남은 이동(이동 뒤 0.9초 안에 옛 방향 셀이 보였다 돌아오면 되돌이) · 1배속 커버 복귀는 끝난 뒤 최소 0.4초 재고
      그 프레임 수를 표본으로 센다(20장면)
-  R3 (페이지 · 검토 runner-2 · 4차) 견제 미니게임 리드 · 귀루 — 리드 지점으로 벌어질 때 · 1루로 돌아올 때 그린 셀이 가는 방향(04 pickoffMinigame)
+  R3 (페이지 · 검토 runner-2 · 4차 · v266) 도루 저지 미니게임(06-v266-minigames 패널) 리드 · 귀루 — 리드 중 셀이 1루 반대(리드 쪽)를 보는가 ·
+     견제 아웃 때 1루로 돌아오는 동안 그린 셀이 가는 방향(프레임마다 cos < −0.5 면 뒷걸음). 위치는 패널 필드 좌표(필드 그림 변환의 역)
   B2 · B3 + (검토 bunt-1 · 4차) 고른 코스 · 구종이 결정구 궤적에도 실린다 — B3 은 궤적을 정하는 animatePackPitch 의 인자를 본다
   E1 자바스크립트 오류 0
 
@@ -46,8 +47,8 @@
   slideact 06 의 귀루 전 act 지우기를 뺀다 — R1 이 울어야 한다
   buntopt  06 결정구에 고른 코스 · 구종을 안 넘긴다 — B3 이 울어야 한다
   facemove 06 faceMove 의 방향 바로잡기를 뺀다(종전 faceActor 가드) — R2 가 울어야 한다
-  pickdir  04 견제 미니게임 귀루 셀을 옛 위(UP)로 — R3 이 울어야 한다
-  leaddir  04 견제 미니게임 리드 셀을 옛 아래(DOWN)로 — R3 이 울어야 한다
+  pickdir  06-v266 도루 저지 패널의 귀루(견제 아웃) 셀을 왼쪽(L)으로 — R3 이 울어야 한다
+  leaddir  06-v266 도루 저지 패널의 리드 셀을 오른쪽(R, 1루 쪽)으로 — R3 이 울어야 한다
   buntfwd  06 animatePitch 가 opt 를 안 넘긴다 — B3 이 울어야 한다
   actkey   06 faceMove 가 남은 동작을 새 방향으로 안 굳힌다 — R2(actmove) 가 울어야 한다
   walkface 06 귀루 마무리를 토큰 · 도착 없이 — R2(walk) 가 울어야 한다
@@ -79,8 +80,8 @@ NEG = Control("V244", {
     "slideact": "06 animateStealCaught 의 귀루 전 act 지우기를 뺀다 — R1 이 울어야 한다",
     "buntopt": "06 결정구에 고른 코스 · 구종을 안 넘긴다 — B3 이 울어야 한다",
     "facemove": "06 faceMove 의 방향 바로잡기를 뺀다 — R2 가 울어야 한다",
-    "pickdir": "04 견제 미니게임 귀루 셀을 옛 위(UP)로 — R3 이 울어야 한다",
-    "leaddir": "04 견제 미니게임 리드 셀을 옛 아래(DOWN)로 — R3 이 울어야 한다",
+    "pickdir": "06-v266 도루 저지 패널의 귀루 셀을 왼쪽(L)으로 — R3 이 울어야 한다",
+    "leaddir": "06-v266 도루 저지 패널의 리드 셀을 오른쪽(R)으로 — R3 이 울어야 한다",
     "buntfwd": "06 animatePitch 가 opt 를 animatePackPitch 로 안 넘긴다 — B3 이 울어야 한다",
     "actkey": "06 faceMove 가 남은 동작을 새 방향으로 안 굳힌다 — R2(actmove) 가 울어야 한다",
     "walkface": "06 returnLeadRunners 의 마무리를 토큰 · 도착 없이 — R2(walk) 가 울어야 한다",
@@ -109,8 +110,9 @@ REWRITE = {
     "slideact": [("src/06-render.js", "t.act=null; t._slideT0=null;", "")],
     "buntopt": [("src/06-render.js", "else await animatePitch(event.outcome!=='볼넷', event._finalPitchOpt);", "else await animatePitch(event.outcome!=='볼넷');")],
     "facemove": [("src/06-render.js", "if(a.act && a!==SC.batter && (a._id||a.id)!=='catcher'", "if(false && a.act && a!==SC.batter && (a._id||a.id)!=='catcher'")],
-    "pickdir": [("src/04-engine.js", "FR('b_slide', rdir==null?1:rdir)", "FR('b_slide',4)")],
-    "leaddir": [("src/04-engine.js", "FR('b_run', dirOf(-40,-28))", "FR('b_run',0)")],
+    "pickdir": [("src/06-v266-minigames.js", "player(c,'runner_run_red',3,Math.floor(s*31)%12,x,451,1.7);", "player(c,'runner_run_red',6,Math.floor(s*31)%12,x,451,1.7);"),
+                ("src/06-v266-minigames.js", "player(c,'runner_slide_red',2,cell,x,451,1.8);", "player(c,'runner_slide_red',6,cell,x,451,1.8);")],
+    "leaddir": [("src/06-v266-minigames.js", "player(c,crouch?'runner_run_red':'runner_idle_red',5,", "player(c,crouch?'runner_run_red':'runner_idle_red',2,")],
     "buntfwd": [("src/06-render.js", "return animatePackPitch(willSwing,true,false,opt);}", "return animatePackPitch(willSwing,true);}")],
     "actkey": [("src/06-render.js", "if(d!=null){ a.dir=d; a.act.dir=d; a.act.key=actClipKey(a,a.act.kind,d)||null; }", "if(d!=null) a.dir=d;")],
     "walkface": [("src/06-render.js", "if(r._leadTok === _tok && Math.hypot(r.x-home.x, r.y-home.y) < 1){ r.run=false; faceActor(r, MOUND.x, MOUND.y); }", "r.run=false; faceActor(r, MOUND.x, MOUND.y);")],
@@ -509,26 +511,63 @@ R2_JS = r"""async (cells)=>{
     }
   } finally { setSpeed(sp0 >= 3 ? 3 : 1); snapHome(); setRunnersToBases(rb0); putBatter(); SC.ball.vis = bvis; }
   return out; }"""
-# 검토 runner-2: 견제 미니게임(04 pickoffMinigame)의 귀루 셀 — 리드 지점 → 1루로 가는 동안 그린 셀의 방향
+# 검토 runner-2 → v266: 견제 미니게임(04 #pickoff-mg)은 v7 도루 저지 패널(06-v266-minigames, C9MG.steal)로 바뀌었다.
+#  같은 뜻을 새 패널에서 잰다 — 패널 캔버스의 drawImage 를 걸어 빨강 주자 시트(runner_run · runner_slide · runner_idle)의 행(= 8방향)과
+#  필드 좌표(필드 그림 변환의 역)를 프레임마다 모은다. 리드(intro · live) = 1루(774,436) → 주자 벡터와 반평면, 귀루(견제 아웃 finish) = 프레임 이동과 cos.
+#  견제 아웃이 나야 귀루가 있으니 판정 구간 가운데(ph≈0.5)에서 누른다. 경기 엔진은 사람 입력 차례(선택창)에서 기다리는 중이다.
 R3_JS = r"""async ()=>{
-  const fr2i = new Map(); (SPRITE_FR.b_slide || []).forEach((f, i) => fr2i.set(f, 'S' + i)); (SPRITE_FR.b_run || []).forEach((f, i) => { if(!fr2i.has(f)) fr2i.set(f, 'R' + i); });
-  const calls = [], md0 = mgDrawFrame, psr = _pendingSkipResolve; let res = null, err = null;
-  mgDrawFrame = function(ctx, src, fr, cx, by){ const tag = fr2i.get(fr); if(tag) calls.push({ tag, x: cx, y: by }); return md0.apply(this, arguments); };
+  const W = ms => new Promise(r => setTimeout(r, ms)), RAF = () => new Promise(r => requestAnimationFrame(r));
+  const psr = _pendingSkipResolve; let res = null, err = null, dec = null; const fr = [];
+  const IM = { R: CHARACTER_IMAGES_RED['atlases/runner_run.png'], S: CHARACTER_IMAGES_RED['atlases/runner_slide.png'], I: CHARACTER_IMAGES_RED['anchors/05_runner_anchor_8way.png'] };
+  // 팩 행 순서 UP · UR · R · DR · DOWN · DL · L · UL(화면 좌표, y 아래로)
+  const DV = [[0, -1], [.7071, -.7071], [1, 0], [.7071, .7071], [0, 1], [-.7071, .7071], [-1, 0], [-.7071, -.7071]];
+  let cv = null, alive = true, Minv = null, RUN = 0;
+  const hook = () => { const c2 = document.querySelector('#c9-mg .game canvas'); if(!c2 || c2 === cv) return; cv = c2;
+    const c = cv.getContext('2d'); if(c.__r3) return; c.__r3 = 1; const di = c.drawImage;
+    c.drawImage = function(im){ try{
+      if(arguments.length === 5 && arguments[3] === 984) Minv = c.getTransform().inverse();
+      else if(arguments.length === 9 && Minv){ const k = im === IM.R ? 'R' : im === IM.S ? 'S' : im === IM.I ? 'I' : null;
+        if(k){ const T = c.getTransform(), p = Minv.transformPoint(new DOMPoint(T.e, T.f)), d = C9MG.debug() || {};
+          fr.push({ k, row: Math.round(arguments[2] / 128), x: p.x, y: p.y, act: d.act, st: d.state, run: RUN }); } } }catch(e){}
+      return di.apply(c, arguments); }; };
+  const press = () => { const b = document.querySelector('#c9-mg .action'); if(b) b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, isPrimary: true, pointerType: 'mouse' })); };
+  (async () => { while(alive){ hook(); await RAF(); } })();
+  const won = new Set();   // 견제 아웃이 난 판 — 귀루는 이 판들의 finish 만
+  const moved = () => { let m = 0; const F = fr.filter(f => f.act === 'mini' && f.st === 'finish' && won.has(f.run));
+    for(let i = 1; i < F.length; i++) if(F[i].run === F[i - 1].run && Math.hypot(F[i].x - F[i - 1].x, F[i].y - F[i - 1].y) >= 0.05) m++; return m; };
+  let runs = 0;
   try{
-    const p = pickoffMinigame({ name: '견제시험', spd: 55 }, 1, 60);
-    await new Promise(r => setTimeout(r, 900));
-    const tap = document.getElementById('po-tap'); if(tap) tap.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
-    res = await Promise.race([p, new Promise(r => setTimeout(() => r('timeout'), 6000))]);
+    // 귀루는 약 0.5초(판 시간) — 프레임이 드문 환경(폰 DPR 3)에서는 표본이 모자라 판을 되풀이해 모은다(최대 4판). 귀루가 긴 '좋음' 구간을 노린다
+    while(runs < 4 && (moved() < 8 || fr.filter(f => f.act === 'mini' && f.st !== 'finish').length < 5)){
+      runs++; cv = null; Minv = null;
+      const p = pickoffMinigame({ name: '견제시험', spd: 55 }, 1, 60);
+      let t0 = performance.now(), pressed = false; dec = null; RUN = runs;
+      while(performance.now() - t0 < 12000){ const d = C9MG.debug(); if(!d) break;
+        if(d.act === 'event' || d.act === 'film'){ await W(60); continue; }
+        if(d.act === 'mini' && d.state === 'live' && !pressed){
+          // 판정은 마지막으로 그린 프레임의 표지(mark)로 난다 — 그 표지가 판정 구간 안일 때 곧바로 누른다(프레임이 드물어도 어긋나지 않게).
+          //  귀루가 긴 '좋음'(가운데 밖) 띠를 먼저 노리고, 1.5초가 지나면 구간 안 어디든
+          const off = Math.abs((d.mark || 0) - .5), z = d.zone || 0, late = performance.now() - d.liveAt > 1500;
+          if(off <= z * .45 && (late || off > z * .17)){ press(); pressed = true; }
+          await RAF(); continue; }
+        if(d.act === 'result'){ dec = d.decision; await W(700); press(); break; }
+        await RAF(); }
+      res = await Promise.race([p, W(8000).then(() => 'timeout')]);
+      if(dec && dec.win) won.add(runs);
+      if(res === 'timeout') break;
+      await W(300);
+    }
   } catch(e){ err = String(e).slice(0, 200); }
-  finally { mgDrawFrame = md0; const ov = document.getElementById('pickoff-mg'); if(ov) ov.remove(); _pendingSkipResolve = psr; }
-  const S = calls.filter(c => c.tag[0] === 'S'); let back = 0, moving = 0; const idx = new Set();
-  for(let i = 1; i < S.length; i++){ const dx = S[i].x - S[i - 1].x, dy = S[i].y - S[i - 1].y, L = Math.hypot(dx, dy); if(L < 0.05) continue;
-    const d = +S[i].tag.slice(1); idx.add(d); const th = Math.PI / 2 - d * Math.PI / 4; moving++; if((dx * Math.cos(th) + dy * Math.sin(th)) / L < -0.5) back++; }
-  // 검토 4차: 리드(aim) 단계 — 리드 지점으로 벌어지는 전체 방향과 그린 셀 방향(사인 흔들림 ±3 은 전체 변위로 지운다)
-  const R = calls.filter(c => c.tag[0] === 'R'); let lback = 0; const lidx = new Set();
-  if(R.length >= 2){ const nx = R[R.length - 1].x - R[0].x, ny = R[R.length - 1].y - R[0].y, L = Math.hypot(nx, ny);
-    if(L > 1) for(const c of R){ const d = +c.tag.slice(1); lidx.add(d); const th = Math.PI / 2 - d * Math.PI / 4; if((nx * Math.cos(th) + ny * Math.sin(th)) / L < 0) lback++; } }   // 검토 5차: 리드는 반평면(< 0) — 흔들림이 전체 변위를 기울인다
-  return { res, err, n: calls.length, s: S.length, moving, back, idx: [...idx], r: R.length, lback, lidx: [...lidx] }; }"""
+  finally { alive = false; try{ if(C9MG.active()) C9MG.kill(); }catch(e){} _pendingSkipResolve = psr; }
+  const M = fr.filter(f => f.act === 'mini');
+  // 리드 — 1루 → 주자 벡터(리드 쪽)와 그린 셀 방향이 반대 반평면(< 0)이면 뒷걸음. 리드 중 '살짝 뒤로'(caution) 는 몸 방향을 안 바꾸는 시안 동작
+  const L = M.filter(f => (f.st === 'intro' || f.st === 'live') && (f.k === 'I' || f.k === 'R')); let lback = 0; const lidx = new Set();
+  for(const f of L){ const v = DV[f.row] || [0, 0], lx = f.x - 774, ly = f.y - 436, n = Math.hypot(lx, ly) || 1; lidx.add(f.row); if((v[0] * lx + v[1] * ly) / n < 0) lback++; }
+  // 귀루 — 견제 아웃(finish) 동안 프레임 이동과 그린 셀 방향
+  const S = M.filter(f => f.st === 'finish' && won.has(f.run)); let back = 0, moving = 0; const idx = new Set();
+  for(let i = 1; i < S.length; i++){ if(S[i].run !== S[i - 1].run) continue; const dx = S[i].x - S[i - 1].x, dy = S[i].y - S[i - 1].y, n = Math.hypot(dx, dy); if(n < 0.05) continue;
+    const v = DV[S[i].row] || [0, 0]; idx.add(S[i].row); moving++; if((v[0] * dx + v[1] * dy) / n < -0.5) back++; }
+  return { res, err, runs, won: won.size, dec: dec && { win: dec.win, perfect: dec.perfect, timeout: dec.timeout }, n: fr.length, s: S.length, moving, back, idx: [...idx], r: L.length, lback, lidx: [...lidx] }; }"""
 
 def flow_runner(br):
     errs = []
@@ -573,15 +612,16 @@ def flow_runner(br):
         ck("R2", f"도루 성공 · 도루 실패 · 히트앤런 도루자 · 채우기 박자 · 볼넷 귀루 · 장타 컷오프 · 번트 · 동작 남은 이동 {len(r2)}장면 — 야수 · 주자가 가는 방향을 본다"
                  f"(반대 방향 프레임 최대 {mx}) · 이름으로 본 주자 자리가 이어진다 · 제자리 방향 뒤집힘(참고) {len(fl)} · {time.time() - t0:.0f}s",
            not bad, "; ".join(bad)[:700])
-        # R3 — 견제 미니게임 귀루(검토 runner-2)
+        # R3 — 견제 미니게임 귀루(검토 runner-2 → v266 도루 저지 패널)
         r3 = pg.evaluate(R3_JS); MEAS["R3"] = r3; bad = []
         if not r3 or r3.get("err") or r3.get("res") == "timeout": bad.append(f"미니게임 못 돌림 {r3}")
+        elif not r3.get("won"): bad.append(f"표본 — 견제 아웃이 안 났다(귀루 없음) {r3.get('dec')}")
         else:
             if r3["moving"] < 5: bad.append(f"표본 — 귀루 움직임 {r3['moving']}")
             if r3["back"]: bad.append(f"귀루 뒷걸음 {r3['back']}/{r3['moving']} · 셀 방향 {r3['idx']}")
             if r3.get("r", 0) < 5: bad.append(f"표본 — 리드 프레임 {r3.get('r')}")
             if r3.get("lback"): bad.append(f"리드 뒷걸음 {r3['lback']}/{r3['r']} · 셀 방향 {r3.get('lidx')}")
-        ck("R3", f"견제 미니게임 리드 · 귀루 — 셀 방향 리드 {r3 and r3.get('lidx')} · 귀루 {r3 and r3.get('idx')} · 프레임 {r3 and r3.get('r')}/{r3 and r3.get('moving')}", not bad, "; ".join(bad))
+        ck("R3", f"견제 미니게임(v266 도루 저지 패널) 리드 · 귀루 — 셀 방향 리드 {r3 and r3.get('lidx')} · 귀루 {r3 and r3.get('idx')} · 프레임 {r3 and r3.get('r')}/{r3 and r3.get('moving')} · {r3 and r3.get('runs')}판", not bad, "; ".join(bad))
     except Exception as ex:
         ck("Rx", "R 흐름이 끝까지 돌았다", False, repr(ex)[:300])
     finally:

@@ -285,7 +285,8 @@ function migrateProfileToV111(d){
   }catch(e){ return false; }
 }
 let _saveTimer = null;
-function saveGame(){
+function saveGame(c9Quiet=false){
+  if(window.C9Interrupted?.stale()) return null;
   /* v226 [검토]: 덱 화면 저장 버튼의 '저장됨' 기준은 **쓰기가 끝난 뒤**에, 부를 때의 구성으로 잡는다(쓰기 실패 — 용량 초과·저장소 차단·서버 오류 — 면 '저장' 그대로) */
   const deckSigs = (typeof deckSnapSigs === 'function') ? deckSnapSigs() : null;
   let wrote = null;
@@ -309,6 +310,7 @@ function saveGame(){
       career:G.career || null          // v110
     });
   }catch(e){ /* 세이브 쓰기 실패(사생활 보호 모드·용량 초과 등)는 무시한다. 진행은 메모리로 계속된다. */ }
+  if(c9Quiet===true) return wrote;
   if(typeof usPulse === 'function') usPulse();   // v223: 메뉴 상단의 유저 스테이터스 — 재화·이름이 바뀌는 길은 전부 저장으로 끝난다
   if(typeof deckMarkSaved === 'function'){   // v225: 덱 화면의 저장 버튼 — 저장된 구성과 같으면 '저장됨'
     if(wrote && typeof wrote.then === 'function') wrote.then(r=>{ if(!r || r.ok !== false) deckMarkSaved(deckSigs); }, ()=>{});
@@ -363,7 +365,7 @@ function loadGame(){
   try{ const raw=localStorage.getItem(SAVE_KEY); return raw ? applyProfile(JSON.parse(raw)) : false; }
   catch(e){ return false; }
 }
-function resetSave(){ try{ C9Motion.forget(); }catch(e){} Api.resetProfile(); }   // v258: 연출 효과도 기본(켬)으로
+function resetSave(){ window.C9Interrupted.reset(); try{ C9Motion.forget(); }catch(e){} Api.resetProfile(); }   // v258: 연출 효과도 기본(켬)으로
 
 // ── 대전권(스태미나) 시간 회복: 2시간당 1장, 상한 LB_TICKET_MAX ──
 function ticketTick(){
@@ -432,7 +434,7 @@ function recordNamesKnown(g){
 function seedHistory(){loadHistory();if(!G.history.length){G.history=[makeSampleRecord(1,true,5,2),makeSampleRecord(3,false,2,4),makeSampleRecord(5,true,4,3)];G.history.forEach(x=>x.demo=true);}}
 function saveGameRecord(){
   const r=G.battle?.result;if(!r)return;seedHistory();const won=r.score1>r.score2,draw=r.score1===r.score2;
-  const record={id:'game-'+Date.now(),date:new Date().toISOString(),opponent:'AI 상대',stadium:(typeof STADIUMS!=='undefined'&&STADIUMS[G.player.stadium])?STADIUMS[G.player.stadium].name:'공터',result:draw?'무':won?'승':'패',score1:r.score1,score2:r.score2,innings1:r.innings.map(x=>x.top.runs),innings2:r.innings.map(x=>x.bot.runs),box:safeClone(G.battle.box||initLiveBox(r.deck1,r.deck2))};
+  const record={id:'game-'+Date.now(),date:new Date().toISOString(),opponent:'AI 상대',stadium:(typeof STADIUMS!=='undefined'&&STADIUMS[G.battle.parkKey||G.player.stadium]?.name)||'공터',result:draw?'무':won?'승':'패',score1:r.score1,score2:r.score2,innings1:r.innings.map(x=>x.top.runs),innings2:r.innings.map(x=>x.bot.runs),box:safeClone(G.battle.box||initLiveBox(r.deck1,r.deck2))};
   const p=record.box.player.pitchers[0],a=record.box.ai.pitchers[0];if(p)p.result=won?'승':draw?'':'패';if(a)a.result=won?'패':draw?'':'승';
   G.history.unshift(record);G.history=G.history.slice(0,20);persistHistory();
   return record;
@@ -455,7 +457,7 @@ function renderRecordsTierBadge(){
   box.onclick = ()=>{ try{ openTierInfo(); }catch(e){} };
   box.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); box.onclick(); } };
 }
-function renderRecordList(){const root=$('records-game-list');if(!root)return;root.innerHTML=G.history.map(g=>`<button class="record-game ${g.result==='승'?'win':g.result==='패'?'loss':'draw'}" onclick="openRecordDetail('${g.id}',this)"><span class="record-result">${g.result}</span><span class="record-main"><strong>${g.opponent}</strong><span>${recordDate(g.date)} · ${g.stadium||'공터'}${g.demo?' · 시범 기록':''}</span></span><span class="record-score"><b>${g.score1} : ${g.score2}</b><small>${g.box.player.h||0}안타 · ${g.box.player.e||0}실책</small></span></button>`).join('')||emptyState('📋','아직 경기 기록이 없습니다','대전을 진행하면 여기에 기록이 쌓입니다.');}
+function renderRecordList(){const root=$('records-game-list');if(!root)return;root.innerHTML=G.history.map(g=>`<button class="record-game ${g.result==='승'?'win':g.result==='패'?'loss':'draw'}" onclick="openRecordDetail('${g.id}',this)"><span class="record-result">${g.result}</span><span class="record-main"><strong>${g.opponent}</strong><span>${recordDate(g.date)} · ${g.stadium||'공터'}${g.demo?' · 시범 기록':''}</span></span><span class="record-score"><b>${g.forfeit==='몰수패'?'몰수패':g.forfeit?'기권패':g.score1+' : '+g.score2}</b><small>${g.forfeit?'중단 시 '+g.score1+' : '+g.score2:(g.box.player.h||0)+'안타 · '+(g.box.player.e||0)+'실책'}</small></span></button>`).join('')||emptyState('📋','아직 경기 기록이 없습니다','대전을 진행하면 여기에 기록이 쌓입니다.');}
 function closeRecordDetail(){const h=$('records-home-view'),d=$('records-detail-view');if(h)h.hidden=false;if(d)d.hidden=true;}
 // v101: 경기 기록이 펼쳐지는 애니메이션.
 //   목록 카드에 프레스 반응을 주고, 상세 화면은 블록별로 순차 등장시킨다.
@@ -467,6 +469,13 @@ function recordPressFx(el){
   setTimeout(()=>el.classList.remove('pressed'), 440);
 }
 function openRecordDetail(id, el){
+  const stopped=G.history.find(x=>x.id===id && x.forfeit);
+  if(stopped){
+    recordPressFx(el);
+    const label=stopped.forfeit==='몰수패'?'몰수패':'기권패';
+    gameToast(label, '중단 시점 · '+stopped.phase+' · '+stopped.score1+' : '+stopped.score2, '#ffc658');
+    return;
+  }
   recordPressFx(el);
   const g=G.history.find(x=>x.id===id);if(!g)return;const h=$('records-home-view'),d=$('records-detail-view');if(h)h.hidden=true;if(d)d.hidden=false;
   if(d){ d.classList.remove('opening'); void d.offsetWidth; d.classList.add('opening');

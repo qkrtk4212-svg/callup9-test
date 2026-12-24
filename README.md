@@ -1,9 +1,9 @@
-# 엠팍 콜업나인 (mpark call-up9) — v265 소스
+# 엠팍 콜업나인 (mpark call-up9) — v266 소스
 
 MLBPARK 웹뷰용 HTML5 픽셀아트 야구 카드 배틀 게임. 바닐라 JavaScript + Canvas 2D, 프레임워크 · 번들러 없음.
-이 저장소는 **개발용 분리 소스**다. 납품용 단일 HTML(약 224 MB)은 빌드 산출물이라 넣지 않았다(`npm run build` 로 만든다).
+이 저장소는 **개발용 분리 소스**다. 납품용 단일 HTML(약 225 MB)은 빌드 산출물이라 넣지 않았다(`npm run build` 로 만든다).
 
-## 이 패키지 (v265 · GitHub 업로드용)
+## 이 패키지 (v266 · GitHub 업로드용)
 
 - 모든 파일이 25 MB 미만(최대 약 10 MB) — GitHub 파일 한도 안. 웹 업로드는 한 번에 100개까지라 `git` 으로 올리는 것을 권한다.
 - 빠진 것: 빌드 산출물(`callup-nine-merged.html`), 검증 스크린샷 · 비교 이미지, 로그, 옛 공터맵 백업. 지난 판의 CHANGELOG · QA · RELEASE · CONTINUATION 은 `docs/history/` 로 옮겼다(최신 v265 만 루트).
@@ -12,7 +12,10 @@ MLBPARK 웹뷰용 HTML5 픽셀아트 야구 카드 배틀 게임. 바닐라 Java
 - 선수 그림: `src/06-character-pack.js` + `assets/characters_v8/`(V8.5 팩 · `tools/bake_v8_pack.py`), 선수별 얼굴 · 머리카락 `src/23-v252-faces.js` + `assets/faces80/`(원본 팩 `tools/hair80/`).
 - 상점 의상 · 치어리더(v255): 의상 런타임 `src/05-v255a~c-*.js` + `assets/shop/`(원본 표 `tools/shop24/`), 치어리더 `src/06-v255-cheer.js` + `assets/cheer/`. 응원석 무대 · 발 좌표는 v256 맵팩(`C9StadiumPack` · `maps/1.0.0/cheer-20261218/`), 경기장 동작은 v257 128px 셀 시트(`assets/cheer/field/*-v1.png`). 로비 동작은 v259 전신 프레임(`src/05-v259-lobby-data.js` + `assets/cheer/lobby15/`).
 - 경기 UI 테마(v265): 7종(무료 2 · 스탠다드 8,000P ×2 · 스페셜 15,000P ×3). 가격 · 이름의 기준은 `tools/ui-themes/themes.json` 하나 → `npm run build:themes` 가 `src/99-c9-themes.js` · `styles/99-c9-themes.css` 를 다시 만든다. 결제 판정 `C9Themes.quote`(로컬 `api.js` 와 서버 계약 `docs/SERVER_CONTRACT.md` 공용). 검증 `verify/verify_v265_themes.py`.
-- 판마다 바뀐 점: 루트 `CHANGELOG_v265.md`, 지난 판은 `docs/history/`.
+- 중단 경기 재개 · 기권 · 12시간 몰수패(v266): `src/99-z-resume.js` · `styles/99-z-resume.css`(window.C9Interrupted) — 게임시작 위 '몰수패까지 HH:MM' 스티커 · 기권 재확인 · 재입장 때 이어하기/보류/기권. 지금은 로컬 저장 기준이며 온라인 복구 · 만료 · 중복 정산 방지는 서버 계약 필요([docs/SERVER_CONTRACT.md](docs/SERVER_CONTRACT.md) §6).
+- 인게임 연출(v266): A급 8종(홈런 · 역전 · 병살 · 삼중살 · 끝내기 · 풀카운트 · 만루홈런 · 사이클링)은 v12 확정 연출 `src/06-v266-major-fx.js`(window.C9Major — `tools/major-fx/port.py` 로 생성, 손으로 고치지 않음), B/C 배너 · 팝업은 `src/06-render.js` 의 CallupEvent(v7).
+- 미니게임 v7(v266): 벤치클리어링 · 도루 저지 `src/06-v266-minigames.js`(window.C9MG) · `styles/59-v266-minigames.css` · `assets/minigame/`. 검사기 `verify/verify_v266_majorfx.py` · `verify/verify_v266_minigames.py`.
+- 판마다 바뀐 점: 루트 `CHANGELOG_v266.md`, 지난 판은 `docs/history/`.
 
 ## 5분 안에 실행
 

@@ -188,8 +188,9 @@ check("one constant for the whole batting clip family",
 check("batter anchor sheet is selectable in the match renderer",
       "if(a._walkUp && role!=='fielder' && !fastMove) key='batter.anchor.'+dir;" in render
       and "function stepIntoBox(" in render and "stepIntoBox();" in render)
-check("bench-clearing brawl uses all eight anchor directions",
-      "for(let i=0;i<8;i++) bodies.push({k:_bkinds[i%_bkinds.length], i:i, red:(i%2===1)});" in engine)
+# v266: 옛 8방향 난투 화면은 확정 시안 v7 미니게임(src/06-v266-minigames.js · C9MG)으로 바뀌었다 — 실제 동작은 verify_v266_minigames.py 가 잰다.
+check("bench-clearing runs the v7 minigame (old eight-direction brawl replaced in v266)",
+      "C9MG.bench(" in engine and "C9MG.steal(" in engine)
 
 # ── v199: 플레이 감각 수정 ────────────────────────────────────────────
 check("play clock is compressed, with the reason recorded",
@@ -1138,7 +1139,8 @@ check("v212(5) the wild-throw relay waits for the runner it made safe",
 # ── ⑥ 카메라·연출 ──────────────────────────────────────────────────────
 check("v212(6) the HOME RUN artwork no longer covers the ball flight",
       "function fxForSpecial(k, opt){" in render
-      and "fxForSpecial(event.special, {cyFrac:0.20});" in render,
+      and ("fxForSpecial(event.special, {cyFrac:0.20});" in render
+           or "fxForSpecial(event.special, {event});" in render),   # v266: 배치는 C9Major(v12 위쪽 띠)가 정한다
       "화면 한가운데에 불투명하게 깔려, v209 가 카메라·궤적까지 고쳐 가며 보이게 만든 "
       "'담장을 넘는 장면' 을 그대로 가렸다")
 check("v212(6) a voided walk-off run does not celebrate",
@@ -1281,7 +1283,11 @@ check("v213(#13) the steal result is announced when it happens, with an on-field
       and "floatText(dest.x, dest.y-26, '세이프!', '#9effa0');" in render,
       "결과를 뛰기 전에 찍어, 보는 사람은 답을 알고 경주를 봤다. 성공에는 화면 콜도 없었다")
 check("v213(#14) a fly-ball double play raises the same effect as a ground-ball one",
-      "if(dpBase && L.base===dpBase && !tripleTargets.includes(L)){" in render
+      ("if(dpBase && L.base===dpBase && !tripleTargets.includes(L)){" in render
+       # v266: 같은 자리에서 A급 골든 윙(majorFx)을 띄운다 — 대표 연출 우선순위(끝내기 · 동점 등)에 양보하는 조건이 붙었다.
+       #       땅볼 병살도 같은 A급 호출이어야 '같은 연출' 이다.
+       or ("if(dpBase && L.base===dpBase && !tripleTargets.includes(L) && dpFxAllowed(event)){\n          majorFx('doublePlay', {event});" in render
+           and "majorFx('doublePlay', {event}); gameSfx('doubleplay', {gain:0.85});" in render))
       and "gameSfx('doubleplay', {gain:0.85});" in render
       and "gameSfx('tripleplay', {gain:1.0});" in render)
 check("v213(#15) FULL COUNT has its cue",

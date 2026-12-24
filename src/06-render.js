@@ -33,20 +33,13 @@ let FHOME = {
 let STADIUM = null;                            // 경기장 배경 이미지
 let BALL_IMG = null, BALL_IMG_OK = false;      // 경기용 공 이미지(asset_4)
 // ── 특별 메시지(이펙트) 시스템 ──
-const FX_IMG = {
-  homerun:   {img:null, ok:false, src:'assets/fx-homerun.webp'},
-  grandslam: {img:null, ok:false, src:'assets/fx-grandslam.webp'},
-  cycle:     {img:null, ok:false, src:'assets/fx-cycle.webp'},
-  walkoff:   {img:null, ok:false, src:'assets/fx-walkoff.webp'},
-  doublePlay:{img:null, ok:false, src:'assets/fx-doubleplay.webp'},
-  triplePlay:{img:null, ok:false, src:'assets/fx-tripleplay.webp'},
-};
-// 풀카운트(3-2) 점멸 이펙트 전용 이미지 (A급 팝업과 별도로 점멸 렌더)
-const FULLCOUNT_IMG = {img:null, ok:false, src:'assets/fx-fullcount.webp'};
-let curFullCount = null;   // {t0, dur} — 점멸 진행 상태
+/* v266: A급 8종은 v12 확정 연출(src/06-v266-major-fx.js · C9Major)로 바뀌었다. 옛 그림(fx-*.webp)은 받지도 그리지도 않는다 —
+   옛 그림과 새 연출이 겹쳐 나오지 않게 표 자체를 뺐다. */
+const MAJOR_KEYS = new Set(['homerun','reverse','doublePlay','triplePlay','fullcount','grandslam','walkoff','cycle']);
+let curFullCount = null;   // 풀카운트 히어로 컷인(C9Major 장면)
 let _fcShownThisAB = false;   // 이 타석에서 풀카운트를 이미 표시했는지(타석당 1회 보장)
-let curFx = null;        // A급 이미지 팝업 {img,t0,dur,baseFrac,cyFrac,slam}
-let pushedFx = null;     // v161: 새 FX 에 밀려나는 이전 FX {img,...,pt0,pdur}
+let curFx = null;        // A급 장면(풀카운트 외 7종 · C9Major)
+let pushedFx = null;     // v161 의 밀려나는 그림 — v266 부터 쓰지 않는다(더블 → 트리플 전환은 한 장면 안에서)
 let curBanner = null;    // B급 코드 배너 {text,sub,t0,dur,warm}
 let floats = [];         // C급 플로팅 텍스트 [{x,y,text,color,t0,dur}]
 // ── 구장(배경) 시스템 v2.7 ──
@@ -1334,6 +1327,7 @@ function actorPackPose(a,role,now=performance.now()){
      atBat · fastMove 가 직전 프레임 값으로 자세를 고르게 되어,
      움직이기 시작한 첫 프레임은 서 있는 자세로 그려진다. */
   advanceRunPhase(a, now);
+  if(a._mgPose){ const p=a._mgPose, f=packFrame(p.id); if(f) return {frame:f,id:p.id,clip:p.clip,phase:null}; }   // v266 미니게임 연출(src/06-v266-minigames.js)
   /* v201: ⚠ `!a.run` 만 보면 v200 이전의 결함이 여기에 남는다.
      a.run 은 연출 코드가 손으로 켜고 끄는 플래그라, 트윈은 아직 타자를
      옮기는데 플래그만 꺼진 구간이 생긴다. 그 동안 타격 자세로 미끄러졌다. */
@@ -1531,8 +1525,10 @@ function drawSprite(a,role){
   a._packFrame=pose.id;a._packClip=pose.clip;
   const cardCell=c9CardCell(im,fr,pose,a,role);   // v252: 카드 얼굴(23-v252-faces.js)
   const trialCell=Try6.cell(im,fr,cardCell,a,role);
+  const _mgT=a._mgTilt; if(_mgT){ const fx=TX(a.x),fy=TY(a.y)-lift; ctx.save(); ctx.translate(fx,fy); ctx.rotate(_mgT); ctx.translate(-fx,-fy); }   // v266 미니게임: 발 기준 기울기
   c9DrawPlayerCell(ctx,trialCell?.image??cardCell?.image??im,trialCell?.frame??cardCell?.frame??fr,dx,dy,g,_lblView?.z || 1);
   if(trialCell?.glow) Try6.drawEffect(ctx,trialCell.glow,dx,dy,g);
+  if(_mgT) ctx.restore();
   // Diagnostic bounds are computed in the actual canvas transform for QA.
   if(window.__characterDiag){
     const tr=ctx.getTransform(),b=fr.ink;
@@ -2333,6 +2329,14 @@ function drawLabel(text, x, y, screenDy, side){
                        R:Math.round(o.rightCss*(cvW/o.crW)),
                        B:Math.round(o.bottomCss*(cvH/o.crH))}))});
   }
+  if(floats.length){
+    const chip = chipRect();
+    for(const f of floats){
+      const box = c9CallBounds(f, ctx);
+      if(chip.x < box.x+box.hw && chip.x+chip.w > box.x-box.hw &&
+         chip.y < box.y+box.hh && chip.y+chip.h > box.y-box.hh-box.rise) return;
+    }
+  }
   // 가독성: 텍스트 뒤 반투명 어두운 칩 (겹쳐도 분리되어 보이도록)
   const rx=px-tw/2-padX, ry=py-fs-padY*0.4, rw=tw+padX*2, rh=fs+padY*1.4, rr=Math.min(rh*0.5,fs*0.45);
   ctx.fillStyle='rgba(8,12,22,0.66)';
@@ -2517,13 +2521,14 @@ function drawScene(advanceCamera){
   // 그리기 순서: 기본은 y(원근) 정렬. 단 '실제 루상 주자(_keep)'는 베이스가 마운드·야수와
   //   가까운 구장에서 투수/야수 스프라이트에 가려지지 않도록 항상 맨 위에 그린다.
   //   (주자는 베이스 정확한 위치에 고정하되, 시각적으로 가려지는 것만 방지)
+  if(typeof C9MG!=='undefined') C9MG.scene(ctx,list);   // v266 미니게임: 반지 · 벤치 군중(가짜 액터)
   list.sort((p,q)=>{
     const pk = p._keep ? 1 : 0;
     const qk = q._keep ? 1 : 0;
     if(pk !== qk) return pk - qk;   // 루상 주자(_keep)를 가장 나중에(위에) 그림
     return p.y - q.y;               // 그 외에는 원근(y) 순서
   });
-  for(const a of list){ drawSprite(a, a._role); }
+  for(const a of list){ if(a._mgDraw) a._mgDraw(ctx); else drawSprite(a, a._role); }
   Try6.fireLayer(ctx);
   drawEmptyFieldFenceR3(_drawZoom,'front');
   drawParkEntryR4();
@@ -2570,12 +2575,30 @@ function drawScene(advanceCamera){
     drawLabel(a._lbl+(_mk||''), a.x, a.y, headDy, a._role==='fielder' ? 'def' : 'atk');
   }
   drawBall();
+  const _ballOver = majorBallPoint();   // v266: A급 장면 아래로 지나가는 날아가는 공의 화면 위치(카메라 적용 뒤)
   drawSparks();   // v210: 홈인 폭죽 (액터 위, 텍스트 아래)
   drawFloats();   // C급: 필드 좌표 (액터 위)
   ctx.restore();
-  drawFx();       // A급: 중앙 이미지 팝업 (카메라 밖, 화면 고정)
+  drawFx();       // A급: v12 스타디움 보드 · 골든 윙 · 히어로 컷인 (카메라 밖, 화면 고정)
+  majorBallOver(_ballOver);
   drawBanner();   // B급: 중앙 코드 배너 (카메라 밖)
-  drawFullCount(); // 풀카운트: 점멸 이미지 (작게, 상단)
+  drawFullCount(); // 풀카운트: 히어로 컷인 (카메라 밖)
+}
+/* v266: 홈런 보드(점수판 아래 위쪽 띠)는 담장을 넘어가는 타구가 지나가는 자리다 — 실측 390×844 에서 보드 진행 34~40% 동안 공이 보드 뒤로 숨었다.
+   A급 장면이 떠 있는 동안 날고 있는 공(z>0.5)만 장면 위에 같은 위치 · 크기로 한 번 더 그린다(연출 디자인은 그대로). */
+function majorBallPoint(){
+  const b=SC.ball;
+  if(!curFx || !b || !b.vis || b.z<=0.5 || !BALL_IMG_OK) return null;
+  const m=ctx.getTransform(), x=TX(b.x), y=TY(b.y)-b.z*vS;
+  return {x:m.a*x+m.c*y+m.e, y:m.b*x+m.d*y+m.f, h:1.8*vS*Math.hypot(m.a,m.b)};
+}
+function majorBallOver(p){
+  if(!p || !curFx) return;
+  ctx.save();
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(BALL_IMG, p.x-p.h, p.y-p.h, p.h*2, p.h*2);
+  ctx.restore();
+  curFx._ballOver=(curFx._ballOver||0)+1;
 }
 /* v241 [사용자 지시 32차] "PC에서 풀카운트, 홈런 등의 표시가 너무 큼. 다소 줄일 것."
    화면 고정 연출(A급 이미지 · B급 배너 · 풀카운트)은 캔버스 **폭의 비율**로 그린다 — PC 경기 기둥(656 ~ 900 CSS px)은 폰(390)보다 1.7 ~ 2.3배 넓어
@@ -2585,123 +2608,427 @@ function fxSizeK(){
   const css=cvW*(_cvCssRatio||0.5);
   return Math.max(0.4, Math.min(0.7, 460/Math.max(1,css)));
 }
-// A급 이미지 이펙트: 캔버스 정중앙에 팝업(스케일)+페이드
+/* v266 A급(v12): 장면은 C9Major 가 그린다 — 보이는 경기 영역의 CSS 폭 기준 고정 비율(모바일 70/80% · 태블릿 50/70% · PC 35/50% · 710×800 50/60%),
+   카메라 줌 · fxSizeK · 기기 배율과 무관. 메인 루프에서만 그리므로 스킵 · 중단 · 새 경기에서 같이 멈춘다. */
 function drawFx(){
-  // ① 밀려나는 이전 이펙트 — 좌측 위로 날아가며 사라진다
-  if(pushedFx){
-    const pt=(performance.now()-pushedFx.pt0)/pushedFx.pdur;
-    if(pt>=1) pushedFx=null;
-    else{
-      const k=pt;
-      const w=cvW*pushedFx.baseFrac*fxSizeK()*(1.0-0.28*k);
-      const h=w*(pushedFx.img.naturalHeight/pushedFx.img.naturalWidth);
-      const cx=cvW*0.5 - cvW*0.42*k, cy=cvH*(pushedFx.cyFrac==null?0.5:pushedFx.cyFrac) - cvH*0.10*k;
-      ctx.save();
-      ctx.globalAlpha=Math.max(0, 1-k*1.25);
-      ctx.translate(cx, cy); ctx.rotate(-0.22*k);
-      ctx.imageSmoothingEnabled=true;
-      ctx.drawImage(pushedFx.img, -w/2, -h/2, w, h);
-      ctx.restore();
-    }
-  }
-  if(!curFx) return;  const t=(performance.now()-curFx.t0)/curFx.dur;
-  if(t<0 || t>=1){ curFx=null; return; }
-  let scale, alpha;
-  if(curFx.slam){
-    /* 슬램 — '꽝' 하고 박히는 등장. 더 작게 시작해 더 크게 오버슛한 뒤 한 번 튕긴다. */
-    if(t<0.10){ const k=t/0.10; scale=0.22+(1.42-0.22)*k; alpha=Math.min(1,k*1.6); }
-    else if(t<0.19){ const k=(t-0.10)/0.09; scale=1.42-0.30*k; alpha=1; }
-    else if(t<0.26){ const k=(t-0.19)/0.07; scale=1.12-0.12*k; alpha=1; }
-    else if(t<0.74){ scale=1.0; alpha=1; }
-    else { const k=(t-0.74)/0.26; scale=1.0+0.07*k; alpha=1-k; }
-  } else {
-    if(t<0.16){ const k=t/0.16; scale=0.35+(1.15-0.35)*k; alpha=k; }
-    else if(t<0.28){ const k=(t-0.16)/0.12; scale=1.15-0.15*k; alpha=1; }
-    else if(t<0.70){ scale=1.0; alpha=1; }
-    else { const k=(t-0.70)/0.30; scale=1.0+0.06*k; alpha=1-k; }
-  }
-  const baseW=cvW*curFx.baseFrac*fxSizeK();
-  const w=baseW*scale, h=w*(curFx.img.naturalHeight/curFx.img.naturalWidth);
-  const cx=cvW*0.5, cy=cvH*(curFx.cyFrac==null?0.5:curFx.cyFrac);
-  ctx.save();
-  ctx.globalAlpha=Math.max(0,Math.min(1,alpha));
-  ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(curFx.img, cx-w/2, cy-h/2, w, h);
-  ctx.restore();
+  pushedFx=null;
+  if(curFx && !(window.C9Major && C9Major.draw(curFx))) curFx=null;
 }
-// 풀카운트(3-2) 점멸 이펙트: 긴장의 순간에 어울리게 — 강하게 튀어나와(줌) 자리잡은 뒤 강조 점멸.
-function triggerFullCount(){
-  if(!FULLCOUNT_IMG.ok) return;
+/* A급 시작 — 한 장면만 산다(새 장면이 앞 장면을 지운다). 스킵 중 · 같은 플레이에 이미 띄운 대표 연출이 있으면 띄우지 않는다.
+   opt = {event, lead, who, force} */
+function majorFx(key, opt){
+  if(gameSkipped || inningSkip || !MAJOR_KEYS.has(key) || !window.C9Major) return null;
+  const inst=C9Major.start(key, opt||{});
+  if(!inst) return null;
+  if(key==='fullcount'){ curFullCount=inst; curFx=null; }
+  else { curFx=inst; curFullCount=null; }
+  pushedFx=null;
+  return inst;
+}
+/* 삼중살 확정(셋째 아웃) — 둘째 아웃에서 띄운 더블 플레이 날개가 같은 장면 안에서 트리플 플레이로 넘어간다(한 번만).
+   앞부분이 없으면 트리플 플레이를 바로 띄운다. 타이머가 없어 스킵 · 중단 때 남지 않는다. */
+function majorFxDecide(key, opt){
+  if(curFx && curFx.key===key && curFx.lead && !curFx.released){ C9Major.release(curFx); return curFx; }
+  return majorFx(key, Object.assign({}, opt||{}, {force:true}));
+}
+/* 삼중살 앞부분(더블 플레이 날개)의 시계를 셋째 아웃 예상 시각에 맞춘다(C9Major.pace) — 셋째 아웃 직전에 약 0.5초 멈춰 있던 날개가 계속 흐른다.
+   셋째 아웃까지 = preMs(송구 전 남은 기다림 · 실제 ms) + 릴리스(throwFrom 과 같은 계산) + 비행(throwArc 와 같은 계산).
+   어림이 어긋나면 모듈이 날아가기 직전에서 기다리거나(늦을 때) 그 자리에서 넘긴다(이를 때). */
+function majorTpPace(inst, thrower, fromX, fromY, toX, toY, preMs, opt){
+  if(!inst || !inst.lead || inst.released || !thrower || !window.C9Major || !C9Major.pace) return;
+  try{
+    const o=opt||{}, gs=gameSpeed>0 ? gameSpeed : 1;
+    const d=dirOf(toX-fromX, toY-fromY);
+    const key=actClipKey(thrower, o.kind||'throw', d!=null ? d : thrower.dir);
+    const rel=key ? clipPhaseEndFrac(key, ['release','transfer'])*actWallMs(key, o.actMs||0, o.actK) : 0;
+    const mps=o.mps || throwMps(actorStat(thrower), fielderRole(thrower._id||thrower.id));
+    C9Major.pace(inst, Math.max(0, preMs||0) + rel + Math.max(16, travelMs(fromX, fromY, toX, toY, mps, 90)/gs));
+  }catch(e){}
+}
+/* 병살 · 삼중살 연출이 A급을 직접 띄워도 되는가 — 대표 연출은 플레이당 하나, evalSpecialLive 우선순위를 따른다
+   (끝내기 > 만루 홈런 > 사이클 > 홈런 > 역전 > 동점 > 삼자범퇴 > 삼중살 > 병살). 병살보다 위(동점 B급 포함)면 그쪽을 꼬리(applySpecial)에서 띄운다. */
+function dpFxAllowed(event){
+  const k=event && event.special;
+  return !k || k==='doublePlay' || k==='triplePlay';
+}
+/* 판정 연출 정리 — 중단(stopLoop) · 새 경기 · 경기/이닝 스킵 · 결과 화면. 남은 A · B · C급 장면을 지운다. */
+function cancelMatchFx(){
+  curFx=null; pushedFx=null; curBanner=null; curFullCount=null; floats.length=0;
+  try{ if(window.C9Major) C9Major.cancel(); }catch(e){}
+}
+// 풀카운트(3-2) — v12 3안 히어로 컷인. who = {batter, pitcher, userBats}: 우리 팀 선수(공격이면 타자 · 수비면 투수)의 얼굴.
+function triggerFullCount(who){
   if(curFullCount) return;   // 이미 표시 중이면 중복 트리거 방지(전술선택 전/투구 후 재표시 차단)
-  if(_fcShownThisAB) return;  // 이 타석에서 이미 풀카운트를 보여줬으면 재표시 안 함(타석당 1회)
+  if(_fcShownThisAB) return;  // 이 타석에서 이미 풀카운트를 보여줬으면 재표시 안 함(타석당 1회 — 3-2 뒤 파울로 다시 뜨지 않는다)
+  if(gameSkipped || inningSkip) return;
   /* v213 [#15]: 화면은 이 게임의 긴장 연출인데 **소리가 없었다.** 같은 소리가
      05-playback 의 replay 경로에 있지만 그 경로는 실제 경기에서 실행되지 않는다.
      트리거 안으로 옮겨 모든 호출부를 한 번에 덮는다(위 가드가 타석당 1회를 보장한다). */
   gameSfx('fullcount', {gain:0.9});
   _fcShownThisAB = true;
-  curFullCount = { t0:performance.now(), dur:Math.max(1600, 2200/gameSpeed) };
+  majorFx('fullcount', {who});
 }
 function drawFullCount(){
-  if(!curFullCount) return;
-  const t=(performance.now()-curFullCount.t0)/curFullCount.dur;
-  if(t<0 || t>=1){ curFullCount=null; return; }
-  const img=FULLCOUNT_IMG.img;
-  // ── 연출 단계 ──
-  // 0~0.14: 작게→크게 펀치 등장(오버슈트) + 페이드인
-  // 0.14~0.24: 살짝 줄며 안정
-  // 0.24~0.78: 강조 점멸(천천히 3회) — 풀카운트의 긴박함
-  // 0.78~1.0: 살짝 커지며 페이드아웃
-  let scale, alpha;
-  if(t<0.14){ const k=t/0.14; scale=0.4+(1.18-0.4)*k; alpha=k; }
-  else if(t<0.24){ const k=(t-0.14)/0.10; scale=1.18-0.18*k; alpha=1; }
-  else if(t<0.78){
-    scale=1.0;
-    const k=(t-0.24)/0.54;
-    const blink=0.55+0.45*Math.cos(k*Math.PI*2*3);   // 느린 강조 점멸 3회
-    alpha=0.45+0.55*blink;
-  }
-  else { const k=(t-0.78)/0.22; scale=1.0+0.10*k; alpha=1-k; }
-  const baseW=cvW*0.60*fxSizeK();                     // 크게 — 화면 폭 60%(v241: PC 는 fxSizeK 만큼 작게)
-  const w=baseW*scale, h=w*(img.naturalHeight/img.naturalWidth);
-  // 긴박함 표현: 강조 점멸 구간에서 미세한 좌우 흔들림(shake)
-  let shakeX=0, shakeY=0;
-  if(t>=0.24 && t<0.78){ const amp=cvW*0.006; shakeX=Math.sin(t*Math.PI*2*9)*amp; shakeY=Math.cos(t*Math.PI*2*7)*amp*0.6; }
-  const cx=cvW*0.5+shakeX, cy=cvH*0.32+shakeY;
-  ctx.save();
-  ctx.globalAlpha=Math.max(0,Math.min(1,alpha));
-  ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(img, cx-w/2, cy-h/2, w, h);
-  ctx.restore();
+  if(curFullCount && !(window.C9Major && C9Major.draw(curFullCount))) curFullCount=null;
 }
-// B급 코드 배너: 중앙 소형 박스 + 텍스트(공격계 따뜻함/수비계 블루)
+
+// v7 판정 연출. 기본 C급 1안, B급 2안, 우리 팀의 성공 판정은 픽셀 스파크.
+const C9_EVENT_FONT = '"CallupDisplay", "Noto Sans KR", sans-serif';
+function c9EventCalm(){
+  return typeof c9Reduced === 'function' && c9Reduced();
+}
+// 베이스 부근의 주자와 야수 이름표를 비켜 갑니다. 아웃 점멸 중에도 위치는 고정합니다.
+function c9CallLift(x, y, o){
+  let lift = computePlateLift(x, y);
+  if(!o.event || (Math.abs(x-PLATE.x)<30 && Math.abs(y-PLATE.y)<48)) return lift;
+  const near = [SC.batter, ...SC.runners, ...SC.tempRunners, ...Object.values(SC.fielders)];
+  for(const a of near){
+    if(!a || !a.vis || a._labelDy == null || Math.abs(a.x-x)>21 || a.y-y<2 || a.y-y>38) continue;
+    const top = TY(a.y) + a._labelDy - 19*vS;
+    lift = Math.min(lift, top - TY(y));
+  }
+  return lift;
+}
+// 필드와 PC 이름표 레이어가 동일한 표시 위치와 크기를 사용합니다.
+function c9EventFloatBox(f){
+  return {
+    x: TX(f.x),
+    y: TY(f.y) + plateFloatLift(f),
+    size: Math.max(1, Math.round(11 * vS * (f.scale || 1))),
+  };
+}
+function c9CallBounds(f, c){
+  const { x, y, size } = c9EventFloatBox(f);
+  const label = CallupEvent.displayText(f.text, f.style);
+  if(f._boundsSize !== size){
+    c.save();
+    c.font = size + 'px ' + C9_EVENT_FONT;
+    f._labelHalf = c.measureText(label).width * 0.60;
+    c.restore();
+    f._boundsSize = size;
+  }
+  return {x, y, label, hw: f._labelHalf + size * 0.66 + 2, hh: size * 0.83 + 2, rise: size * 0.48};
+}
+
+// Standalone CALLUP9 canvas event graphics. All animation paths are sampled from
+// normalised game time, including time spent in slow motion and replay scrubbing.
+const CallupEvent=(()=>{
+  // Styles use zero-based indices. "side" is the batting team at the decision.
+  const styles=Object.freeze({B:1,C:0,spark:2});
+  const hits=new Set(['안타','1루타','2루타','3루타']);
+  const steals=new Set(['세이프','도루 성공','2루 도루','3루 도루','홈스틸']);
+  const caught=new Set(['도루 실패','견제 아웃','도루 저지']);
+  const outs=new Set(['삼진 아웃','삼진','아웃','땅볼 아웃','플라이 아웃','태그업 아웃','병살 완성','삼중살 완성','트리플 플레이']);
+  function callStyle(text,side,event){
+    const e=event||{},key=String(text).trim().replace(/!+$/,'');
+    if(side!=='player'&&side!=='ai')return styles.C;
+    // A steal following a hit is a new play, independent of runs on that hit.
+    if(steals.has(key))return side==='player'&&e.steal?.success!==false&&
+      !e.stealRelayErr&&!e.steal?.stealRelayErr?styles.spark:styles.C;
+    if(caught.has(key))return side==='ai'&&!e.steal?.success?styles.spark:styles.C;
+    if(side==='player')return hits.has(key)?styles.spark:styles.C;
+    if(!outs.has(key)||e.runsScored?.length||e.sacFly||e.rbiGroundout||
+       e.outType==='번트'||e.tagUp2)return styles.C;
+    // Intermediate outs (including a strikeout before a throw-out) stay quiet.
+    if(e.caughtStealing)return styles.C;
+    if(e.triplePlay&&key!=='삼중살 완성'&&key!=='트리플 플레이')return styles.C;
+    if(e.doublePlay&&!e.triplePlay&&key!=='병살 완성'&&key!=='태그업 아웃')return styles.C;
+    return styles.spark;
+  }
+  const ink='#06142e',white='#fff9e7',PI=Math.PI;
+  const cap=x=>Math.max(0,Math.min(1,x));
+  const s=x=>cap(x)**2*(3-2*cap(x));
+  const out=x=>1-(1-cap(x))**3;
+  const pop=x=>{const q=cap(x)-1;return 1+2.47*q*q*q+1.47*q*q};
+  const between=(t,a,b)=>cap((t-a)/(b-a));
+  const curve=(t,a,b)=>s((t-a)/(b-a));
+  const pts=(c,p,col)=>{
+    c.fillStyle=col;c.beginPath();for(let k=0;k<p.length;k+=2)c.lineTo(p[k],p[k+1]);c.closePath();c.fill();
+  };
+  const rect=(c,col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+  const grad=(c,y,d,colors)=>{
+    const g=c.createLinearGradient(0,y,0,y+d);
+    colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
+  };
+  const shape=(c,w,h,k,col)=>{
+    pts(c,[-w+k,-h,w-k,-h,w,-h+k,w,h-k,w-k,h,-w+k,h,-w,h-k,-w,-h+k],col);
+  };
+  const px=(c,x,y,r,col)=>{
+    if(r<.01)return;
+    c.save();c.translate(x,y);c.scale(r/9,r/9);
+    for(const [a,b] of [[2,10],[4,5],[9,2]])rect(c,col,-a,-b,a*2,b*2);
+    rect(c,'#fff',-2,-2,4,4);c.restore();
+  };
+  const sides=(c,draw)=>{for(const d of [-1,1]){c.save();c.scale(d,1);draw(d);c.restore()}};
+  function type(c,text,x,y,sz,font,fill,edge,depth,italic,maxW){
+    c.save();c.translate(x,y);c.transform(1,0,-italic,1,0,0);
+    c.textBaseline='alphabetic';c.font='400 '+sz+'px '+font;
+    c.lineJoin='round';c.textAlign='center';c.miterLimit=2;
+    const m=c.measureText(text),base=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)*.5;
+    if(maxW&&m.width>maxW)c.scale(maxW/m.width,1);
+    c.strokeStyle=ink;c.lineWidth=edge;
+    c.strokeText(text,0,base+depth);c.strokeText(text,0,base);
+    c.fillStyle=fill;c.fillText(text,0,base);c.restore();
+  }
+  function label(c,v,x,y,size,color,maxW){
+    c.save();c.translate(x,y);c.font='italic 1000 '+size+'px Arial, sans-serif';
+    c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;
+    c.fillText(v,0,1,maxW);c.restore();
+  }
+  const themes=[
+    {light:'#fff9bf',main:'#ffce34',dark:'#f68a11',base:'#e94332',shadow:'#9c1627',deep:'#4e1230',ray:'#ffb82e'},
+    {light:'#eaffff',main:'#49ecff',dark:'#138dda',base:'#1767da',shadow:'#16389b',deep:'#092d59',ray:'#55c7ff'}
+  ];
+  function ball(c,x,y,r,angle){
+    c.save();c.translate(x,y);c.rotate(angle);c.scale(r/32,r/32);
+    for(const [R,col] of [[36,ink],[31,'#b7cde2'],[28,'#fffce4']]){
+      c.fillStyle=col;c.beginPath();c.arc(0,R===28?-3:0,R,0,PI*2);c.fill();
+    }
+    sides(c,()=>{
+      c.beginPath();c.moveTo(20,-23);c.quadraticCurveTo(1,0,20,23);
+      c.strokeStyle='#c63a36';c.lineWidth=3;c.stroke();
+      for(let i=-2;i<=2;i++){
+        c.save();c.translate(11+i*i*1.55,8*i);c.rotate(-i*.28);
+        rect(c,'#de3c36',-4,-1.5,9,3);c.restore();
+      }
+    });c.restore();
+  }
+  function star(c,x,y,r,fill){
+    const p=[];for(let i=0;i<10;i++){
+      const a=PI*(i*.2-.5),d=r*(i%2?.5:1);p.push(x+d*Math.cos(a),y+d*Math.sin(a));
+    }pts(c,p,fill);
+  }
+  // 01. A pair of folded pennants fans out as the center plate locks into place.
+  function ribbon(c,p,t,o){
+    const tail=out((t-.077)/.21)*(1-curve(t,.70,.878));
+    const enter=pop(t/.227),exit=curve(t,.842,1);
+    if(enter<=0)return;
+    c.save();c.translate(0,(-125*(1-enter)+106*exit));c.scale(enter*(1-.82*exit),1-.63*exit);
+    sides(c,()=>{
+      c.translate(138+41*tail,15+15*(1-tail));c.rotate((1-tail)*.84);
+      pts(c,[-14,-31,121,-41,95,6,124,42,7,41,-15,27],ink);
+      pts(c,[-4,-24,109,-34,86,7,111,34,6,34],p.main);
+      pts(c,[5,-16,97,-26,76,7,99,26,6,26],p.base);
+      pts(c,[6,3,76,7,99,26,6,26],p.shadow);
+      pts(c,[8,12,39,33,8,33],ink);
+    });
+    c.save();c.translate(0,-8);
+    shape(c,214,76,27,ink);shape(c,207,68,24,p.dark);shape(c,206,63,21,p.light);
+    shape(c,202,60,20,p.main);shape(c,197,54,18,ink);
+    shape(c,191,49,17,grad(c,-49,98,[p.base,p.shadow,p.deep]));
+    pts(c,[-187,-32,-173,-46,175,-46,189,-29,188,-18,-188,2],'#ffffff1c');
+    sides(c,()=>{
+      for(let i=0;i<4;i++)rect(c,'#ffffff42',171-i*7,-34+i*10,3,3);
+      rect(c,p.light,119,-64,58,4);
+      const z=pop((t-.13)/.16)*(1-curve(t,.725,.819));
+      if(z>0){c.translate(202,0);c.scale(z,z);ball(c,0,0,26,(1-z)*3+.44)}
+    });
+    c.restore();
+    const k=out((t-.159)/.116)*(1-curve(t,.713,.817));
+    c.save();c.translate(0,51+26*(1-k));c.scale(k,k);
+    shape(c,138,27,17,ink);shape(c,131,22,15,p.main);shape(c,126,18,12,ink);
+    label(c,o.sub,0,0,24,p.light,166);
+    for(const d of [-1,1])star(c,d*102,0,10,p.main);
+    c.restore();c.restore();
+    return {y:-16,size:87,max:335,skew:.103,fill:[p.light,p.main,p.dark]};
+  }
+  // 02. Opposed streaks, a fastball and a short diagonal speed line.
+  function speed(c,p,t,o){
+    const mid=out(t/.185),strip=out((t-.09)/.174),leave=curve(t,.803,1);
+    const tuck=curve(t,.708,.918);
+    c.save();c.rotate(-.063);c.transform(1,0,-.235,1,0,0);
+    c.save();c.translate(-612*(1-mid)+620*leave,-6);
+    for(const d of [-1,1]){
+      c.save();c.scale(d,1);
+      for(let j=0;j<4;j++)rect(c,j%2?white:p.main,174,-56+j*25,134-j*16,3+j%2*2);
+      c.restore();
+    }
+    rect(c,ink,-241,-61,493,124);
+    rect(c,p.dark,-235,-55,481,106);
+    rect(c,p.light,-235,-56,481,5);
+    rect(c,grad(c,-48,94,[p.base,p.shadow,p.deep]),-229,-48,468,94);
+    pts(c,[-229,-47,240,-47,240,-32,-229,14],'#ffffff21');
+    for(let j=0;j<4;j++)rect(c,j%2?ink:p.light,210+j*11,-55,5,108);
+    c.restore();
+    c.save();c.translate(542*(1-strip)-601*tuck,54);
+    rect(c,ink,-147,-23,355,47);rect(c,p.main,-141,-18,340,34);
+    for(let i=0;i<3;i++)rect(c,ink,144+14*i,-18,7,34);
+    c.transform(1,0,.235,1,0,0);label(c,o.sub,4,-1,25,ink,244);
+    c.restore();c.restore();
+    const run=pop((t-.045)/.202);
+    c.save();c.translate(-211-321*(1-run)+610*curve(t,.808,1),8-39*(1-run));
+    for(let i=-1;i<=1;i++)pts(c,[-15,i*16-8,-105+19*Math.abs(i),i*16+1,-15,i*16+6],i?p.main:white);
+    ball(c,0,0,41,(run-1)*5+.57+leave*8);c.restore();
+    return {x:13,y:-15,size:88,max:343,skew:.168,tilt:-.063,fill:['#fff',white,p.main]};
+  }
+  // 03. The board halves slide on rails, then individual lamp rows switch on.
+  function board(c,p,t,o){
+    const track=out(t/.173)*(1-curve(t,.82,1));
+    const lock=out((t-.082)/.172)*(1-curve(t,.734,.92));
+    const lamps=curve(t,.121,.272)*(1-curve(t,.72,.82));
+    c.save();c.translate(0,-1);c.scale(1,.47+.53*track);
+    sides(c,()=>{
+      for(let i=0;i<3;i++){
+        const k=out((t-i*.02)/.17)*(1-curve(t,.8+i*.018,.942+i*.018));
+        rect(c,ink,185,-36+26*i,101*k,23);rect(c,p.dark,189,-31+26*i,92*k,11);
+        rect(c,p.main,189,-31+26*i,91*k,5);
+      }
+    });
+    for(const d of [-1,1]){
+      c.save();c.translate(0,d*109*(1-track));
+      c.beginPath();c.rect(-250,d<0?-122:-.5,500,123);c.clip();
+      for(const [col,w,h,r] of [[ink,238,91,21],[p.dark,231,83,17],[p.light,231,79,17],[p.main,226,75,15],[ink,219,69,11]]){
+        pts(c,[-w+r,-h,w-r,-h,w-r,-h+r/2,w-r/2,-h+r/2,w-r/2,-h+r,w,-h+r,w,h-r,w-r/2,h-r,w-r/2,h-r/2,w-r,h-r/2,w-r,h,-w+r,h,-w+r,h-r/2,-w+r/2,h-r/2,-w+r/2,h-r,-w,h-r,-w,-h+r,-w+r/2,-h+r,-w+r/2,-h+r/2,-w+r,-h+r/2],col);
+      }
+      for(let j=0;j<28;j++){
+        const x=-203+j*15,lit=lamps*15>Math.abs(j-13.5);
+        rect(c,lit?((j+Math.floor(t*13))%6? p.main:white):p.deep,x,55*d-4,8,8);
+      }
+      c.restore();
+    }
+    if(lock>0){
+      c.save();c.scale(lock,1);
+      for(let j=0;j<9;j++)for(let i=0;i<46;i++)
+        rect(c,'#709fe427',-202+i*9,-43+j*10,3,3);
+      sides(c,()=>{
+        for(let j=0;j<2;j++)for(let h=-2;h<=2;h++){
+          const x=169+16*j+Math.abs(h)*6;
+          rect(c,(1-j)/2<lamps?p.main:p.deep,x,-14+7*h,7,7);
+        }
+      });
+      rect(c,p.base,-149,24,298,26);rect(c,p.dark,-149,47,298,3);
+      label(c,o.sub,0,36,21,white,236);
+      for(const d of [-1,1])px(c,d*122,36,7,p.main);
+      c.restore();
+    }
+    c.restore();
+    return {y:-17,size:79,max:320,skew:.078,fill:[white,p.light,p.main]};
+  }
+  function banner(c,o){
+    const t=o.calm?.47:cap(o.t),style=o.style??styles.B,theme=themes[o.warm?0:1];
+    if(o.t<=0||o.t>=1)return;
+    c.save();c.translate(o.x,o.y);
+    const u=o.width/620;c.scale(u,u);
+    c.globalAlpha*=curve(o.t,0,.07)*(1-curve(o.t,.899,1));
+    const geom=[ribbon,speed,board][style](c,theme,t,o);
+    if(geom){
+      const size=geom.size,split=Array.from(o.text);
+      const body=out((t-.11)/.15)*(1-curve(t,.74,.865));
+      if(body>0){
+        c.save();c.rotate(geom.tilt||0);c.translate(geom.x||0,geom.y);
+        const spacing=Math.min(size*.963,geom.max/split.length);
+        const glyphs=split.map((ch,i)=>{
+          const ratio=split.length===1?0:i/(split.length-1);
+          const op=pop((t-.094-.062*ratio)/.132);
+          const retract=curve(t,.71+.04*ratio,.815+.04*ratio);
+          const d=i-(split.length-1)*.5;
+          const x=d*spacing+(style===1?(1-op)*163:d*26*(1-op))+d*39*retract;
+          const y=(1-op)*(i%2?46:-41)+(i%2?-49:53)*retract;
+          const z=op*(1-.92*retract);
+          return {ch,x,y,z};
+        });
+        // Two passes keep the thick outlines behind adjacent letters.
+        for(const edge of [true,false])for(const g of glyphs){
+          if(g.z<.04)continue;
+          c.save();c.translate(g.x,g.y);c.scale(g.z,g.z);
+          const fill=grad(c,-size*.45,size*.94,geom.fill);
+          if(edge)type(c,g.ch,0,0,size,o.font||'Slug',ink,size*.19,6,geom.skew,spacing*1.044);
+          else type(c,g.ch,0,0,size,o.font||'Slug',fill,1,0,geom.skew,spacing*1.044);
+          c.restore();
+        }
+        c.restore();
+      }
+      if(!o.calm)for(let i=0;i<6;i++){
+        const v=between(t,.19+.019*i,.42+.026*i);
+        const r=Math.sin(v*PI)*(i%3===0?14:9);
+        px(c,(i%2?1:-1)*(166+(i%3)*49+30*v),((i%3===2)?1:-1)*(39+48*v),r,theme.main);
+      }
+    }
+    c.restore();
+  }
+  function displayText(text,style){
+    if(style===styles.spark&&text==='도루 실패!')return '도루 저지!';
+    if(text==='놓침'||text==='놓침!')return '볼 놓침!';
+    return /^(사구|파울|스트라이크)$/.test(text)?text+'!':text;
+  }
+  function call(c,o){
+    if(o.t<0||o.t>=1)return;
+    const style=o.style??callStyle(o.text,o.side,o.event);
+    const text=displayText(o.text,style);
+    const t=o.calm?.5:cap(o.t),hbp=/사구/.test(text);
+    const color=hbp?'#ff4546':text==='도루 저지!'?'#ffca3a':o.color||'#ffce39',size=o.size,font=o.font||'Slug';
+    const entry=pop(t/.235),drop=curve(t,.772,1);
+    const build=out(t/.17),leave=curve(t,.86,1);
+    if(entry<=0)return;
+    c.save();c.translate(o.x,o.y);
+    const k=size/80;c.scale(k,k);
+    c.globalAlpha*=curve(o.t,0,.087)*(1-curve(o.t,.829,1));
+    c.font='400 80px '+font;
+    const w=c.measureText(text).width,half=w/2;
+    if(style===0){
+      c.translate(0,18*(1-entry)-34*drop);c.scale(.37+.63*entry-.13*leave,entry-.16*leave);
+      type(c,text,0,0,80,font,color,15,6,.095);
+    }else if(style===1){
+      c.rotate(-.056);
+      const slide=out(t/.19);
+      c.translate(-83*(1-slide)+73*leave,8*(1-slide)-24*drop);
+      const h=curve(t,.074,.27)*(1-curve(t,.705,.9));
+      const length=(half+22)*h;
+      pts(c,[-length-19,51,length+7,36,length,47,-length-33,57],ink);
+      pts(c,[-length-16,50,length,39,length-12,44,-length-23,53],color);
+      for(let i=0;i<3;i++){
+        const a=(1-curve(t,.2,.52))*build+curve(t,.74,.94);
+        rect(c,i===1?color:'#fff',-half-16-(50-11*i)*a,-18+i*16,(43-10*i)*a,4);
+      }
+      c.scale(1,entry-.17*drop);
+      type(c,text,0,0,80,font,color,16,6,.155);
+    }else{
+      const j=.12*(1-curve(t,.192,.36));
+      c.translate(0,-30*drop);
+      const parts=Array.from(text);
+      let x=-half;
+      for(let i=0;i<parts.length;i++){
+        const part=parts[i],r=i/Math.max(1,parts.length-1);
+        const z=pop((t-r*.11)/.161),bye=curve(t,.718+.095*r,.894+.095*r);
+        const m=c.measureText(part).width;
+        if(z>0&&bye<1){
+          c.save();c.translate(x+m*.5,(1-z)*25-bye*(i%2?-12:10));
+          c.scale(z*(1-.68*bye),z*(1-.7*bye));c.rotate((i%2?1:-1)*j);
+          type(c,part,0,0,80,font,color,14,6,.095);c.restore();
+        }
+        x+=m;
+      }
+      sides(c,d=>{
+        const v=between(t,d===1?.17:.10,d===1?.66:.61);
+        const r=15*Math.sin(v*PI),y=d*25-17*v,x=half+16+18*v;
+        px(c,x,y,r*1.24,ink);px(c,x,y,r,'#ffda38');
+        const w=between(t,.23,.77),a=8*Math.sin(w*PI);
+        px(c,half+14+w*4,d*-19-w*10,a*1.24,ink);
+        px(c,half+14+w*4,d*-19-w*10,a,white);
+      });
+    }
+    c.restore();
+  }
+  return {banner,call,styles,callStyle,displayText};
+})();
+
+// B급 배너는 카메라 변환 밖의 화면 중앙에 그립니다.
 function drawBanner(){
   if(!curBanner) return;
-  const t=(performance.now()-curBanner.t0)/curBanner.dur;
-  if(t<0 || t>=1){ curBanner=null; return; }
-  let scale, alpha;
-  if(t<0.18){ const k=t/0.18; scale=0.55+0.45*k; alpha=k; }
-  else if(t<0.75){ scale=1; alpha=1; }
-  else { const k=(t-0.75)/0.25; scale=1; alpha=1-k; }
-  const cx=cvW*0.5, cy=cvH*0.5;
-  const _bk=fxSizeK(), bw=cvW*0.46*scale*_bk, bh=cvH*0.14*scale*_bk;   // v241: PC 는 fxSizeK 만큼 작게
-  const warm=curBanner.warm;
+  if(gameSkipped || inningSkip){ curBanner = null; return; }
+  const t = (performance.now() - curBanner.t0) / curBanner.dur;
+  if(t < 0 || t >= 1){ curBanner = null; return; }
+  const width = Math.max(1, Math.min(cvW * 0.72 * fxSizeK(), cvH * 0.9));
   ctx.save();
-  ctx.globalAlpha=Math.max(0,Math.min(1,alpha));
-  ctx.fillStyle = warm ? 'rgba(176,42,30,0.92)' : 'rgba(26,58,118,0.92)';
-  ctx.strokeStyle = warm ? '#ffd24a' : '#7fd0ff';
-  ctx.lineWidth = Math.max(2, cvW*0.007);
-  ctx.fillRect(cx-bw/2, cy-bh/2, bw, bh);
-  ctx.strokeRect(cx-bw/2, cy-bh/2, bw, bh);
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillStyle='#fff';
-  ctx.font='bold '+Math.round(bh*0.40)+'px "NeoDgm",sans-serif';
-  ctx.fillText(curBanner.text, cx, cy-bh*0.15);
-  ctx.fillStyle = warm ? '#ffe9a0' : '#cfeaff';
-  ctx.font='bold '+Math.round(bh*0.25)+'px "NeoDgm",sans-serif';
-  ctx.fillText(curBanner.sub, cx, cy+bh*0.26);
-  ctx.restore();
+  try {
+    CallupEvent.banner(ctx, {
+      text: curBanner.text, sub: curBanner.sub, warm: curBanner.warm,
+      x: cvW * 0.5, y: cvH * (curBanner.yFrac || 0.5), width, t,
+      style: CallupEvent.styles.B, calm: c9EventCalm(), font: C9_EVENT_FONT,
+    });
+  } finally { ctx.restore(); }
 }
-// C급 플로팅 텍스트: 필드 좌표에서 위로 떠오르며 페이드
+// C급 플로팅 텍스트는 선수의 필드 좌표에 고정하고 퇴장 때만 띄웁니다.
 /* v202: 판정 문구(볼·스트라이크·파울)가 **타자 이름표와 정확히 포개져** 둘 다 읽을 수
    없었다(영상 실측: "스트라이크" 가 "야덕리 전설" 이름표 위에 겹침).
    두 글자 다 홈플레이트 바로 위 같은 높이에 그려지기 때문이다.
@@ -2768,44 +3095,30 @@ function drawSparks(){
 }
 function drawFloats(){
   if(!floats.length) return;
-  const now=performance.now();
-  for(let i=floats.length-1;i>=0;i--){
-    const f=floats[i]; const t=(now-f.t0)/f.dur;
-    if(t>=1){ floats.splice(i,1); continue; }
-    const x=TX(f.x), y=TY(f.y)+plateFloatLift(f)-t*20*vS;
+  if(gameSkipped || inningSkip){ floats.length = 0; return; }
+  const now = performance.now();
+  for(let i = floats.length - 1; i >= 0; i--){
+    const f = floats[i], t = (now - f.t0) / f.dur;
+    if(t >= 1){ floats.splice(i, 1); continue; }
+    if(t < 0) continue;
+    const { x, y, size } = c9EventFloatBox(f);
+    // 동점 안타·삼자범퇴를 끝낸 삼진에서는 두 판정이 동시에 읽히도록 분리합니다.
+    if(curBanner && !curBanner.yFrac && t < 0.79){
+      const m = ctx.getTransform();
+      const screenY = (m.b*x + m.d*y + m.f) / cvH;
+      curBanner.yFrac = Math.abs(screenY-0.5) > 0.22 ? 0.5 : screenY >= 0.48 ? 0.30 : 0.64;
+    }
     ctx.save();
-    ctx.globalAlpha=Math.max(0,1-t);
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    /* v215 [사용자 지시 ③] "실책 시 **작게** 어떤 실책인지 텍스트 효과로 표시할 것",
-       "실책 텍스트는 일반 알림 텍스트보다 작아야 함".
-       기본 9는 볼·스트라이크·아웃!·안타 같은 **일반 알림** 크기다. 실책 계열은
-       FLOAT_SCALE 로 그보다 작게 그렸다(A>B>C 이되 전부 1.0 미만). v227(18차)에서 C 가 읽히지 않아 C = 1.0 이상으로 뒤집었다(아래 FLOAT_SCALE).
-       ⚠ 테두리 두께도 같이 줄이지 않으면 작은 글자가 검게 뭉친다. */
-    const _fs = f.scale || 1;
-    ctx.font='bold '+Math.round(9*vS*_fs)+'px "NeoDgm",sans-serif';
-    ctx.lineWidth=Math.max(1.4, 2.2*vS*_fs); ctx.strokeStyle='rgba(0,0,0,0.85)';
-    ctx.strokeText(f.text, x, y);
-    ctx.fillStyle=f.color||'#fff';
-    ctx.fillText(f.text, x, y);
-    ctx.restore();
+    try {
+      CallupEvent.call(ctx, {
+        text: f.text, color: f.color || '#fff', x, y, size, t,
+        style: f.style, calm: c9EventCalm(), font: C9_EVENT_FONT,
+      });
+    } finally { ctx.restore(); }
   }
-}
-function triggerFx(key, opt){
-  opt=opt||{};
-  const e=FX_IMG[key]; if(!e || !e.ok) return;
-  /* v161: push 를 주면 지금 떠 있는 이펙트를 **밀어내며** 새 이펙트가 들어온다.
-     삼중살에서 DOUBLE PLAY 가 먼저 뜬 뒤 TRIPLE PLAY 가 밀어내는 연출에 쓴다. */
-  if(opt.push && curFx){
-    pushedFx = { img:curFx.img, baseFrac:curFx.baseFrac, cyFrac:curFx.cyFrac,
-                 pt0:performance.now(), pdur:Math.max(260, 420/gameSpeed) };
-  }
-  curFx={ img:e.img, t0:performance.now(),
-          dur:opt.dur || Math.max(700, 1500/gameSpeed),
-          baseFrac:opt.baseFrac || 0.62,
-          cyFrac:(opt.cyFrac==null ? 0.5 : opt.cyFrac),   // 세로 위치(0=위, 1=아래)
-          slam:!!opt.slam };
 }
 function triggerBanner(text, sub, warm){
+  if(gameSkipped || inningSkip) return;
   curBanner={ text, sub, warm:!!warm, t0:performance.now(), dur:Math.max(600, 900/gameSpeed) };
 }
 /* ══ v211 [영상검토 ⑥] "플라이아웃이 2개 중복표시되는 문제" ═══════════════════════
@@ -2836,6 +3149,7 @@ const FLOAT_LANE_V = 40;
    가장 작은 C 를 일반 알림 크기(1.0)로 올리고, 등급 순서(A > B > C)는 그대로 둔다. 검출기 verify_v227 ①. */
 const FLOAT_SCALE = { A: 1.15, B: 1.05, C: 1.0 };
 function floatText(x, y, text, color, opt){
+  if(gameSkipped || inningSkip) return;
   const o = opt || {};
   /* ⚠ v215: 겹침 판정이 **글자 길이와 크기를 무시**하고 있었다. FLOAT_LANE_U(30)는
      '중앙정렬 3글자 폭의 절반' 을 전제로 박은 값인데, v215 가 추가한 C등급 문구는
@@ -2850,9 +3164,12 @@ function floatText(x, y, text, color, opt){
     const fv = FLOAT_LANE_V * (f.scale||1);
     if(Math.abs(f.x - x) < Math.max(_u, fu) && Math.abs(f.y - y) < Math.max(_v, fv)) floats.splice(i,1);
   }
-  floats.push({ x, y, text, color, scale:(o.scale || 1), t0:performance.now(),
+  // 판정 시점에 확정한 스타일만 보관합니다. 다음 공수 전환과 무관합니다.
+  const style = o.event && (o.side === 'player' || o.side === 'ai')
+    ? CallupEvent.callStyle(text, o.side, o.event) : CallupEvent.styles.C;
+  floats.push({ x, y, text, color, style, scale:(o.scale || 1), t0:performance.now(),
                 dur:Math.max(500, 800/gameSpeed),
-                _lift: computePlateLift(x, y) });   // v213: 생길 때 한 번만 — 점멸에 따라 튀지 않게
+                _lift: c9CallLift(x, y, o) });   // v213: 생길 때 한 번만 — 점멸에 따라 튀지 않게
 }
 /* 실책 계열 전용 — 등급을 주면 크기가 따라온다. 호출부가 숫자를 고르지 않게 한다. */
 function errorFloat(x, y, text, grade){
@@ -2865,42 +3182,29 @@ function errorFloat(x, y, text, grade){
    홈런 이미지가 화면 한가운데(cyFrac 0.5)에 불투명하게 깔려 **담장을 넘는 타구를 가렸다** —
    v209 가 카메라·궤적까지 고쳐 가며 보이게 만든 바로 그 장면이다.
    v164 가 병살/삼중살에 쓴 상단 배치를 홈런에도 열어 준다. */
+/* v266: 위치 · 크기는 C9Major 가 v12 배치 규칙으로 정한다(홈런 보드는 화면 위쪽 띠 — 타구를 가리지 않는다). opt = {event} */
 function fxForSpecial(k, opt){
   const isDP = (k==='doublePlay' || k==='triplePlay');
-  /* v164: 병살·삼중살은 **연출(animateDoublePlay) 안에서 아웃 순간에 직접** 띄운다.
-     여기서 또 띄우면 타이밍이 어긋나고 두 번 뜬다. */
+  /* v164: 병살·삼중살은 **연출(animateDoublePlay · animateFlyOut) 안에서 아웃 순간에 직접** 띄운다.
+     여기서 또 띄우면 타이밍이 어긋나고 두 번 뜬다. (v163 의 setTimeout 삼중살 경로는 v266 에서 뺐다 — 취소할 수 없었다.) */
   if(isDP) return;
-  const pos  = isDP ? {cyFrac:0.26, baseFrac:0.52} : {};
-  if(k==='triplePlay'){
-    triggerFx('doublePlay', Object.assign({dur:Math.max(560, 900/gameSpeed)}, pos));
-    setTimeout(()=>{
-      try{
-        triggerFx('triplePlay', Object.assign({dur:Math.max(900, 2600/gameSpeed),
-                                               push:true, slam:true}, pos));
-        gameSfx('tripleplay', {gain:1.0});
-      }catch(e){}
-    }, Math.max(430, 700/gameSpeed));
-  } else {
-    triggerFx(k, Object.assign({dur:Math.max(700, 2600/gameSpeed)}, pos));
-  }
+  majorFx(k, opt);
 }
 // 특별메시지 발화: 우선순위로 정해진 event.special 키를 화면에 표시
 function applySpecial(event){
   const k=event && event.special;
   if(!k) return;
-  /* v163: 삼중살은 **DOUBLE PLAY 를 먼저 띄우고 TRIPLE PLAY 가 밀어내는** 연출이다.
-     여기서 그냥 triggerFx(k) 하면 TP 만 단독으로 뜬다(경로가 둘이라 놓치고 있었다).
-     playEvent 쪽과 같은 연출을 쓰도록 공용 함수로 뺐다. */
-  if(FX_IMG[k]){ fxForSpecial(k); return; }                     // A급 이미지
+  if(MAJOR_KEYS.has(k)){ fxForSpecial(k, {event}); return; }   // A급(v12 연출)
+  if(event._majorShown) return;   // v266: 이 플레이에 A급(병살 등)이 이미 떴다 — 대표 연출은 하나
+  /* v266: '병살' B급 배너를 뺐다 — 더블 플레이는 A급으로만 나온다(B·C급 확정안). */
   const B={                                                     // B급 배너
     tie:        ['동점','TIE', true],
-    doublePlay: ['병살','DOUBLE PLAY', false],
     oneTwoThree:['삼자범퇴','1-2-3 INNING', false],
   };
   if(B[k]){ triggerBanner(B[k][0], B[k][1], B[k][2]); }
 }
 // C급 위치 텍스트: 결과별 필드 좌표에 짧은 라벨 (홈런은 A급 이미지로 대체)
-function applyFloat(event){
+function applyFloat(event, side){
   // 이벤트 주체/피행위자(타자·주자) 위치에 표시
   const o=event.outcome; let txt=null, x=PLATE.x, y=PLATE.y, col='#ffe9a0';
   if(o==='1루타'){ txt='안타'; x=BASEPT[1].x; y=BASEPT[1].y; col='#9effa0'; }     // 1루로 간 타자
@@ -2916,7 +3220,7 @@ function applyFloat(event){
     //   따라서 여기서 다시 띄우면 '삼진 아웃!' + '삼진'처럼 두 번 겹친다 → 전부 제거.
     return;
   }
-  if(txt) floatText(x, y-14, txt, col);   // 인물 머리 위
+  if(txt) floatText(x, y-14, txt, col, {side, event});   // 인물 머리 위
 }
 function loop(now){
   requestAnimationFrame(loop);
@@ -4099,13 +4403,14 @@ async function swingBat(silent){
    opt = { course, arch, isBall, foul } */
 async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt,trialFair=false){
   if(gameSkipped||inningSkip)return;
+  const _gen=_playGen;     // v266: 중단(stopLoop · 백그라운드) 뒤 남은 고리가 새 경기 위에서 던지지 않게
   await awaitBallHome();   // v209: 앞 플레이의 포수 귀구가 끝나야 다음 공을 던진다
   await awaitCatcherHome();   // v211: 포수가 홈에 없으면 던지지 않는다(영상검토 ⑩)
   await camSettleIdle(700);   // v210: 기본 시점으로 돌아온 뒤에 던진다(F8)
   /* v234: 걸어 돌아오는 외야수가 정위치에 닿은 뒤에 던진다(상한 1.5초). 걷는 외야수가 없으면 await 자체를 하지 않는다 —
      빈 await 한 번(마이크로태스크 한 칸)도 다른 비동기 흐름과의 순서를 바꿔, 삼진 연출의 공이 한 프레임 튀는 경합을 뒤집었다(visual_qa [17] — 시드 42). */
   if(_ofAnyReturning()) await awaitOutfieldReturn(FIELDER_RETURN_WAIT_MS);
-  if(gameSkipped||inningSkip)return;
+  if(gameSkipped||inningSkip||_gen!==_playGen)return;
   leadOffRunners();        // v209: 투구와 함께 루상 주자가 리드를 잡는다
   const p=SC.fielders.pitcher,c=SC.fielders.catcher;
   /* v211: 앞 플레이의 귀구로 공은 **포수 미트에 보이는 상태**로 남아 있다.
@@ -4121,6 +4426,13 @@ async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt,tri
   SC.ball._held=null;                       // v211: 투구 전에는 아무도 공을 들고 있지 않다
   SC.ball.vis=false;SC.ball.x=MOUND.x;SC.ball.y=MOUND.y;SC.ball.z=0;
   if(p)p.dir=0;
+  /* v266 [v12 풀카운트 1.36초 — 다음 투구 준비와 병행]: 3-2 판정 0.91초(연출 시계)에 투구 동작을 시작해, 컷인이 걷힌 직후 공이 손을 떠난다.
+     투구 동작만 그 순간까지 기다린다 — 전술 · 투구 선택창은 막지 않고, 시간이 됐다고 저절로 던지지도 않는다. */
+  if(curFullCount && !curFullCount.gated && window.C9Major){
+    curFullCount.gated=true;
+    const _w=C9Major.untilWindup(curFullCount);
+    if(_w>0){ await sleep(_w); if(gameSkipped||inningSkip||_gen!==_playGen) return; }
+  }
   playAct(p,'pitch',PITCH_CLIP_MS);
   /* 손에 공이 그려진 셀(release 까지)에는 외부 공을 띄우지 않는다 — 공이 두 개로 보인다.
      릴리스 직후부터 별도 공이 날아간다. 이 시점은 워프된 타임라인에서 계산한다. */
@@ -4368,7 +4680,7 @@ function flushResultComm(){
   if(_resComm && !_resShown){ addComm(_resComm.msg, _resComm.cls); _resShown = true; _resComm.onShow?.(); }
 }
 // ════════════ 아웃 ════════════
-async function animateGroundOut(event){
+async function animateGroundOut(event, side){
   (function(){ const _b = !!(event && (event.outType==='번트' || event.outType==='번트실패'));
     gameSfx(_b ? 'bat_bunt' : 'bat_hit', {gain: _b ? 1.0 : 0.9}); })();   // v158: 번트는 전용 소리                    // 인플레이 타격 순간
   // 처리 야수 결정 — 번트는 포수/투수/코너 내야수가 대시해서 처리(c_charge/p_catch),
@@ -4548,7 +4860,7 @@ async function animateGroundOut(event){
   //   blinkOutActor 를 호출해 '1루로 뛰었다가 홈으로 순간이동한 뒤 점멸'하는 것처럼 보였다.
   //   1루 도착 지점에서 점멸 → 사라지게 한 뒤 좌표를 리셋하고, event._blinked 로 재점멸을 막는다.
   SC.batter.run=false;
-  floatText(SC.batter.x, SC.batter.y-24, '아웃!', '#ff6b6b');
+  floatText(SC.batter.x, SC.batter.y-24, '아웃!', '#ff6b6b', {side, event});
   flushResultComm();                 // v209: 아웃 선언과 같은 프레임에 중계
   gameSfx('out');
   await blinkOutActor(SC.batter);
@@ -4628,10 +4940,12 @@ async function animateGroundOut(event){
    송구 순서
      병살   6-4-3 : 유격수/2루수 포구 → 2루(1루주자) → 1루(타자)
      삼중살 5-4-3 : 3루수 포구 → 3루 밟기(2루주자) → 2루(1루주자) → 1루(타자) */
-async function animateDoublePlay(event){
+async function animateDoublePlay(event, side){
   const isTP = !!(event && event.triplePlay);
   gameSfx('bat_hit', {gain:.8});
-  if(event) event._fxDone = true;      // 연출 안에서 직접 띄운다(외부 중복 방지)
+  /* v266: 대표 연출이 다른 A급(끝내기)이면 병살 그림 대신 그쪽을 꼬리(applySpecial)에서 띄운다. */
+  const dpFx = dpFxAllowed(event);
+  if(event && dpFx) event._fxDone = true;      // 연출 안에서 직접 띄운다(외부 중복 방지)
 
   /* v165: 이닝 종료 여부 — 플레이 전 아웃카운트 + 병살2/삼중살3.
      3아웃이 완성되는 순간 잔여 주자는 그 자리에 멈춘다(진루 무효).
@@ -4708,7 +5022,7 @@ async function animateDoublePlay(event){
   const markOut = async (actor, bx, by, label, who) => {
     gameSfx('mitt'); gameSfx('out');
     if(who) holdBall(who);
-    floatText(bx, by-26, label, '#ff6b6b');
+    floatText(bx, by-26, label, '#ff6b6b', {side, event});
     flushResultComm();               // v209: 아웃 선언과 같은 프레임에 중계
     if(actor){ actor.run = false; await blinkOutActor(actor); actor.vis = false; }
     outs++;
@@ -4731,30 +5045,33 @@ async function animateDoublePlay(event){
   runActor(cover, BASEPT[2].x, BASEPT[2].y, {minMs:200});
   faceActor(fielder, BASEPT[2].x, BASEPT[2].y);
   await throwFrom(fielder, BASEPT[2].x, BASEPT[2].y, {actMs:380});
-  await markOut(r1, BASEPT[2].x, BASEPT[2].y, '포스 아웃!', cover);
-
-  /* ⑥ 두 번째 아웃이 완성된 지점 — 여기서 DOUBLE PLAY 를 띄운다.
-     삼중살이면 이 시점이 '2아웃'이고, 다음 송구로 세 번째 아웃이 난다. */
-  if(!isTP){
-    // 병살은 타자를 1루에서 잡아야 2아웃이 완성된다 → 아래 ⑦ 뒤에 띄운다
-  } else {
-    /* 삼중살일 때의 DOUBLE PLAY 는 **TRIPLE PLAY 가 밀어낼 때까지 살아 있어야** 한다.
-       세 번째 아웃까지 약 1.1초 걸리므로 넉넉히 잡는다(짧으면 밀어낼 대상이 없어진다). */
-    triggerFx('doublePlay', {cyFrac:0.26, baseFrac:0.52, dur:Math.max(2200, 3000/gameSpeed)});
-    gameSfx('doubleplay', {gain:0.85});
-  }
-  await sleep(150);
-
-  // ⑦ 1루 송구 → 타자 아웃
+  // ⑦ 의 1루 송구 지점 — ⑥ 에서 셋째 아웃 시각을 어림하려고 먼저 잡는다(값은 ⑦ 과 같다)
   const first = SC.fielders['1b'];
   /* v227 [18차 '바깥쪽으로 송구']: 받는 1루수가 베이스 **바깥(x+6 — 파울 쪽)**에 서고 공은 베이스로 던져, 공이 닿은 뒤 1루수 손으로
      2~3.5 m 바깥으로 끌려갔다. 땅볼 아웃(animateGroundOut)과 같이 베이스 **안쪽(2루 쪽)** 8 유닛에 서고, 그 자리로 던진다. */
   const _b1 = BASEPT[1], _ix = BASEPT[2].x - _b1.x, _iy = BASEPT[2].y - _b1.y, _il = Math.hypot(_ix, _iy) || 1;
   const _dpX = _b1.x + _ix/_il*8, _dpY = _b1.y + _iy/_il*8;
+  /* ⑥ v266: 삼중살의 두 번째 아웃 — 공이 2루에 닿는 순간(markOut 이 아웃 콜을 내는 프레임) 더블 플레이 날개가 먼저 뜨고,
+     셋째 아웃에서 같은 장면이 트리플 플레이로 넘어간다(v12 relayStart). 병살은 타자를 1루에서 잡아야 완성 → ⑦.
+     날개 시계는 셋째 아웃 어림(아래 점멸 4칸 + 150 + 1루 송구)에 맞춰 흐른다(majorTpPace). */
+  if(isTP && dpFx){
+    const _ld = majorFx('triplePlay', {event, lead:true}); gameSfx('doubleplay', {gain:0.85});
+    const _gs = Math.max(1, gameSpeed);
+    majorTpPace(_ld, cover, BASEPT[2].x, BASEPT[2].y, _dpX, _dpY, (r1 ? 4*Math.max(75, 130/_gs) : 0)/_gs + 150/_gs, {actMs:380});
+  }
+  await markOut(r1, BASEPT[2].x, BASEPT[2].y, '포스 아웃!', cover);
+  await sleep(150);
+
+  // ⑦ 1루 송구 → 타자 아웃
   const _dpCover = runActor(first, _dpX, _dpY, {minMs:200});
   // v212: 포구 포즈는 송구가 닿는 프레임에 — 예약하면 공보다 0.67초 먼저 잡는 시늉이 된다.
   await Promise.all([ throwFrom(cover, _dpX, _dpY, {actMs:380}), _dpCover ]);
   playAct(first, 'field', 300);
+  // v266: 마지막 아웃 순간 — 병살 완성 = 골든 윙 더블 플레이, 삼중살 = 같은 장면이 트리플 플레이로(⑧ 의 늦은 발화를 여기로 당겼다)
+  if(dpFx){
+    if(isTP){ majorFxDecide('triplePlay', {event}); gameSfx('tripleplay', {gain:1.0}); }
+    else    { majorFx('doublePlay', {event}); gameSfx('doubleplay', {gain:0.85}); }
+  }
   await markOut(SC.batter, BASEPT[1].x, BASEPT[1].y, isTP ? '삼중살 완성!' : '병살 완성!', first);
   if(event) event._blinked = true;
 
@@ -4768,15 +5085,7 @@ async function animateDoublePlay(event){
     if(r3 && r3.vis && _r3AtHome){ await scoreAtHome(r3); }
   }
 
-  // ⑧ 이펙트 — 병살은 지금이 2아웃, 삼중살은 지금이 3아웃(밀어내기)
-  if(isTP){
-    triggerFx('triplePlay', {cyFrac:0.26, baseFrac:0.52,
-                             dur:Math.max(900, 2600/gameSpeed), push:true, slam:true});
-    gameSfx('tripleplay', {gain:1.0});
-  } else {
-    triggerFx('doublePlay', {cyFrac:0.26, baseFrac:0.52, dur:Math.max(700, 2600/gameSpeed)});
-    gameSfx('doubleplay', {gain:0.85});
-  }
+  // ⑧ (v266: 이펙트는 ⑥ · ⑦ 의 실제 아웃 순간으로 옮겼다 — 홈인 대기 뒤로 밀리지 않는다)
 
   // v165: 살아남는 주자(무사 병살의 3루주자 홈인·2루주자 진루) 연출 완료 대기
   if(liveJobs.length) await Promise.all(liveJobs);
@@ -4796,7 +5105,7 @@ async function animateDoublePlay(event){
   returnFielders(320);
   camToIdle(520);
 }
-async function animateFlyOut(event){
+async function animateFlyOut(event, side){
   gameSfx('bat_hit', {gain:.82});                    // 외야 타구 컨택
   // 실제 야구의 플라이 아웃 흐름을 그대로 재현한다.
   //   ① 타구 → 야수 포구(그 순간 타자 점멸 아웃) ② 동시에 주자들은 귀루 시작
@@ -4946,7 +5255,7 @@ async function animateFlyOut(event){
 
   // (1) 타자: 그 자리에서 점멸하며 아웃 → 더그아웃으로
   jobs.push((async()=>{
-    floatText(SC.batter.x, SC.batter.y-24, '플라이 아웃!', '#ff6b6b');
+    floatText(SC.batter.x, SC.batter.y-24, '플라이 아웃!', '#ff6b6b', {side, event});
     flushResultComm();               // v209: 포구=아웃 선언과 같은 프레임에 중계
     if(event) event._blinked = true;   // v62: playEvent 의 재점멸 방지(홈에서 두 번 깜빡이던 현상)
     // v55: 아웃은 '점멸 후 제거'. 기존엔 exitToDugout 으로 홈플레이트 아래(PLATE.y+22)까지
@@ -4978,11 +5287,11 @@ async function animateFlyOut(event){
         //   아웃 선언이 영원히 막히면 안 되므로 상한을 함께 둔다.
         await Promise.race([_throwArrived, sleep(Math.max(600, 1500/gameSpeed))]);
         L.r.run=false;
-        floatText(BASEPT[L.base].x, BASEPT[L.base].y-24, '태그업 아웃!', '#ff6b6b');
+        floatText(BASEPT[L.base].x, BASEPT[L.base].y-24, '태그업 아웃!', '#ff6b6b', {side, event});
         /* v213 [#14]: 뜬공으로 성립한 병살에는 DOUBLE PLAY 이미지도 소리도 없었다.
            땅볼 병살(animateDoublePlay)과 같은 연출을 같은 위치 상수로 올린다. */
-        if(dpBase && L.base===dpBase && !tripleTargets.includes(L)){
-          triggerFx('doublePlay', {cyFrac:0.26, baseFrac:0.52, dur:Math.max(700, 2600/gameSpeed)});
+        if(dpBase && L.base===dpBase && !tripleTargets.includes(L) && dpFxAllowed(event)){
+          majorFx('doublePlay', {event});   // v266: 골든 윙 — 송구가 닿아 아웃이 선언된 이 프레임
           gameSfx('doubleplay', {gain:0.85});
         }
         await blinkOutActor(L.r);
@@ -5056,6 +5365,9 @@ async function animateFlyOut(event){
     await throwFrom(F, _tx, _ty, {actK:0.45, mps:THROW_MPS_MAX});   /* v211: 죽은 공(아웃 확정 뒤·귀구) 송구는 와인드업을 45%로 줄인다 — 8셀 모두 재생된다 */
     gameSfx('mitt');
     _throwDone();                              // v212: 이제 아웃을 선언해도 된다
+    // v266: 뜬공 삼중살의 둘째 아웃 — 더블 플레이 날개가 먼저 뜨고 셋째 아웃에서 트리플 플레이로 넘어간다(한 장면)
+    const _ld = (tripleTargets.length>1 && dpFxAllowed(event)) ? majorFx('triplePlay', {event, lead:true}) : null;
+    if(_ld) gameSfx('doubleplay', {gain:0.85});
     if(cover){ playAct(cover,'field',260); holdBall(cover); }
     // 3중살: 받은 야수가 곧바로 다음 베이스로 한 번 더 송구
     if(tripleTargets.length>1){
@@ -5066,6 +5378,8 @@ async function animateFlyOut(event){
          엉뚱한 선수가 태그 자세를 잡았다. coverBase 가 두 문제를 한 번에 없앤다. */
       const _thrower = (cover||F), _tid = _thrower._id || _thrower.id;
       const cv4 = coverBase(L2.base, {exclude: _tid, minMs:170});
+      // v266: 날개 시계를 셋째 아웃(아래 기다림 + 이 송구) 어림에 맞춘다
+      majorTpPace(_ld, _thrower, _thrower.x, _thrower.y, cv4?cv4.x:t2.x, cv4?cv4.y:t2.y, Math.max(90, 180/gameSpeed)/gameSpeed, {mps:THROW_MPS_MAX});
       await sleep(Math.max(90, 180/gameSpeed));
       /* 이 송구는 **3번째 아웃을 만드는** 송구다 — 드라마가 목적이라 와인드업을 줄이지 않는다
          (actK 를 주지 않는다). v210 이 넘기던 {actMs:180} 은 actWallMs 에서 하한이라 무효였으므로 뺀다. */
@@ -5073,10 +5387,9 @@ async function animateFlyOut(event){
       gameSfx('mitt'); gameSfx('out');
       const c2 = cv4 ? cv4.actor : null;
       if(c2){ playAct(c2,'field',240); holdBall(c2); }
-      floatText(t2.x, t2.y-30, '트리플 플레이!', '#ffca3a');
-      // v213 [#14]: 뜬공 삼중살도 땅볼과 같은 이펙트를 올린다.
-      triggerFx('triplePlay', {cyFrac:0.26, baseFrac:0.52,
-                               dur:Math.max(900, 2600/gameSpeed), push:true, slam:true});
+      floatText(t2.x, t2.y-30, '트리플 플레이!', '#ffca3a', {side, event});
+      // v213 [#14]: 뜬공 삼중살도 땅볼과 같은 이펙트를 올린다. (v266: 둘째 아웃의 날개가 여기서 트리플 플레이로 넘어간다)
+      if(dpFxAllowed(event)) majorFxDecide('triplePlay', {event});
       gameSfx('tripleplay', {gain:1.0});
     }
   })());
@@ -5698,8 +6011,10 @@ async function animateHit(type, batter, event){
     // v63: dur 2600 을 gameSpeed 로 나눈다. 이전엔 실시간 고정값이라 3배속(타석주기 ~1550ms)에서
     //   재생율 59%로 hold 구간(scale 1.0/alpha 1.0)에서 페이드 없이 끊긴 뒤 즉시 리셋 → "이펙트 미발화"로 보였다.
     //   하한 700ms 로 최저 배속에서도 과도하게 짧아지지 않게 한다.
-    if(event.special && FX_IMG[event.special]){
-      fxForSpecial(event.special, {cyFrac:0.20});   // v212: 타구 궤적을 가리지 않게 위로
+    /* v266: v12 A급(홈런 · 만루 홈런 · 끝내기 · 사이클링 히트) — 같은 순간에 띄운다. 배치는 v12 규칙(점수판 아래 위쪽 띠)이라
+       담장을 넘는 타구를 가리지 않는다(v212 의 cyFrac 0.20 과 같은 목적). */
+    if(MAJOR_KEYS.has(event.special)){
+      fxForSpecial(event.special, {event});
       event._fxDone=true;
     }
     await sleep(Math.max(180, 480/gameSpeed));       // v209: 1050 → 480. 타구가 뜨는 동안 빠지기 시작한다
@@ -5970,7 +6285,7 @@ async function placeBallAtPlate(){
   SC.ball._held=null; SC.ball._heldPx=null;
   SC.ball.x=PLATE.x; SC.ball.y=PLATE.y; SC.ball.z=0; SC.ball.vis=true;
 }
-async function animateSteal(fromBase, toBase, event){
+async function animateSteal(fromBase, toBase, event, side){
   const name = (event && event.steal && event.steal.runner) ? event.steal.runner.name : "";
   if(fromBase>=1 && fromBase<=3 && SC.runners[fromBase-1]) SC.runners[fromBase-1].vis=false; // 실제→임시 인계
   const t = getTempRunner(name, fromBase,
@@ -6009,7 +6324,7 @@ async function animateSteal(fromBase, toBase, event){
                       throwFrom(SC.fielders.catcher, thx, thy, {actMs:300}) ]);
   gameSfx('steal_safe');
   /* v213 [#13]: 실패는 '도루 실패!' 가 뜨는데 성공은 화면에 아무 콜도 없었다. */
-  floatText(dest.x, dest.y-26, '세이프!', '#9effa0');
+  floatText(dest.x, dest.y-26, '세이프!', '#9effa0', {side, event});
   flushResultComm();
   if(cv){ playAct(cv.actor, 'field', 240); holdBall(cv.actor); }
   SC.ball.vis=false;
@@ -6020,7 +6335,7 @@ async function animateSteal(fromBase, toBase, event){
 // v165: '스트라이크아웃-스로우아웃' — 히트앤런 삼진 시 미리 뛴 1루 주자를
 //   포수가 2루 송구로 잡는 연출. 기존엔 event.caughtStealing 이어도 아무 연출 없이
 //   updateBasesFromEvent 에서 주자가 즉시 소멸했다.
-async function animateStrikeThrowOut(event){
+async function animateStrikeThrowOut(event, side){
   const before=(event&&event.bases)||[null,null,null];
   const runner=before[0]; if(!runner) return;
   if(SC.runners[0]) SC.runners[0].vis=false;            // 실제 주자 → 임시 주자 인계
@@ -6039,13 +6354,13 @@ async function animateStrikeThrowOut(event){
   await slideIn;
   await sleep(Math.max(100,180/gameSpeed));
   if(cover){ playAct(cover,'field',220); holdBall(cover); }   // 태그
-  floatText(dest.x, dest.y-26, '도루 실패!', '#ff6b6b');
+  floatText(dest.x, dest.y-26, '도루 실패!', '#ff6b6b', {side, event});
   gameSfx('steal_out'); gameSfx('out');
   await blinkOutActor(t);
   t.vis=false; SC.ball.vis=false;
   if(cover) runActor(cover, FHOME[coverId].x, FHOME[coverId].y, {run:false, minMs:300});
 }
-async function animateStealCaught(fromBase, toBase, event){
+async function animateStealCaught(fromBase, toBase, event, side){
   const name = (event && event.steal && event.steal.runner) ? event.steal.runner.name : "";
   if(fromBase>=1 && fromBase<=3 && SC.runners[fromBase-1]) SC.runners[fromBase-1].vis=false; // 실제→임시 인계
   const t = getTempRunner(name, fromBase,
@@ -6086,6 +6401,7 @@ async function animateStealCaught(fromBase, toBase, event){
     await sleep(Math.max(110, 200/gameSpeed));
     addComm(`🏃 ${name} 협살에 걸렸다 — 귀루 실패!`, 'c-ou');
     gameSfx('steal_out'); gameSfx('out');
+    floatText(origin.x, origin.y-26, '도루 실패!', '#ff6b6b', {side, event});
     await blinkOutActor(t);                                      // 아웃된 주자 점멸 표시
     t.vis=false; SC.ball.vis=false;                              // 협살 아웃
     if(backCover && backId!==coverId) runActor(backCover, FHOME[backId].x, FHOME[backId].y, {run:false, minMs:300});
@@ -6097,6 +6413,7 @@ async function animateStealCaught(fromBase, toBase, event){
   else if(cover) playAct(cover,'field',220);
   await sleep(Math.max(120, 220/gameSpeed));
   gameSfx('steal_out'); gameSfx('out');
+  floatText(dest.x, dest.y-26, '도루 실패!', '#ff6b6b', {side, event});
   await blinkOutActor(t);                                   // 아웃된 주자 점멸 표시
   t.vis=false; SC.ball.vis=false;
   if(cover && coverId!=='catcher') runActor(cover, FHOME[coverId].x, FHOME[coverId].y, {run:false, minMs:300});
@@ -6357,7 +6674,7 @@ async function playEvent(event, offDeck, side, pitchChooser){
     if(isWalk){ floatText(PLATE.x, PLATE.y-30, '볼', '#22c55e'); addComm(`⚪ ${_bn} — 볼넷 출루!`, 'c-info'); }
     else if(isK){ floatText(PLATE.x, PLATE.y-30, '스트라이크', '#ffca3a'); addComm(`🟡 ${_bn} — 스트라이크!`, 'c-info'); }
   }
-  if(finalB===3 && finalS===2 && !gameSkipped && !inningSkip) triggerFullCount();   // 풀카운트 → 점멸
+  if(finalB===3 && finalS===2 && !gameSkipped && !inningSkip) triggerFullCount({batter:event.batter, pitcher, userBats:side==='player'});   // 풀카운트 → 히어로 컷인
   }  // end !_liveBuildup
   if(event.intentionalWalk){ updateCount(0,0); if(!gameSkipped && !inningSkip){ addComm(`🚶 ${pitcher.name}, ${event.batter.name} 고의사구 — 1루로 거른다`, 'c-info'); await sleep(Math.max(180, 460/gameSpeed)); } }
   let msg, cls;
@@ -6369,19 +6686,19 @@ async function playEvent(event, offDeck, side, pitchChooser){
   };
   const announce=(text,style)=>armResultComm(text,style,respond);
   if(event.outcome==='out'){
-    if(event.outType==='번트'){ msg=`🏏 ${event.batter.name}, 희생번트! 주자를 진루시킨다`; announce(msg,'c-ou'); await animateGroundOut(event); }
-    else if(event.outType==='번트실패'){ msg=`😣 ${event.batter.name}, 번트 실패!`; announce(msg,'c-ou'); await animateGroundOut(event); }
+    if(event.outType==='번트'){ msg=`🏏 ${event.batter.name}, 희생번트! 주자를 진루시킨다`; announce(msg,'c-ou'); await animateGroundOut(event, side); }
+    else if(event.outType==='번트실패'){ msg=`😣 ${event.batter.name}, 번트 실패!`; announce(msg,'c-ou'); await animateGroundOut(event, side); }
     else if(event.outType==='플라이볼'){
       // v68: 희생플라이(3루주자 태그업 득점) / 태그업 진루 반영
       if(event.sacFly) msg=`⚾ ${event.batter.name}, 희생플라이! 3루 주자 홈인`;
       else if(event.tagUp2) msg=`⚾ ${event.batter.name}, 외야 플라이 — 주자 태그업 진루`;
       else msg=`⚾ ${event.batter.name}, 외야 플라이로 처리!`;
       announce(msg, 'c-ou');   // v209: 포구 순간에 로그가 뜨도록 미리 장전
-      await animateFlyOut(event);
+      await animateFlyOut(event, side);
     }   // 플로팅 텍스트는 연출 내부에서 포구 시점에 표시
     else if(event.outType==='내야땅볼'){
-      if(event.triplePlay){ msg=`🔥 ${pitcher.name}, 삼중살!! 한 번에 3아웃, 이닝 종료!`; announce(msg,'c-ou'); await animateDoublePlay(event); }
-      else if(event.doublePlay){ msg=`💥 ${pitcher.name}, 병살 처리! 주자와 타자 모두 아웃!`; announce(msg,'c-ou'); await animateDoublePlay(event); }
+      if(event.triplePlay){ msg=`🔥 ${pitcher.name}, 삼중살!! 한 번에 3아웃, 이닝 종료!`; announce(msg,'c-ou'); await animateDoublePlay(event, side); }
+      else if(event.doublePlay){ msg=`💥 ${pitcher.name}, 병살 처리! 주자와 타자 모두 아웃!`; announce(msg,'c-ou'); await animateDoublePlay(event, side); }
       else {
         // v68: 내야땅볼 타점(3루주자 홈인) / 포스 진루 반영
         if(event.rbiGroundout) msg=`⚾ ${event.batter.name} 내야 땅볼 — 3루 주자 홈인(타점)`;
@@ -6390,11 +6707,11 @@ async function playEvent(event, offDeck, side, pitchChooser){
         // v68: '아웃!' 텍스트는 animateGroundOut 이 타자(1루 지점) 위에 이미 띄운다.
         //   여기서 BASEPT[1]에 또 띄우면 '타자 점멸 시 1회 + 사라진 뒤 1루에 또 1회'로
         //   아웃콜이 두 번 뜬다 → 중복 제거(연출 내부 표시만 사용).
-        await animateGroundOut(event);
+        await animateGroundOut(event, side);
       }
     }
-    else { msg=`🔥 ${pitcher.name}, ${event.batter.name}${josa(event.batter.name,'을','를')} 삼진 처리!`; respond(); await animateStrikeout(!!event._liveBuildup); floatText(PLATE.x, PLATE.y-40, '삼진 아웃!', '#ffca3a');
-      if(event.caughtStealing) await animateStrikeThrowOut(event); }   // v165: 히트앤런 삼진+도루자
+    else { msg=`🔥 ${pitcher.name}, ${event.batter.name}${josa(event.batter.name,'을','를')} 삼진 처리!`; respond(); await animateStrikeout(!!event._liveBuildup); floatText(PLATE.x, PLATE.y-40, '삼진 아웃!', '#ffca3a', {side, event});
+      if(event.caughtStealing) await animateStrikeThrowOut(event, side); }   // v165: 히트앤런 삼진+도루자
     cls='c-ou';
   } else if(event.outcome==='볼넷'){
     msg=`🚶 ${event.batter.name}, ${event.mistake==='사구'?'몸에 맞는 공으로':event.mistake==='볼넷'?'볼넷으로':'고의사구로'} 출루`; cls='c-info';
@@ -6409,10 +6726,10 @@ async function playEvent(event, offDeck, side, pitchChooser){
         floatText(_hb ? _hb.x : PLATE.x, (_hb ? _hb.y : PLATE.y) - 26, '사구!', '#ff8c8c'); }
       addComm(`💥 ${event.batter.name}, 몸에 맞는 공!`, 'c-err');
       if(SC.fielders.catcher) playAct(SC.fielders.catcher,'block',420);
-      event._bcWin = await benchClearFight();     // 경고이펙트 → 미니게임(승패 보관)
+      { const _g=_playGen; await benchClearFight(event); if(_g!==_playGen) return; }   // v266: v7 컷신 → 연타 대결 → 감정 모션. 판정 순간 benchClearFight 가 _bcWin 기록 · benchClearApply(사기) · 저장(_c9save)을 한 번 한다
       addComm(msg, cls);                           // '출루' 멘트
-      await animateWalk(event);                    // ★ 미니게임 뒤에 주자 출루
-      // benchClearApply(사기 반영)·benchBanner 는 playHalfLive 가 이어서 처리
+      await animateWalk(event);                    // ★ 미니게임 뒤에 주자 출루(복귀 연출 '1루 출루' 자막과 겹쳐 흐른다)
+      // v266: playHalfLive 는 _bcApplied 면 사기 반영을 건너뛰고(스킵 중 사구만 자동 판정으로 반영), 패널이 결과를 보였으면(_bcShown) benchBanner 도 내지 않는다
     } else {
       await animateWalk(event);
     }
@@ -6453,7 +6770,7 @@ async function playEvent(event, offDeck, side, pitchChooser){
   _resComm = null; _resShown = false;
   // v63: 벤치클리어링 사구는 위 분기에서 '출루' 멘트를 미니게임 뒤에 이미 출력했으므로 중복 방지.
   if(!_skipTailComm && !(event.outcome==='볼넷' && event._benchClear)) addComm(msg, cls);
-  applyFloat(event);     // C급: 결과 위치 텍스트 (항상)
+  applyFloat(event, side);     // C급: 결과 위치 텍스트 (항상)
   if(!event._fxDone) applySpecial(event);   // A/B급: 홈런 이미지는 줌인 시 이미 발화했으면 건너뜀
   /* v210: 득점 멘트·점수판은 **주자가 홈을 밟는 순간** scoreAtHome() 이 이미 터뜨린다.
      여기 남은 것은 연출이 주자를 그리지 못한 경로(스킵·강제 상태 등)를 위한 **안전망**이다. */
@@ -6475,12 +6792,12 @@ async function playEvent(event, offDeck, side, pitchChooser){
          armResultComm 으로 장전해 두고 세이프가 확정되는 프레임에 flush 한다(안타와 같은 규칙). */
       if(isHome) armResultComm(`⚡ ${r.name} 홈스틸 성공!! 득점!`, 'c-sc');
       else armResultComm(`💨 ${r.name} ${fb+1}루 도루 성공!`, 'c-st');
-      await animateSteal(fb, fb+1, event);
+      await animateSteal(fb, fb+1, event, side);
       if(event.stealRelayErr) addComm(`(중계 악송구가 도루 성공으로 이어졌다!)`,'c-err');
     } else {
       if(isHome) addComm(`✋ ${r.name} 홈스틸 시도 — 포수가 막았다!`, 'c-info');
       else addComm(`✋ ${r.name} 도루 시도 — 포수 어깨에 막혔다!`, 'c-info');
-      await animateStealCaught(fb, fb+1, event);
+      await animateStealCaught(fb, fb+1, event, side);
     }
     C9Cheer.result(side,event.steal.success);
     await sleep(360);
@@ -6519,11 +6836,9 @@ function initCanvas(){
   if(!BALL_IMG){
     BALL_IMG=_q('assets/game-ball.png', 4, ()=>{ BALL_IMG_OK=true; });
   }
-  Object.keys(FX_IMG).forEach(k=>{
-    const e=FX_IMG[k];
-    if(!e.img){ e.img=_q(e.src, 5, ()=>{ e.ok=true; }); }
-  });
-  if(!FULLCOUNT_IMG.img){ FULLCOUNT_IMG.img=_q(FULLCOUNT_IMG.src, 5, ()=>{ FULLCOUNT_IMG.ok=true; }); }
+  /* v266: 옛 A급 그림(fx-*.webp 7장 · 2.4 MB)은 더 받지 않는다. 판정 연출 글꼴(CallupDisplay)을 미리 받아 두고,
+     늦게 도착하면 대체 글꼴로 구운 A급 글자를 버린다(C9Major.reset) — 대전 준비 연출을 건너뛰는 재개 진입에서도 첫 판정이 제 글꼴로 뜬다. */
+  try{ if(document.fonts && document.fonts.load) document.fonts.load('400 144px CallupDisplay', '홈런역전더블트리플풀카운트만루끝내기사이클링히트사구동점삼자범퇴도루저지!').then(()=>{ if(window.C9Major) C9Major.reset(); }, ()=>{}); }catch(e){}
   bakeSprites();
   resetFieldVisual();
   bindZoomGestures(); updateZoomUI();

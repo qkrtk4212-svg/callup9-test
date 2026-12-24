@@ -169,11 +169,17 @@
       return { x: (z * TX(PLATE.x) - cvW * 0.5) / (z - 1), y: (z * TY(PLATE.y) - h * frac) / (z - 1) };
     };
     // R2-01: 경기 창(사람 · 낙구점 가두기)은 1차 배율로 — 보이는 배율만 190% · 250%. 게임 좌표가 배율 지시에 끌려가지 않는다.
+    /* v266: v249 가 06 idleZoom(= 이 1차 배율)까지 모바일 210% · PC 300% 로 올려 창이 다시 좁아졌다 — 430 폭 retro 에서 창 218.6~329.4 ·
+       좌 · 우익수 제자리 197.6 · 350.4 → 복귀가 창 끝에서 멈췄다가 _returnOneNow 의 정위치 확정에 20.5 유닛 순간이동(visual_qa core).
+       창은 v248 의 1차 배율(모바일 CAM_IDLE_ZOOM 1.50 · PC 2.00)을 넘지 않는다. 짧은 가로 폰(19 · 20 맞춤)은 그대로. 보이는 배율은 그대로. */
+    const WIN_MOBILE = CAM_IDLE_ZOOM, WIN_PC = 2.00;
+    const idleWin = function(){ const z = idle20(); if(shortLand()) return z;
+      return Math.min(z, (window.LayoutW && typeof LayoutW.is === 'function' && LayoutW.is(600)) ? WIN_PC : WIN_MOBILE); };
     if(typeof clampToIdleView === 'function'){
       const clamp0 = clampToIdleView;
       clampToIdleView = function(){
         const iz = idleZoom, ip = camIdlePoint;
-        idleZoom = idle20; camIdlePoint = point20;
+        idleZoom = idleWin; camIdlePoint = point20;
         try{ return clamp0.apply(this, arguments); }
         finally{ idleZoom = iz; camIdlePoint = ip; }
       };
@@ -295,11 +301,10 @@
     const m = floatM, now = performance.now(), sc = Math.hypot(m.a, m.b) * k, out = [];
     for(const f of floats){
       const t = (now - f.t0) / f.dur; if(!(t < 1)) continue;
-      const lx = TX(f.x), ly = TY(f.y) + (typeof plateFloatLift === 'function' ? plateFloatLift(f) : 0) - Math.max(0, t) * 20 * vS;
+      // 배지의 외곽선과 퇴장 시 상승 폭까지 예약하여 이름표 깜박임을 막습니다.
+      const { x: lx, y: ly, hw, hh, rise, label } = c9CallBounds(f, lctx);
       const cx = (m.a * lx + m.c * ly + m.e) * k, cy = (m.b * lx + m.d * ly + m.f) * k;
-      const fz = Math.round(9 * vS * (f.scale || 1)); lctx.font = 'bold ' + fz + 'px "NeoDgm",sans-serif';
-      const hw = (lctx.measureText(String(f.text)).width / 2 + 2) * sc, hh = (fz * 0.6 + 2) * sc;
-      out.push({ l: cx - hw, r: cx + hw, t: cy - hh, b: cy + hh, text: String(f.text) });
+      out.push({ l: cx - hw*sc, r: cx + hw*sc, t: cy - (hh+rise)*sc, b: cy + hh*sc, text: label });
     }
     return out;
   }

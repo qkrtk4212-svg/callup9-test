@@ -8,8 +8,9 @@
 
 // ════════════════════════════════ RESULT ════════════════════════════════
 function showResult(){
-  if(!gamePlaying) return;
+  if(!gamePlaying || !window.C9Interrupted.complete()) return;
   gamePlaying=false;
+  if(typeof cancelMatchFx==='function') cancelMatchFx();   // v266: 결과 화면 뒤에 판정 연출이 남지 않게
   showGameHud(false);
   G.morale={s1:0,s2:0};
   const _mb=document.getElementById('morale-badge');if(_mb)_mb.style.display='none';

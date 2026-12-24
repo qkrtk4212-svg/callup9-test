@@ -9,9 +9,12 @@
 // ════════════════════════════════ GAME PLAYBACK ════════════════════════════════
 let gamePlaying = false;
 
-function startGamePlay(){
+function startGamePlay(c9resume=null){
+  if(!window.C9Interrupted.begin(c9resume)) return;
+  _c9SaveSelection=null;
   try{ if(typeof FlagWipe !== 'undefined') FlagWipe.cancel(); }catch(e){}   // v234: 남은 깃발 전환이 경기 화면을 덮지 않게
   try{ if(typeof FaceoffFX !== 'undefined') FaceoffFX.stop(); }catch(e){}   // v235: 대전 준비 연출(빛줄기 · 입자 고리 · 등장 타이머)을 멈춘다
+  if(typeof cancelMatchFx==='function') cancelMatchFx();   // v266: 앞 경기의 A · B · C급 판정 연출을 남기지 않는다
   // 실시간 진행: 최종 결과는 playGame이 타석별로 누적 생성한다.
   // v63: 카드 딥카피. findCard()는 ALL_CARDS 싱글턴(또는 G.player.userChar)을 그대로 반환하므로,
   //   카드 풀 27장뿐인 현 상태에선 플레이어·AI 덱이 같은 객체를 공유한다(실측 미러매치 충돌 99.5%).
@@ -19,6 +22,7 @@ function startGamePlay(){
   //     · 우리 투수가 던지면 AI 투수 체력도 깎임
   //     · AI 타자가 홈런 1개만 쳐도 우리 타자의 hitTypes 로 사이클 오판정 → 홈런 FX 대신 사이클 FX
   //   deck 구성 시 각 카드를 독립 객체로 복제해 상태 오염을 끊는다.
+  if(!c9resume){
   const cloneCard = c => {
     if(!c) return c;
     const o = { ...c };
@@ -43,6 +47,12 @@ function startGamePlay(){
   G.morale = {s1:(_m1&&_m1.moraleStart)||0, s2:(_m2&&_m2.moraleStart)||0};   // 사기 초기화(벤치클리어링 버프/디버프)
   if(typeof updateMoraleHUD==='function') updateMoraleHUD();
   [G.battle.result.deck1, G.battle.result.deck2].forEach(d=>{ [d.pitcher, ...(d.bullpen||[])].forEach(p=>{ if(p){ p.recent=[]; ensureRepertoire(p); } }); });
+  }else{
+    RUNNER_SEQ = Math.max(RUNNER_SEQ, c9resume.runnerSeq||0);
+    G._curPitcherName = ''; G._curBatterName = '';
+    updateMoraleHUD();
+    if(typeof C9Load!=='undefined') C9Load.pause(true);
+  }
   gamePlaying = true;
   gameSkipped = false;
   inningSkip = false;
@@ -56,6 +66,7 @@ function startGamePlay(){
   //   배속 3개만 대상으로 한정한다.
   ['spd-1','spd-2','spd-3'].forEach(id=>{ const b=$(id); if(b) b.classList.remove('act'); });
   $('spd-1').classList.add('act');
+  if(c9resume && [2,3].includes(c9resume.speed)) setSpeed(c9resume.speed);
   // 자동/수동 버튼은 현재 G.autoTactic 상태로 색·텍스트를 재동기화한다.
   const _at=$('auto-tactic-btn');
   if(_at){ _at.textContent = G.autoTactic ? '🎯 자동' : '🎯 수동'; _at.classList.toggle('act', !!G.autoTactic); }
@@ -82,11 +93,13 @@ function startGamePlay(){
   $('t1-tot').textContent='0';
   $('t2-tot').textContent='0';
   $('commentary').innerHTML='';
+  window.C9Interrupted.restoreComm();
   updateSbStatus(0, [null,null,null]);
   // 수비/주자/공/타자 초기화
   resetFieldVisual();
-  applyStadiumConfig(G.player.stadium || 'empty');   // v2.7: 활성 구장 배경/좌표 적용
-  try{ if(typeof C9Maps !== 'undefined') C9Maps.want(G.player.stadium || 'empty', 2); }catch(e){}   // v238: 장착 맵의 고해상도 층(준비되면 한 번에 바뀐다 · 그 전에는 기본 그림)
+  const c9Park=c9resume?.stadium||G.battle.parkKey||G.player.stadium||'empty';
+  applyStadiumConfig(c9Park);   // v2.7: 활성 구장 배경/좌표 적용
+  try{ if(typeof C9Maps !== 'undefined') C9Maps.want(c9Park, 2); }catch(e){}   // v238: 장착 맵의 고해상도 층(준비되면 한 번에 바뀐다 · 그 전에는 기본 그림)
   goScreen('game');
   /* v195: 화면을 보이게 한 같은 JS 작업 안에서 캔버스 크기와 첫 장면을 확정한다.
      기존에는 다음 rAF까지 .field-w fallback이 먼저 페인트될 수 있어 게임 시작 직전
@@ -94,7 +107,7 @@ function startGamePlay(){
      frame부터 실제 구장을 넘긴다(로드가 늦어도 fallback은 중립색). */
   try{ if(typeof layoutGameColumn==='function') layoutGameColumn(); }catch(e){}
   try{ if(typeof syncSize==='function') syncSize(); if(typeof drawScene==='function') drawScene(false); }catch(e){}
-  playGame();
+  playGame(c9resume);
 }
 
 // 신규: 배속 설정
@@ -128,6 +141,7 @@ function skipGame(){
   if(!gamePlaying) return;
   gameSkipped = true; resetCamera();
   curFullCount=null; _fcShownThisAB=false;   // 진행 중 풀카운트 오버레이 즉시 제거
+  if(typeof cancelMatchFx==='function') cancelMatchFx();   // v266: 떠 있던 A급 장면도 즉시 걷는다
   if(_pendingSkipResolve){ const f=_pendingSkipResolve; _pendingSkipResolve=null; f(); }   // 열린 작전/미니게임 즉시 종료
   /* v196: 경기 자동 집계 중에는 더 이상 유효한 전술 입력이 없다.
      직전 패널을 locked 상태로 남겨 두면 소형 화면에서 stale 높이와 입력 차단이 함께 남는다. */
@@ -149,6 +163,7 @@ function skipInning(){
   // v106: resetCamera() 제거 — 이닝만 건너뛰는데 사용자가 맞춰 둔 줌·시점까지 되돌아갔다.
   inningSkip = true;
   curFullCount=null; _fcShownThisAB=false;   // 진행 중 풀카운트 오버레이 즉시 제거
+  if(typeof cancelMatchFx==='function') cancelMatchFx();   // v266: 떠 있던 A급 장면도 즉시 걷는다
   if(_pendingSkipResolve){ const f=_pendingSkipResolve; _pendingSkipResolve=null; f(); }
   /* v196: 건너뛰는 반이닝의 직전 전술창은 입력 대상이 아니므로 즉시 치운다.
      _tacticView 자체는 보존해 다음 반이닝에서 사용자가 택한 fold/mini/full 단계를 유지한다. */
@@ -227,6 +242,14 @@ async function animatePitchLight(swing,holdAtPlate,inPlay,opt){
 //   (전 구간 await 순차 → 저장·복원 레이스 없음)
 async function animateHBPPitch(){
   if(gameSkipped || inningSkip){ return; }
+  /* v266: 3-2 풀카운트 컷인(1.36초) 중이면 animatePackPitch 와 같이 투구 동작만 판정 0.91초(연출 시계)까지 기다린다 —
+     컷인이 걷힌 뒤 공이 손을 떠난다. 기다리는 동안은 원래 배속, 중단(_playGen 변경)이면 던지지 않는다. */
+  const _gen = _playGen;
+  if(curFullCount && !curFullCount.gated && typeof C9Major!=='undefined'){
+    curFullCount.gated = true;
+    const _w = C9Major.untilWindup(curFullCount);
+    if(_w>0){ await sleep(_w); if(gameSkipped || inningSkip || _gen!==_playGen) return; }
+  }
   const _gsPrev = gameSpeed;
   gameSpeed = 1;                                  // 슬로모션 동안 배속 무효화(항상 느리게)
   try{
@@ -357,30 +380,57 @@ function fillFinalScoreboard(result){
    이전부터(v234 이전) 클리닝 타임 광고(4초)를 기다리던 옛 고리는 취소되지 않아, 그 사이 새 경기가 시작되면(자동 검사 visual_qa 의 재시작) 광고가 풀린 뒤 6회를 이어 가며
    새 경기 연출에 끼어들었다 — 타석 준비(타자를 타석으로 · 주자 재배치)가 새 경기 병살 연출 0.55초 지점에 떨어져 타자 순간이동 · 1루 주자 사라짐(visual_qa 시드 42 [17] — v235 에서 재시작이 빨라져 드러남). */
 let _playGen = 0;
-async function playGame(){
+async function playGame(c9resume=null){
   const _gen = ++_playGen, _stale = () => _gen !== _playGen;
   const r = G.battle.result;
   const playerName = G.player.name;
   const aiName = 'AI 상대';
   const d1 = r.deck1, d2 = r.deck2;
+  const score = c9resume ? {...c9resume.score} : {s1:0,s2:0};
+  const ptr1 = {v:c9resume?.ptr1||0}, ptr2 = {v:c9resume?.ptr2||0};
+  if(!c9resume){
   [...d1.batters, ...d2.batters].forEach(b=>{ if(b) b.hitTypes = new Set(); });  // 사이클 추적 초기화
   d1.pitcher.stamina = 100; d2.pitcher.stamina = 100;   // 투수 스태미나 초기화
   d1.usedPitchers = [d1.pitcher.id]; d2.usedPitchers = [d2.pitcher.id];   // 등판 투수 기록(재등판 불가)
-  const score = {s1:0, s2:0};
-  const ptr1 = {v:0}, ptr2 = {v:0};
+  window.C9Interrupted.checkpoint({inning:0,isBot:false,score:{...score},ptr1:0,ptr2:0,
+    topRuns:0,bases:[null,null,null],outs:0,nbat:0,halfRuns:0,reachedBase:false,
+    stealTurns:0,walkoff:false,balls:0,strikes:0,runnerSeq:RUNNER_SEQ,opening:true});
   addComm(`⚾ ${playerName} vs ${aiName} 경기 시작!`,'c-inn');
   await sleep(800);
-  for(let i = 0; i < 9; i++){
+  } else {
+    const put=(side,n,runs)=>{
+      const cell=$('s'+side+'-'+n);
+      if(!cell) return;
+      cell.textContent=runs;
+      cell.style.color=runs==='X'?'#7a90b0':runs>0?'#22c55e':'#ffb300';
+    };
+    r.innings.forEach(row=>{put(1,row.inning,row.top.runs);put(2,row.inning,row.bot.runs);});
+    if(c9resume.isBot) put(1,c9resume.inning+1,c9resume.topRuns);
+    $('t1-tot').textContent=score.s1;
+    $('t2-tot').textContent=score.s2;
+    const turn=(c9resume.inning+1)+(c9resume.isBot?'회말':'회초');
+    updateHudScore(score.s1,score.s2,turn,c9resume.isBot?'ai':'player');
+    updateSbStatus(c9resume.outs,c9resume.bases); updateCount(c9resume.balls||0,c9resume.strikes||0);
+    addComm('경기 재개 · '+turn+' · '+score.s1+' : '+score.s2,'c-inn');
+  }
+  for(let i=c9resume?.inning||0; i<9; i++){
     if(_stale()) return;
+    const saved = c9resume && i===c9resume.inning ? c9resume : null;
+    let topRuns = saved?.topRuns || 0;
+    if(!saved || saved.opening){
     // 이닝마다 등판 투수 체력 회복 (정공법은 소모와 균형 → 완투 가능)
     d1.pitcher.stamina = Math.min(100, (d1.pitcher.stamina||100) + 12);
     d2.pitcher.stamina = Math.min(100, (d2.pitcher.stamina||100) + 12);
+    }
     for(let j=1;j<=9;j++) $('ih'+j).className = (j === i+1 ? 'cur' : '');
+    if(!saved?.isBot){
     // ── TOP: 유저 공격 (공격 작전) ──
     $('game-info').textContent = `${i+1}회 초 — ${playerName} 공격`;
     updateHudScore(score.s1, score.s2, `${i+1}회초`, 'player');
     addComm(`━━━━ ${i+1}회 초 | ${playerName} 공격 ━━━━`,'c-inn');
-    const topRuns = await playHalfLive(d1, d2, ptr1, false, i, score, 'red', 'blue', 'player', true);
+    topRuns = await playHalfLive(d1,d2,ptr1,false,i,score,'red','blue','player',true,
+        {saved,ptr1,ptr2,topRuns:0});
+    if(_stale()) return;
     inningSkip = false;
     /* ══ v213 [#29][#32][#33] 반이닝 경계 정리 ═══════════════════════════════════
        [#29] 스킵 직후 야수가 엉뚱한 자리에 얼어붙은 채 이닝 자막과 0.8초가 지나가고,
@@ -391,8 +441,10 @@ async function playGame(){
              유니폼과 이름표가 통째로 바뀌었다.
        [#33] 끝내기는 3아웃이 아니다 — 덮어쓰지 않는다. */
     try{ await awaitBallHome(); }catch(e){}
+    if(_stale()) return;
     SC.ball.vis = false;
     await returnFielders(320);
+    if(_stale()) return;
     if(Math.abs(camZoom-idleZoom())>0.02) camToIdle(320);
     if(!G._halfEndedByWalkoff) updateSbStatus(3, [null,null,null]);
     $('s1-'+(i+1)).textContent = topRuns;
@@ -402,6 +454,7 @@ async function playGame(){
     try{ if(typeof SFX!=='undefined' && !gameSkipped && !inningSkip) SFX.play('inning_end',{gain:0.8}); }catch(e){}
     addComm(`📊 ${i+1}회 초 종료 — ${playerName} ${topRuns}점 (누계 ${score.s1})`,'c-inn');
     await clearRunnersGraceful();
+    if(_stale()) return;
     // v87: 9회초가 끝났을 때 홈팀(말 공격 = AI)이 이미 리드 중이면
     //   9회말은 치르지 않는다(KBO 규칙 — 홈팀 승리 확정). 점수판은 'X' 표기.
     if(i === 8 && score.s2 > score.s1){
@@ -411,17 +464,22 @@ async function playGame(){
       r.innings.push({inning:9, top:{runs:topRuns}, bot:{runs:'X'}});
       break;
     }
+    }
     // ── BOT: AI 공격 / 유저 수비 (수비 작전) ──
     if(_stale()) return;
     $('game-info').textContent = `${i+1}회 말 — ${aiName} 공격`;
     updateHudScore(score.s1, score.s2, `${i+1}회말`, 'ai');
     addComm(`━━━━ ${i+1}회 말 | ${aiName} 공격 ━━━━`,'c-inn');
-    const botRuns = await playHalfLive(d2, d1, ptr2, true, i, score, 'blue', 'red', 'ai', true);
+    const botRuns = await playHalfLive(d2,d1,ptr2,true,i,score,'blue','red','ai',true,
+        {saved:saved?.isBot?saved:null,ptr1,ptr2,topRuns});
+    if(_stale()) return;
     inningSkip = false;
     // v213 [#29][#32][#33]: 초 공격과 같은 경계 정리.
     try{ await awaitBallHome(); }catch(e){}
+    if(_stale()) return;
     SC.ball.vis = false;
     await returnFielders(320);
+    if(_stale()) return;
     if(Math.abs(camZoom-idleZoom())>0.02) camToIdle(320);
     if(!G._halfEndedByWalkoff) updateSbStatus(3, [null,null,null]);
     $('s2-'+(i+1)).textContent = botRuns;
@@ -432,11 +490,14 @@ async function playGame(){
     try{ if(typeof SFX!=='undefined' && !gameSkipped && !inningSkip) SFX.play('inning_end',{gain:0.8}); }catch(e){}
     addComm(`📊 ${i+1}회 말 종료 — ${aiName} ${botRuns}점 (누계 ${score.s2})`,'c-inn');
     await clearRunnersGraceful();
+    if(_stale()) return;
     r.innings.push({inning:i+1, top:{runs:topRuns}, bot:{runs:botRuns}});
     // 클리닝 타임 (스킵 모드에서는 광고 건너뜀)
     if(i === 4 && !gameSkipped){
       addComm(`🏟️ 클리닝 타임 — 잠시 후 6회가 시작됩니다`,'c-inn');
       await sleep(800);
+      if(_stale()) return;
+      if(typeof C9Major!=='undefined'){ await C9Major.idle(2200); if(_stale()) return; }   // v266: 5회 마지막 플레이의 A급(삼중살 등)을 광고가 덮지 않게
       await new Promise(resolve=>{showAd('cleaning', resolve);});
       if(_stale()) return;   // 광고 동안 새 경기가 시작됐다 — 이 경기는 여기서 끝(화면도 건드리지 않는다)
       goScreen('game');
@@ -445,6 +506,7 @@ async function playGame(){
   if(_stale()) return;
   r.score1 = score.s1; r.score2 = score.s2;
   if(gameSkipped){ for(let j=1;j<=9;j++) $('ih'+j).className=''; }
+  if(!gameSkipped && typeof C9Major!=='undefined'){ await C9Major.idle(2200); if(_stale()) return; }   // v266: 끝내기 등 A급 연출(1.93초)이 결과 화면에 잘리지 않게
   addComm(`━━━━━━━ 경기 종료! ━━━━━━━`,'c-inn');
   await sleep(800);
   if(_stale()) return;

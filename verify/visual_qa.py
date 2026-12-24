@@ -78,7 +78,10 @@ HOOK = r"""()=>{
     requestAnimationFrame(tick);
   })();
   const sig=(k,d)=>{ V.sig.push({t:Math.round(performance.now()),k,d}); if(V.sig.length>6000) V.sig.splice(0,1200); };
-  const _fx=window.triggerFx; window.triggerFx=function(k,o){ sig('fx',{key:k,push:!!(o&&o.push)}); return _fx.apply(this,arguments); };
+  /* v266: A급은 majorFx(C9Major · v12 장면)로 뜬다 — 옛 triggerFx 는 없다. 실제로 시작된 장면만 기록한다(대표 연출 하나 규칙에 막히면 기록 없음).
+     삼중살은 둘째 아웃의 앞부분(lead) 한 장면이 셋째 아웃에서 트리플 플레이로 넘어간다(majorFxDecide → fx_release) — 따로 doublePlay 장면은 없다. */
+  const _mf=window.majorFx; if(_mf) window.majorFx=function(k,o){ const i=_mf.apply(this,arguments); if(i) sig('fx',{key:k,lead:!!(o&&o.lead)}); return i; };
+  const _md=window.majorFxDecide; if(_md) window.majorFxDecide=function(k,o){ const lead=!!(curFx&&curFx.key===k&&curFx.lead&&!curFx.released); const i=_md.apply(this,arguments); if(i) sig('fx_release',{key:k,lead}); return i; };
   const _bn=window.triggerBanner; window.triggerBanner=function(t){ sig('banner',{t:String(t).slice(0,40)}); return _bn.apply(this,arguments); };
   const _fl=window.floatText; window.floatText=function(x,y,t){ sig('float',{x:rd(x),y:rd(y),t:String(t).slice(0,30)}); return _fl.apply(this,arguments); };
   const _gs=window.gameSfx; window.gameSfx=function(k){ sig('sfx',{key:k}); return _gs.apply(this,arguments); };
@@ -407,16 +410,27 @@ class Analyzer:
         ev=seg.get("ev2") or seg.get("ev") or {}
         oc=ev.get("outcome"); errs=[]
         fx=[s for s in sig if s["k"]=="fx"]
+        rel=[s for s in sig if s["k"]=="fx_release"]
         sfx=[s["d"]["key"] for s in sig if s["k"] in ("sfx","sfx2")]
         floats=[s["d"]["t"] for s in sig if s["k"]=="float"]
+        banners=[s["d"]["t"] for s in sig if s["k"]=="banner"]
         def has_fx(k): return any(s["d"]["key"]==k for s in fx)
+        sp=ev.get("special")
         if oc=="홈런":
-            sp=ev.get("special")
             if sp and sp in ("homerun","grandslam","cycle","walkoff") and not has_fx(sp):
                 errs.append({"type":"fx_missing","fx":sp})
-        if ev.get("tp"):
-            if not has_fx("triplePlay"): errs.append({"type":"fx_missing","fx":"triplePlay"})
-            if not has_fx("doublePlay"): errs.append({"type":"fx_missing","fx":"doublePlay(선행)"})
+        # v266: 대표 연출은 플레이당 하나(끝내기 > 만루 홈런 > 사이클 > 홈런 > 역전 > 동점 > 삼자범퇴 > 삼중살 > 병살).
+        #       병살 · 삼중살보다 위 대표 연출이면 그 연출이 떠야 하고 병살 · 삼중살 장면은 없어야 한다.
+        if (ev.get("tp") or ev.get("dp")) and sp and sp not in ("doublePlay","triplePlay"):
+            if sp in ("walkoff","grandslam","cycle","homerun","reverse") and not has_fx(sp):
+                errs.append({"type":"fx_missing","fx":sp+"(병살보다 위)"})
+            if sp=="tie" and "동점" not in banners: errs.append({"type":"fx_missing","fx":"동점 배너(병살보다 위)"})
+            if has_fx("doublePlay") or has_fx("triplePlay"): errs.append({"type":"fx_dup","fx":"병살 장면(대표 연출 "+sp+")"})
+        elif ev.get("tp"):
+            # 삼중살 = 둘째 아웃의 앞부분(lead) 한 장면 + 셋째 아웃의 전환(release). doublePlay 장면이 따로 뜨면 중복이다.
+            if not any(s["d"]["key"]=="triplePlay" and s["d"].get("lead") for s in fx): errs.append({"type":"fx_missing","fx":"triplePlay(앞부분)"})
+            if not any(s["d"]["key"]=="triplePlay" and s["d"].get("lead") for s in rel): errs.append({"type":"fx_missing","fx":"triplePlay(전환)"})
+            if has_fx("doublePlay"): errs.append({"type":"fx_dup","fx":"doublePlay(삼중살 안의 중복)"})
         elif ev.get("dp"):
             if not has_fx("doublePlay"): errs.append({"type":"fx_missing","fx":"doublePlay"})
         if oc=="out":

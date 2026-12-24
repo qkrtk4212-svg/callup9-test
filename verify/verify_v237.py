@@ -16,7 +16,8 @@
   L5 메뉴 — 로비 3초 뒤 덱 · 도감에 들어가 0.4초: 보이는 그림 빈 칸 0 · 배경 그림 미완료 0.
   L6 경기 그림은 덮개 아래에서 — 장착 구장(retro) 요청을 HOLD_L6(6초) 동안 붙잡고 로비에서 곧바로 대전: 깃발의 준비 문(광고 카드 버튼)은 그동안 열리지 않고
      (경기 그림은 덮은 때부터 상한 6초까지 기다린다 — 덮개를 구장 받는 시간만큼 무한정 늘이지 않게), 열리는 순간 장착 구장 · 캐릭터 아틀라스가 다 받아져 있다.
-  L7 다시 받기 — 첫 요청을 끊어도 C9Load 그림(fx-homerun)과 DOM <img>(로비 티켓 아이콘)가 다시 받아져 완성된다.
+  L7 다시 받기 — 첫 요청을 끊어도 C9Load 그림(경기 공 game-ball — v266 에서 옛 fx-*.webp 가 빠져 같은 큐 · 같은 'game' 몫의 공으로 본다)과
+     DOM <img>(로비 티켓 아이콘)가 다시 받아져 완성된다.
   L8 자바스크립트 오류 0.
   L9 합본(파일로 열기) — 지금 소스로 만든 합본(callup-nine-merged.html — npm run build 뒤)에서 게이트 → 탭 → 오프닝 한 번 출발 · 오류 0.
 음성 대조 V237_NEGCTRL: nohold(경기 그림 잠금을 끈다 — L1) · selfplay(오프닝이 스스로 출발 — L2) · nogate(첫 장면 준비를 기다리지 않고 미리 받기도 끈다 — L3)
@@ -221,18 +222,18 @@ def flow_retry(br):
     hit = {"fx": 0, "icon": 0}
     def _ab(route):
         u = route.request.url
-        k = "fx" if "fx-homerun.png" in u else "icon"
+        k = "fx" if "game-ball.png" in u else "icon"   # v266: fx-homerun 은 더 받지 않는다 — initCanvas 의 같은 C9Load 큐(_q)로 받는 공
         hit[k] += 1
         if hit[k] == 1: route.abort()
         else: route.continue_()
-    ctx, pg, errs, reqs, t0 = open_page(br, 390, 844, 2, None, (re.compile(r"/assets/(fx-homerun\.png|icon-ticket\.png)"), _ab))
+    ctx, pg, errs, reqs, t0 = open_page(br, 390, 844, 2, None, (re.compile(r"/assets/(game-ball\.png|icon-ticket\.png)"), _ab))
     pg.goto(f"http://127.0.0.1:{PORT}/game.html", wait_until="load", timeout=120000); pg.wait_for_timeout(800)
     pg.evaluate("()=>{try{if(window.TapGate)TapGate.disable();}catch(e){} G._openingStarted=true; goScreen('lobby');}")
     pg.evaluate(SETUP); pg.evaluate("()=>goScreen('lobby')"); pg.wait_for_timeout(4500)
-    r = pg.evaluate("""()=>{ const u = new URL(FX_IMG.homerun.src, document.baseURI).href; const ic = [...document.querySelectorAll('#s-lobby img')].find(im => (im.getAttribute('src') || '').indexOf('icon-ticket') >= 0);
-      return { fxState: C9Load.state(u), fxOk: !!FX_IMG.homerun.ok, icon: ic ? { ok: ic.complete && ic.naturalWidth > 0, retry: ic.dataset.c9retry || null } : null }; }""")
+    r = pg.evaluate("""()=>{ const u = new URL(BALL_IMG.src, document.baseURI).href; const ic = [...document.querySelectorAll('#s-lobby img')].find(im => (im.getAttribute('src') || '').indexOf('icon-ticket') >= 0);
+      return { fxState: C9Load.state(u), fxOk: !!BALL_IMG_OK && BALL_IMG.complete && BALL_IMG.naturalWidth > 0, icon: ic ? { ok: ic.complete && ic.naturalWidth > 0, retry: ic.dataset.c9retry || null } : null }; }""")
     ok = hit["fx"] >= 2 and hit["icon"] >= 2 and r.get("fxState") == "ok" and r.get("fxOk") and r.get("icon") and r["icon"]["ok"]
-    ck("L7", "다시 받기 — 첫 요청을 끊어도 C9Load 그림(fx-homerun) · DOM <img>(티켓 아이콘)가 다시 받아져 완성", ok, json.dumps(dict(hits=hit, **r), ensure_ascii=False))
+    ck("L7", "다시 받기 — 첫 요청을 끊어도 C9Load 그림(경기 공) · DOM <img>(티켓 아이콘)가 다시 받아져 완성", ok, json.dumps(dict(hits=hit, **r), ensure_ascii=False))
     ctx.close(); return errs
 
 def flow_merged(br):

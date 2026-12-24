@@ -350,11 +350,13 @@ function simulateFullGame(deck1, deck2){
   // 우선순위 종합: 한 플레이에 1개 special (지시서 6장 규칙)
   const evalSp = (ev, bOff, bDef, off, def, isBot, inning) => {
     const gained = off - bOff;
+    ev._spScore = {before:bOff, after:off, opp:def, userBats:!isBot};   // v266: A급 스타디움 보드의 실제 점수(공격팀 직전 → 직후 · 상대)
     const walkoff = isBot && inning>=8 && gained>0 && off>def && bOff<=bDef;  // 9회말+ 끝내기 득점
     if(walkoff)                              ev.special='walkoff';
     else if(ev.loadedHR)                     ev.special='grandslam';
     else if(ev.cycleHit)                     ev.special='cycle';
     else if(ev.outcome==='홈런')             ev.special='homerun';
+    else if(bOff<bDef && off>def)            ev.special='reverse';   // v266: 역전 — 뒤지다가 앞섬(동점→리드 · 열세→동점은 아님)
     else if(gained>0 && bOff!==bDef && off===def) ev.special='tie';   // 동점
     else if(ev.oneTwoThree)                  ev.special='oneTwoThree';
   };
@@ -559,11 +561,16 @@ function simulateOneAB(batter, pitcher, bases, tactic, pitchOverride, outsBefore
 // 실시간 특별메시지 판정 (우선순위, 점수 누적 기반)
 function evalSpecialLive(ev, bOff, bDef, off, def, isBot, inning){
   const gained=off-bOff;
+  /* v266: A급 스타디움 보드(홈런 · 역전)가 보여 줄 실제 점수 — 끝내기는 무효 득점을 뺀 뒤(playHalfLive)의 값이다. 유저 팀은 늘 초 공격. */
+  ev._spScore={before:bOff, after:off, opp:def, userBats:!isBot};
   const walkoff = isBot && inning>=8 && gained>0 && off>def && bOff<=bDef;
   if(walkoff) ev.special='walkoff';
   else if(ev.loadedHR) ev.special='grandslam';
   else if(ev.cycleHit) ev.special='cycle';
   else if(ev.outcome==='홈런') ev.special='homerun';
+  /* v266 [지시] "역전 이벤트의 누락된 발동 조건도 추가할 것" — 공격팀이 플레이 직전 뒤지다가 끝나고 앞서면 역전.
+     동점에서 앞서거나 열세에서 동점만 된 경우는 아니다. 끝내기 · 만루 홈런 · 사이클 · 홈런이 먼저다(역전 홈런은 홈런 보드가 역전 점수를 굴린다). */
+  else if(bOff<bDef && off>def) ev.special='reverse';
   else if(gained>0 && bOff!==bDef && off===def) ev.special='tie';
   else if(ev.oneTwoThree) ev.special='oneTwoThree';
   else if(ev.triplePlay) ev.special='triplePlay';   // v161: 병살보다 우선
@@ -592,99 +599,13 @@ function mgDrawFrame(ctx, src, fr, cx, by, scale, flip, rot){
   ctx.drawImage(src, fr.x,fr.y,fr.w,fr.h, -(fr.pivot?.[0]??fr.w/2)*scale, -(fr.pivot?.[1]??fr.h)*scale, dw, dh);
   ctx.restore();
 }
-const PICKOFF_BG_SRC = 'assets/pickoff-bg.jpg';   // v94: 26KB base64 인라인(35,747자 한 줄) → 파일 참조. merge.py 가 병합본에만 인라인한다.
-let PICKOFF_BG=null;
-(function(){ try{
-    if(typeof C9Load !== 'undefined'){ const e = C9Load.entry(PICKOFF_BG_SRC, 5, false, 'game'); e.im.addEventListener('load', ()=>{ PICKOFF_BG = e.im; }); return; }   // v237: 경기 몫 큐(로비 뒤 · 다시 받기)
-    const im=new Image(); im.onload=()=>{PICKOFF_BG=im;}; im.src=PICKOFF_BG_SRC; }
-  catch(e){ /* 로드 실패 시 PICKOFF_BG=null 로 남고 견제 장면은 단색 배경으로 그려진다 */ } })();
-
+/* v266 [인계 §3] 옛 견제 미니게임(#pickoff-mg · 배경 그림 pickoff-bg)은 v7 도루 저지(src/06-v266-minigames.js · C9MG.steal)로 바뀌었다.
+   경기 경로(handleSteal)는 C9MG 를 직접 쓴다. 이 함수는 옛 호출 호환용 — 판정까지 보여 주고 경기 복귀 연출 뒤 승패만 돌려준다. */
 async function pickoffMinigame(runner, fromBase, battery){
-  try{ if(typeof SFX!=='undefined') SFX.play('mgStart'); }catch(e){}
-  battery=(typeof battery==='number')?battery:60;
-  const spd=(runner && typeof runner.spd==='number')?runner.spd:55;
-  const adv=battery-spd;
-  const zone=Math.max(0.14,Math.min(0.42, 0.27+adv*0.0035));
-  const speed=Math.max(0.55,Math.min(1.7, 1.02-adv*0.0090));
-  const aimLimit=3800;
-  return await new Promise(resolve=>{
-    const overlay=document.createElement('div'); overlay.id='pickoff-mg';
-    overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;color:#fff;user-select:none;padding:16px;text-align:center';
-    overlay.innerHTML=`
-      <div style="font-size:1.35rem;font-weight:900;color:#2fb6ff;text-shadow:0 0 14px #1a6cc0;margin-bottom:2px">🎯 도루 저지 — 견제 송구!</div>
-      <div id="po-state" style="font-size:.95rem;font-weight:800;color:#ffd700;margin-bottom:8px;height:1.2em">주자 도루 시도! 견제로 잡아라!</div>
-      <canvas id="po-cv" width="440" height="210" style="width:min(440px,92vw);height:auto;image-rendering:auto;background:#0d1420;border:2px solid #333;border-radius:8px"></canvas>
-      <div style="width:min(440px,92vw);height:7px;background:#1b2230;border:1px solid #38445e;border-radius:4px;margin:8px auto 0;overflow:hidden"><div id="po-tbar" style="height:100%;width:100%;background:linear-gradient(90deg,#ff5252,#ffd24a);transition:width 80ms linear"></div></div>
-      <div style="font-size:.74rem;color:#7d8ca5;margin:5px 0 2px">견제 타이밍 <span id="po-tnum" style="color:#ffd24a">3.8s</span></div>
-      <div style="width:min(440px,92vw);height:28px;background:#1b2230;border:2px solid #38445e;border-radius:7px;margin:2px auto 0;position:relative;overflow:hidden">
-        <div id="po-zone" style="position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#1f7a3a,#2bd06a);opacity:.9"></div>
-        <div id="po-core" style="position:absolute;top:0;bottom:0;background:#ffd700"></div>
-        <div id="po-mark" style="position:absolute;top:-3px;bottom:-3px;width:5px;background:#fff;box-shadow:0 0 10px #fff;border-radius:2px"></div>
-      </div>
-      <div id="po-tap" style="width:min(360px,88vw);height:84px;background:linear-gradient(135deg,#2d8bdf,#23c0a0);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(45,139,223,.5);touch-action:manipulation;margin-top:8px">⚡ 탭해서 견제!</div>`;
-    document.body.appendChild(overlay);
-    const cv=overlay.querySelector('#po-cv'), ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
-    const stEl=overlay.querySelector('#po-state'), tapEl=overlay.querySelector('#po-tap'), tbarEl=overlay.querySelector('#po-tbar'), tnumEl=overlay.querySelector('#po-tnum');
-    const zoneEl=overlay.querySelector('#po-zone'), coreEl=overlay.querySelector('#po-core'), markEl=overlay.querySelector('#po-mark');
-    const zStart=0.5-zone/2, coreW=zone*0.34;
-    zoneEl.style.left=(zStart*100)+'%'; zoneEl.style.width=(zone*100)+'%';
-    coreEl.style.left=((0.5-coreW/2)*100)+'%'; coreEl.style.width=(coreW*100)+'%';
-    let m=0,dir=1,done=false,raf=0,phase='aim',anim=0,outcome=null; const start=Date.now(); let lead=0;
-    const MOUND={x:220,y:114}, B1={x:366,y:114}, FB={x:384,y:108};
-    const FR=(k,i)=>(SPRITE_FR[k]||[])[i];
-    const endResolve=(val)=>{ if(done)return; done=true; _pendingSkipResolve=null; cancelAnimationFrame(raf); document.removeEventListener('keydown',onKey); setTimeout(()=>{ overlay.remove(); resolve(val); }, val? 700:760); };
-    _pendingSkipResolve=()=>{ if(done)return; done=true; _pendingSkipResolve=null; cancelAnimationFrame(raf); document.removeEventListener('keydown',onKey); overlay.remove(); resolve(false); };
-    function judge(){ if(done||phase!=='aim')return; phase='throw'; const inZ=m>=zStart&&m<=zStart+zone; const inC=Math.abs(m-0.5)<=coreW/2; outcome=inC?'perfect':inZ?'out':'safe'; anim=0; }
-    const onTap=(e)=>{ if(e&&e.preventDefault)e.preventDefault(); judge(); };
-    tapEl.addEventListener('mousedown',onTap); tapEl.addEventListener('touchstart',onTap,{passive:false});
-    const onKey=(e)=>{ if(e.code==='Space') onTap(e); }; document.addEventListener('keydown',onKey);
-    function field(){
-      ctx.clearRect(0,0,W,H);
-      if(PICKOFF_BG&&PICKOFF_BG.complete) ctx.drawImage(PICKOFF_BG,0,0,W,H); else { ctx.fillStyle='#243a28'; ctx.fillRect(0,0,W,H); }
-      ctx.fillStyle='rgba(0,0,0,.14)'; ctx.fillRect(0,0,W,H);
-      ctx.strokeStyle='rgba(255,225,120,.55)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(B1.x,B1.y,15,0,6.28); ctx.stroke(); ctx.lineWidth=1;
-    }
-    function frame(){
-      if(done) return;
-      field();
-      if(phase==='aim'){
-        const remain=Math.max(0, aimLimit-(Date.now()-start));
-        if(tbarEl) tbarEl.style.width=(remain/aimLimit*100)+'%';
-        if(tnumEl) tnumEl.textContent=(remain/1000).toFixed(1)+'s';
-        m+=dir*speed*0.013; if(m>=1){m=1;dir=-1;} if(m<=0){m=0;dir=1;}
-        markEl.style.left='calc('+(m*100)+'% - 2px)';
-        lead=Math.min(1,(Date.now()-start)/2400);
-        const rx=B1.x-8-lead*40+Math.sin((Date.now()-start)/180)*3, ry=B1.y-4-lead*28;
-        const near=m>=zStart&&m<=zStart+zone;
-        stEl.textContent=near?'지금! 견제 송구!':'주자가 리드를 벌린다…'; stEl.style.color=near?'#2bd06a':'#ffd700';
-        mgDrawFrame(ctx, SPRITES, FR('f_idle',0), FB.x,FB.y, 0.52, false, 0);
-        /* v244 [검토 4차 — runner-2 의 리드 쪽] 리드 셀이 FR('b_run',0) = 아래(DOWN)로 고정이라 왼쪽 위(2루 쪽)로 벌어지며 뒷걸음쳤다 — 가는 방향의 셀 */
-        mgDrawFrame(ctx, (SPRITES_RED||SPRITES), FR('b_run', dirOf(-40,-28)), rx,ry, 0.46, true, 0);
-        mgDrawFrame(ctx, SPRITES, FR('p_idle',0), MOUND.x,MOUND.y, 0.58, true, 0);
-        ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(B1.x-4,B1.y-2); ctx.lineTo(rx+6,ry-2); ctx.stroke(); ctx.setLineDash([]);
-        if(remain<=0){ ctx.font='bold 26px monospace';ctx.textAlign='center';ctx.fillStyle='#7fd0ff';ctx.fillText('도루 성공!',220,40);ctx.textAlign='start'; endResolve(false); return; }
-        raf=requestAnimationFrame(frame); return;
-      }
-      anim+=0.05; const t=Math.min(1,anim);
-      mgDrawFrame(ctx, SPRITES, FR('f_idle',0), FB.x,FB.y, 0.52, false, 0);
-      const rbx=B1.x-8-lead*40, rby=B1.y-4-lead*28, rx=rbx+(B1.x-2-rbx)*Math.min(1,t*1.3), ry=rby+(B1.y-rby)*Math.min(1,t*1.3);
-      /* v244 [검토 runner-2 — 36차 '1루로 복귀할 때 뒷걸음'] 귀루 셀이 FR('b_slide',4) = 위(UP · 2루 쪽)로 고정이라 오른쪽 아래 1루로 돌아오며 뒷걸음쳤다 — 가는 방향(리드 지점 → 1루)의 셀 */
-      const rdir=dirOf(B1.x-2-rbx, B1.y-rby);
-      mgDrawFrame(ctx, (SPRITES_RED||SPRITES), FR('b_slide', rdir==null?1:rdir), rx,ry, 0.46, false, 0);
-      if(t<0.18) mgDrawFrame(ctx, SPRITES, FR('p_idle',0), MOUND.x,MOUND.y, 0.58, true, 0);
-      else mgDrawFrame(ctx, SPRITES, FR('p_throw',2), MOUND.x,MOUND.y, 0.58, true, 0);
-      if(t>=0.2){ const tt=(t-0.2)/0.8; const bx=MOUND.x+(B1.x-MOUND.x)*tt, by=(MOUND.y-38)+((B1.y)-(MOUND.y-38))*tt-Math.sin(tt*Math.PI)*32;
-        ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(MOUND.x,MOUND.y-38); ctx.lineTo(bx,by); ctx.stroke();
-        ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(bx,by,5,0,6.28); ctx.fill(); }
-      if(t>=1){
-        ctx.font='bold 30px monospace'; ctx.textAlign='center';
-        if(outcome==='safe'){ ctx.fillStyle='#7fd0ff'; ctx.fillText('SAFE',B1.x,B1.y-34); } else { ctx.fillStyle='#ffd24a'; ctx.fillText('OUT!',B1.x,B1.y-34); }
-        ctx.textAlign='start'; endResolve(outcome!=='safe'); return;
-      }
-      raf=requestAnimationFrame(frame);
-    }
-    raf=requestAnimationFrame(frame);
-  });
+  const mg=C9MG.steal(runner, fromBase, battery);
+  const d=await mg.decided;
+  await mg.done; await mg.back();
+  return !d.auto && !!d.win;
 }
 
 // ════════════ 벤치클리어링 (사구 발생 시 확률 발동) + 사기 시스템 ════════════
@@ -736,87 +657,13 @@ async function benchBanner(win){
   b.innerHTML=`<div style="font-size:2.3rem;font-weight:900;color:${win?'#ffd24a':'#bcd4ff'};text-shadow:0 0 22px ${win?'#ff7a2a':'#3a7adf'}">${win?'🔥 사기충천!':'💧 사기저하…'}</div>`;
   document.body.appendChild(b); await sleep(Math.max(500, 900/gameSpeed)); b.remove();
 }
-// 연타 줄다리기 — advantage(우리 스탯합 − 상대 스탯합)로 상대가 미는 속도 결정.
-//   pos −1(완전 밀림=패) ~ +1(완전 밀어냄=승). 우리가 강하면 상대 push↓. 유효 탭 초당 8회 상한(기기 우위 제거).
-// Promise<boolean> — 우리가 밀어내면 true.
+// v266 [인계 §3] 연타 대결은 v7 벤치클리어링(src/06-v266-minigames.js · C9MG.bench)으로 바뀌었다 — 공식(시작 우세 · 상대 미는 힘 · 초당 8회 상한 · 4초)은 그대로다.
+//   경기 경로는 benchClearFight(event) 가 C9MG 를 직접 쓴다. 이 함수는 옛 호출 호환용(사기 반영 없음) — 우리가 밀어내면 true.
 async function benchClearMinigame(advantage){
-  return await new Promise(resolve=>{
-    const overlay=document.createElement('div'); overlay.id='bench-mg';
-    overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;color:#fff;user-select:none;padding:18px;text-align:center';
-    overlay.innerHTML=`
-      <div style="font-size:1.5rem;font-weight:900;color:#ff5252;text-shadow:0 0 16px #ff2020;margin-bottom:2px">⚔️ 벤치클리어링!</div>
-      <div id="bc-state" style="font-size:1rem;font-weight:800;color:#ffd700;margin-bottom:10px;height:1.2em">난투극 발생!</div>
-      <canvas id="bc-cv" width="440" height="200" style="width:min(440px,92vw);height:auto;image-rendering:auto;background:#10141c;border:2px solid #333;border-radius:8px"></canvas>
-      <div style="width:min(440px,92vw);height:16px;background:#222;border:2px solid #444;border-radius:8px;margin:10px 0 4px;position:relative;overflow:hidden">
-        <div id="bc-bar" style="position:absolute;top:0;bottom:0;left:50%;width:0%;background:linear-gradient(90deg,#22c55e,#86efac);transition:all 60ms"></div>
-        <div style="position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.5"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;width:min(440px,92vw);font-size:.72rem;color:#9ab;margin-bottom:8px"><span>🔵 우리</span><span id="bc-time">4.0s</span><span>상대 🔴</span></div>
-      <div id="bc-tap" style="width:min(320px,86vw);height:96px;background:linear-gradient(135deg,#ff5252,#ff8800);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900;color:#000;cursor:pointer;box-shadow:0 6px 16px rgba(255,80,80,.5);touch-action:manipulation">👊 연타로 밀어내라!</div>`;
-    document.body.appendChild(overlay);
-    const cv=overlay.querySelector('#bc-cv'), ctx=cv.getContext('2d'); const W=cv.width, H=cv.height;
-    const stateEl=overlay.querySelector('#bc-state'), barEl=overlay.querySelector('#bc-bar'), timeEl=overlay.querySelector('#bc-time'), tapEl=overlay.querySelector('#bc-tap');
-    let pos=Math.max(-0.15,Math.min(0.15,advantage*0.003));
-    const aiPush=0.29*(1-Math.max(-0.6,Math.min(0.6,advantage/120)));
-    const tapPower=0.10, duration=4000;
-    let tapWin=[], done=false, raf=0; const start=Date.now();
-    const items=[];
-    /* v198: 난투는 선수들이 사방을 보고 뒤엉키는 장면이다. 8명이 **서로 다른 8방향**을 보게 해
-       승인 팩의 8방향 기준 시트(타자·야수·투수·포수 anchor)를 한 장도 남기지 않고 쓴다.
-       (v197 은 5명이 같은 방향 2~3장만 써서 batter_anchor 8장 중 6장이 어디에서도 안 쓰였다.) */
-    const bodies=[];
-    const _bkinds=['b_idle','f_idle','p_idle','c_idle'];
-    for(let i=0;i<8;i++) bodies.push({k:_bkinds[i%_bkinds.length], i:i, red:(i%2===1)});
-    const slotX=[-74,-53,-32,-11,10,31,52,73];
-    const ph=[0,1.2,2.5,3.7,5.0,0.6,1.9,4.4], flip=[0,0,0,0,0,0,0,0];
-    const sp=[1.7,2.0,1.5,2.3,1.85,1.6,2.1,1.75];
-    const angB=[-0.62,-0.45,-0.26,-0.09,0.09,0.26,0.45,0.62];
-    const finish=(win)=>{ if(done)return; done=true; _pendingSkipResolve=null; cancelAnimationFrame(raf); document.removeEventListener('keydown',onKey); overlay.remove(); resolve(win); };
-    _pendingSkipResolve=()=>finish(advantage>=0);
-    const onTap=(e)=>{ if(e&&e.preventDefault)e.preventDefault(); if(done)return;
-      tapEl.style.transform='scale(0.96)'; setTimeout(()=>{if(tapEl)tapEl.style.transform='scale(1)';},45);
-      const now=Date.now(); tapWin.push(now); tapWin=tapWin.filter(t=>now-t<1000);
-      const rate=tapWin.length; const eff=rate<=8?tapPower:tapPower*Math.max(0.4,8/rate);
-      pos=Math.min(1,pos+eff);
-      if(Math.random()<0.5) items.push(mkItem());
-    };
-    tapEl.addEventListener('mousedown',onTap); tapEl.addEventListener('touchstart',onTap,{passive:false});
-    const onKey=(e)=>{ if(e.code==='Space') onTap(e); }; document.addEventListener('keydown',onKey);
-    function mkItem(){ const k=['ball','cap','glove'][Math.floor(Math.random()*3)]; return {k,x:0,y:-46,vx:(Math.random()-0.5)*3.6,vy:-(2.6+Math.random()*2.2),rot:Math.random()*6.28,vr:(Math.random()-0.5)*0.4,life:1}; }
-    function dBall(r){ ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,r,0,6.28); ctx.fill(); ctx.strokeStyle='#e23'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(-r*0.5,0,r*1.1,-0.7,0.7); ctx.stroke(); }
-    function dCap(s){ ctx.fillStyle='#2d6cdf'; ctx.beginPath(); ctx.arc(0,0,s,Math.PI,0); ctx.fill(); ctx.fillRect(0,-1,s*1.6,2); }
-    function dGlove(s){ ctx.fillStyle='#8a5a2b'; ctx.beginPath(); ctx.arc(0,0,s,0,6.28); ctx.fill(); ctx.fillStyle='#6e4420'; ctx.fillRect(-s,-s*0.3,s*0.6,s*1.3); }
-    function puff(cx,cy,n,rad,t,seed){ ctx.fillStyle='rgba(228,223,208,.93)'; for(let i=0;i<n;i++){ const a=i/n*6.28; const rr=rad+Math.sin(t*6+i+seed)*7; ctx.beginPath(); ctx.arc(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr*0.42, 15+Math.sin(t*8+i+seed)*3,0,6.28); ctx.fill(); } }
-    function frame(){
-      if(done) return;
-      const t=(Date.now()-start)/1000, remain=Math.max(0,duration-(Date.now()-start));
-      pos=Math.max(-1,Math.min(1,pos-aiPush/60));
-      const win=pos>0.02, lose=pos<-0.02;
-      stateEl.textContent = win?'밀어낸다! 우세!' : lose?'밀린다! 열세!' : '팽팽하다!';
-      stateEl.style.color = win?'#86efac' : lose?'#ff6b6b' : '#ffd700';
-      const pct=Math.abs(pos)*50; barEl.style.width=pct+'%'; barEl.style.left=pos>=0?'50%':(50-pct)+'%';
-      barEl.style.background = pos>=0?'linear-gradient(90deg,#22c55e,#86efac)':'linear-gradient(90deg,#ff5252,#ff9b9b)';
-      timeEl.textContent=(remain/1000).toFixed(1)+'s';
-      ctx.clearRect(0,0,W,H);
-      ctx.fillStyle='rgba(40,90,200,.10)'; ctx.fillRect(0,0,W/2,H);
-      ctx.fillStyle='rgba(200,40,40,.10)'; ctx.fillRect(W/2,0,W/2,H);
-      ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.beginPath(); ctx.moveTo(W/2,0); ctx.lineTo(W/2,H); ctx.stroke();
-      const cx=W/2+pos*(W*0.30), bandY=H*0.60;
-      puff(cx,bandY-2,9,46,t,0);
-      for(let i=0;i<bodies.length;i++){ const emerge=Math.sin(t*sp[i]*2.4+ph[i])*0.5+0.5; const ang=angB[i]+pos*0.55; const jx=Math.sin(t*5+ph[i])*3; const ox=Math.sin(ang)*emerge*40, oy=Math.cos(ang)*emerge*52; const bx=cx+slotX[i]+jx+ox, by=bandY+34-oy; const sh=0.52+emerge*0.12; const bd=bodies[i]; const fr=(SPRITE_FR[bd.k]||[])[bd.i]; mgDrawFrame(ctx, (bd.red&&SPRITES_RED)?SPRITES_RED:SPRITES, fr, bx, by, sh, flip[i], ang*0.6); }
-      puff(cx,bandY+16,12,54,t,3.1);
-      ctx.fillStyle='rgba(228,223,208,.95)'; ctx.beginPath(); ctx.arc(cx,bandY+10,32,0,6.28); ctx.fill();
-      if(Math.sin(t*16)>0.5){ ctx.fillStyle='#ffe066'; ctx.font='bold 24px monospace'; ctx.fillText('✶',cx-34+Math.sin(t*30)*6,bandY-30); ctx.fillText('✶',cx+26+Math.cos(t*24)*6,bandY-20); }
-      ctx.fillStyle='#fff'; ctx.font='bold 13px monospace'; if(Math.sin(t*9)>0)ctx.fillText('어이!',cx-64,bandY-34); if(Math.cos(t*7)>0.3)ctx.fillText('붙어!',cx+34,bandY-40);
-      for(const it of items){ it.x+=it.vx; it.y+=it.vy; it.vy+=0.16; it.rot+=it.vr; it.life-=0.012; ctx.save(); ctx.translate(cx+it.x,bandY+it.y+30); ctx.rotate(it.rot); ctx.globalAlpha=Math.max(0,it.life); if(it.k==='ball')dBall(5.5); else if(it.k==='cap')dCap(7.5); else dGlove(6.5); ctx.restore(); ctx.globalAlpha=1; }
-      for(let i=items.length-1;i>=0;i--){ if(items[i].life<=0 || bandY+items[i].y+30>H+20) items.splice(i,1); }
-      if(pos>=1){ finish(true); return; }
-      if(pos<=-1){ finish(false); return; }
-      if(remain<=0){ finish(pos>=0); return; }
-      raf=requestAnimationFrame(frame);
-    }
-    raf=requestAnimationFrame(frame);
-  });
+  const mg=C9MG.bench(advantage,{autoWin:()=>benchAutoWin(advantage)});
+  const d=await mg.decided;
+  await mg.done; mg.back();
+  return d.aborted ? benchAutoWin(advantage) : !!d.win;
 }
 
 // 벤치클리어링 통합 처리: 스탯차로 유불리 → 미니게임(또는 자동) → 사기 ±1단계 적용
@@ -824,6 +671,7 @@ async function benchClearMinigame(advantage){
 //   ① 투수 클로즈업 → ② 투수·타자가 한 화면에 담기도록 줌아웃(구도 변경)
 //   ③ [동시] 붉은 화면 점멸 + 상단(좌→우)·하단(우→좌) 워닝테이프 + 중앙 경고 텍스트 점멸
 //   → 이후 기존 benchClearMinigame(연타 줄다리기)로 진입.
+// v266: 쓰지 않는다 — 경고 연출은 v7 컷신(C9MG.bench 의 경기장 · 대치 컷)이 대신한다. runBenchClearing 과 #bc-warn CSS 도 함께 남은 옛 코드.
 async function benchClearWarning(){
   try{ if(typeof SFX!=='undefined') SFX.play('warn2',{gain:0.95}); }catch(e){}
   if(gameSkipped || inningSkip || !cvW) return;
@@ -870,6 +718,7 @@ async function benchClearWarning(){
        사용자가 줌 전환 자체를 보지 않는다. */
   try{ if(typeof camToIdle==='function') camToIdle(420); }catch(e){}
 }
+// v266: 쓰지 않는다(호출부 없음) — 경기 경로는 playEvent → benchClearFight(event) 다. 여기에 아무것도 잇지 말 것.
 async function runBenchClearing(isBot, score, inning){
   if(!G.morale) G.morale={s1:0,s2:0};
   const adv = teamStatSum(G.battle.result.deck1) - teamStatSum(G.battle.result.deck2);
@@ -891,22 +740,47 @@ function benchClearRoll(score, inning, forced){
   if(Math.abs(score.s1-score.s2)<=2 && inning>=7) bcP += 0.15;   // 접전+후반 가중
   return !!forced || Math.random() < bcP;
 }
-// 난투극 연출 + 미니게임(또는 자동판정). 승패(우리가 밀어내면 true)를 반환. 사기 반영은 하지 않는다.
-async function benchClearFight(){
+// 난투극 연출 + 미니게임(또는 자동판정). 승패(우리가 밀어내면 true)를 반환.
+/* v266 [인계 §3] v7 벤치클리어링 — 경기장 컷신(타자 · 양 팀 벤치) → 대치 컷 → 4초 연타 → 양 팀 감정 모션 → 경기 복귀.
+   · 판정 순간 사기를 한 번 반영하고(event._bcApplied) 바로 저장한다(event._c9save) — 이후 기권 취소 · 앱 전환이 결과를 바꾸지 못한다.
+   · 스킵 · 판정 전 중단은 자동 판정 식(스탯 차 로지스틱)으로 정한다. 자동 진행은 같은 연출을 자동 판정으로 보여 준다.
+   · 결과 화면은 수동이면 '경기 복귀' 를 기다리고, 자동 · 스킵이면 스스로 닫힌다. 복귀 연출은 출루(animateWalk)와 겹쳐 흐른다. */
+function benchAdvantage(){ return teamStatSum(G.battle.result.deck1) - teamStatSum(G.battle.result.deck2); }
+function benchAutoWin(adv){ if(typeof adv!=='number') adv=benchAdvantage(); return Math.random() < 1/(1+Math.exp(-adv/40)); }
+function benchMoraleNext(win){ const s=(G.morale&&G.morale.s1)||0, cap=2; return win ? Math.min(cap,s+1) : Math.max(-cap,s-1); }
+async function benchClearFight(event){
   if(!G.morale) G.morale={s1:0,s2:0};
-  const adv = teamStatSum(G.battle.result.deck1) - teamStatSum(G.battle.result.deck2);
+  const c9gen=_playGen;
+  const adv = benchAdvantage();
   if(!gameSkipped && !inningSkip) addComm('⚔️ 사구로 양 팀 벤치클리어링! 선수들이 쏟아져 나온다!', 'c-err');
-  await benchClearWarning();          // 경고 이펙트(정상 속도)
-  let win;
-  if(gameSkipped || inningSkip || G.autoTactic){ win = Math.random() < 1/(1+Math.exp(-adv/40)); }
-  else { win = await benchClearMinigame(adv); }
+  let win, mg=null, d=null;
+  // v266: 앞 플레이의 A급 연출(끝내기 · 풀카운트 등)이 남았으면 끝까지 보이고 연다(상한 2초) — 그 사이 스킵이면 아래 자동 판정
+  if(!gameSkipped && !inningSkip && cvW && typeof C9MG!=='undefined' && typeof C9Major!=='undefined' && C9Major && typeof C9Major.idle==='function'){ await C9Major.idle(2000); if(c9gen!==_playGen) return null; }
+  if(gameSkipped || inningSkip || !cvW || typeof C9MG==='undefined'){ win = benchAutoWin(adv); }
+  else {
+    mg = C9MG.bench(adv, {autoWin:()=>benchAutoWin(adv)});
+    d = await mg.decided;
+    if(c9gen!==_playGen){ mg.kill(); return null; }
+    win = d.aborted ? benchAutoWin(adv) : !!d.win;
+  }
+  if(event){
+    event._bcWin = win;
+    benchClearApply(win);
+    Object.defineProperty(event,'_bcApplied',{value:true,configurable:true,writable:true});
+    if(d && d.shown) Object.defineProperty(event,'_bcShown',{value:true,configurable:true,writable:true});
+    if(typeof event._c9save==='function') event._c9save();
+  }
+  if(mg){
+    await mg.done;
+    if(c9gen!==_playGen){ mg.kill(); return win; }
+    mg.back();   // 복귀 연출(1루 출루 자막 · 카메라 풀림)은 출루와 겹쳐 흐른다
+  }
   return win;
 }
 // 사기 ±1단계 반영 + 결과 배너.
 function benchClearApply(win){
   if(!G.morale) G.morale={s1:0,s2:0};
-  const cap=2;
-  if(win) G.morale.s1=Math.min(cap,(G.morale.s1||0)+1); else G.morale.s1=Math.max(-cap,(G.morale.s1||0)-1);
+  G.morale.s1=benchMoraleNext(win);
   const s=G.morale.s1;
   addComm(win ? `🔥 벤치클리어링 승리! 사기충천 (사기 ${s>0?'+':''}${s} → 공격 atk+${s*5>0?s*5:0}/수비 def+${s*3>0?s*3:0})`
              : `💧 벤치클리어링 패배… 사기 저하 (사기 ${s})`, win?'c-sc':'c-err');
@@ -941,7 +815,8 @@ function processSteal(bases, tactic, battery){
 }
 
 // 도루 작전 통합 처리: 미니게임 분기 + 자동 시뮬 + 연출
-async function handleSteal(bases, tactic, isBot, userTurn, sideTag, battery){
+async function handleSteal(bases, tactic, isBot, userTurn, sideTag, battery, deferVisual=false){
+  const c9gen=_playGen;
   const idx = tactic==='1루도루' ? 0 : tactic==='2루도루' ? 1 : 2;
   const rn = bases[idx];
   if(!rn) return {outed:false, runs:0};
@@ -949,19 +824,36 @@ async function handleSteal(bases, tactic, isBot, userTurn, sideTag, battery){
   // 도루 시도 알림
   try{ if(typeof SFX!=='undefined' && !gameSkipped && !inningSkip) SFX.play('steal_go',{gain:0.95}); }catch(e){}
   addComm(`🏃 감독·코치진의 도루 사인! [${idx+1}루] ${rn.name} 주자가 뛴다!`, 'c-info');
-  await sleep(450);
+  await sleep(450); if(c9gen!==_playGen) return null;
 
   let stealRes;
-  // 유저가 수비(isBot=true) + 사용자 턴 + 수동 작전 → 견제 미니게임
-  if(userTurn && isBot && !G.autoTactic){
+  // 유저가 수비(isBot=true) + 사용자 턴 + 수동 작전 → 도루 저지 미니게임(v266: v7 C9MG.steal)
+  //   판정이 나면 곧바로 돌아온다(루 · 아웃 · 득점은 호출부가 한 번 반영 · 저장). 리액션 · 경기 복귀는 playStealEvent 가 기다린다.
+  //   스킵 · 자동 전환으로 판정 전에 끝나면 자동 시뮬(processSteal — 같은 도루 성공률)로 정한다.
+  let mgr=null;
+  if(userTurn && isBot && !G.autoTactic && !gameSkipped && !inningSkip && cvW && typeof C9MG!=='undefined'){
     addComm(`⚠️ 견제 송구! [${idx+1}루] — 타이밍을 노려 잡아라!`, 'c-err');
-    await sleep(150);
-    const won = await pickoffMinigame(rn, idx+1, battery);
+    await sleep(150); if(c9gen!==_playGen) return null;
+    if(typeof _ballHomeJob!=='undefined' && _ballHomeJob && typeof awaitBallHome==='function'){ await awaitBallHome(); if(c9gen!==_playGen) return null; }
+    // v266: 남은 A급 연출을 끝까지 보이고 연다(상한 2초). 그 사이 스킵 · 자동 전환이면 자동 시뮬로 간다.
+    if(typeof C9Major!=='undefined' && C9Major && typeof C9Major.idle==='function'){ await C9Major.idle(2000); if(c9gen!==_playGen) return null; }
+    if(!G.autoTactic && !gameSkipped && !inningSkip){
+      const mg = C9MG.steal(rn, idx+1, battery);
+      const d = await mg.decided;
+      if(c9gen!==_playGen){ mg.kill(); return null; }
+      if(!d.auto && !d.aborted) mgr={mg,d};
+      else mg.kill();
+    }
+  }
+  if(mgr){
+    const {mg,d}=mgr, won=!!d.win;
     const event = {
       runner: rn, attempted: true, success: !won,
       fromBase: idx+1, isHomeSteal: idx===2,
-      intentional: true, minigame: true
+      intentional: true, minigame: true,
+      mgResult: d.timeout?'timeout':d.perfect?'perfect':won?'good':'miss', mgDelta: d.delta||0
     };
+    Object.defineProperty(event,'_mg',{value:mg,configurable:true,writable:true});
     let runs = 0;
     if(won){
       bases[idx] = null;
@@ -970,13 +862,14 @@ async function handleSteal(bases, tactic, isBot, userTurn, sideTag, battery){
       if(idx === 2){ runs++; bases[2] = null; event.runScored = rn; }
       else { bases[idx+1] = rn; bases[idx] = null; }
     }
+    Object.defineProperty(event,'finalBases',{value:bases.slice(),configurable:true,writable:true});
     stealRes = {success: !won, outed: won, runs, event};
   } else {
     // 자동 시뮬 (유저 공격 또는 AI vs AI)
     stealRes = processSteal(bases, tactic, battery);
   }
 
-  await playStealEvent(stealRes.event, sideTag);
+  if(!deferVisual) await playStealEvent(stealRes.event, sideTag);
   return {outed: stealRes.outed, runs: stealRes.runs, event: stealRes.event};
 }
 
@@ -997,17 +890,30 @@ async function playStealEvent(ev, sideTag){
       msg = `💨 ${ev.runner.name} ${toBase}루 도루 성공!`;
       cls = 'c-sc';
     }
-    if(typeof animateSteal === 'function'){
+    if(!ev._mg && typeof animateSteal === 'function'){
       // 연출이 실패해도 판정(도루 성공/실패)은 이미 확정돼 있다. 경기를 멈추지 않는다.
-      try { await animateSteal(fromBase, toBase, {steal: ev}); } catch(e){ console.warn('[anim] steal', e); }
+      try { await animateSteal(fromBase, toBase, {steal: ev}, sideTag); } catch(e){ console.warn('[anim] steal', e); }
     }
   } else {
-    if(ev.isHomeSteal) msg = `🎯 홈에서 태그아웃! ${ev.runner.name} 견제사!`;
+    // v266: 미니게임의 홈스틸 저지는 3루 견제사로 그려진다(태그는 3루 베이스) — 멘트도 화면과 맞춘다.
+    if(ev.isHomeSteal && !ev._mg) msg = `🎯 홈에서 태그아웃! ${ev.runner.name} 견제사!`;
     else msg = `🎯 견제사!! [${fromBase}루] ${ev.runner.name}, 본루로 돌아오지 못했다!`;
     cls = 'c-ou';
-    if(typeof animateStealCaught === 'function'){
-      try { await animateStealCaught(fromBase, toBase, {steal: ev}); } catch(e){ console.warn('[anim] stealCaught', e); }
+    if(!ev._mg && typeof animateStealCaught === 'function'){
+      try { await animateStealCaught(fromBase, toBase, {steal: ev}, sideTag); } catch(e){ console.warn('[anim] stealCaught', e); }
     }
+  }
+  /* v266 [인계 §3] v7 도루 저지 — 판정 · 송구 · 세이프/아웃 · 양측 희비는 패널이 이미 그렸다. 같은 장면을 경기장에서 다시 돌리지 않는다
+     (animateSteal 의 베이스 커버 질주가 '세이프 직후 2루수가 급격히 멀어지는' 현상의 원인). 패널 아래에서 루 · 야수를 결과대로 맞춘 뒤
+     '경기 복귀' 를 기다리고, 도착 루에서 기본 시점으로 풀리는 복귀 연출(자막)을 본다. 멘트 · 응원 · 주자 동기화는 그대로다. */
+  if(ev._mg){
+    const g=_playGen, mg=ev._mg;
+    try{ if(ev.finalBases && !gameSkipped && !inningSkip){ setRunnersToBases(ev.finalBases); applyFielderRunnerShift(ev.finalBases,true); } }catch(e){ console.warn('[mg] sync', e); }
+    await mg.done;
+    if(g!==_playGen){ mg.kill(); return; }
+    await mg.back();
+    mg.kill();
+    if(g!==_playGen) return;
   }
   addComm(msg, cls);
   C9Cheer.result(sideTag,ev.success);
@@ -1132,15 +1038,17 @@ function chooseTactic(isBot, bases, outs, battery, oppPitcher){
 }
 
 // 유저 투구 선택 — 상단 구종 / 하단 코스 조합 (수동, 매 타석). 수동 결과가 자동보다 유리(집중 보너스).
-function choosePitch(pitcher, batter, bases, outs, allowIBB){
+let _c9SaveSelection=null;
+function choosePitch(pitcher, batter, bases, outs, allowIBB, c9draft=null, c9save=null){
   if(allowIBB===undefined) allowIBB=true;   // 거르기(고의사구)는 타석 첫 투구에서만 허용(2구째 이후 무효화 버그 방지)
   return new Promise(resolve=>{
     const panel=document.getElementById('tactic-panel');
     ensureRepertoire(pitcher);
     const reps=pitcher.pitches;
     if(!panel || gameSkipped || inningSkip){ resolve({pitchType:reps[0]&&reps[0].type, course:'한가운데', manual:false, power:false}); return; }
-    let selPitch = reps.find(p=>p.ace) || reps[0];
-    let power=false;
+    let selPitch = reps.find(p=>p.type===c9draft?.type) || reps.find(p=>p.ace) || reps[0];
+    let power=!!c9draft?.power;
+    _c9SaveSelection = () => c9save?.({type:selPitch.type,power});
     document.getElementById('tactic-title').textContent='⚾ 투구 선택';
     const runnerTxt=['1루','2루','3루'].filter((_,i)=>bases[i]).join('·')||'주자 없음';
     const st = typeof pitcher.stamina==='number'?Math.round(pitcher.stamina):100;
@@ -1154,7 +1062,7 @@ function choosePitch(pitcher, batter, bases, outs, allowIBB){
     const _box = document.getElementById('tactic-box');
     if(tsb){ const canSub = typeof subAvailable==='function' ? subAvailable() : true; tsb.style.display = canSub ? 'block' : 'none';
       if(_box){ if(canSub) _box.classList.add('has-sub'); else _box.classList.remove('has-sub'); } }
-    const done=(res)=>{ _pendingSkipResolve=null; lockTacticPanel(); resolve(res); };
+    const done=(res)=>{ _c9SaveSelection=null; _pendingSkipResolve=null; lockTacticPanel(); resolve(res); };
     _pendingSkipResolve = ()=>done({pitchType:(selPitch&&selPitch.type), course:'한가운데', manual:false, power:false});
     const selStyle='border:2px solid #ffd700;background:rgba(255,200,0,.18)';
     const render=()=>{
@@ -1176,8 +1084,8 @@ function choosePitch(pitcher, batter, bases, outs, allowIBB){
            ${allowIBB?'<button class="tactic-btn ptibb" style="flex:1;padding:8px;font-size:.82em;border-color:#3a7a4a">🚶 거르기</button>':''}
          </div>
          </div>`;
-      panel.querySelectorAll('.ptk').forEach(b=> b.onclick=()=>{ selPitch=reps.find(p=>p.type===b.dataset.pt)||selPitch; render(); });
-      panel.querySelectorAll('.ptpow').forEach(b=> b.onclick=()=>{ power=!power; render(); });
+      panel.querySelectorAll('.ptk').forEach(b=> b.onclick=()=>{ selPitch=reps.find(p=>p.type===b.dataset.pt)||selPitch; render(); _c9SaveSelection?.(); });
+      panel.querySelectorAll('.ptpow').forEach(b=> b.onclick=()=>{ power=!power; render(); _c9SaveSelection?.(); });
       panel.querySelectorAll('.ptibb').forEach(b=> b.onclick=()=> done('고의사구'));
       panel.querySelectorAll('.ptc').forEach(b=> b.onclick=()=> done({pitchType:selPitch.type, course:b.dataset.c, manual:true, power}));
     };
@@ -1199,6 +1107,7 @@ function doSubstitute(deck, np){
   np.stamina = 100;                                   // 새 투수는 체력 100
   if(!deck.usedPitchers) deck.usedPitchers=[];
   if(!deck.usedPitchers.includes(np.id)) deck.usedPitchers.push(np.id);
+  if(deck===G.battle?.result?.deck1) _c9SaveSelection?.();
   if(SC.fielders && SC.fielders.pitcher) { SC.fielders.pitcher.name = np.name; c9BindRoster(SC.fielders.pitcher,np); }   // 마운드 투수 갱신
   addComm(`🔄 투수 교체 — ${np.name} 등판 (체력 100%)`, 'c-inn');
 }
@@ -2473,6 +2382,11 @@ function masterArm(id){
 function masterDisarm(){ MASTER.armed=null; renderMasterPanel(); }
 
 async function playAtBatLive(batter, pitcher, bases, opts){
+  const c9gen = _playGen, c9stale = ()=>c9gen!==_playGen;
+  const restored = opts.c9pitch;
+  function c9save(fields){
+    if(!c9stale()) opts.c9save?.({tactic:opts.tactic,logPN:opts.logPN,...fields},pitcher);
+  }
   const { tactic, isBot, userTurn, outs, logPN, logBN, inning, score } = opts;
   // 고의사구/번트: 라이브 투구 루프 불필요 → 기존 일괄 처리(playEvent 누적부가 애니메이션)
   if(tactic==='고의사구') return simulateOneAB(batter, pitcher, bases, tactic, null, outs);
@@ -2487,7 +2401,9 @@ async function playAtBatLive(batter, pitcher, bases, opts){
       SC.batter.name=batter.name; c9BindRoster(SC.batter,batter); stopTweens(SC.batter); {const _b=boxXY(); SC.batter.x=_b.x; SC.batter.y=_b.y;} SC.batter.dir=4; SC.batter.vis=true; SC.batter.run=false; SC.batter.sw=0; SC.batter._atBat=true; SC.batter._runner=false; SC.batter.act=null;
       if(typeof stepIntoBox==='function') stepIntoBox();
       if(typeof updateCount==='function') updateCount(0,0);
-      sel = await choosePitch(pitcher, batter, bases, outs, true);
+      c9save({draft:restored?.draft});
+      sel = await choosePitch(pitcher,batter,bases,outs,true,restored?.draft,draft=>c9save({draft}));
+      if(c9stale())return null;
       showTacticPanel(false);
       if(sel==='고의사구') return simulateOneAB(batter, pitcher, bases, '고의사구', null, outs);
     }
@@ -2545,7 +2461,7 @@ async function playAtBatLive(batter, pitcher, bases, opts){
      첫 투구가 끝날 때까지(≈1.05초) 앞 타자의 카운트(예: 3볼)를 달고 서 있었다. 매 타석. */
   if(typeof updateCount==='function') updateCount(0,0);
   const pushBatterGuess=(c)=>{ if(!c||!logBN) return; if(!G._batterLog) G._batterLog={}; if(!G._batterLog[logBN]) G._batterLog[logBN]=[]; G._batterLog[logBN].push(c); };
-  const recentCourses = [];
+  const recentCourses = restored?.recentCourses?.slice()||[];
   const aiBatterGuess = ()=>{
     const n=recentCourses.length;                         // 같은 코스를 '연속 3구+' 던지면(의도적 도배) 그 코스를 노림
     if(n>=3 && recentCourses[n-1]===recentCourses[n-2] && recentCourses[n-2]===recentCourses[n-3] && Math.random()<0.55)
@@ -2554,16 +2470,29 @@ async function playAtBatLive(batter, pitcher, bases, opts){
   };
   let anyPower=false, fName='', fCourse='한가운데', fManual=false, fAce=false, fArch='', fMastery='C';
   let balls=0, strikes=0, pitchNo=0, term=null, lastGuess=null;
+  if(restored){
+    ({anyPower,fName,fCourse,fManual,fAce,fArch,fMastery,balls,strikes,pitchNo,lastGuess}=restored);
+    _fcShownThisAB=!!restored.fullCount;
+    updateCount(balls,strikes);
+  }
+  const pitchState=()=>({recentCourses:recentCourses.slice(),anyPower,fName,fCourse,fManual,fAce,fArch,
+      fMastery,balls,strikes,pitchNo,lastGuess,fullCount:!!_fcShownThisAB});
+  let c9first=restored;
   while(pitchNo<24){
+    const saved=c9first; c9first=null;
+    const prior=pitchState();
     let course, pitchType='', power=false, manual=false, ace=false, arch='', mastery='C';
     if(userPitching()){
-      const sel = await choosePitch(pitcher, batter, bases, outs, pitchNo===0);
+      if(!pitchNo || saved) c9save({...prior,draft:saved?.draft});
+      const sel = await choosePitch(pitcher,batter,bases,outs,pitchNo===0,saved?.draft,draft=>c9save({...prior,draft}));
+      if(c9stale())return null;
       if(sel==='고의사구') return simulateOneAB(batter, pitcher, bases, "고의사구", null, outs);
       course=sel.course||'한가운데'; pitchType=sel.pitchType||''; power=!!sel.power; manual=!!sel.manual;
       const pp = pitcher.pitches && pitcher.pitches.find(p=>p.type===pitchType);
       if(pp){ ace=!!pp.ace; arch=pp.arch; mastery=pp.mastery; }
     } else {
-      const ai = pickPitch(pitcher, batter, bases, logBN);   // v242: 이 타자의 노림 기록 키를 넘긴다
+      const ai = saved?.ai || pickPitch(pitcher, batter, bases, logBN);
+      if(liveNow()) c9save({...prior,ai});   // v242: 이 타자의 노림 기록 키를 넘긴다
       course=ai.course; pitchType=ai.pitch.type; ace=!!ai.pitch.ace; arch=ai.pitch.arch; mastery=ai.pitch.mastery;
       power=(tactic==='전력투구');
     }
@@ -2573,6 +2502,7 @@ async function playAtBatLive(batter, pitcher, bases, opts){
     let guess;
     if(userBatting()) guess = await choosePitchGuess(pitcher, batter, bases, Math.min(balls,3), Math.min(strikes,2));
     else guess = aiBatterGuess();
+    if(c9stale())return null;
     _mstRetry();                            // v160: 타석 도중 무장해도 이번 타석에 적용되게
     /* v163: v162 에서 여기서 곧바로 break 했더니 **타격 모션이 통째로 사라졌다.**
        투구 애니메이션(animatePitchLight)과 타구 연출은 아래 인플레이 분기에서 실행되는데,
@@ -2599,11 +2529,11 @@ async function playAtBatLive(batter, pitcher, bases, opts){
         const _isHBP = (_fr.mistake==='사구');
         // v63: 사구 → 벤치클리어링 결정을 '투구 전'에 내려, 발동 시 이 투구부터 슬로모션.
         const _bc = _isHBP && benchClearRoll(score||{s1:0,s2:0}, inning||0, _fr._forceBench);
-        if(_bc){ event._benchClear=true; if(liveNow()) await animateHBPPitch(); }
+        if(_bc){ event._benchClear=true; if(liveNow()) {await animateHBPPitch(); if(c9stale())return null;} }
         /* v214: 사구는 '평범한 볼 하나' 가 아니다 — 몸에 맞는 임팩트를 준다(지시 ①). */
         else if(liveNow()){
-          if(_isHBP){ await animateHBPBeat({course,arch}); floatText(PLATE.x, PLATE.y-30, '사구', '#ff8c8c'); }
-          else await animatePitchLight(false,false,false,{course,arch,isBall:true});
+          if(_isHBP){ {await animateHBPBeat({course,arch}); if(c9stale())return null;} floatText(SC.batter ? SC.batter.x : PLATE.x, (SC.batter ? SC.batter.y : PLATE.y) - 26, '사구!', '#ff8c8c');   /* v266: 맞은 타자 머리 위에 빨간 '사구!'(B·C급 확정안) */ }
+          else {await animatePitchLight(false,false,false,{course,arch,isBall:true}); if(c9stale())return null;}
         }
         term=_fr; break;
       }
@@ -2614,11 +2544,11 @@ async function playAtBatLive(batter, pitcher, bases, opts){
         const _bc = benchClearRoll(score||{s1:0,s2:0}, inning||0, false);
         if(_bc){
           event._benchClear=true;
-          if(liveNow()) await animateHBPPitch();
+          if(liveNow()) {await animateHBPPitch(); if(c9stale())return null;}
           updateCount(Math.min(balls,3), Math.min(strikes,2));
         } else {
           /* v214: 지시 ① — 몸에 맞는 임팩트(히트스톱 + 펀치 + 섬광 + 둔탁한 소리). */
-          if(liveNow()){ await animateHBPBeat({course,arch}); floatText(PLATE.x, PLATE.y-30, '사구', '#ff8c8c'); addComm(`😣 ${batter.name} — 몸에 맞는 공!`, 'c-err'); }
+          if(liveNow()){ {await animateHBPBeat({course,arch}); if(c9stale())return null;} floatText(SC.batter ? SC.batter.x : PLATE.x, (SC.batter ? SC.batter.y : PLATE.y) - 26, '사구!', '#ff8c8c');   /* v266: 맞은 타자 머리 위에 빨간 '사구!'(B·C급 확정안) */ addComm(`😣 ${batter.name} — 몸에 맞는 공!`, 'c-err'); }
           updateCount(Math.min(balls,3), Math.min(strikes,2));
         }
         term={outcome:'볼넷', mistake:'사구'}; break;
@@ -2634,7 +2564,7 @@ async function playAtBatLive(batter, pitcher, bases, opts){
       //   그런데 중계 문구까지 같은 값을 쓰면 볼네 줄이 직전 투구와
       //   똑같은 카운트를 되풀이한다("볼 (3-1)" 두 번). 결정구는 결과만 말한다.
       const terminalBall = balls>=4 && !(_mstTerm && _mstTerm.outcome!=='볼넷');
-      if(liveNow()){ await animatePitchLight(false,false,false,{course,arch,isBall:true}); floatText(PLATE.x, PLATE.y-30, '볼', '#22c55e'); addComm(terminalBall ? `⚪ ${batter.name} — 볼넷 출루!` : `⚪ ${batter.name} — 볼 (${Math.min(balls,3)}-${Math.min(strikes,2)})`, 'c-info'); }
+      if(liveNow()){ {await animatePitchLight(false,false,false,{course,arch,isBall:true}); if(c9stale())return null;} floatText(PLATE.x, PLATE.y-30, '볼', '#22c55e'); addComm(terminalBall ? `⚪ ${batter.name} — 볼넷 출루!` : `⚪ ${batter.name} — 볼 (${Math.min(balls,3)}-${Math.min(strikes,2)})`, 'c-info'); }
       updateCount(Math.min(balls,3), Math.min(strikes,2));
       if(balls>=4){
         // v87: 볼넷이 아닌 결과가 강제된 상태면 자연 볼넷으로 선점하지 않는다(3볼 유지).
@@ -2647,12 +2577,12 @@ async function playAtBatLive(batter, pitcher, bases, opts){
       // [마스터] 삼진 강제 — 스트라이크가 나온 이 투구에서 확정
       if(_mstTerm && _mstTerm.outType==='삼진'){
         const _fr=_mstTerm; _mstTerm=null;
-        if(liveNow()) await animatePitchLight(res.kind==='whiff', true, false, {course,arch});
+        if(liveNow()) {await animatePitchLight(res.kind==='whiff', true, false, {course,arch}); if(c9stale())return null;}
         term=_fr; break;
       }
       strikes++; const sw=res.kind==='whiff';
       const terminalStrike = strikes>=3 && !(_mstTerm && _mstTerm.outType!=='삼진');
-      if(liveNow()){ await animatePitchLight(sw, terminalStrike, false, {course,arch}); floatText(PLATE.x, PLATE.y-30, '스트라이크', '#ffca3a'); addComm(terminalStrike ? `🟡 ${batter.name} — ${sw?'헛스윙 ':''}스트라이크!` : `🟡 ${batter.name} — ${sw?'헛스윙 ':''}스트라이크 (${Math.min(balls,3)}-${Math.min(strikes,2)})`, 'c-info'); }
+      if(liveNow()){ {await animatePitchLight(sw, terminalStrike, false, {course,arch}); if(c9stale())return null;} floatText(PLATE.x, PLATE.y-30, '스트라이크', '#ffca3a'); addComm(terminalStrike ? `🟡 ${batter.name} — ${sw?'헛스윙 ':''}스트라이크!` : `🟡 ${batter.name} — ${sw?'헛스윙 ':''}스트라이크 (${Math.min(balls,3)}-${Math.min(strikes,2)})`, 'c-info'); }
       updateCount(Math.min(balls,3), Math.min(strikes,2));
       if(strikes>=3){
         // v87: 삼진이 아닌 결과가 강제된 상태면 자연 삼진으로 선점하지 않는다(2스트라이크 유지).
@@ -2661,10 +2591,10 @@ async function playAtBatLive(batter, pitcher, bases, opts){
       }
     } else if(res.kind==='foul'){
       if(strikes<2) strikes++;
-      if(liveNow()){ await animatePitchLight(true,false,false,{course,arch,foul:true}); floatText(PLATE.x, PLATE.y-30, '파울', '#cbd5e1'); addComm(`▫ ${batter.name} — 파울 (${Math.min(balls,3)}-${strikes})`, 'c-info'); }
+      if(liveNow()){ {await animatePitchLight(true,false,false,{course,arch,foul:true}); if(c9stale())return null;} floatText(PLATE.x, PLATE.y-30, '파울', '#cbd5e1'); addComm(`▫ ${batter.name} — 파울 (${Math.min(balls,3)}-${strikes})`, 'c-info'); }
       updateCount(Math.min(balls,3), strikes);
     } else {  // inplay
-      if(liveNow()) await animatePitchLight(true, true, true, {course,arch});   // v212: 인플레이 — 포수는 받지 않는다
+      if(liveNow()) {await animatePitchLight(true, true, true, {course,arch}); if(c9stale())return null;}   // v212: 인플레이 — 포수는 받지 않는다
       // [마스터] 타격 계열 강제(안타/홈런/땅볼/플라이/병살/실책/악송구) — 실제 '타격'이 일어난 이 타구에 적용
       if(_mstTerm){ const _fr=_mstTerm; _mstTerm=null; term=_fr; break; }
       const ct = ppResolveContact(batter.atk + _mAtk, effDef, course, gm, res.weak);
@@ -2672,9 +2602,12 @@ async function playAtBatLive(batter, pitcher, bases, opts){
       break;
     }
 
-    if(balls===3 && strikes===2 && liveNow()) triggerFullCount();
-    if(liveNow()) await sleep(Math.max(70,150/gameSpeed));
+    if(balls===3 && strikes===2 && liveNow()) triggerFullCount({batter, pitcher, userBats:!isBot});   // v266: 히어로 컷인 얼굴 = 우리 팀 선수
     pitchNo++;
+    if(liveNow()){
+      if(opts.c9save) c9save(pitchState());
+      {await sleep(Math.max(70,150/gameSpeed)); if(c9stale())return null;}
+    }
   }
   if(!term){ term = _mstTerm || {outcome:'out', outType:'내야땅볼'}; _mstTerm=null; }   // v87: 24구 상한 도달 시에도 강제 결과를 존중
   // v67: 타석의 투구 루프가 끝났으므로 커맨드창을 여기서 한 번만 숨긴다.
@@ -2807,18 +2740,49 @@ function scoreFlash(score, isBot, runs, inning){
   }catch(e){}
 }
 
-async function playHalfLive(off, def, ptrObj, isBot, inning, score, defColor, atkColor, sideTag, userTurn){
-  const bases=[null,null,null]; let outs=0, nbat=0, halfRuns=0, reachedBase=false, stealTurns=0;
-  setFieldDefense(def, off.batters[ptrObj.v%4], defColor, atkColor);
+async function playHalfLive(off, def, ptrObj, isBot, inning, score, defColor, atkColor, sideTag, userTurn, c9ctx=null){
+  const c9gen=_playGen, c9stale=()=>c9gen!==_playGen, saved=c9ctx?.saved;
+  const bases=saved?.bases||[null,null,null];
+  let outs=saved?.outs||0, nbat=saved?.nbat||0, halfRuns=saved?.halfRuns||0,
+      reachedBase=!!saved?.reachedBase, stealTurns=saved?.stealTurns||0;
+  let c9pitch=saved?.pitch||null, _loopGuard=saved?.turn||0;
+  function saveHalf(pitch=null,pitcher=null,extra={}){
+    if(!c9ctx || c9stale()) return;
+    // Substitutions affect the next plate appearance. Preserve the actual
+    // pitcher until this at-bat is complete, even if no longer in the bullpen.
+    if(pitch && pitcher && pitcher!==def.pitcher) pitch.subPitcher=pitcher;
+    window.C9Interrupted.checkpoint({inning,isBot,score:{...score},bases:bases.slice(),outs,nbat,halfRuns,
+      reachedBase,stealTurns,turn:Math.max(0,_loopGuard-(pitch?1:0)),walkoff:false,runnerSeq:RUNNER_SEQ,
+      ptr1:c9ctx.ptr1.v,ptr2:c9ctx.ptr2.v,topRuns:c9ctx.topRuns,balls:pitch?.balls||0,strikes:pitch?.strikes||0,
+      pitch,...extra});
+  }
+  const priorPitcher=c9pitch?.subPitcher;
+  if(priorPitcher){
+    const uid=Number(c9pitch.logPN?.split('#P').pop());
+    if(Number.isSafeInteger(uid) && uid>0){
+      _mlogUidMap.set(priorPitcher,uid); _mlogUidSeq=Math.max(_mlogUidSeq,uid);
+    }
+    if(!def.bullpen.some(p=>p && p.id===priorPitcher.id))def.bullpen.push(priorPitcher);
+  }
+  setFieldDefense(def, off.batters[(ptrObj.v+nbat)%4], defColor, atkColor);
   G._halfEndedByWalkoff = false;   // v213 [#33]: 반이닝 시작마다 초기화
-  resetRunners(); updateSbStatus(0, bases); updateCount(0,0);
+  resetRunners();
+  if(saved?.walkoff) G._halfEndedByWalkoff=true;
+  if(outs<3 && bases.some(Boolean)){setRunnersToBases(bases);applyFielderRunnerShift(bases);}
+  updateSbStatus(outs,bases); updateCount(saved?.balls||0,saved?.strikes||0);
   G._userDefenseHalf = isBot;   // bot = 유저 수비 → 교체 버튼 노출
   updateSubBtn();
-  await sleep(700);
-  let _loopGuard=0;
-  while(outs<3 && nbat<24 && _loopGuard<200){
-    _loopGuard++;
-    if(!isBot && !gameSkipped) maybeAISub(def, bases, outs);   // AI 수비: 자동 교체 체크
+  /* v266: 벤치클리어링 판정 전에 끊긴 경기 — 사기를 자동 판정으로 한 번 반영하고 표식을 지운 저장으로 바꾼다(재개마다 다시 굴리지 않게). */
+  if(saved && saved.bench){ benchClearApply(benchAutoWin()); saveHalf(null,null,{walkoff:!!saved.walkoff}); }
+  if(!saved || saved.opening){
+    saveHalf();
+    await sleep(700);
+    if(c9stale())return;
+  }
+  while(!G._halfEndedByWalkoff && outs<3 && nbat<24 && _loopGuard<200){
+    const recovered=c9pitch; c9pitch=null;
+    if(!isBot && !gameSkipped && !recovered) maybeAISub(def,bases,outs);
+    _loopGuard++;   // AI 수비: 자동 교체 체크
     const batter = off.batters[(ptrObj.v+nbat)%4];
     const _batSlot = (ptrObj.v+nbat)%4;   // 타순 슬롯(0~3) — 동명이인 구분용
     const onBase = bases.some(Boolean);
@@ -2829,7 +2793,8 @@ async function playHalfLive(off, def, ptrObj, isBot, inning, score, defColor, at
     //   카드 객체마다 uid 가 붙어 두 팀의 같은 카드(동명 선수)도 갈린다. 표시는 칩만 보이므로 키 형태 무관.
     if(!G._pitcherLog) G._pitcherLog = {};
     if(!G._batterLog)  G._batterLog  = {};
-    const _pn = pitcherLogKey(def.pitcher);
+    const activePitcher=recovered?.subPitcher || def.pitcher;
+    const _pn=recovered?.logPN || pitcherLogKey(activePitcher);
     const _bn = batterLogKey(batter, _batSlot);
     if(!G._pitcherLog[_pn]) G._pitcherLog[_pn] = [];
     if(!G._batterLog[_bn])  G._batterLog[_bn]  = [];
@@ -2847,8 +2812,10 @@ async function playHalfLive(off, def, ptrObj, isBot, inning, score, defColor, at
     if(document.getElementById('master-panel')) renderMasterPanel();
     let pitchOverride=null;
     // ── 마스터(테스트) 작전 강제: 이번 타석의 작전을 지정 상황으로 대체 ──
-    const _mstT = masterTake('tactic', bases, outs);
-    if(_mstT){
+    const _mstT = recovered ? null : masterTake('tactic', bases, outs);
+    if(recovered){
+      tactic=recovered.tactic;
+    }else if(_mstT){
       const map={ steal2:'1루도루', steal3:'2루도루', homesteal:'홈스틸', bunt:'번트', hitrun:'히트앤런', ibb:'고의사구' };
       const t = map[_mstT.id];
       if(['1루도루','2루도루','홈스틸'].includes(t)) stealTactic = t; else tactic = t;
@@ -2860,7 +2827,10 @@ async function playHalfLive(off, def, ptrObj, isBot, inning, score, defColor, at
         if(['1루도루','2루도루','홈스틸'].includes(t)) stealTactic = t; else tactic = t;
       } else if(!isBot){
         // 유저 공격: 매 타석 작전 선택창 표시(주자 없어도 강공/번트/히트앤런 선택 + 상대 투수 정보 확인). 자동 모드는 강공 고정.
-        if(!G.autoTactic){ const t = await chooseTactic(false, bases, outs, battery, def.pitcher);
+        if(!G.autoTactic){
+          saveHalf(null,null,{turn:_loopGuard-1});
+          const t = await chooseTactic(false, bases, outs, battery, def.pitcher);
+          if(c9stale())return;
           if(['1루도루','2루도루','홈스틸'].includes(t)) stealTactic = t; else tactic = t; }
       } else {
         // 유저 수비: AI 공격 작전 결정 — 도루면 견제, 아니면 노림/번트/히트앤런/강공을 그대로 적용
@@ -2878,23 +2848,39 @@ async function playHalfLive(off, def, ptrObj, isBot, inning, score, defColor, at
     // 도루는 타석과 독립된 이벤트: 도루만 처리하고 타격(투구)은 진행하지 않는다.
     // 같은 타자가 유지된 채 다음 턴으로 넘어간다(연속 투구 방지).
     if(stealTactic){
-      const stealRes = await handleSteal(bases, stealTactic, isBot, userTurn, sideTag, battery);
+      const stealRes = await handleSteal(bases, stealTactic, isBot, userTurn, sideTag, battery, true);
+      if(c9stale())return;
+      const _sbOff=isBot?score.s2:score.s1, _sbOpp=isBot?score.s1:score.s2;   // v266: 홈스틸 득점도 끝내기 · 역전 · 동점 판정을 받는다
       halfRuns += stealRes.runs;
       if(isBot) score.s2 += stealRes.runs; else score.s1 += stealRes.runs;
+      let _sbWalkoff=false;
+      if(stealRes.event && stealRes.runs>0){
+        evalSpecialLive(stealRes.event, _sbOff, _sbOpp, isBot?score.s2:score.s1, _sbOpp, isBot, inning);
+        _sbWalkoff = stealRes.event.special==='walkoff';
+      }
       // v159 [수정] 득점이 나도 HUD 는 이닝이 끝나야 갱신됐다.
       //   중계에는 '홈인! 득점!'이 뜨는데 점수판은 0 — 득점이 안 된 것처럼 보였다.
-      if(stealRes.runs > 0) scoreFlash(score, isBot, stealRes.runs, inning);
+
       if(stealRes.event&&stealRes.event.success) recordLiveSteal(sideTag,stealRes.event.runner,def.pitcher,true);
       if(stealRes.outed) outs++;
+      saveHalf(null,null,{stealTurns:stealTurns+1,walkoff:_sbWalkoff});
+      if(stealRes.event && stealRes.event._mg) updateSbStatus(outs, bases);   // v266: 미니게임은 판정이 이미 화면에 났다 — 점수판(패널 아래)도 같이 맞춘다
+      await playStealEvent(stealRes.event,sideTag);
+      if(c9stale())return;
+      if(stealRes.runs > 0) scoreFlash(score,isBot,stealRes.runs,inning);
+      if(stealRes.event && stealRes.event.special && !gameSkipped && !inningSkip) applySpecial(stealRes.event);
       setRunnersToBases(bases);   // 도루 결과를 실제 주자로 즉시 확정 → 임시 주자(도루 연출) 잔상/1루 겹침 제거
       applyFielderRunnerShift(bases);   // 도루 후 대기 포즈에서도 야수 회피 적용
       updateSbStatus(outs, bases);
+      if(_sbWalkoff){ G._halfEndedByWalkoff = true; addComm(`🏆 끝내기 득점! 홈팀 승리 — 경기 종료!`,'c-inn'); break; }
       if(outs >= 3) break;   // 견제사로 3아웃 → 타석 진행 없이 이닝 종료
       stealTurns++;
       if(stealTurns > 12) { /* 안전장치: 과도한 도루 반복 방지 */ }
       else { continue; }     // 타격(simulateOneAB) 건너뛰고 같은 타자로 다음 턴 — 타석/투구 진행 안 함
     }
-    const r = await playAtBatLive(batter, def.pitcher, bases, {tactic, isBot, userTurn, outs, logPN:_pn, logBN:_bn, inning, score});
+    const r = await playAtBatLive(batter, activePitcher, bases, {tactic, isBot, userTurn, outs, logPN:_pn, logBN:_bn, inning, score,
+      c9pitch:recovered,c9save:saveHalf});
+    if(c9stale())return;
     // v87: 끝내기(KBO 공식야구규칙 7.01) — 9회말 결승점이 들어오는 순간 경기가 끝난다.
     //   홈런이 아닌 타구는 '결승 주자'까지만 득점이 인정되고 초과분은 무효.
     //   홈런은 타자·주자 전원 득점 인정(7.01 예외). 기록(박스스코어) 반영 전에 잘라야
@@ -2968,7 +2954,14 @@ async function playHalfLive(off, def, ptrObj, isBot, inning, score, defColor, at
     if(r.event.mistake==='사구' && r.event._benchClear===undefined){
       r.event._benchClear = benchClearRoll(score, inning, r.event._forceBench);
     }
+    // Persist the completed result before its field animation. The on-screen
+    // score still changes at the exact moment the runner crosses home.
+    const finalOuts=Math.min(3,outs+Number(!!r.isOut)+Number(!!r.event.extraOut)+Number(!!r.event.extraOut2));
+    /* v266: 벤치클리어링은 판정 순간 사기를 반영하고 이 저장을 다시 한다(_c9save). 그 전에 끊기면 이어하기가 표식(bench)을 보고 자동 판정으로 한 번 반영한다. */
+    if(r.event._benchClear) Object.defineProperty(r.event,'_c9save',{value:()=>saveHalf(null,null,{outs:finalOuts,nbat:nbat+1,walkoff:walkoffEnd}),configurable:true,writable:true});
+    saveHalf(null,null,{outs:finalOuts,nbat:nbat+1,walkoff:walkoffEnd,...(r.event._benchClear?{bench:1}:{})});
     await playEvent(r.event, off, sideTag, null);
+    if(c9stale())return;
     // 스킵 모드 등으로 연출이 발화하지 못했으면 여기서 반드시 반영한다(점수판 누락 방지).
     /* v213 [#30]: 클로저는 주자 한 명당 한 번이다 — 남은 몫을 전부 비운다.
        한 번만 부르면 부분합이 총점보다 작은 채로 점수판에 남는다. */
@@ -2999,8 +2992,14 @@ async function playHalfLive(off, def, ptrObj, isBot, inning, score, defColor, at
     // ── 벤치클리어링 사기 반영 (연출·미니게임·출루는 playEvent 안에서 이미 끝났다) ──
     //   승패는 playEvent 가 event._bcWin 에 실어 준다. 사기 버프/디버프만 여기서 적용.
     if(r.event._benchClear){
-      benchClearApply(r.event._bcWin);
-      if(!gameSkipped && !inningSkip) await benchBanner(r.event._bcWin);
+      /* v266: 미니게임이 판정 순간 이미 반영했으면(_bcApplied) 다시 하지 않는다. 스킵 중 사구는 승패가 비어 있다(_bcWin 없음 → 옛 코드는 패배로 셌다) — 자동 판정 식으로 정한다. */
+      if(!r.event._bcApplied){
+        if(typeof r.event._bcWin!=='boolean') r.event._bcWin = benchAutoWin();
+        benchClearApply(r.event._bcWin);
+      }
+      saveHalf(null,null,{nbat:nbat+1,walkoff:walkoffEnd});
+      if(!gameSkipped && !inningSkip && !r.event._bcShown) await benchBanner(r.event._bcWin);
+      if(c9stale())return;
       setFieldDefense(def, batter, defColor, atkColor); setRunnersToBases(bases);
     }
     // 타석 종료: 현재 타자 참조를 즉시 비운다. 다음 타자가 루프 상단에서 다시 설정하기 전까지

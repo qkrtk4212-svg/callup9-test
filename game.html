@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta content="width=device-width,initial-scale=1,maximum-scale=1" name="viewport"/>
 <meta content="#071018" name="theme-color"/>
-<title>콜업나인 v265</title>
+<title>콜업나인 v266</title>
 <link rel="icon" href="data:,">   <!-- v217: 브라우저의 /favicon.ico 자동 요청(콘솔 404 3건)을 막는다 -->
 <!-- v86: Google Fonts CDN 의존 제거 → 한글 서브셋 woff2 자체 호스팅(merge.py 가 base64 인라인).
      Noto Sans CJK KR (SIL OFL 1.1) 한글완성형+라틴 서브셋. 라이선스: assets/NotoSansCJK-OFL-License.txt -->
@@ -80,7 +80,9 @@
 <link rel="stylesheet" href="styles/56-v255-shop.css">
 <link rel="stylesheet" href="styles/57-v258-motion.css">
 <link rel="stylesheet" href="styles/58-gear24.css">
+<link rel="stylesheet" href="styles/59-v266-minigames.css">
 <link rel="stylesheet" href="styles/99-c9-themes.css">
+<link rel="stylesheet" href="styles/99-z-resume.css">
 </head>
 <body>
 <!-- TITLE -->
@@ -801,7 +803,7 @@ if(!(window.frameElement &amp;&amp; window.frameElement.dataset &amp;&amp; windo
 " title="엠팍 콜업9 오프닝"></iframe>
 </div>
 <!-- LOBBY -->
-<div class="scr" id="s-lobby">
+<div class="scr" id="s-lobby" data-hold-style="final" data-hold-size="compact">
 <!-- v217 [사용자 지시] "첨부한 파일을 메인 키비주얼로 둘 것. 배경과 캐릭터를 합쳐 **합본**의 형태가 되어야 하며, 캐릭터에는 라이브 애니메이션 효과를 적용."
      배경(lobby-kv-bg.webp 1672×941)·타자(lobby-kv-batter.webp)·콘페티가 **한 프레임**(.lb-kv-frame, 1672:941) 안에서 같이 확대·크롭된다.
      프레임 배치는 LB.placeKeyVisual() 이 .lb-hero 의 실측 박스로 CSS 변수(--kv-*)만 쓴다(26-v217-lobby.css).
@@ -1270,7 +1272,7 @@ if(!(window.frameElement &amp;&amp; window.frameElement.dataset &amp;&amp; windo
 </div>
 </div>
 </div>
-<div id="build-ver" onclick="toggleMasterPanel()" style="position:absolute;top:4px;left:6px;z-index:50;font:bold 11px monospace;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px;cursor:pointer;user-select:none;" title="클릭: 마스터(상황 강제) 패널">v265</div>
+<div id="build-ver" onclick="toggleMasterPanel()" style="position:absolute;top:4px;left:6px;z-index:50;font:bold 11px monospace;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px;cursor:pointer;user-select:none;" title="클릭: 마스터(상황 강제) 패널">v266</div>
 <!-- Characters load from the approved pack; no legacy atlas. -->
 </div><!-- /field-w -->
 <!-- ── 스코어보드 + 주루/아웃 (경기장 아래, 중계 위) ── -->
@@ -1409,6 +1411,8 @@ if(!(window.frameElement &amp;&amp; window.frameElement.dataset &amp;&amp; windo
 <script src="src/05-v259-lobby-data.js"></script>
 <script src="src/06-render.js"></script>
 <script src="src/06-v255-cheer.js"></script>
+<script src="src/06-v266-major-fx.js"></script>
+<script src="src/06-v266-minigames.js"></script>
 <script src="src/07-main.js"></script>
 <script src="src/08-audio.js"></script>
 <script src="src/09-bgm.js"></script>
@@ -1432,6 +1436,7 @@ if(!(window.frameElement &amp;&amp; window.frameElement.dataset &amp;&amp; windo
 <script src="src/98-gear24-3shop.js"></script>
 <script src="src/98-gear24-4game.js"></script>
 <script src="src/99-c9-themes.js"></script>
+<script src="src/99-z-resume.js"></script>
 <!-- v243 [사용자 지시 33차] 18 · 19 = 인계 패키지의 ui/hud_patch.js · ui/wide_camera_patch.js(바이트 그대로).
      20 = 실측 보정(투구 상자 높이를 CSS 변수로 — 51-v243-hud-fix.css 가 씀).
      원본 엔진 다음에 HUD → 카메라 순서로 실행된다(전역 함수 재대입). 위 스크립트 태그 사이에 주석을 넣지 말 것 —

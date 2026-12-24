@@ -1,0 +1,176 @@
+/* v266 [인계 §3 · 확정 v7] 벤치클리어링 · 도루 저지 — 시안 style.css · match.css 를 #c9-mg 아래로 옮긴 것.
+   규칙 대응: 시안 기본 규칙 X → #c9-mg X · 경기 모드 .match X → #c9-mg.mg-match X(우선순위 관계 그대로)
+   · #park → #c9-mg · main → .mg-main(.mg-stage 가 크기 기준) · Slug → CallupDisplay · Dugout → Noto Sans KR 700 */
+#c9-mg{position:absolute;inset:0;z-index:44;overflow:hidden;container-type:size;
+  --gold:#ffce36;--sky:#43edff;--light:#edf6ff;--blue:#53b4ff;--red:#ff5d5e;--ink:#06142c;--mg-top:72px;
+  --u:clamp(11px,min(2.45cqh,2.9cqw),20px);--pad:clamp(10px,2.6cqh,22px);
+  color:var(--light);font:700 var(--u)/1.4 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.035em;
+  user-select:none;-webkit-user-select:none;isolation:isolate;touch-action:manipulation;color-scheme:only light}
+#c9-mg *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#c9-mg h2{margin:0}
+#c9-mg button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+#c9-mg button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#c9-mg button:disabled{cursor:default}
+#c9-mg .mg-symbols{height:0;width:0;position:absolute;overflow:hidden}
+#c9-mg svg{stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;width:1.24em;height:1.24em;display:block}
+#c9-mg .mg-film{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
+#c9-mg[data-act=return]{pointer-events:none}
+/* 건너뛰기(시안 #skip) — 경기 메뉴 단추 바로 아래 */
+#c9-mg .mg-skip{position:absolute;z-index:3;display:none;gap:.45em;align-items:center;background:#07152ad6;top:calc(var(--pad) + 60px);right:var(--pad);border:1px solid #d5e6ff66;border-radius:.4em;font-size:.91em;padding:.43em .71em .55em;color:var(--light)}
+#c9-mg:is([data-act=event],[data-act=film]) .mg-skip{display:flex}
+#c9-mg .mg-skip svg{width:1.24em;height:1.24em}
+/* 패널 무대(시안 main) */
+#c9-mg .mg-main{position:absolute;inset:0;z-index:2;display:none;background:#010d21a3;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding-top:var(--mg-top);touch-action:none}
+#c9-mg:is([data-act=mini],[data-act=result]) .mg-main{display:block}
+#c9-mg .mg-stage{position:relative;width:100%;height:100%;container-type:size;display:grid;grid-template-columns:1fr;place-items:center}
+
+/* ── 시안 style.css ── */
+#c9-mg .game{--a:var(--gold);--a2:#ffad09;--a3:#ffed82;--a4:#be5c09;--a5:#6b320b;--cut:polygon(0 0,96.4% 0,100% 3.5%,100% 100%,3.6% 100%,0 96.5%);--pos:50%;--zone:27%;--time:100%;container-type:inline-size;position:relative;min-width:0;filter:drop-shadow(0 10px 17px #01050e90);transition:filter .2s,opacity .25s}
+#c9-mg .steal{--a:var(--sky);--a2:#04bbf3;--a3:#a1faff;--a4:#007cae;--a5:#00497e}
+#c9-mg .game.dim{filter:saturate(.52) brightness(.57)}
+#c9-mg .rim{position:relative;padding:2px;clip-path:var(--cut);background:linear-gradient(145deg,#b4c8e9 0,#516b96 18%,#1e3351 30%,#55729e 58%,#21334f 78%,#617fa8)}
+#c9-mg .game:is([data-state="intro"],[data-state="live"],[data-state="finish"]) .rim{background:var(--a)}
+#c9-mg .inner{position:relative;background:#09162c;clip-path:var(--cut);box-shadow:inset 0 0 0 3px #020b1c}
+#c9-mg .screen{position:relative;width:100%;aspect-ratio:1.6;background:#021126;isolation:isolate;overflow:hidden;cursor:default}
+#c9-mg :is(.game canvas,.shade,.flash,.speed){position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#c9-mg .game canvas{opacity:0}
+#c9-mg .shade{background:linear-gradient(180deg,#020b207d,transparent 24%,transparent 61%,#03112830 71%,#081630 100%),linear-gradient(55deg,#031028a1,transparent 43%);box-shadow:inset 0 0 0 2px #090f23}
+#c9-mg .steal .shade{background:linear-gradient(180deg,#020b207d,transparent 22%,transparent 68%,#03112833 75%,#081630 100%),linear-gradient(42deg,#031028d7,transparent 43%)}
+#c9-mg :is(.category,.clock,.cue,.titlewrap,.stamp,.timebar){position:absolute}
+#c9-mg .category{left:0;top:4.6%;height:5.65cqw;min-height:22px;display:flex;align-items:center;justify-content:center;gap:.7cqw;padding:0 3.7cqw .15cqw 2.9cqw;clip-path:polygon(0 0,100% 0,calc(100% - 2.35cqw) 100%,0 100%);background:linear-gradient(115deg,var(--a2),var(--a3));color:#061330;font-size:clamp(12px,2.85cqw,20px);letter-spacing:-.05em;box-shadow:inset 0 2px #fffb,inset 0 -2px #0003}
+#c9-mg .category:after{position:absolute;right:1.7cqw;top:0;height:100%;width:.59cqw;transform:skew(-23deg);content:"";background:#061330}
+#c9-mg .category svg{width:3.6cqw;height:3.6cqw}
+#c9-mg .category span{transform:skew(-8deg);font-weight:900}
+#c9-mg .clock{display:flex;align-items:baseline;right:3.4%;top:4.3%;gap:.45cqw;padding:.65cqw 2cqw .88cqw 1.6cqw;border-radius:1cqw;border:1px solid #accbff73;box-shadow:0 2px 0 #010713c4;background:#030b20ed;line-height:1}
+#c9-mg .clock svg{color:var(--a);align-self:center;width:3.65cqw;height:3.65cqw;margin-right:.6cqw}
+#c9-mg .clock b{font:italic 1000 4.8cqw/.99 Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#c9-mg .clock small{font-size:2.6cqw;margin-left:.3cqw}
+#c9-mg .clock.urgent{color:#fff;background:#b2152b}
+#c9-mg .clock.urgent svg{color:#fff}
+#c9-mg .titlewrap{bottom:.3%;left:4.7%;right:4%;height:21%;display:flex;align-items:end;gap:2.4cqw}
+#c9-mg .titlewrap h2{white-space:nowrap;font:normal 9.45cqw/1.14 "CallupDisplay","Noto Sans KR",sans-serif;color:white;letter-spacing:-.061em;transform:skew(-11deg) rotate(-2deg);paint-order:stroke fill;-webkit-text-stroke:1.1cqw #061020;filter:drop-shadow(0 .58cqw 0 #050d1a) drop-shadow(.28cqw .34cqw 0 var(--a4))}
+#c9-mg .cue{order:2;font-size:2.85cqw;letter-spacing:-.05em;text-shadow:0 2px #020a1b;right:0;bottom:24%;display:flex;align-items:center;gap:1cqw;color:#fff}
+#c9-mg .cue:before{content:"";width:1.25cqw;height:1.25cqw;background:var(--a);transform:rotate(45deg);box-shadow:0 0 7px #000}
+#c9-mg .timebar{height:4px;bottom:0;left:0;width:var(--time);background:var(--a);opacity:0}
+#c9-mg .controls{position:relative;padding:2.25cqw 5.3cqw 5cqw;isolation:isolate;background:linear-gradient(#081630,#0e2040 49%,#09182f);border-bottom:3px solid #071326}
+#c9-mg .controls:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(-56deg,#5c8ad508 0 2px,transparent 2px 7px);-webkit-mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 68%,#000);mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 68%,#000)}
+#c9-mg .tip{height:5.3cqw;display:flex;align-items:center;justify-content:center;white-space:pre;font-size:clamp(12px,3.36cqw,21px);letter-spacing:-.043em;color:#f5f9ff}
+#c9-mg .tip em{font-style:normal;color:var(--a)}
+#c9-mg .tip .gold{color:var(--gold)}
+#c9-mg .stats{height:5.2cqw;position:relative;display:flex;align-items:center;justify-content:space-between;margin:2.75cqw 0 1.48cqw;font-size:clamp(11px,2.8cqw,19px);letter-spacing:-.035em}
+#c9-mg .stats span{display:flex;align-items:center;gap:1cqw}
+#c9-mg .stats svg{width:4.5cqw;height:4.5cqw;fill:currentColor}
+#c9-mg .stats .left{color:var(--blue)}
+#c9-mg .stats .right{color:#ff7479}
+#c9-mg .right svg{transform:scaleX(-1)}
+#c9-mg .stats strong{position:absolute;left:50%;transform:translateX(-50%);color:white;font-size:3.2cqw;white-space:nowrap}
+#c9-mg .steal .stats strong{font:italic 1000 2.75cqw Arial,sans-serif;color:#ffdc55}
+#c9-mg .stats .left b,#c9-mg .stats .right b{font:italic 900 3.35cqw/1 Arial,sans-serif;color:white}
+#c9-mg .track{position:relative;box-shadow:0 0 0 2px #020a1a,inset 0 0 0 1px #7994bc,0 .65cqw 0 #294268;border-radius:1.05cqw;background:#030a1b;height:5.55cqw;padding:.72cqw}
+#c9-mg .rail{position:relative;overflow:hidden;border-radius:.45cqw;background:linear-gradient(#f1303a,#ff5459 50%,#d82235 51%,#e52c3c);height:100%}
+#c9-mg :is(.core,.fill){position:absolute;inset:0}
+#c9-mg .rail:after,#c9-mg .rail:before{position:absolute;inset:0}
+#c9-mg .bench .fill{width:var(--pos);background:linear-gradient(#109cff,#51b7ff 49%,#1174ed 51%,#0a72f8)}
+#c9-mg .bench .rail:after{content:"";background:repeating-linear-gradient(110deg,transparent 0 3cqw,#050c2e40 3cqw 3.48cqw);box-shadow:inset 0 1px 1px #fffc,inset 0 -2px #0004}
+#c9-mg .bench .core{z-index:2;width:.55cqw;left:50%;transform:translateX(-50%);background:#fff}
+#c9-mg .cursor{position:absolute;inset:0 .72cqw;pointer-events:none}
+#c9-mg .pin{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);display:grid;place-items:center}
+#c9-mg .bench .pin{width:6.5cqw;height:6.5cqw;background:#071124;border:.42cqw solid white;border-radius:1.1cqw;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 .42cqw .5cqw #02091a}
+#c9-mg .pin svg{width:4.7cqw;height:4.7cqw;transform:rotate(-45deg);color:var(--a)}
+#c9-mg .bench .pin img,#c9-mg .steal .pin svg{display:none}
+#c9-mg .steal .rail{background:repeating-linear-gradient(-60deg,#2a4060 0 1.9cqw,#203350 1.9cqw 2.45cqw)}
+#c9-mg .steal .rail:before{content:"";background:repeating-linear-gradient(90deg,#849ab9 0 1px,transparent 1px 5%);height:28%;top:auto}
+#c9-mg .steal .fill,#c9-mg .steal .core{width:var(--zone);left:50%;transform:translateX(-50%);background:linear-gradient(#0ce3f4,#008cb3);border-inline:.4cqw solid #b5feff;box-shadow:0 0 2cqw #13e6ff53}
+#c9-mg .steal .core{width:calc(var(--zone) * .34);background:linear-gradient(#fff689 0,#ffd72c 45%,#ffb000 85%);border-color:#ffea71;box-shadow:0 0 1.3cqw #ffda00}
+#c9-mg .steal .pin{height:6.7cqw;width:.7cqw;background:white;box-shadow:0 0 .6cqw #1e427a}
+#c9-mg .pin img{position:absolute;width:5cqw;filter:drop-shadow(0 2px 1px #060a19aa)}
+#c9-mg .steal .pin:before,#c9-mg .steal .pin:after{content:"";position:absolute;border-inline:1.14cqw solid transparent;border-top:1.25cqw solid white;top:-.93cqw}
+#c9-mg .steal .pin:after{top:auto;bottom:-.93cqw;transform:rotate(180deg)}
+#c9-mg .action{display:block;position:relative;width:100%;height:13cqw;min-height:49px;margin-top:5.25cqw;isolation:isolate;border-radius:1.7cqw;background:var(--a4);color:#07142d;box-shadow:0 0 0 .42cqw #030c1c,0 .64cqw 0 .34cqw #030b1d,0 1.4cqw 2.4cqw #0209148c}
+#c9-mg .buttonface{display:flex;position:absolute;inset:0 0 1cqw;align-items:center;justify-content:center;gap:1.7cqw;background:linear-gradient(177deg,var(--a3) -16%,var(--a) 43%,var(--a2) 110%);border-radius:1.6cqw;box-shadow:inset 0 .52cqw #ffffffa8,inset 0 -.41cqw #0001,inset 0 0 0 .27cqw var(--a3);overflow:hidden}
+#c9-mg .buttonface:before,#c9-mg .buttonface:after{content:"";position:absolute;inset:0 0 0 0;background:repeating-linear-gradient(-57deg,#fff6 0 1cqw,transparent 1cqw 2cqw);-webkit-mask-image:linear-gradient(90deg,#0009,transparent 23%);mask-image:linear-gradient(90deg,#0009,transparent 23%);pointer-events:none}
+#c9-mg .buttonface:after{background:linear-gradient(170deg,#fff2 44%,transparent 45%);-webkit-mask-image:none;mask-image:none}
+#c9-mg .action b{font:normal 5.55cqw/1 "CallupDisplay","Noto Sans KR",sans-serif;letter-spacing:-.045em;transform:skew(-9deg);margin-top:1.1cqw;text-shadow:0 .25cqw #fff5;z-index:1}
+#c9-mg .symbol{height:5.8cqw;width:5.8cqw;z-index:1}
+#c9-mg .go{position:absolute;right:4%;width:6cqw;height:5cqw;opacity:.56}
+@media(hover:hover){#c9-mg .action:hover:not(:disabled) .buttonface{filter:brightness(1.09)}}
+#c9-mg .action:active:not(:disabled) .buttonface,#c9-mg .action.down .buttonface{transform:translateY(.8cqw);filter:brightness(1.14)}
+#c9-mg .action:disabled{opacity:.65}
+/* Gameplay */
+#c9-mg .game:not([data-state="idle"]) :is(canvas,.timebar){opacity:1}
+#c9-mg .game:not([data-state="idle"]) .shade{background:linear-gradient(#02091a99,transparent 23%,transparent 69%,#06132b 100%)}
+#c9-mg .game:not([data-state="idle"]) h2{font-size:5cqw;line-height:1.9;-webkit-text-stroke:.7cqw #050c17;filter:none}
+#c9-mg .game:not([data-state="idle"]) .cue{font-size:3.2cqw}
+#c9-mg .stamp{pointer-events:none;left:0;right:0;top:16%;display:grid;justify-items:center;filter:drop-shadow(0 .5cqw 0 #0009)}
+#c9-mg .stamp:empty,#c9-mg .stamp b:empty,#c9-mg .stamp span:empty{display:none}
+#c9-mg .stamp b{color:var(--a);font:normal 9cqw/1 "CallupDisplay","Noto Sans KR",sans-serif;letter-spacing:-.035em;transform:skew(-10deg) rotate(-3deg);-webkit-text-stroke:1.2cqw #030b1c;paint-order:stroke fill;filter:drop-shadow(0 .55cqw #020817)}
+#c9-mg .stamp span{font-size:3.05cqw;margin-top:1.7cqw;padding:.53cqw 2cqw .75cqw;border-radius:.8cqw;background:#010818e5;color:white}
+#c9-mg [data-state="result"] .stamp{top:6.9%}
+#c9-mg [data-state="result"] .stamp b{font-size:9.25cqw}
+#c9-mg [data-state="result"] .stamp span{margin-top:1.15cqw;font-size:2.95cqw}
+#c9-mg [data-state="result"] .stamp.lost b{color:#ff7271}
+#c9-mg .steal[data-state="result"] .stamp:not(.lost){right:14%}
+#c9-mg [data-state="result"] .clock{background:#040d23}
+#c9-mg .game[data-state="live"] .screen{cursor:pointer;touch-action:none}
+#c9-mg .flash,#c9-mg .speed{opacity:0;background:white;z-index:2}
+#c9-mg .speed{background:repeating-conic-gradient(#fff 0deg .28deg,transparent .4deg 4deg, #fff 4.08deg 4.78deg,transparent 4.9deg 12deg);-webkit-mask-image:radial-gradient(ellipse closest-side at center,transparent 55%,#0009 125%);mask-image:radial-gradient(ellipse closest-side at center,transparent 55%,#0009 125%)}
+#c9-mg :is(.stamp,.clock,.category,.titlewrap){z-index:3}
+#c9-mg .stamp span{white-space:pre}
+#c9-mg .game[data-state="intro"] .stamp{top:18%}
+#c9-mg .game.steal[data-state="intro"] .stamp{top:9.7%}
+#c9-mg .game.steal[data-state="intro"] .stamp b{font-size:8.15cqw}
+#c9-mg .game[data-state="intro"] .stamp b{animation:c9mg-announce .22s both .14s}
+#c9-mg .game[data-state="result"] .stamp{animation:c9mg-announce .24s both}
+#c9-mg .game[data-state="result"] .shade{background:linear-gradient(#0019399c,transparent 54%,transparent 72%,#06132b)}
+@keyframes c9mg-announce{0%{opacity:0;transform:scale(1.45)}72%{opacity:1;transform:scale(.94)}100%{transform:scale(1)}}
+#c9-mg.calm .game *{animation:none!important;transition:none!important}
+#c9-mg .hot .track{box-shadow:0 0 0 .35cqw var(--sky),0 0 2cqw #02e0fa99}
+#c9-mg .bull .track{box-shadow:0 0 0 .4cqw var(--gold),0 0 2cqw #ffab32a6}
+#c9-mg .game[data-state="live"] .action:disabled,#c9-mg .game[data-state="intro"] .action:disabled,#c9-mg .game[data-state="finish"] .action:disabled{opacity:1}
+#c9-mg .game[data-state="finish"] .action{filter:saturate(.45)}
+@media(max-width:819px),(max-aspect-ratio:10/11){
+ #c9-mg .titlewrap h2{font-size:9.7cqw}#c9-mg .cue{font-size:3.15cqw}
+ #c9-mg .controls{padding:3cqw 5cqw 6cqw}#c9-mg .tip{font-size:3.75cqw;height:7.5cqw}#c9-mg .stats{margin:2.3cqw 0 2.4cqw;font-size:3.35cqw}#c9-mg .stats strong{font-size:3.8cqw}
+ #c9-mg .track{height:6.4cqw}#c9-mg .action{height:16cqw;margin-top:6cqw}#c9-mg .action b{font-size:6.7cqw}#c9-mg .pin img{width:6cqw}#c9-mg .steal .pin{height:7.8cqw}
+ #c9-mg .symbol{width:7cqw;height:7cqw}#c9-mg .category span{font-size:3.2cqw}
+ #c9-mg .clock b{font-size:5.6cqw}#c9-mg .clock small{font-size:3cqw}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #c9-mg .tip{font-size:3.5cqw}#c9-mg .stats{font-size:3cqw}
+ #c9-mg .controls{padding:2.2cqw 5cqw 4.6cqw}#c9-mg .tip{height:5.5cqw}#c9-mg .stats{margin:2.3cqw 0 1.9cqw}
+ #c9-mg .track{height:5.8cqw}#c9-mg .action{height:14cqw;margin-top:4.7cqw}
+ #c9-mg .action{min-height:38px}#c9-mg .category{min-height:16px}#c9-mg .category span{font-size:3cqw}
+}
+
+/* ── 시안 match.css(경기 모드) ── */
+#c9-mg.mg-match .mg-stage .game.current{display:block;width:min(96cqw,85cqh,760px)}
+#c9-mg.mg-match .game[data-state="intro"] .speed,#c9-mg.mg-match .game[data-state="intro"] .flash{display:none}
+#c9-mg.mg-match .game[data-state="intro"] .stamp{top:10%}
+#c9-mg.mg-match .game[data-state="intro"] .stamp b{font-size:7.5cqw}
+#c9-mg.mg-match .game[data-state="intro"] .stamp b,#c9-mg.mg-match .game[data-state="result"] .stamp{animation-duration:.18s;animation-delay:0s}
+#c9-mg.mg-match .game .controls{padding:2.2cqw 5.2cqw 4.7cqw}
+#c9-mg.mg-match .game .action{height:13cqw;min-height:36px;margin-top:5cqw}
+#c9-mg.mg-match .game .tip{height:5.8cqw;font-size:3.44cqw}
+#c9-mg.mg-match .game .stats{height:5cqw;margin:2.45cqw 0 1.8cqw;font-size:3.1cqw}
+#c9-mg.mg-match .game .track{height:5.95cqw}
+#c9-mg.mg-match .game .category{min-height:0}
+#c9-mg.mg-match .game .action:disabled{opacity:1}
+#c9-mg.mg-match .game[data-state="result"] .stamp span{margin-top:.7cqw}
+#c9-mg.mg-match .game[data-state="result"] .stamp{top:5%}
+#c9-mg.mg-match .game[data-state="result"] .stamp b{font-size:8.65cqw}
+@media(max-width:695px) and (min-height:510px){
+ #c9-mg{--u:clamp(9.5px,3.12cqw,16px);--pad:2.7cqw}
+ #c9-mg.mg-match .game .action{height:15cqw}#c9-mg.mg-match .game .tip{font-size:3.72cqw}#c9-mg.mg-match .game .stats{font-size:3.45cqw}
+ #c9-mg.mg-match .game .controls{padding-bottom:5.8cqw}
+}
+@media(max-height:509px){
+ #c9-mg{--u:clamp(8px,2.96cqh,13px);--pad:8px}
+ #c9-mg.mg-match .mg-stage .game.current{width:min(95cqw,86cqh)}
+ #c9-mg.mg-match .game .action{min-height:0}
+ #c9-mg.mg-match .game .category span{font-size:3cqw}
+}
+/* 경기 화면 겹침 — 미니게임 동안 사기 배지 · 상황 자막 · 득점 팝은 가린다(결과 반영 뒤 경기 복귀 때 다시 보인다) */
+body.c9-mg-on #morale-badge,body.c9-mg-on #morale-tip{visibility:hidden}
+#s-game.c9-mg-on #c9-context,#s-game.c9-mg-on #score-pop{visibility:hidden}
+/* 미니게임 중에도 경기 메뉴(배속 · 자동 · 건너뛰기 · 기권)는 패널 위로 — 메뉴 판(#c9-tools)이 든 .gctrl(z 40) 쌓임 맥락을 패널(44) 위로 올린다 */
+#s-game.c9-ui.c9-mg-on.c9-menu-open .gctrl{z-index:46!important}
