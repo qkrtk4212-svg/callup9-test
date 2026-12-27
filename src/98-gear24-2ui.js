@@ -223,7 +223,8 @@ const icon=(id,cls)=>{
  const item=byId.get(id);
  let src;try{src=W.Wear6?.icon(id)}catch(_){}
  if(!src)return span('alt',item.name.slice(0,2));
- const i=mk('img',cls||'ic');i.alt='';i.draggable=false;i.src=src;i.dataset.slot=item.slot;return i;
+ const i=mk('img',cls||'ic');i.alt='';i.draggable=false;i.src=src;i.dataset.slot=item.slot;
+ W.GearIcon?.(i,id);return i;   // v267: 전신 코스튬 그림은 새 도트로
 };
 let dialog=null,lastFocus=null,mode='shop',summary=false,selected='joseon',filter='all',timer=0;
 let body,foot,tabs,bar,toast,confirm=false,livePanel,oldOverflow;
@@ -383,7 +384,13 @@ function fitRow(item,compact=null){
  // The old and new outfits may use different base sheets when a team kit is equipped.
  Promise.all([before,after].map(async acc=>W.GearPose(who,item.id,acc))).then(async frames=>{
   await W.Wear6.ready;
-  if(frames.some(frame=>!frame?.canvas)||!(compact||parent).isConnected){parent.remove();return}
+  const dots=frames.every(frame=>frame?.paint);   // v267: 새 도트는 의상 · 장비까지 합쳐 그리고, 늦게 온 층은 스스로 다시 그린다
+  if(!dots&&frames.some(frame=>!frame?.canvas)||!(compact||parent).isConnected){parent.remove();return}
+  if(dots){
+   const high=c=>parseFloat(getComputedStyle(c).height);
+   if(!compact){const h=high(l);frames[0].paint(l,h);frames[1].paint(r,h);return}
+   r.className='ge-face';compact.replaceWith(r);frames[1].paint(r,high(r)||68,true);return
+  }
   for(const [dst,arr,{canvas,key,dir,i}] of [[l,before,frames[0]],[r,after,frames[1]]]){
    const ctx=dst.getContext('2d',{willReadFrequently:true});
    ctx.imageSmoothingEnabled=false;ctx.drawImage(canvas,0,0);

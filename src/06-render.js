@@ -945,6 +945,7 @@ const BATTER_ANCHOR_BODY_SCALE=1.01;
 const PACK_REG_X = {};   // v247: V8.5 포수 원화는 등록이 맞다 — v246 의 catch_back -2.5 보정은 옛 원화 전용(legacy/v246-character-pack)
 function clipRegX(clip){ return PACK_REG_X[clip] || 0; }
 function clipBodyScale(clip){
+  if(DOT9.has(clip)) return 1;   // v267: 새 도트는 모든 동작의 키가 같다(프레임 배율 하나)
   if(clip.startsWith('batter.anchor.')) return BATTER_ANCHOR_BODY_SCALE;
   if(clip.startsWith('batter.'))        return BATTER_BODY_SCALE;
   return 1;
@@ -953,8 +954,10 @@ function clipBodyScale(clip){
    **같은 선수가 갑자기 작아진다**(실측 0.328 → 0.234, 한 프레임에 −29%).
    사람이 바뀐 게 아니므로 배율은 이 시간 동안 이어 붙인다. */
 const BODY_SCALE_BLEND_MS=140;
-function packFrame(id){ return CHARACTER_PACK.frames[id]; }
-function packTexture(fr){ return fr && CHARACTER_IMAGES[fr.texture]; }
+// v267: 새 도트가 켜져 있으면 옛 프레임 이름도 같은 순간의 새 그림으로 바뀐다(src/05-v267b-dots.js). 꺼지면 v266 팩 그대로.
+function packFrame(id){ return (DOT9.on && (DOT9.frame(id) || DOT9.alias(id))) || CHARACTER_PACK.frames[id]; }
+function packTexture(fr){ return fr && (fr.dot ? DOT9.plain(fr, false) : CHARACTER_IMAGES[fr.texture]); }
+function packTextureRed(fr){ return fr && (fr.dot ? DOT9.plain(fr, true) : CHARACTER_IMAGES_RED[fr.texture]); }
 const CHARACTER_IMAGES_RED = {};
 /* v249: 이 선수가 상대(AI) 팀인가 — 수비수는 AI 수비 하프에, 타자·주자는 유저 수비 하프에 빨강. */
 function actorIsRival(a, role){ const k=actorKind(a, role); return k.fielder ? !G._userDefenseHalf : !!G._userDefenseHalf; }
@@ -1062,9 +1065,12 @@ const BATTER_IDLE_MS = [760, 420, 720];        // 00 → 01 → 00, 한 주기 1
       floor:keys.length*MIN_CEL_MS, source:t, derived:true};
   }
 }
+// v267: 새 도트에만 있는 동작(뜬공 포구 · 포수 달리기 · 블로킹 · 리드 자세)의 길이를 등록한다. 옛 동작의 길이는 건드리지 않는다.
+for(const k of Object.keys(DOT9.clips)) if(!PACK_TIMELINE[k]) PACK_TIMELINE[k]=DOT9.clips[k];
 // 이 클립을 '한 셀도 빠뜨리지 않고' 재생하는 데 필요한 최소 시간(ms).
 function clipMinMs(key){ const tl=PACK_TIMELINE[key]; return tl ? tl.duration : 0; }
 function packClipFrame(key, elapsed, loop=false){
+  if(DOT9.has(key)) return DOT9.clipFrame(key, elapsed, loop);   // v267
   const tl=PACK_TIMELINE[key];
   if(!tl) return null;
   const t=loop ? Math.max(0,elapsed)%tl.duration : Math.min(tl.duration-0.001,Math.max(0,elapsed));
@@ -1072,6 +1078,7 @@ function packClipFrame(key, elapsed, loop=false){
   return {frame:packFrame(k.frame),id:k.frame,clip:key,phase:k.phase};
 }
 function setupSprites(){
+  if(DOT9.wanted && DOT9.state!=='fail' && !(typeof C9Load!=='undefined')) DOT9.boot();   // v267: 대기열이 없는 환경(검사)에서는 바로
   for(const [key,src] of Object.entries(CHARACTER_PACK.textures)){
     if(CHARACTER_IMAGES[key]) continue;
     if(typeof C9Load !== 'undefined'){   // v237: 경기 몫(4 · 로비 뒤) — 오프닝 · 로비 그림을 먼저 받는다 · 실패하면 같은 Image 로 다시 받는다
@@ -1113,6 +1120,7 @@ function actorKind(a, role){
 function actClipKey(a, kind, dirIdx, role){
   const k = actorKind(a, role);
   const dir = PACK_DIRECTIONS[PACK_DIR[(dirIdx|0)&7]];
+  if(DOT9.on){ const q=DOT9.action(k, kind, dir); if(q) return q; }   // v267
   if(k.atBat && kind==='swing') return 'batter.swing_back.BODY_RIGHT_HEAD_UP';
   if(k.catcher && ['catch','field','block','slide','dive','charge'].includes(kind)) return 'catcher.catch_back.BACK';
   if(k.catcher && ['throw','relay'].includes(kind)) return 'catcher.throw_back.BACK';
@@ -1331,6 +1339,8 @@ function actorPackPose(a,role,now=performance.now()){
   /* v201: ⚠ `!a.run` 만 보면 v200 이전의 결함이 여기에 남는다.
      a.run 은 연출 코드가 손으로 켜고 끄는 플래그라, 트윈은 아직 타자를
      옮기는데 플래그만 꺼진 구간이 생긴다. 그 동안 타격 자세로 미끄러졌다. */
+  if(DOT9.on && a===SC.batter && role!=='fielder'){ const q=DOT9.follow(a, now); if(q) return q; }   // v267: 치고 나서 팔로스루를 잠깐 더 보여 준 뒤 뛴다 — 맞는 순간 방망이가 사라지지 않게
+  if(DOT9.on && a===SC.fielders.pitcher && role==='fielder' && !a._moving){ const q=DOT9.settle(a, now); if(q) return q; }   // v267: 연달아 던질 때 발을 모으는 그림을 짧게 잇는다
   const atBat=role!=='fielder'&&a._atBat&&!a.run&&!a._moving;
   const runner=role!=='fielder'&&!atBat;
   /* v201: 서 있는 자세로 허용되는 최대 화면 속도를 넘어선 상태.
@@ -1339,7 +1349,8 @@ function actorPackPose(a,role,now=performance.now()){
   const fastMove=!!a._fast;
   let dir=PACK_DIRECTIONS[PACK_DIR[(a.dir|0)&7]], key, elapsed=0, loop=false;
   let act=a.act;
-  if(act&&now-act.t0>=act.dur){a.act=null;act=null;}
+  if(act&&now-act.t0>=act.dur){ a._dotTail=DOT9.on&&act.key?{key:act.key,t0:act.t0+act.dur}:null; a.act=null;act=null; }
+  else if(act) a._dotTail=null;
   if(act){
     const t=Math.max(0,Math.min(1,(now-act.t0)/act.dur));
     // 동작 시작 시점에 확정한 클립을 그대로 쓴다(playAct 와 길이 계약이 어긋나지 않게).
@@ -1351,6 +1362,12 @@ function actorPackPose(a,role,now=performance.now()){
        몸을 던지는 동작(sliding_catch)은 이동이 연출의 일부이므로 예외다. */
     if(key && a._moving && !/\.(run|slide|sliding_catch)\./.test(key)) key=null;
     if(key) elapsed = t*PACK_TIMELINE[key].duration;
+  }
+  /* v267: 새 도트는 동작이 끝나도 곧바로 기준 자세로 튀지 않고, 제자리로 돌아오는 나머지 그림을 마저 보여 준다(움직이기 시작하면 바로 끊는다). */
+  if(!key && a._dotTail){
+    const q=!a._moving&&!fastMove&&!a.run ? DOT9.tail(a._dotTail.key, (now-a._dotTail.t0)*Math.max(1,gameSpeed)) : null;
+    if(q) return q;
+    a._dotTail=null; a._idleT0=null;
   }
   if(!key){
     /* v198: 타석에 '들어서는' 동안은 배트를 든 8방향 기준 자세를 쓴다.
@@ -1376,10 +1393,10 @@ function actorPackPose(a,role,now=performance.now()){
        켜져 있는 구간이 있다. 그 동안 달리기 사이클이 제자리에서 돈다
        (play_feel F3 실측: batter 가 runner.run.UP-RIGHT 자세로 정지).
        출발 첫 프레임은 advanceRunPhase 가 a.run 의 상승 에지를 이동으로 쳐서 메운다. */
-    else if((a._moving||fastMove)&&!catcher){
-      key=(runner?'runner':'fielder')+'.run.'+dir;loop=true;
+    else if((a._moving||fastMove)&&(!catcher||DOT9.on)){   // v267: 새 도트에는 포수 달리기가 있다
+      key=(runner?'runner':catcher?'catcher':'fielder')+'.run.'+dir;loop=true;
       const cyc=PACK_TIMELINE[key].duration;
-      elapsed=((a._runM||0)/RUN_CYCLE_M)*cyc;
+      elapsed=((a._runM||0)/(DOT9.on?DOT9.stride(catcher):RUN_CYCLE_M))*cyc;
       /* 아주 빠른 구간(연출상 순간 가속)에서 다리가 뭉개지지 않도록 사이클 속도에 상한을 둔다.
          걸린 시간보다 사이클이 더 빨리 돌지 않게 실제 경과 시간으로 한 번 더 조인다. */
       if(a._runT0==null) a._runT0=now;
@@ -1387,6 +1404,7 @@ function actorPackPose(a,role,now=performance.now()){
       elapsed=Math.min(elapsed, byTime);
     }else{
       key=(runner?'runner':catcher?'catcher':pitcher?'pitcher':'fielder')+'.anchor.'+dir;
+      if(DOT9.on){ const q=DOT9.stance(a, key, dir, now); key=q.key; elapsed=q.t; loop=true; }   // v267: 서 있는 동안 잔잔한 숨쉬기
     }
   }
   return packClipFrame(key,elapsed,loop);
@@ -1474,9 +1492,10 @@ const c9DrawPlayerCell = (() => {
 function drawSprite(a,role){
   if(!a.vis)return;
   const pose=Try6.pose(a,role,actorPackPose(a,role));if(!pose)return;
-  const fr=pose.frame;let im=packTexture(fr);
-  { const r=fr&&actorIsRival(a,role)&&CHARACTER_IMAGES_RED[fr.texture]; if(r&&r.complete&&r.naturalWidth) im=r; }   // v249: 상대팀 빨강
-  if(fr&&typeof C9Wear!=='undefined'&&!actorIsRival(a,role)&&!Try6.full(a,role,fr)){ const w=C9Wear.tex(fr.texture); if(w) im=w; }   // v255: 아군 인게임 의상(src/05-v255c-wear.js)
+  const fr=pose.frame, dot=!!(fr&&fr.dot);   // v267: 새 도트 — 팀 색 · 얼굴 · 의상 · 장비를 한 번에 합친 칸
+  let im=dot?DOT9.cell(a,role,pose):packTexture(fr);
+  if(!dot){ const r=fr&&actorIsRival(a,role)&&CHARACTER_IMAGES_RED[fr.texture]; if(r&&r.complete&&r.naturalWidth) im=r; }   // v249: 상대팀 빨강
+  if(!dot&&fr&&typeof C9Wear!=='undefined'&&!actorIsRival(a,role)&&!Try6.full(a,role,fr)){ const w=C9Wear.tex(fr.texture); if(w) im=w; }   // v255: 아군 인게임 의상(src/05-v255c-wear.js)
   if(!im?.complete||!im.naturalWidth)return;
   if(a._slideT0) drawSlideDust(a);
   /* The approved swing was drawn with a smaller head than the neutral sheets.
@@ -1523,8 +1542,8 @@ function drawSprite(a,role){
   const dx=TX(a.x)-(fr.pivot[0]+clipRegX(pose.clip))*g,dy=TY(a.y)-fr.pivot[1]*g-lift;
   a._fw=128;a._fh=fr.pivot[1]-fr.ink[1];a._labelDy=-(a._fh*g)-Math.max(4,4*vS);
   a._packFrame=pose.id;a._packClip=pose.clip;
-  const cardCell=c9CardCell(im,fr,pose,a,role);   // v252: 카드 얼굴(23-v252-faces.js)
-  const trialCell=Try6.cell(im,fr,cardCell,a,role);
+  const cardCell=dot?null:c9CardCell(im,fr,pose,a,role);   // v252: 카드 얼굴(23-v252-faces.js)
+  const trialCell=dot?null:Try6.cell(im,fr,cardCell,a,role);
   const _mgT=a._mgTilt; if(_mgT){ const fx=TX(a.x),fy=TY(a.y)-lift; ctx.save(); ctx.translate(fx,fy); ctx.rotate(_mgT); ctx.translate(-fx,-fy); }   // v266 미니게임: 발 기준 기울기
   c9DrawPlayerCell(ctx,trialCell?.image??cardCell?.image??im,trialCell?.frame??cardCell?.frame??fr,dx,dy,g,_lblView?.z || 1);
   if(trialCell?.glow) Try6.drawEffect(ctx,trialCell.glow,dx,dy,g);
@@ -3428,8 +3447,11 @@ const BOX_X_M = 1.55, BOX_Y_M = 1.05;      // 홈플레이트에서 3루쪽 1.55
    지시가 화면 거리라 미터가 아니라 논리 단위로 준다: 2.4 단위 = 390px 폰의 기본 타석 시점에서 화면 2.0 CSS px
    (실측: 1 단위 = 0.837 CSS px — TX 는 캔버스 장치 픽셀을 돌려준다. DPR 3 에서 2.51 장치 px/단위 ÷ 3). 바깥 = 홈플레이트에서 먼 쪽(3루 쪽, −x). 검출기 verify_v227 ②. */
 const BOX_OUT_U = 2.4;
+/* v267: 타구가 출발하는 높이 — 새 그림은 방망이가 공에 닿은 자리, 이전 그림은 v266 그대로 */
+const c9BatY=()=>DOT9.on?DOT9.meet(SPR_K*BG_SPR_K):PLATE.y-4;
 function boxXY(){
-  return { x: PLATE.x - BOX_X_M*FIELD_UX - BOX_OUT_U, y: PLATE.y + BOX_Y_M*FIELD_UY };
+  const d = DOT9.on ? DOT9.box(SPR_K*BG_SPR_K) : {x:0,y:0};   // v267: 새 타자 그림의 기준점은 두 발 한가운데다. 그림의 폭만큼 바깥 · 위로 세워야 방망이가 포수 뒤로 숨지 않는다
+  return { x: PLATE.x - BOX_X_M*FIELD_UX - BOX_OUT_U + d.x, y: PLATE.y + BOX_Y_M*FIELD_UY + d.y };
 }
 /* 옛 이름 — stepIntoBox 가 쓴다. 정의만 미터 기준으로 바뀌었다. */
 const BOX_X_OFF = -15, BOX_Y_OFF = 4;
@@ -4434,6 +4456,7 @@ async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt,tri
     if(_w>0){ await sleep(_w); if(gameSkipped||inningSkip||_gen!==_playGen) return; }
   }
   playAct(p,'pitch',PITCH_CLIP_MS);
+  const _p0 = performance.now(), _until = ms=>Math.max(0, ms-(performance.now()-_p0)*gameSpeed);   // v267: 타이머가 늦어도 릴리스 · 스윙 시각이 밀려 쌓이지 않게 시계로 잰다
   /* 손에 공이 그려진 셀(release 까지)에는 외부 공을 띄우지 않는다 — 공이 두 개로 보인다.
      릴리스 직후부터 별도 공이 날아간다. 이 시점은 워프된 타임라인에서 계산한다. */
   const toContact = Math.max(0, SWING_CONTACT_MS);
@@ -4445,6 +4468,7 @@ async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt,tri
   const _ballOff = _o.isBall
     ? { x:(_cz>=0?1:-1)*(3+Math.random()*2), y:(Math.random()<0.5?-1:1)*(4+Math.random()*3) }
     : { x:0, y:0 };
+  const _bat = willSwing && (inPlay || trialFair || _o.foul) && !_o.hbp && DOT9.on;   // v267: 방망이에 맞는 공 — 새 그림의 방망이 높이로, 맞는 그림이 나오는 순간에 닿는다
   let _tx = PLATE.x + _cz + _ballOff.x;
   let _ty = PLATE.y - 6 + _ballOff.y;
   /* ══ v214 [사용자 지시] "사구 시 선수 몸에 맞는 타격 같은 느낌이 있었으면 좋겠음" ══
@@ -4455,6 +4479,7 @@ async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt,tri
      [고침] 도착점을 타자 몸으로 돌린다. 포수 포구·미트 소리는 건너뛴다 —
        공이 미트에 닿지 않기 때문이다. 임팩트는 hbpImpact 가 맡는다. */
   if(_o.hbp){ _tx = _o.hbp.x; _ty = _o.hbp.y; }
+  if(_bat) _ty = c9BatY();
   /* 구종별 포물선. 파워는 낮고 곧게, 브레이킹은 크게 떨어지고, 무브먼트는 그 사이. */
   const _arc = {'파워':9, '브레이킹':20, '무브먼트':14}[_o.arch] || 13;
   /* ⚠ 하한 180 → 120. 공은 클립이 아니므로 HARD_CEL_MS 와 무관하다.
@@ -4462,10 +4487,10 @@ async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt,tri
   const flightMs = travelMs(MOUND.x,MOUND.y,_tx,_ty, pitchMps(actorStat(p,60)), 120);
   const swingLead = Math.max(0, PITCH_RELEASE_MS + flightMs - toContact);
   let waited=0;
-  if(willSwing && swingLead>0){ await sleep(swingLead); waited=swingLead; }
+  if(willSwing && swingLead>0){ await sleep(DOT9.on ? _until(swingLead) : swingLead); waited=swingLead; }
   if(gameSkipped||inningSkip)return;
   if(willSwing) swingBat(inPlay);   // v213 [#21]: 인플레이는 bat_hit 가 따로 울린다
-  if(PITCH_RELEASE_MS>waited){ await sleep(PITCH_RELEASE_MS-waited); waited=PITCH_RELEASE_MS; }
+  if(PITCH_RELEASE_MS>waited){ await sleep(DOT9.on ? _until(PITCH_RELEASE_MS) : PITCH_RELEASE_MS-waited); waited=PITCH_RELEASE_MS; }
   if(gameSkipped||inningSkip)return;
   gameSfx('pitch');
   SC.ball.x=MOUND.x-6;SC.ball.y=MOUND.y-14;SC.ball.vis=true;
@@ -4485,7 +4510,12 @@ async function animatePackPitch(willSwing,holdAtPlate=false,inPlay=false,opt,tri
     playAct(c, 'catch', 0, _ck);
   }
   // 투구 구속은 투수 등급에서 나온다(캐치볼러 ≈ 94 km/h → 레전드 ≈ 155 km/h).
-  await ballArc(_tx,_ty,flightMs,_arc,easeIn);
+  let _fly = flightMs;
+  if(_bat && SC.batter.act && SC.batter.act.key==='batter.swing_back.BODY_RIGHT_HEAD_UP'){
+    const _left = SC.batter.act.t0 + SC.batter.act.dur*DOT9.contactAt - performance.now();   // 맞는 그림까지 남은 화면 시간
+    _fly = Math.max(90, Math.min(flightMs*1.6, _left*gameSpeed));
+  }
+  await ballArc(_tx,_ty,_fly,_arc,easeIn);
   /* v212: 라이브 경로에는 **포구 소리가 없었다.** 같은 소리가 countBuildup(05-playback)에
      있지만 그 경로는 _liveBuildup 때문에 실제 경기에서 절대 실행되지 않는 죽은 코드다.
      중계의 기본 메트로놈이 빠져 있어 투구 시퀀스가 음소거처럼 들렸다. */
@@ -4596,8 +4626,9 @@ async function hbpImpact(hbX, hbY){
 async function animateHBPBeat(opt){
   if(gameSkipped || inningSkip) return;
   const b = SC.batter;
-  const hbX = (b ? b.x : PLATE.x) + 8;
-  const hbY = (b ? b.y : PLATE.y) - 6;
+  const _h9 = DOT9.on;                                    // v267: 새 그림은 기준점이 두 발 한가운데라 몸통(허리 높이)을 맞힌다
+  const hbX = (b ? b.x : PLATE.x) + (_h9?5:8);
+  const hbY = (b ? b.y : PLATE.y) - (_h9?10:6);
   const _o = Object.assign({}, opt || {}, {isBall:true, hbp:{x:hbX, y:hbY}});
   await animatePackPitch(false, false, false, _o);
   await hbpImpact(hbX, hbY);
@@ -4706,7 +4737,7 @@ async function animateGroundOut(event, side){
     ty = _h.y+(Math.random()*14);
   }
   const h = FHOME[fid] || {x:MOUND.x, y:MOUND.y};
-  SC.ball.x=PLATE.x; SC.ball.y=PLATE.y-4;
+  SC.ball.x=PLATE.x; SC.ball.y=c9BatY();
   const fielder=SC.fielders[fid];
   if(isBunt && fielder){
     // 번트 대시 처리: 포수 c_charge(대시) / 투수 p_catch / 코너 f_field.
@@ -4962,7 +4993,7 @@ async function animateDoublePlay(event, side){
   const fid = isTP ? '3b' : choice(['ss','2b']);
   const h = FHOME[fid];
   const tx = h.x + (Math.random()*16-8), ty = h.y + (Math.random()*10);
-  SC.ball.x = PLATE.x; SC.ball.y = PLATE.y-4;
+  SC.ball.x = PLATE.x; SC.ball.y = c9BatY();
   const fielder = SC.fielders[fid];
 
   /* ① 타자 1루로 — 실제 야구처럼 1루를 '달려서 통과(오버런)'한다.
@@ -5131,7 +5162,7 @@ async function animateFlyOut(event, side){
   // v212: 거리는 fieldMetres 로 잰다 — 두 축의 유닛/미터 비율이 달라 Math.hypot 은 엉뚱한 사람을 고른다.
   const fid = ['lf','cf','rf'].reduce((a,b)=>
     fieldMetres(FHOME[a].x-tx, FHOME[a].y-ty) <= fieldMetres(FHOME[b].x-tx, FHOME[b].y-ty) ? a : b);
-  SC.ball.x=PLATE.x; SC.ball.y=PLATE.y-4; SC.ball.vis=true;
+  SC.ball.x=PLATE.x; SC.ball.y=c9BatY(); SC.ball.vis=true;
   // 호수비 분화: 다이빙 30% / 슬라이딩 캐치 15% / 일반 포구 55%
   const _r = Math.random();
   let _kind = _r<0.30 ? 'dive' : _r<0.45 ? 'slide' : 'field';
@@ -5463,7 +5494,7 @@ async function animateError(event){
   const h = FHOME[fid];
   const f = SC.fielders[fid];
   const tgt = BASEPT[1];
-  SC.ball.x=PLATE.x; SC.ball.y=PLATE.y-4;
+  SC.ball.x=PLATE.x; SC.ball.y=c9BatY();
   if(kind!=='muff') actAt(f,'field',340,260);        // 깨끗이 잡는 실책(송구 실책)만 포구 포즈
   await Promise.all([
     hitArc(h.x,h.y,(event && event.outType==='플라이볼')?'fly':'ground'),
@@ -5995,7 +6026,7 @@ async function animateHit(type, batter, event){
     tx = clampToIdleView(clamped.x); ty = clamped.y;
   }
 
-  SC.ball.x=PLATE.x; SC.ball.y=PLATE.y-4;
+  SC.ball.x=PLATE.x; SC.ball.y=c9BatY();
   event._hitX = tx; event._hitY = ty;   // C급 텍스트 위치(타구 낙구 지점)용
   const isHR = (type==='홈런');
   // 홈런 연출: 타자 클로즈업 줌인 → 극적 정지 → 타구 따라가며 줌아웃(슬로우)

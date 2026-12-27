@@ -263,7 +263,8 @@ async function animateHBPPitch(){
     await sleep(1240 * clipPhaseEndFrac('pitcher.pitch.DOWN', ['release','transfer']));
     SC.ball.x=MOUND.x-6;SC.ball.y=MOUND.y-14;SC.ball.vis=true;
     // 타자 몸쪽으로 느리게 날아오는 공 — 타자 위치보다 약간 몸쪽(오른쪽)으로
-    const hbX = SC.batter.x + 8, hbY = SC.batter.y - 6;
+    const _h9 = DOT9.on;   // v267: 새 타자 그림의 기준점은 두 발 한가운데 — 맞는 자리(옆구리)를 그만큼 옮긴다
+    const hbX = SC.batter.x + (_h9?5:8), hbY = SC.batter.y - (_h9?10:6);
     await ballArc(hbX, hbY, 1350, 16, easeIn);    // 1.35초 슬로 (배속 무관)
     // ── 몸에 맞음: 타자 리코일(뒤로 밀림) + 짧은 점멸 + 공 튕김 ──
     stopTweens(SC.batter);

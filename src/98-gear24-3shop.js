@@ -75,12 +75,18 @@ window.TrialShop=(()=>{
         const img=q('img',thumb);if(!img.hasAttribute('src'))img.src=Wear6.icon(id);
         continue;
       }
+      const dst=q('canvas',card);
+      const show=pose=>{
+        if(!pose)return;
+        if(dst.style.width){dst.width=dst.height=128;dst.removeAttribute('style');}
+        if(pose.paint){pose.paint(dst,parseFloat(getComputedStyle(dst).height));return;}   // v267: 새 도트는 의상까지 합친 그림을 이 칸 높이에 맞춰 직접 그린다
+        const ctx=dst.getContext('2d',{willReadFrequently:true});
+        ctx.clearRect(0,0,128,128);
+        ctx.drawImage(pose.canvas,0,0);
+        Wear6.apply(dst,pose.key,pose.dir,pose.i,[id],-1);
+      };
       const pose=window.GearPose?.(GearUI.position,id);
-      if(!pose)continue;
-      const dst=q('canvas',card),ctx=dst.getContext('2d',{willReadFrequently:true});
-      ctx.clearRect(0,0,128,128);
-      ctx.drawImage(pose.canvas,0,0);
-      Wear6.apply(dst,pose.key,pose.dir,pose.i,[id],-1);
+      if(pose?.then)pose.then(show);else show(pose);   // v267: 새 자료를 받는 중이면 약속이 온다
     }
   }
   function makeRail(row,kind,name){

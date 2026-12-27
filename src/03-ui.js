@@ -2069,6 +2069,21 @@ function setTitle(id){
   gameToast('칭호 변경', id==='none' ? '칭호를 표시하지 않습니다.' : '「'+t.name+'」 칭호를 장착했습니다.', t.color);
 }
 
+/* v267: 설정 → 화면 → 선수 그림. 새 도트(src/05-v267b-dots.js) 와 v266 그림을 새로고침 없이 바꾼다 — 경기 중에 바꿔도 다음 장면부터 그대로 이어진다.
+   고른 값은 이 기기에만 남는다(localStorage 'c9_dots' · 저장 파일은 바뀌지 않는다). */
+function dotStyleRowHTML(){
+  const one = (v,label)=>'<button type="button" class="'+(DOT9.wanted===v?'on':'')+'" role="radio" aria-checked="'+(DOT9.wanted===v?'true':'false')+'" data-dots="'+(v?1:0)+'" style="border-radius:9px;min-width:66px;padding:9px 6px" onclick="setDotStyle('+v+')">'+label+'</button>';
+  return '<div class="st-row"><div class="st-t"><div class="st-n">선수 그림</div><div class="st-d">경기와 미니게임에 나오는 선수의 그림체</div></div>'
+    + '<div class="pf-seg" id="set-dots" role="radiogroup" aria-label="선수 그림" style="padding:0;flex:0 0 auto;flex-wrap:nowrap">'+one(true,'새 도트')+one(false,'이전 그림')+'</div></div>';
+}
+function setDotStyle(v){
+  const mark = ()=>document.querySelectorAll('#set-dots button').forEach(b=>{ const on=(b.dataset.dots==='1')===DOT9.wanted; b.classList.toggle('on',on); b.setAttribute('aria-checked',on?'true':'false'); });
+  DOT9.use(v).then(ok=>{
+    if(v && !ok && DOT9.wanted) gameToast('선수 그림', '새 도트 자료를 받지 못해 이전 그림으로 보여 드립니다.\n연결을 확인하고 다시 골라 주세요.', '#ffb350');
+  });
+  mark();
+}
+
 function profileSettingsHTML(){
   const s = (G.player.settings = G.player.settings || {});
   if(typeof s.sound  !== 'boolean') s.sound  = true;
@@ -2090,6 +2105,7 @@ function profileSettingsHTML(){
     + '<div class="st-sec">화면</div>'
     // v258 [사용자 지시] 연출 효과 켬/끔 — 기기 '동작 줄이기' 대신 이 스위치가 정한다(src/00-motion.js). 문구는 사용자 확인(12/18)
     + row('set-motion','연출 효과','콘페티·승패 연출·캐릭터 움직임', (typeof C9Motion!=='undefined' ? C9Motion.on() : true), false)
+    + dotStyleRowHTML()   // v267
     + '<div class="st-row st-col"><div class="st-t"><div class="st-n">메인 비주얼</div>'
     +   '<div class="st-d">홈 화면 키비주얼 '+Object.keys(KV_SETS).length+'종 — 고르면 바로 바뀝니다</div></div>'
     +   '<div class="st-kv" data-set="kv" role="radiogroup" aria-label="메인 비주얼">'
@@ -3562,7 +3578,7 @@ function buildPosSprites(){
   for(const pos in map){
     const seq = SPRITE_FR[map[pos]];
     if(!seq || !seq.length) continue;
-    const fr = seq[0], img=packTexture(fr);
+    const fr = DOT9.on ? packFrame(pos==='투수'?'pitcher_anchor.DOWN.00':'batter_anchor.DOWN.00') : seq[0], img=packTexture(fr);   // v267
     if(!img?.complete||!img.naturalWidth)return false;
     const cv = document.createElement('canvas');
     cv.width = fr.w; cv.height = fr.h;

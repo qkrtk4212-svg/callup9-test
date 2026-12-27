@@ -86,7 +86,16 @@ const C9Wear=(()=>{
     }
     return out;
   }
+  /* v267: 새 도트(DOT9)는 의상을 그리는 순간에 합친다 → 옛 아틀라스를 굽지 않고, 구워 둔 것은 놓는다.
+     옛 그림으로 되돌리거나(DOT9.use(false)) 새 자료를 못 받으면 v266 처럼 굽는다. 어느 쪽으로 바뀌었는지는 1초마다 본다. */
+  const dots=()=>typeof DOT9!=='undefined'&&DOT9.wanted&&DOT9.state!=='fail';
+  let watch=0;
   function refresh(){
+    if(!watch)watch=setInterval(()=>{if(dots()?ready:want!==wearSignature())refresh();},1000);
+    if(dots()){
+      want=sig='';if(ready)for(const im of Object.values(ready))URL.revokeObjectURL(im.src);ready=null;
+      return;
+    }
     want=wearSignature();
     if(want===sig||building)return;
     if(!want){sig='';if(ready)for(const im of Object.values(ready))URL.revokeObjectURL(im.src);ready=null;return;}
@@ -99,7 +108,7 @@ const C9Wear=(()=>{
     }).catch(err=>{building=null;console.warn('CALLUP9 wear',err);sig=want;ready=null;});
   }
   // drawSprite 가 묻는다: 아군 선수의 이 텍스처를 착용본으로 바꿀까?
-  function tex(key){if(want!==wearSignature())refresh();return sig&&sig===want&&ready?ready[key]||null:null;}
+  function tex(key){if(dots())return null;if(want!==wearSignature())refresh();return sig&&sig===want&&ready?ready[key]||null:null;}
   return {refresh,tex,state:()=>({sig,want,building:!!building,ready:!!ready})};
 })();
 // 처음 켤 때 장착본을 미리 굽는다(로비 쉬는 틈) — 경기 시작 때 끊기지 않도록

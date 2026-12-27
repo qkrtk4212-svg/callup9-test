@@ -75,6 +75,7 @@ const FaceoffFX = (() => {
       const L = [];
       try{ if(typeof stadiumImg === 'function' && typeof G !== 'undefined' && G.player){ const im = stadiumImg(G.player.stadium || 'empty', 1, true); if(im) L.push(C9Load.img(STADIUMS[G.player.stadium || 'empty'].src, 1, true)); } }catch(e){}
       try{ if(typeof C9Maps !== 'undefined' && typeof G !== 'undefined' && G.player) L.push(C9Maps.want(G.player.stadium || 'empty', 1)); }catch(e){}   // v238: 새 맵의 고해상도 층(전체보기 · 중앙 원본 · 상세층 · 가운데 타일) — 같은 상한(GAME_WAIT_MS) 안에서
+      try{ if(typeof DOT9 !== 'undefined' && DOT9.wanted) L.push(DOT9.ready()); }catch(e){}   // v267: 새 도트 — 몸 · 이번 경기 선수들의 얼굴
       try{ if(typeof CHARACTER_PACK !== 'undefined') for(const u of Object.values(CHARACTER_PACK.textures || {})) L.push(C9Load.img(u, 1, true)); }catch(e){}
       return Promise.all(L);
     }catch(e){ return Promise.resolve(); }

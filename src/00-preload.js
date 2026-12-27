@@ -204,7 +204,7 @@ const C9Load = (() => {
     try{ if(typeof stadiumImg === 'function' && typeof G !== 'undefined' && G.player){ stadiumImg(G.player.stadium || 'empty', 4); if(typeof C9Maps !== 'undefined') C9Maps.want(G.player.stadium || 'empty', 4); } }catch(_){}   // v238: 장착 맵의 고해상도 층도(경기 몫 · 로비가 연다)
     Promise.race([Promise.resolve(warm).catch(() => {}), new Promise(r => setTimeout(r, 2500))]).then(() => {
       if(my !== idleN) return;
-      held = false;
+      held = false; try{ DOT9.boot(); }catch(_){}   // v267: 새 도트 자료도 경기 몫과 같은 때에
       for(const e of C.values()) if(e.state === 'fail' && e.kind === 'game') requeue(e);
       pump();
       clearTimeout(idleT); idleT = setTimeout(prefetchMenus, 1500);
@@ -268,7 +268,7 @@ const C9Load = (() => {
   return {
     img, many, ready, urlsIn, cssUrls, entry, drop, dropAll, lobbyIdle, prefetchMenus, retryImg, sweepFailed, dropOpening,
     /* 시작 게이트가 오프닝을 준비하는 동안 경기 몫을 잠근다 / 연다(게이트가 꺼지면 곧바로 연다) */
-    hold(){ held = true; }, open(){ if(held){ held = false; pump(); } },
+    hold(){ held = true; }, open(){ try{ DOT9.boot(); }catch(_){} if(held){ held = false; pump(); } },
     /* 대전 중에는 메뉴를 쉰다 */
     pause(v){ paused = !!v; if(!paused) pump(); },
     opening(){ goAt = now(); },

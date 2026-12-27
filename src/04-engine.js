@@ -594,7 +594,7 @@ function mgDrawFrame(ctx, src, fr, cx, by, scale, flip, rot){
   scale*=fr.scale||1;   // v247: V8.5 프레임 배율
   const dw=fr.w*scale, dh=fr.h*scale;
   ctx.save(); ctx.translate(cx,by); if(rot)ctx.rotate(rot); if(flip)ctx.scale(-1,1);
-  ctx.imageSmoothingEnabled=true;
+  ctx.imageSmoothingEnabled=!fr.dot;   // v267: 새 도트는 도트 모서리를 그대로 살린다
   ctx.imageSmoothingQuality="medium";
   ctx.drawImage(src, fr.x,fr.y,fr.w,fr.h, -(fr.pivot?.[0]??fr.w/2)*scale, -(fr.pivot?.[1]??fr.h)*scale, dw, dh);
   ctx.restore();

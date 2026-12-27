@@ -1,0 +1,37 @@
+{
+ "version": "v267",
+ "base": "v266",
+ "summary": "선수 그림 전면 교체(새 도트 · 사용자 8방향 원화 기준 · 선수 81명 얼굴 · 의상 48벌 · 장비 20종) + 이전 그림으로 되돌리기",
+ "docs": [
+  "CHANGELOG_v267.md",
+  "QA_REPORT_v267.md"
+ ],
+ "standalone": "callup-nine-merged.html",
+ "theme_catalog": "tools/ui-themes/themes.json",
+ "standalone_bytes": 281650844,
+ "standalone_sha256": "0fc67c3c099e1b261224f3e07408f002b1d947ebf9b9820076aa7ea84bd9b590",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ },
+ "characters": {
+  "folder": "assets/characters_v9/",
+  "files": 241,
+  "bytes": 42203602,
+  "largest": 1184156,
+  "previous": "assets/characters_v8/"
+ },
+ "rollback": {
+  "setting": "설정 → 화면 → 선수 그림 → 이전 그림",
+  "address": "?dots=old",
+  "git": "git revert --no-edit <v267 커밋>",
+  "tag": "v266",
+  "commit": "06cdde9"
+ },
+ "online_note": "중단 · 기권 · 몰수 정산은 로컬 저장 기준 — 온라인판은 docs/SERVER_CONTRACT.md §6 서버 계약 필요"
+}
