@@ -245,7 +245,18 @@ const DOT9=(()=>{
       if(a) for(let j=0;j<a.length;j+=2){ const X=a[j]%HW+kx, Y=(a[j]/HW|0)+ky, c=Y*W+X; if(Y>=0&&X>=0&&X<W&&ON[c]&&!(S[c]&FRONT)) pix[c]=lut[a[j+1]]; }
       for(let y=1,c=W+1;y<W-1;y++,c+=2) for(let x=1;x<W-1;x++,c++) if(ON[c]&&!(S[c]&FRONT)&&(S[c-1]&FRONT||S[c+1]&FRONT||S[c-W]&FRONT||S[c+W]&FRONT)) pix[c]=INK;   // 얼굴 앞을 지나는 팔 · 글러브 · 방망이의 테두리
     }
+    if(LINE>1) rim();
     cx.putImageData(img,0,0); return part?1:2;
+  }
+  /* 바깥선 한 칸 더: 원화처럼 바깥선(2칸)이 안쪽 선(1칸)보다 굵다. 팔과 몸 사이처럼 좁은 틈은 막지 않는다 */
+  let LINE=2; const edge=new Int32Array(W*W);
+  function rim(){
+    let n=0;
+    for(let y=2,c=2*W+2;y<W-2;y++,c+=4) for(let x=2;x<W-2;x++,c++){
+      if(pix[c]) continue;
+      if(pix[c-1]&&!pix[c+1]&&!pix[c+2]||pix[c+1]&&!pix[c-1]&&!pix[c-2]||pix[c-W]&&!pix[c+W]&&!pix[c+2*W]||pix[c+W]&&!pix[c-W]&&!pix[c-2*W]) edge[n++]=c;
+    }
+    while(n) pix[edge[--n]]=INK;
   }
   const cells=new Map(), CAP=(()=>{ try{ return matchMedia('(pointer:coarse)').matches?320:560; }catch(_){ return 420; } })();
   function draw(L,pic){
@@ -253,7 +264,7 @@ const DOT9=(()=>{
     if(r){ cells.delete(key); cells.set(key,r); if(r.full||(now=performance.now())-r.t<120) return r.cv; }                  // 덜 그린 칸은 0.12초마다 다시 본다
     let cv=r&&r.cv;
     if(!cv){ if(cells.size>=CAP){ const old=cells.keys().next().value; cv=cells.get(old).cv; cells.delete(old); } else { cv=document.createElement('canvas'); cv.width=cv.height=W; cv.complete=true; cv.naturalWidth=W; } }
-    cv.__c9tid=0;                                                                              // 표본 칸(c9DrawPlayerCell)이 옛 그림을 쓰지 않게
+    cv.__c9tid=0; cv.__v9=(cv.__v9||0)+1;                                                                              // 표본 칸(c9DrawPlayerCell)이 옛 그림을 쓰지 않게
     const k=paint(cv,L,pic); if(!k) return null;
     cells.set(key,{cv,full:k===2,t:now||performance.now()}); return cv;
   }
@@ -386,5 +397,5 @@ const DOT9=(()=>{
   }
   function ready(){ return boot().then(ok=>ok?Promise.all([...[...cast()].map(id=>'head/'+id),...dress()].map(n=>load(n).catch(()=>{}))).then(()=>true):false); }
   function use(v){ wanted=!!v; try{ if(v) localStorage.removeItem('c9_dots'); else localStorage.setItem('c9_dots','old'); }catch(_){} if(typeof POS_SPRITE!=='undefined') POS_SPRITE._ready=false; return v?ready():Promise.resolve(false); }
-  return {action,stance,stride,box,meet,follow,settle,contactAt:(620+654)/2/1461,fit,look,spot,get on(){ return on(); },get wanted(){ return wanted; },get state(){ return state; },boot,ready,use,clipFrame,tail,alias,cell,plain,has:k=>on()&&!!T[k],timeline:k=>T[k],frame:id=>F[id]||null,clips:T,load,stats:()=>({state,cells:cells.size,looks:looks.size,files:[...store.keys()].length}),_inflate:inflate,_streams:streams};
+  return {line(v){ if(v!=null&&v!==LINE){ LINE=v; cells.clear(); } return LINE; },action,stance,stride,box,meet,follow,settle,contactAt:(620+654)/2/1461,fit,look,spot,get on(){ return on(); },get wanted(){ return wanted; },get state(){ return state; },boot,ready,use,clipFrame,tail,alias,cell,plain,has:k=>on()&&!!T[k],timeline:k=>T[k],frame:id=>F[id]||null,clips:T,load,stats:()=>({state,cells:cells.size,looks:looks.size,files:[...store.keys()].length}),_inflate:inflate,_streams:streams};
 })();

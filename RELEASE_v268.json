@@ -1,0 +1,35 @@
+{
+ "version": "v268",
+ "base": "v267",
+ "summary": "선수 그림 다듬기(외곽선 2칸 · 안쪽 선 · 둥근 턱 · 헬멧 귀보호부 · 전신 의상 빛 정리와 깃털)",
+ "docs": [
+  "CHANGELOG_v268.md",
+  "QA_REPORT_v268.md"
+ ],
+ "standalone": "이 판은 단독 실행본을 만들지 않았다(v267 단독본은 그대로 있음)",
+ "theme_catalog": "tools/ui-themes/themes.json",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ },
+ "characters": {
+  "folder": "assets/characters_v9/",
+  "files": 241,
+  "bytes": 41316877,
+  "largest": 1001978,
+  "previous": "assets/characters_v8/"
+ },
+ "rollback": {
+  "setting": "설정 → 화면 → 선수 그림 → 이전 그림",
+  "address": "?dots=old",
+  "git": "git revert --no-edit <v268 커밋>",
+  "tag": "v266",
+  "commit": "735a2d8"
+ },
+ "online_note": "중단 · 기권 · 몰수 정산은 로컬 저장 기준 — 온라인판은 docs/SERVER_CONTRACT.md §6 서버 계약 필요"
+}
