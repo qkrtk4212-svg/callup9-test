@@ -118,7 +118,8 @@
 #c9-equipment .ge-products[data-slot=cap]{grid-template-columns:repeat(2,minmax(0,1fr))}
 #c9-equipment .ge-products[data-slot=full]{grid-template-columns:repeat(6,minmax(0,1fr))}
 #c9-equipment .ge-products[data-slot=full] .ge-item{grid-column:span 2}
-#c9-equipment .ge-products[data-slot=full] .ge-item:nth-child(n+4){grid-column:span 3}
+#gear-item-detail .hunter-pet{position:absolute;top:19%;right:9%;width:23%;max-width:88px;aspect-ratio:43/45;image-rendering:pixelated;pointer-events:none}
+#gear-item-detail[data-id=hunter269] #gear-item-title{font-size:clamp(17px,5.7vw,24px);word-break:keep-all}
 #c9-equipment .ge-products:is([data-slot=hair],[data-slot=face]){grid-template-columns:1fr}
 #c9-equipment .ge-products:is([data-slot=hair],[data-slot=face]) .ge-item{flex-direction:row;gap:16px;min-height:72px}
 #c9-equipment .ge-products[data-slot=full] .ge-item{min-height:104px;background:radial-gradient(ellipse at 50% 46%,#25538e,#0c2650 90%)}

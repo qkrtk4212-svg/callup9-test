@@ -80,7 +80,8 @@ const Try6=window.Try6=(()=>{
   function dotPose(pos,id,items){
     const card=cardId(assignedCard(pos)),wear={fit:DOT9.fit(),items:[...items]};
     const frames=views(pos,id).map(([key,ms])=>DOT9.clipFrame(key,ms).frame);
-    const late=Promise.all(frames.map(f=>layersOf(f.dot[0],card,wear)));
+    const late=Promise.all(frames.map(f=>wear.items.includes('hunter269')
+      ?Hunter269.warm(...f.dot):layersOf(f.dot[0],card,wear)));
     return {key:'dots',dir:0,i:0,
       get canvas(){const c=canvas(),im=DOT9.plain(frames[0],false,card,wear);if(im)c.getContext('2d').drawImage(im,0,0);return c;},
       /* dst 에 그린다. 층이 다 있으면 바로, 늦으면 0.4초 뒤에 있는 대로 그리고 도착하면 다시 그린다. box = 칸 높이(CSS px). one = 첫 모습만, box×box 칸 가운데 */
@@ -220,14 +221,18 @@ const Try6=window.Try6=(()=>{
     if(!loose || !a)return false;
     loose=false;
     if(!ready || !a.vis || gameSkipped || inningSkip || actorIsRival(a,'fielder'))return false;
-    const item=GearUI.items(position(a,'fielder'),'fielder').find(x=>gloves.includes(x));
+    const items=GearUI.items(position(a,'fielder'),'fielder');
+    if(dots()&&items.includes('hunter269'))return true;
+    const item=items.find(x=>gloves.includes(x));
     if(!item)return false;
     grab={a,item,t:performance.now(),layer:item==='crab'||dots()?canvas(192):null};
     return true;
   }
   function contact(a){
     if(!ready || !a?.vis || gameSkipped || inningSkip || actorIsRival(a,'plain'))return false;
-    const item=GearUI.items(position(a,'plain'),'batter').find(x=>Object.hasOwn(duration,x));
+    const items=GearUI.items(position(a,'plain'),'batter');
+    if(dots()&&items.includes('hunter269')){Hunter269.contact(a);return true;}
+    const item=items.find(x=>Object.hasOwn(duration,x));
     if(!item)return false;
     const pose=packClipFrame('batter.swing_back.BODY_RIGHT_HEAD_UP',SWING_CONTACT_MS);
     if(pose.frame.dot&&!swingTrack())return false;   // v267

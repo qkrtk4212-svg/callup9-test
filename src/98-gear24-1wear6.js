@@ -1382,5 +1382,9 @@ function render(canvas,k,d,i,items=[],ms=-1,only=false,separate=false){
  if(!separate)events(p,k,d,i,items,ms);
  ctx.putImageData(im,0,0);return canvas;
 }
-W.Wear6=Object.freeze({ready,apply:(c,k,d,i,items,t=-1,separate=false)=>render(c,k,d,i,items,t,false,separate),effect:(c,k,d,i,items,t=-1)=>render(c,k,d,i,items,t,true),icon:id=>atlas[id+'Display']||atlas[id+(['dino','cat','bird','samurai','sushi','scholar','king','joseon','knight'].includes(id)?1:0)]});
+function icon(id){
+ if(id==='hunter269')return W.GearUI?.original(id);
+ return atlas[id+'Display']||atlas[id+(['dino','cat','bird','samurai','sushi','scholar','king','joseon','knight'].includes(id)?1:0)];
+}
+W.Wear6=Object.freeze({ready,apply:(c,k,d,i,items,t=-1,separate=false)=>render(c,k,d,i,items,t,false,separate),effect:(c,k,d,i,items,t=-1)=>render(c,k,d,i,items,t,true),icon});
 })(window);

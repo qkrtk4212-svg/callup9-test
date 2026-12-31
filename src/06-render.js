@@ -1148,10 +1148,17 @@ const HARD_CEL_MS = 34;
    [고침] 셀을 건너뛰지 않고 **클립 전체를 빠르게** 돌릴 수 있는 배율(k)을 연다.
      8셀 × 45% = 392 ms → 셀당 49 ms 로 HARD_CEL_MS(34) 위라 모든 셀이 그대로 보인다.
      드라마가 필요한 '아웃을 만드는 송구' 는 k=1 로 둔다 — 빠르게 할 곳은 죽은 공뿐이다. */
+const DOT_CATCH_MS=440;
 function actWallMs(key, requestedMs, k){
   const tl = PACK_TIMELINE[key];
   if(!tl) return Math.max(60, requestedMs/Math.max(1,gameSpeed));
   // 요청값은 '최소 요구'다. 모든 셀을 보여주는 데 필요한 시간보다 짧게는 재생하지 않는다.
+  // v269: 일반 포구만 짧게. 원화의 시각표와 판정 시계는 v268 그대로 둔다.
+  // 투구를 받는 포수의 비행시간 보정이 더 빠른 경우에는 그 속도를 유지한다.
+  if(DOT9.on && /^(fielder\.(field|catch)|catcher\.catch_back)\./.test(key)){
+    const catchMs=Math.min(DOT_CATCH_MS,tl.duration*(k||1));
+    return Math.max(catchMs/Math.max(1,gameSpeed),tl.cels*HARD_CEL_MS);
+  }
   const want = Math.max(requestedMs||0, tl.duration*(k||1));
   return Math.max(want/Math.max(1,gameSpeed), tl.cels*HARD_CEL_MS);
 }
@@ -1232,7 +1239,10 @@ function playAct(a,kind,dur,k){
   a.act={kind, t0:performance.now(), dur:wall, dir:dirIdx, key:key||null};
   if(key && key.startsWith('fielder.sliding_catch.') && (kind==='dive'||kind==='slide')) lungeIntoDive(a, key, wall);
 }
-function actAt(a,kind,dur,delay){setTimeout(()=>{if(!gameSkipped&&!inningSkip)playAct(a,kind,dur);},Math.max(0,(delay||0)/gameSpeed));}
+function actAt(a,kind,dur,delay){
+  // 일반 야수 포구를 미리 예약한 경우 접구 자세(원화 320 ms)가 오는 순간을 유지한다.
+  if(DOT9.on && kind==='field' && delay>0)delay+=320*(1-DOT_CATCH_MS/680);
+  setTimeout(()=>{if(!gameSkipped&&!inningSkip)playAct(a,kind,dur);},Math.max(0,(delay||0)/gameSpeed));}
 
 // Compatibility aliases are used only by card/minigame code. Every entry comes
 // from this pack. Missing specialist motions retain equipment-correct poses.
@@ -1472,6 +1482,20 @@ const c9DrawPlayerCell = (() => {
   }
   return function paint(ctx, img, fr, dx, dy, g, zoom) {
     const k = g * zoom, w = 128 * g;
+    // v269 · DOT9의 한 칸은 원화 그대로 찍고, 카메라가 움직일 때 물리 픽셀에 맞춘다.
+    if (fr && fr.dot) {
+      ctx.save();
+      try {
+        ctx.imageSmoothingEnabled = false;
+        const m = ctx.getTransform && ctx.getTransform();
+        if (m && !m.b && !m.c && m.a && m.d) {
+          dx = (Math.round(m.a * dx + m.e) - m.e) / m.a;
+          dy = (Math.round(m.d * dy + m.f) - m.f) / m.d;
+        }
+        ctx.drawImage(img, fr.x, fr.y, 128, 128, dx, dy, w, w);
+      } finally { ctx.restore(); }
+      return;
+    }
     // Isolate minified cells before using area filtering. At larger scales,
     // double original pixels exactly, then blend only across pixel boundaries.
     const factor = k >= 1.5 ? 2 : k < 0.75 ? 1 : 0;
@@ -1545,7 +1569,10 @@ function drawSprite(a,role){
   const cardCell=dot?null:c9CardCell(im,fr,pose,a,role);   // v252: 카드 얼굴(23-v252-faces.js)
   const trialCell=dot?null:Try6.cell(im,fr,cardCell,a,role);
   const _mgT=a._mgTilt; if(_mgT){ const fx=TX(a.x),fy=TY(a.y)-lift; ctx.save(); ctx.translate(fx,fy); ctx.rotate(_mgT); ctx.translate(-fx,-fy); }   // v266 미니게임: 발 기준 기울기
-  c9DrawPlayerCell(ctx,trialCell?.image??cardCell?.image??im,trialCell?.frame??cardCell?.frame??fr,dx,dy,g,_lblView?.z || 1);
+  const artY=im.__hunterY?dy+im.__hunterY*g:dy;
+  if(im.__hunter269)Hunter269.draw(ctx,a,pose,dx,artY,g,_now,true);
+  c9DrawPlayerCell(ctx,trialCell?.image??cardCell?.image??im,trialCell?.frame??cardCell?.frame??fr,dx,artY,g,_lblView?.z || 1);
+  if(im.__hunter269)Hunter269.draw(ctx,a,pose,dx,artY,g,_now,false);
   if(trialCell?.glow) Try6.drawEffect(ctx,trialCell.glow,dx,dy,g);
   if(_mgT) ctx.restore();
   // Diagnostic bounds are computed in the actual canvas transform for QA.

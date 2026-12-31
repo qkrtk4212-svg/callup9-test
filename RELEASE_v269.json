@@ -1,0 +1,48 @@
+{
+ "version": "v269",
+ "base": "v268",
+ "summary": "픽셀 명암과 선수 표시 개선, 일반 포구 단축, 전설의 점검반 · 컴뱃 엔지니어와 버그 펫",
+ "docs": [
+  "CHANGELOG_v269.md",
+  "QA_REPORT_v269.md"
+ ],
+ "standalone": "python merge.py 또는 npm run build 로 빌드. 단독 실행 파일은 저장소에서 제외.",
+ "theme_catalog": "tools/ui-themes/themes.json",
+ "maps": {
+  "folder": "maps/",
+  "files": 303,
+  "bytes": 218396828,
+  "manifests": {
+   "1.0.0": "1e195c40f40ea4090a7ce1d608a74d04101abadbbe62cb3130d4d63212501e24"
+  },
+  "note": "단독본과 같은 폴더에 둔다(상대 주소). 없으면 문서 안 기본 그림으로 경기한다."
+ },
+ "characters": {
+  "folder": "assets/characters_v9/",
+  "files": 241,
+  "bytes": 41316877,
+  "largest": 1001978,
+  "previous": "assets/characters_v8/"
+ },
+ "rollback": {
+  "setting": "설정 → 화면 → 선수 그림 → 이전 그림",
+  "address": "?dots=old",
+  "git": "git revert --no-edit <v269 커밋>",
+  "tag": "v266",
+  "commit": "288f896"
+ },
+ "online_note": "중단 · 기권 · 몰수 정산은 로컬 저장 기준 — 온라인판은 docs/SERVER_CONTRACT.md §6 서버 계약 필요",
+ "hunter": {
+  "id": "hunter269",
+  "slot": "full",
+  "folder": "assets/hunter269/",
+  "files": 12,
+  "bytes": 1764590,
+  "roles": 5,
+  "motions": 22,
+  "cells": 2261,
+  "title": "전설의 점검반 · 컴뱃 엔지니어",
+  "alias": "버그 사냥꾼",
+  "access": "포지션 장비 무료 체험. 계정 지급과 결제는 변경 없음"
+ }
+}
